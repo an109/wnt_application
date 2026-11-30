@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,9 +7,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 import 'package:wander_nova/common_widgets/fast_network_image_cache_manager.dart';
+import 'package:wander_nova/core/error/data_state.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
+import 'package:wander_nova/core/services/bank_offer_service.dart';
+import 'package:wander_nova/injection_container.dart';
 
 import '../../newUIWidgets/Home_nav.dart';
+import '../MainApi/domain/entities/general_setting_entity.dart';
+import '../MainApi/domain/usecase/get_promo_codes_usecase.dart';
 import '../MyBookings/Screen/MyBooking_Screen.dart';
 import '../TrishaAI/presentation/screen/trisha_chat_screen.dart';
 import '../wishlist/wishlist_screen.dart';
@@ -17,7 +24,6 @@ import '../ExclusiveDeals/presentation/bloc/exclusive_deals_event.dart';
 import '../ExclusiveDeals/presentation/bloc/exclusive_deals_state.dart';
 import '../ExclusiveDeals/presentation/screen/dealDetails_Screen.dart';
 import '../home/presentation/widgets/home_sections.dart' show HomeCroppedImage;
-import '../home/presentation/widgets/home_top_widgets.dart';
 
 // "Offers" screen from the Figma file (node 2760:14566, 412px frame, hence
 // `context.fx`). Everything comes from the Exclusive Deals API.
@@ -42,7 +48,9 @@ enum OfferCategory {
     final key = (deal.category.isNotEmpty ? deal.category : deal.ownerTab)
         .toLowerCase();
     for (final c in values) {
-      if (key == c.apiKey || key.startsWith(c.apiKey) || c.apiKey.startsWith(key)) {
+      if (key == c.apiKey ||
+          key.startsWith(c.apiKey) ||
+          c.apiKey.startsWith(key)) {
         return c;
       }
     }
@@ -54,13 +62,45 @@ enum OfferCategory {
   Widget icon() {
     switch (this) {
       case OfferCategory.flight:
-        return const HomeCroppedImage(asset: 'assets/home/services_row1.png', width: 20, height: 20, imageWidthFactor: 5.0895, imageHeightFactor: 1.6941, leftFactor: -0.1469, topFactor: -0.3765);
+        return const HomeCroppedImage(
+          asset: 'assets/home/services_row1.png',
+          width: 20,
+          height: 20,
+          imageWidthFactor: 5.0895,
+          imageHeightFactor: 1.6941,
+          leftFactor: -0.1469,
+          topFactor: -0.3765,
+        );
       case OfferCategory.hotel:
-        return const HomeCroppedImage(asset: 'assets/home/services_row1.png', width: 20, height: 20, imageWidthFactor: 5.0895, imageHeightFactor: 1.6941, leftFactor: -1.4116, topFactor: -0.3471);
+        return const HomeCroppedImage(
+          asset: 'assets/home/services_row1.png',
+          width: 20,
+          height: 20,
+          imageWidthFactor: 5.0895,
+          imageHeightFactor: 1.6941,
+          leftFactor: -1.4116,
+          topFactor: -0.3471,
+        );
       case OfferCategory.holidays:
-        return const HomeCroppedImage(asset: 'assets/home/services_row1.png', width: 20, height: 20, imageWidthFactor: 5.0895, imageHeightFactor: 1.6941, leftFactor: -2.6175, topFactor: -0.4059);
+        return const HomeCroppedImage(
+          asset: 'assets/home/services_row1.png',
+          width: 20,
+          height: 20,
+          imageWidthFactor: 5.0895,
+          imageHeightFactor: 1.6941,
+          leftFactor: -2.6175,
+          topFactor: -0.4059,
+        );
       case OfferCategory.visa:
-        return const HomeCroppedImage(asset: 'assets/home/services_row2.png', width: 20, height: 20.6, imageWidthFactor: 3.9512, imageHeightFactor: 1.2857, leftFactor: -0.1951, topFactor: -0.2143);
+        return const HomeCroppedImage(
+          asset: 'assets/home/services_row2.png',
+          width: 20,
+          height: 20.6,
+          imageWidthFactor: 3.9512,
+          imageHeightFactor: 1.2857,
+          leftFactor: -0.1951,
+          topFactor: -0.2143,
+        );
     }
   }
 }
@@ -78,6 +118,42 @@ String offerSummary(ExclusiveDealEntity deal) {
   }
   return '';
 }
+
+/// Which offer category a promo code belongs to, from the admin's category
+/// tag ('flight_booking', 'hotel_booking', 'holiday_booking', ...). Null for
+/// categories this screen has no tab for (e.g. transport) — those show under
+/// "All" only.
+OfferCategory? promoCategory(PromoCodeEntity promo) {
+  final c = promo.category.toLowerCase();
+  if (c.contains('flight')) return OfferCategory.flight;
+  if (c.contains('hotel')) return OfferCategory.hotel;
+  if (c.contains('holiday')) return OfferCategory.holidays;
+  if (c.contains('visa')) return OfferCategory.visa;
+  return null;
+}
+
+/// "10% OFF" / "₹500 OFF".
+String promoDiscountLabel(PromoCodeEntity promo) {
+  final raw = promo.discountValue.trim();
+  final value = raw.endsWith('.00') ? raw.substring(0, raw.length - 3) : raw;
+  if (value.isEmpty || value == '0') return '';
+  return promo.discountType == 'percent' ? '$value% OFF' : '₹$value OFF';
+}
+
+/// A bank offer together with the booking types it was listed for.
+class _BankOfferEntry {
+  final BankOffer offer;
+  final Set<OfferCategory> categories;
+
+  _BankOfferEntry(this.offer) : categories = {};
+}
+
+/// Bank-offer booking types to fetch, per offer category.
+const Map<OfferCategory, String> _bankOfferTypes = {
+  OfferCategory.flight: 'flight',
+  OfferCategory.hotel: 'hotel',
+  OfferCategory.visa: 'visa',
+};
 
 /// Active offers, newest first.
 List<ExclusiveDealEntity> latestOffers(List<ExclusiveDealEntity> deals) {
@@ -121,9 +197,13 @@ class _OffersScreenState extends State<OffersScreen> {
   OfferCategory? _filter;
   OfferCategory? _exclusiveTab;
 
+  List<PromoCodeEntity> _promos = const [];
+  List<_BankOfferEntry> _bankOffers = const [];
+
   @override
   void initState() {
     super.initState();
+    _loadPromosAndBankOffers();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final bloc = context.read<ExclusiveDealsBloc>();
@@ -136,9 +216,54 @@ class _OffersScreenState extends State<OffersScreen> {
   Future<void> _refresh() async {
     final bloc = context.read<ExclusiveDealsBloc>();
     bloc.add(const LoadExclusiveDeals());
-    await bloc.stream
-        .firstWhere((s) => s is! ExclusiveDealsLoading)
-        .timeout(const Duration(seconds: 20), onTimeout: () => bloc.state);
+    await Future.wait([
+      _loadPromosAndBankOffers(),
+      bloc.stream
+          .firstWhere((s) => s is! ExclusiveDealsLoading)
+          .timeout(const Duration(seconds: 20), onTimeout: () => bloc.state),
+    ]);
+  }
+
+  /// Promo codes and bank offers load on their own (not through the shared
+  /// GeneralSettingsBloc, whose state the booking screens rely on). A failure
+  /// just leaves that section out.
+  Future<void> _loadPromosAndBankOffers() async {
+    await Future.wait([_loadPromos(), _loadBankOffers()]);
+  }
+
+  Future<void> _loadPromos() async {
+    try {
+      final result = await sl<GetPromoCodesUsecase>()();
+      if (!mounted || result is! DataSuccess<List<PromoCodeEntity>>) return;
+      final promos = (result.data ?? const <PromoCodeEntity>[])
+          .where((p) => p.code.trim().isNotEmpty)
+          .toList();
+      setState(() => _promos = promos);
+    } catch (e) {
+      debugPrint('Offers: promo codes failed: $e');
+    }
+  }
+
+  Future<void> _loadBankOffers() async {
+    final service = BankOfferService();
+    final byId = <int, _BankOfferEntry>{};
+    await Future.wait(
+      _bankOfferTypes.entries.map((e) async {
+        try {
+          final list = await service.fetchOffers(type: e.value);
+          for (final offer in list) {
+            byId
+                .putIfAbsent(offer.id, () => _BankOfferEntry(offer))
+                .categories
+                .add(e.key);
+          }
+        } catch (err) {
+          debugPrint('Offers: bank offers (${e.value}) failed: $err');
+        }
+      }),
+    );
+    if (!mounted) return;
+    setState(() => _bankOffers = byId.values.toList());
   }
 
   void _onNavTap(int index) {
@@ -163,18 +288,25 @@ class _OffersScreenState extends State<OffersScreen> {
       child: Scaffold(
         backgroundColor: Colors.white,
         extendBody: true,
-        bottomNavigationBar: SafeArea(
-          top: false,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: context.h(12)),
-            child: CustomBottomNav(
-              currentIndex: 2,
-              onItemSelected: _onNavTap,
-              onCenterTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
-              ),
-            ),
-          ),
+        // bottomNavigationBar: SafeArea(
+        //   top: false,
+        //   child: Padding(
+        //     padding: EdgeInsets.only(bottom: context.h(12)),
+        //     child: CustomBottomNav(
+        //       currentIndex: 2,
+        //       onItemSelected: _onNavTap,
+        //       onCenterTap: () => Navigator.of(context).push(
+        //         MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+        //       ),
+        //     ),
+        //   ),
+        // ),
+        bottomNavigationBar: CustomBottomNav(
+          currentIndex: 2,
+          onItemSelected: _onNavTap,
+          onCenterTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const TrishaChatScreen())),
         ),
         body: BlocBuilder<ExclusiveDealsBloc, ExclusiveDealsState>(
           builder: (context, state) {
@@ -202,34 +334,69 @@ class _OffersScreenState extends State<OffersScreen> {
 
   Widget _buildContent(BuildContext context, List<ExclusiveDealEntity> offers) {
     final gutter = context.fx(16);
-    final categories = [
+    // Exclusive Offers tabs only make sense for categories with deals.
+    final dealCategories = [
       for (final c in OfferCategory.values)
         if (offers.any((d) => OfferCategory.of(d) == c)) c,
+    ];
+    final categories = [
+      for (final c in OfferCategory.values)
+        if (dealCategories.contains(c) ||
+            _promos.any((p) => promoCategory(p) == c) ||
+            _bankOffers.any((b) => b.categories.contains(c)))
+          c,
     ];
     final shown = _filter == null
         ? offers
         : offers.where((d) => OfferCategory.of(d) == _filter).toList();
+    final shownPromos = _filter == null
+        ? _promos
+        : _promos.where((p) => promoCategory(p) == _filter).toList();
+    final shownBankOffers = [
+      for (final b in _bankOffers)
+        if (_filter == null || b.categories.contains(_filter)) b.offer,
+    ];
 
-    // Banner: the offer tapped on home first, then the newest — 3 at most.
-    final focus = offers.where((d) => d.id == widget.focusDealId);
+    final dealsByCategory = {
+      for (final c in OfferCategory.values)
+        c: shown.where((d) => OfferCategory.of(d) == c).toList(),
+    };
+
+    // Banner: the offer tapped on home first, then the newest — 3 at most,
+    // and only offers that have their own creative from the API.
+    final focus = offers.where(
+      (d) => d.id == widget.focusDealId && d.imageUrl.isNotEmpty,
+    );
     final bannerDeals = [
       ...focus,
-      ...shown.where((d) => d.id != widget.focusDealId),
+      ...shown.where(
+        (d) => d.id != widget.focusDealId && d.imageUrl.isNotEmpty,
+      ),
     ].take(3).toList();
 
     final holidayDeals = shown
-        .where((d) => OfferCategory.of(d) == OfferCategory.holidays && d.imageUrl.isNotEmpty)
+        .where(
+          (d) =>
+              OfferCategory.of(d) == OfferCategory.holidays &&
+              d.imageUrl.isNotEmpty,
+        )
         .toList();
 
-    final exclusiveTab = categories.contains(_exclusiveTab)
+    final exclusiveTab = dealCategories.contains(_exclusiveTab)
         ? _exclusiveTab
-        : (categories.contains(_filter) ? _filter : (categories.isEmpty ? null : categories.first));
+        : (dealCategories.contains(_filter)
+              ? _filter
+              : (dealCategories.isEmpty ? null : dealCategories.first));
     final exclusiveDeals = offers
-        .where((d) => OfferCategory.of(d) == exclusiveTab && d.imageUrl.isNotEmpty)
+        .where(
+          (d) => OfferCategory.of(d) == exclusiveTab && d.imageUrl.isNotEmpty,
+        )
         .toList();
 
     return CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -273,7 +440,11 @@ class _OffersScreenState extends State<OffersScreen> {
               children: [
                 _CategoryChip(
                   label: 'All',
-                  icon: Icon(Icons.grid_view_rounded, size: context.fx(16), color: _filter == null ? Colors.white : AppColors.AppBlue),
+                  icon: Icon(
+                    Icons.grid_view_rounded,
+                    size: context.fx(16),
+                    color: _filter == null ? Colors.white : AppColors.AppBlue,
+                  ),
                   selected: _filter == null,
                   onTap: () => setState(() => _filter = null),
                 ),
@@ -294,7 +465,7 @@ class _OffersScreenState extends State<OffersScreen> {
           ),
         ),
         SliverToBoxAdapter(child: SizedBox(height: context.fx(24))),
-        if (shown.isEmpty)
+        if (shown.isEmpty && shownPromos.isEmpty && shownBankOffers.isEmpty)
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(context.fx(32)),
@@ -306,40 +477,56 @@ class _OffersScreenState extends State<OffersScreen> {
             ),
           )
         else ...[
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: gutter),
-              child: HomeInfoCarousel(
-                key: ValueKey('banner-$_filter'),
-                slides: [
-                  for (final d in bannerDeals)
-                    HomeInfoSlide(
-                      title: d.title.trim(),
-                      body: offerSummary(d),
-                      onAction: () => _openDeal(context, d),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          for (final c in OfferCategory.values)
-            if (shown.any((d) => OfferCategory.of(d) == c)) ...[
-              SliverToBoxAdapter(child: SizedBox(height: context.fx(32))),
-              SliverToBoxAdapter(child: _SectionTitle(c.sectionTitle)),
-              SliverPadding(
+          // Sections come and go as promo codes / bank offers arrive and the
+          // filter changes, so each carries a key. The card lists are short,
+          // so they are plain Columns rather than lazy SliverLists (a lazy
+          // list here tripped RenderSliverList's scroll-offset assertion).
+          if (bannerDeals.isNotEmpty)
+            SliverToBoxAdapter(
+              key: const ValueKey('offers-banner'),
+              child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: gutter),
-                sliver: SliverList.separated(
-                  itemCount: shown.where((d) => OfferCategory.of(d) == c).length,
-                  separatorBuilder: (_, __) => SizedBox(height: context.fx(16)),
-                  itemBuilder: (context, i) => _CouponCard(
-                    deal: shown.where((d) => OfferCategory.of(d) == c).elementAt(i),
+                child: _OfferBannerCarousel(
+                  key: ValueKey(
+                    'banner-$_filter-${bannerDeals.map((d) => d.id).join(',')}',
                   ),
+                  deals: bannerDeals,
                 ),
               ),
-            ],
+            ),
+          for (final c in OfferCategory.values)
+            if (dealsByCategory[c]!.isNotEmpty)
+              _CardSection(
+                key: ValueKey('deals-${c.name}'),
+                title: c.sectionTitle,
+                cards: [
+                  for (final d in dealsByCategory[c]!)
+                    _CouponCard(key: ValueKey('deal-${d.id}'), deal: d),
+                ],
+              ),
+          if (shownPromos.isNotEmpty)
+            _CardSection(
+              key: const ValueKey('promos'),
+              title: 'Promo Codes',
+              cards: [
+                for (final p in shownPromos)
+                  _PromoCodeCard(key: ValueKey('promo-${p.code}'), promo: p),
+              ],
+            ),
+          if (shownBankOffers.isNotEmpty)
+            _CardSection(
+              key: const ValueKey('bank-offers'),
+              title: 'Bank Offers',
+              cards: [
+                for (final o in shownBankOffers)
+                  _BankOfferCard(key: ValueKey('bank-${o.id}'), offer: o),
+              ],
+            ),
           if (holidayDeals.isNotEmpty) ...[
             SliverToBoxAdapter(child: SizedBox(height: context.fx(32))),
-            const SliverToBoxAdapter(child: _SectionTitle('Holiday Destinations')),
+            const SliverToBoxAdapter(
+              child: _SectionTitle('Holiday Destinations'),
+            ),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: context.fx(160),
@@ -348,17 +535,18 @@ class _OffersScreenState extends State<OffersScreen> {
                   padding: EdgeInsets.symmetric(horizontal: gutter),
                   itemCount: holidayDeals.length,
                   separatorBuilder: (_, __) => SizedBox(width: context.fx(14)),
-                  itemBuilder: (context, i) => _DestinationOfferCard(deal: holidayDeals[i]),
+                  itemBuilder: (context, i) =>
+                      _DestinationOfferCard(deal: holidayDeals[i]),
                 ),
               ),
             ),
           ],
         ],
-        if (categories.isNotEmpty) ...[
+        if (dealCategories.isNotEmpty) ...[
           SliverToBoxAdapter(child: SizedBox(height: context.fx(36))),
           SliverToBoxAdapter(
             child: _ExclusiveHeader(
-              categories: categories,
+              categories: dealCategories,
               selected: exclusiveTab,
               onSelect: (c) => setState(() => _exclusiveTab = c),
             ),
@@ -371,15 +559,20 @@ class _OffersScreenState extends State<OffersScreen> {
                   ? Center(
                       child: Text(
                         'No exclusive offers here yet.',
-                        style: TextStyle(fontSize: context.ffs(12), color: _grey),
+                        style: TextStyle(
+                          fontSize: context.ffs(12),
+                          color: _grey,
+                        ),
                       ),
                     )
                   : ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: EdgeInsets.symmetric(horizontal: gutter),
                       itemCount: exclusiveDeals.length,
-                      separatorBuilder: (_, __) => SizedBox(width: context.fx(14)),
-                      itemBuilder: (context, i) => _ExclusiveOfferCard(deal: exclusiveDeals[i]),
+                      separatorBuilder: (_, __) =>
+                          SizedBox(width: context.fx(14)),
+                      itemBuilder: (context, i) =>
+                          _ExclusiveOfferCard(deal: exclusiveDeals[i]),
                     ),
             ),
           ),
@@ -395,6 +588,42 @@ class _OffersScreenState extends State<OffersScreen> {
 // Pieces
 // ===========================================================================
 
+/// A titled section of cards, laid out eagerly as one box (the lists are a
+/// handful of cards each).
+class _CardSection extends StatelessWidget {
+  final String title;
+  final List<Widget> cards;
+
+  const _CardSection({super.key, required this.title, required this.cards});
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: EdgeInsets.only(top: context.fx(32)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _SectionTitle(title),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: context.fx(16)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < cards.length; i++) ...[
+                    if (i > 0) SizedBox(height: context.fx(16)),
+                    cards[i],
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SectionTitle extends StatelessWidget {
   final String text;
 
@@ -403,7 +632,12 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(context.fx(16), 0, context.fx(16), context.fx(16)),
+      padding: EdgeInsets.fromLTRB(
+        context.fx(16),
+        0,
+        context.fx(16),
+        context.fx(16),
+      ),
       child: Text(
         text,
         style: TextStyle(
@@ -442,7 +676,13 @@ class _CategoryChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(context.fx(16)),
           border: selected ? null : Border.all(color: _stroke),
           boxShadow: selected
-              ? const [BoxShadow(color: Color(0x3D000000), blurRadius: 3, offset: Offset(0, 2))]
+              ? const [
+                  BoxShadow(
+                    color: Color(0x3D000000),
+                    blurRadius: 3,
+                    offset: Offset(0, 2),
+                  ),
+                ]
               : null,
         ),
         child: Row(
@@ -470,7 +710,7 @@ class _CategoryChip extends StatelessWidget {
 class _CouponCard extends StatelessWidget {
   final ExclusiveDealEntity deal;
 
-  const _CouponCard({required this.deal});
+  const _CouponCard({super.key, required this.deal});
 
   @override
   Widget build(BuildContext context) {
@@ -494,7 +734,11 @@ class _CouponCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.confirmation_number_outlined, size: context.fx(20), color: AppColors.AppBlue),
+                  Icon(
+                    Icons.confirmation_number_outlined,
+                    size: context.fx(20),
+                    color: AppColors.AppBlue,
+                  ),
                   SizedBox(width: context.fx(8)),
                   Expanded(
                     child: Text(
@@ -539,10 +783,7 @@ class _CouponStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _DashedRRectPainter(
-        color: _stroke,
-        radius: context.fx(8),
-      ),
+      painter: _DashedRRectPainter(color: _stroke, radius: context.fx(8)),
       child: SizedBox(
         height: context.fx(32),
         child: Row(
@@ -577,7 +818,11 @@ class _CopyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Icon(Icons.copy_rounded, size: context.fx(16), color: AppColors.AppBlue);
+    final icon = Icon(
+      Icons.copy_rounded,
+      size: context.fx(16),
+      color: AppColors.AppBlue,
+    );
     return Semantics(
       button: true,
       label: 'Copy coupon code $code',
@@ -602,6 +847,287 @@ class _CopyButton extends StatelessWidget {
   }
 }
 
+/// Top banner: each offer's own creative from the API (no bundled artwork),
+/// auto-advancing, with the pill page indicator. Tap opens the offer.
+class _OfferBannerCarousel extends StatefulWidget {
+  final List<ExclusiveDealEntity> deals;
+
+  const _OfferBannerCarousel({super.key, required this.deals});
+
+  @override
+  State<_OfferBannerCarousel> createState() => _OfferBannerCarouselState();
+}
+
+class _OfferBannerCarouselState extends State<_OfferBannerCarousel> {
+  final PageController _controller = PageController();
+  Timer? _autoPlay;
+  int _page = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _startAutoPlay();
+  }
+
+  void _startAutoPlay() {
+    _autoPlay?.cancel();
+    if (widget.deals.length < 2) return;
+    _autoPlay = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!mounted || !_controller.hasClients) return;
+      _controller.animateToPage(
+        (_page + 1) % widget.deals.length,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _autoPlay?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final deals = widget.deals;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: context.fx(185),
+          child: NotificationListener<ScrollStartNotification>(
+            onNotification: (n) {
+              if (n.dragDetails != null) _startAutoPlay();
+              return false;
+            },
+            child: PageView.builder(
+              controller: _controller,
+              itemCount: deals.length,
+              onPageChanged: (i) => setState(() => _page = i),
+              itemBuilder: (context, i) => Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.fx(6)),
+                child: Semantics(
+                  button: true,
+                  label: deals[i].title.trim(),
+                  child: GestureDetector(
+                    onTap: () => _openDeal(context, deals[i]),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(context.fx(12)),
+                      child: _OfferImage(url: deals[i].imageUrl),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (deals.length > 1) ...[
+          SizedBox(height: context.fx(16)),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < deals.length; i++) ...[
+                if (i > 0) SizedBox(width: context.fx(5)),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  width: context.fx(i == _page ? 22 : 6),
+                  height: context.fx(6),
+                  decoration: BoxDecoration(
+                    color: i == _page
+                        ? AppColors.AppBlue
+                        : AppColors.AppBlue.withValues(alpha: 0.24),
+                    borderRadius: BorderRadius.circular(context.fx(6)),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Promo code from the admin dashboard: discount, description, minimum
+/// booking amount and the copyable code.
+class _PromoCodeCard extends StatelessWidget {
+  final PromoCodeEntity promo;
+
+  const _PromoCodeCard({super.key, required this.promo});
+
+  @override
+  Widget build(BuildContext context) {
+    final code = promo.code.trim().toUpperCase();
+    final discount = promoDiscountLabel(promo);
+    final category = promoCategory(promo);
+    final description = promo.description.trim();
+    final title = discount.isEmpty
+        ? (category == null ? 'Promo code' : category.sectionTitle)
+        : '$discount${category == null ? '' : ' on ${category.chipLabel}'}';
+
+    return Container(
+      padding: EdgeInsets.all(context.fx(12)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(context.fx(12)),
+        border: Border.all(color: _stroke),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.sell_outlined,
+                size: context.fx(20),
+                color: AppColors.AppBlue,
+              ),
+              SizedBox(width: context.fx(8)),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: context.ffs(14),
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.AppBlue,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (description.isNotEmpty) ...[
+            SizedBox(height: context.fx(4)),
+            Text(
+              description,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+            ),
+          ],
+          if (promo.minPurchase > 0) ...[
+            SizedBox(height: context.fx(4)),
+            Text(
+              promo.minPurchaseHint,
+              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+            ),
+          ],
+          SizedBox(height: context.fx(12)),
+          _CouponStrip(code: code),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bank / card offer: bank logo and name, the offer, minimum amount and the
+/// code (if it has one).
+class _BankOfferCard extends StatelessWidget {
+  final BankOffer offer;
+
+  const _BankOfferCard({super.key, required this.offer});
+
+  @override
+  Widget build(BuildContext context) {
+    final code = offer.code.trim();
+    final text = offer.displayText.trim();
+    final logo = offer.logoUrl ?? '';
+    final fallbackLogo = Icon(
+      Icons.account_balance_rounded,
+      size: context.fx(18),
+      color: _grey,
+    );
+
+    return Container(
+      padding: EdgeInsets.all(context.fx(12)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(context.fx(12)),
+        border: Border.all(color: _stroke),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: context.fx(36),
+                height: context.fx(36),
+                padding: EdgeInsets.all(context.fx(5)),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(context.fx(8)),
+                  border: Border.all(color: _stroke, width: 0.5),
+                ),
+                child: logo.isEmpty
+                    ? fallbackLogo
+                    : CachedNetworkImage(
+                        imageUrl: logo,
+                        fit: BoxFit.contain,
+                        errorWidget: (_, __, ___) => fallbackLogo,
+                      ),
+              ),
+              SizedBox(width: context.fx(10)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (offer.bankName.trim().isNotEmpty)
+                      Text(
+                        offer.bankName.trim().toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: context.ffs(10),
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.6,
+                          color: _grey,
+                        ),
+                      ),
+                    Text(
+                      offer.title.trim(),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: context.ffs(14),
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.AppBlue,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (text.isNotEmpty) ...[
+            SizedBox(height: context.fx(6)),
+            Text(
+              text,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+            ),
+          ],
+          if (offer.minAmount > 0) ...[
+            SizedBox(height: context.fx(4)),
+            Text(
+              'Min. booking amount: ₹${offer.minAmount.toStringAsFixed(0)}',
+              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+            ),
+          ],
+          if (code.isNotEmpty) ...[
+            SizedBox(height: context.fx(12)),
+            _CouponStrip(code: code),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// Destination card: the photo side of the offer creative, the destination
 /// name and the discount pill.
 class _DestinationOfferCard extends StatelessWidget {
@@ -614,8 +1140,10 @@ class _DestinationOfferCard extends StatelessWidget {
     final country = deal.country.trim();
     if (country.isNotEmpty) return country.toUpperCase();
     final title = deal.title.trim();
-    final cut = RegExp(r'\s+(holiday|package|tour)|\s+[–\-]', caseSensitive: false)
-        .firstMatch(title);
+    final cut = RegExp(
+      r'\s+(holiday|package|tour)|\s+[–\-]',
+      caseSensitive: false,
+    ).firstMatch(title);
     return (cut == null ? title : title.substring(0, cut.start)).toUpperCase();
   }
 
@@ -640,15 +1168,25 @@ class _DestinationOfferCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _OfferImage(url: deal.imageUrl, alignment: Alignment.centerRight),
+                  _OfferImage(
+                    url: deal.imageUrl,
+                    alignment: Alignment.centerRight,
+                  ),
                   Positioned(
                     top: context.fx(6),
                     right: context.fx(6),
                     child: Container(
                       width: context.fx(20),
                       height: context.fx(20),
-                      decoration: const BoxDecoration(color: Color(0xFFFF383C), shape: BoxShape.circle),
-                      child: Icon(Icons.local_offer, size: context.fx(11), color: Colors.white),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFFF383C),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.local_offer,
+                        size: context.fx(11),
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ],
@@ -812,7 +1350,11 @@ class _ExclusiveOfferCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.fx(12)),
           boxShadow: const [
-            BoxShadow(color: Color(0x1F000000), blurRadius: 6, offset: Offset(0, 2)),
+            BoxShadow(
+              color: Color(0x1F000000),
+              blurRadius: 6,
+              offset: Offset(0, 2),
+            ),
           ],
         ),
         child: ClipRRect(
@@ -827,7 +1369,12 @@ class _ExclusiveOfferCard extends StatelessWidget {
                   right: 0,
                   bottom: 0,
                   child: Container(
-                    padding: EdgeInsets.fromLTRB(context.fx(12), context.fx(10), context.fx(4), context.fx(4)),
+                    padding: EdgeInsets.fromLTRB(
+                      context.fx(12),
+                      context.fx(10),
+                      context.fx(4),
+                      context.fx(4),
+                    ),
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.bottomCenter,
@@ -875,7 +1422,10 @@ class _OfferImage extends StatelessWidget {
     final placeholder = Container(
       color: const Color(0xFFEFF6FF),
       alignment: Alignment.center,
-      child: Icon(Icons.local_offer_outlined, color: AppColors.AppBlue.withValues(alpha: 0.5)),
+      child: Icon(
+        Icons.local_offer_outlined,
+        color: AppColors.AppBlue.withValues(alpha: 0.5),
+      ),
     );
     if (url.isEmpty) return placeholder;
     return CachedNetworkImage(
@@ -909,7 +1459,10 @@ class _ErrorState extends StatelessWidget {
             SizedBox(height: context.fx(12)),
             Text(
               'Couldn’t load offers',
-              style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600),
+              style: TextStyle(
+                fontSize: context.ffs(16),
+                fontWeight: FontWeight.w600,
+              ),
             ),
             SizedBox(height: context.fx(6)),
             Text(
@@ -943,10 +1496,12 @@ class _DashedRRectPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(
-        (Offset.zero & size).deflate(0.5),
-        Radius.circular(radius),
-      ));
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).deflate(0.5),
+          Radius.circular(radius),
+        ),
+      );
     const dash = 5.0, gap = 4.0;
     for (final metric in path.computeMetrics()) {
       for (double d = 0; d < metric.length; d += dash + gap) {

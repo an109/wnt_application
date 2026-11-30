@@ -652,57 +652,59 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
         _step(
           3,
           'Your visa gets processed',
-          'We track government portals in real time',
-          extra: Column(
-            children: [
-              if (portal != null && portal.uptimePercent != null) ...[
-                const SizedBox(height: 10),
-                GestureDetector(
-                  onTap: () => _openTracker(portal),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: VisaColors.primarySoft,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  VisaFlag(countryCode: _d.countryCode, size: 12),
-                                  const SizedBox(width: 6),
-                                  Text(portal.name,
-                                      style: visaText(10, weight: FontWeight.w600, color: VisaColors.title)),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${visaPercent(portal.uptimePercent!)} uptime in last '
-                                '${portal.daily.isEmpty ? 90 : portal.daily.length} days',
-                                style: visaText(9,
-                                    weight: FontWeight.w500,
-                                    color: VisaColors.primary,
-                                    decoration: TextDecoration.underline),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right, size: 18, color: VisaColors.primary),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 12),
-              _TimelineCalendar(from: DateTime.now(), to: _visaOn),
-            ],
-          ),
+          // 'We track government portals in real time',
+          'We track status',
+          // extra: Column(
+          //   children: [
+          //     if (portal != null && portal.uptimePercent != null) ...[
+          //       const SizedBox(height: 10),
+          //       GestureDetector(
+          //         onTap: () => _openTracker(portal),
+          //         child: Container(
+          //           padding: const EdgeInsets.all(10),
+          //           decoration: BoxDecoration(
+          //             color: VisaColors.primarySoft,
+          //             borderRadius: BorderRadius.circular(8),
+          //           ),
+          //           child: Row(
+          //             children: [
+          //               Expanded(
+          //                 child: Column(
+          //                   crossAxisAlignment: CrossAxisAlignment.start,
+          //                   children: [
+          //                     Row(
+          //                       children: [
+          //                         VisaFlag(countryCode: _d.countryCode, size: 12),
+          //                         const SizedBox(width: 6),
+          //                         Text(portal.name,
+          //                             style: visaText(10, weight: FontWeight.w600, color: VisaColors.title)),
+          //                       ],
+          //                     ),
+          //                     const SizedBox(height: 4),
+          //                     Text(
+          //                       '${visaPercent(portal.uptimePercent!)} uptime in last '
+          //                       '${portal.daily.isEmpty ? 90 : portal.daily.length} days',
+          //                       style: visaText(9,
+          //                           weight: FontWeight.w500,
+          //                           color: VisaColors.primary,
+          //                           decoration: TextDecoration.underline),
+          //                     ),
+          //                   ],
+          //                 ),
+          //               ),
+          //               const Icon(Icons.chevron_right, size: 18, color: VisaColors.primary),
+          //             ],
+          //           ),
+          //         ),
+          //       ),
+          //     ],
+          //     const SizedBox(height: 12),
+          //     _TimelineCalendar(from: DateTime.now(), to: _visaOn),
+          //   ],
+          // ),
         ),
-        _step(4, 'Visa on $visaOn', 'Delivered straight to your inbox and WhatsApp', last: true),
+        _step(4, 'Visa on $visaOn', 'Delivered straight to you', last: true),
+        // _step(4, 'Visa on $visaOn', 'Delivered straight to your inbox and WhatsApp', last: true),
       ],
     );
   }

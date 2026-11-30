@@ -22,7 +22,7 @@ import '../../home/presentation/screen_sections/service_info_section.dart';
 import '../../home/presentation/screens/deals.dart';
 import '../../travel_stories/presentation/screen/travel_stories.dart';
 import '../../home/presentation/screen_sections/faq/FAQ_section.dart';
-import '../../flight_popularDestination/presentation/screen/popular_destination.dart';
+// import '../../flight_popularDestination/presentation/screen/popular_destination.dart';
 import '../../trending_route/presentation/screen/trending_routes.dart';
 import '../../home/presentation/screen_sections/why_choose_us/why_choose_us.dart';
 import '../../T_location/presentation/screen/booking_card.dart';
@@ -97,7 +97,7 @@ class _TransportBookingScreenState extends State<TransportBookingScreen> {
               ),
             ),
 
-            const SliverToBoxAdapter(child: PopularDestinations()),
+            // const SliverToBoxAdapter(child: PopularDestinations()),
 
             const SliverToBoxAdapter(child: TrendingPackages()),
 

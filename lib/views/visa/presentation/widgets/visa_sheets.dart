@@ -70,7 +70,7 @@ class _VisaHolidaySheetState extends State<VisaHolidaySheet> {
                       children: [
                         const Icon(Icons.check_circle, size: 14, color: VisaColors.green),
                         const SizedBox(width: 4),
-                        Text('Guaranteed visas before', style: visaText(10, color: VisaColors.text)),
+                        Text('Expected visas before', style: visaText(10, color: VisaColors.text)),
                       ],
                     ),
                     const SizedBox(height: 2),

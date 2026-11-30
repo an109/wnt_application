@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
+import 'package:wander_nova/core/constants/urls.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
 import '../../../../UI_helper/auth_guard.dart';
@@ -115,7 +116,8 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
     FocusScope.of(context).unfocus();
 
     final email = _emailController.text.trim();
-    final phone = _phoneController.text.trim();
+    // UAE users can only log in / sign up with email; the phone field is hidden.
+    final phone = Urls.isUae ? '' : _phoneController.text.trim();
 
     String contact;
     ContactType type;
@@ -138,7 +140,12 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
       contact = phone;
       type = ContactType.phone;
     } else {
-      _fail('Enter your email address or your mobile number', null);
+      _fail(
+        Urls.isUae
+            ? 'Enter your email address'
+            : 'Enter your email address or your mobile number',
+        Urls.isUae ? ContactType.email : null,
+      );
       return;
     }
 
@@ -151,8 +158,8 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
     });
 
     context.read<SendOtpBloc>().add(
-          SendOtpRequested(contact: contact, type: type, purpose: 'signup'),
-        );
+      SendOtpRequested(contact: contact, type: type, purpose: 'signup'),
+    );
   }
 
   void _onOtpSent() {
@@ -200,18 +207,18 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SendOtpBloc, SendOtpState>(
-          // The OTP bloc is app-wide, and the verify screen resends through it
-          // too. Only react while our own request is in flight, so a resend
-          // from the screen above does not push a second verify screen.
-          listener: (context, state) {
-            if (!_isSendingOtp) return;
-            if (state is SendOtpSuccess) {
-              _onOtpSent();
-            } else if (state is SendOtpFailed) {
-              _onOtpFailed(state);
-            }
-          },
-          child: Stack(
+      // The OTP bloc is app-wide, and the verify screen resends through it
+      // too. Only react while our own request is in flight, so a resend
+      // from the screen above does not push a second verify screen.
+      listener: (context, state) {
+        if (!_isSendingOtp) return;
+        if (state is SendOtpSuccess) {
+          _onOtpSent();
+        } else if (state is SendOtpFailed) {
+          _onOtpFailed(state);
+        }
+      },
+      child: Stack(
         children: [
           AuthScaffold(
             onBack: _canClose ? () => Navigator.of(context).pop() : null,
@@ -255,29 +262,33 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
                   hasError: _emailHasError,
                 ),
               ),
-              SizedBox(height: context.w(12)),
-              Center(
-                child: Text(
-                  'OR',
-                  style: TextStyle(
-                    fontSize: context.fs(11),
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1,
-                    color: AppColors.authHint,
+              // Phone login/signup is not offered in UAE: email only.
+              if (!Urls.isUae) ...[
+                SizedBox(height: context.w(12)),
+                Center(
+                  child: Text(
+                    'OR',
+                    style: TextStyle(
+                      fontSize: context.fs(11),
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1,
+                      color: AppColors.authHint,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: context.w(12)),
-              AuthPhoneRow(
-                dial: _dial,
-                controller: _phoneController,
-                hasError: _phoneHasError,
-                onChanged: (_) => _clearError(),
-                onDialTap: () async {
-                  final picked = await showAuthDialPicker(context);
-                  if (picked != null && mounted) setState(() => _dial = picked);
-                },
-              ),
+                SizedBox(height: context.w(12)),
+                AuthPhoneRow(
+                  dial: _dial,
+                  controller: _phoneController,
+                  hasError: _phoneHasError,
+                  onChanged: (_) => _clearError(),
+                  onDialTap: () async {
+                    final picked = await showAuthDialPicker(context);
+                    if (picked != null && mounted)
+                      setState(() => _dial = picked);
+                  },
+                ),
+              ],
               if (_inlineError != null) ...[
                 SizedBox(height: context.w(10)),
                 _InlineError(message: _inlineError!),

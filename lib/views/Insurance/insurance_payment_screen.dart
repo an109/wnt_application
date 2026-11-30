@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
+import 'package:wander_nova/views/flight_payment/presentation/screen/nomod_payment_methods.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../core/constants/urls.dart';
@@ -244,15 +246,40 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                 subtitle: 'Pay using your wallet balance',
               ),
               SizedBox(height: context.h(8)),
-              _paymentMethodTile(
-                context,
-                value: 'razorpay',
-                icon: Icons.payment,
-                title: 'Razorpay',
-                subtitle: 'Cards, UPI, Net Banking, Wallets',
-              ),
+              if (PaymentGatewayService.isNomod) ...[
+                NomodPaymentMethods(
+                  amount: widget.totalAmount.toDouble(),
+                  currency: PaymentGatewayService.currency,
+                  referenceId: 'insurance-${DateTime.now().millisecondsSinceEpoch}',
+                  transactionType: 'insurance',
+                  email: widget.proposer.email,
+                  phone: widget.proposer.mobile,
+                  processing: _isProcessing,
+                  onPaymentComplete: (result) async {
+                    final issued = await _issueInsurancePolicy(
+                      gateway: 'nomod',
+                      paymentReference: result.paymentId,
+                    );
+                    if (!mounted) return;
+                    setState(() => _isProcessing = false);
+                    if (issued != null) {
+                      _showSuccessDialog(issued);
+                    }
+                  },
+                  onError: (error) {
+                    if (mounted) _snack(error);
+                  },
+                ),
+              ] else
+                _paymentMethodTile(
+                  context,
+                  value: 'razorpay',
+                  icon: Icons.payment,
+                  title: 'Razorpay',
+                  subtitle: 'Cards, UPI, Net Banking, Wallets',
+                ),
               SizedBox(height: context.h(20)),
-              SizedBox(
+              if (!PaymentGatewayService.isNomod) SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: (_isProcessing || _selectedMethod == null) ? null : _pay,

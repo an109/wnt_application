@@ -24,6 +24,7 @@ import '../widgets/ak_hotel_recommended_card.dart';
 import '../widgets/ak_hotel_section_card.dart';
 import '../widgets/ak_hotel_sort_sheet.dart';
 import '../widgets/ak_hotel_top_bar.dart';
+import '../../../Hotel/section/exclusive_deals/hotel_search_card.dart';
 import 'ak_hotel_detail_screen.dart';
 import 'ak_hotel_filter_screen.dart';
 import 'ak_hotel_view_all_screen.dart';
@@ -684,7 +685,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
             children: widget.children,
             roomCount: widget.rooms.length,
             onBack: () => Navigator.of(context).maybePop(),
-            onEdit: () => Navigator.of(context).maybePop(),
+            onEdit: () => HotelSearchCard.showAsDrawer(context),
           ),
           Expanded(child: _buildBody()),
         ],

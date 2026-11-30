@@ -253,20 +253,20 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
                         end: Alignment.topCenter,
                         colors: [Colors.white, Colors.transparent],
                       ).createShader(bounds),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.bottomLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              const Color(0xFFFF8C00).withOpacity(0.28),
-                              Colors.transparent,
-                              const Color(0xFF008AFF).withOpacity(0.14),
-                            ],
-                            stops: const [0.0, 0.5, 1.0],
-                          ),
-                        ),
-                      ),
+                      // child: DecoratedBox(
+                      //   decoration: BoxDecoration(
+                      //     gradient: LinearGradient(
+                      //       begin: Alignment.bottomLeft,
+                      //       end: Alignment.bottomRight,
+                      //       colors: [
+                      //         const Color(0xFFFF8C00).withOpacity(0.28),
+                      //         Colors.transparent,
+                      //         const Color(0xFF008AFF).withOpacity(0.14),
+                      //       ],
+                      //       stops: const [0.0, 0.5, 1.0],
+                      //     ),
+                      //   ),
+                      // ),
                     ),
                   ),
                 ),

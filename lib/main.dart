@@ -53,9 +53,11 @@ import 'package:wander_nova/views/travel_stories/presentation/bloc/travel_storie
 import 'package:wander_nova/views/trending_route/presentation/bloc/trending_routes_bloc.dart';
 import 'package:wander_nova/views/wallet/presentation/bloc/wallet_bloc.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import 'core/constants/urls.dart';
 import 'core/services/app_update_service.dart';
 import 'core/services/exchange_rate_service.dart';
 import 'core/services/push_notification_service.dart';
@@ -75,6 +77,15 @@ void main() async {
   // Config comes from google-services.json / GoogleService-Info.plist.
   await Firebase.initializeApp();
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  // Restore the selected country before DI so Urls and DioClient use the right server.
+  {
+    final prefs = await SharedPreferences.getInstance();
+    final savedCountry = prefs.getString('selected_country');
+    if (savedCountry != null) {
+      Urls.setCountry(savedCountry);
+    }
+  }
+
   await di.initializeDependencies();
 
   // Last known rates are kept so prices still convert offline; they are

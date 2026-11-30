@@ -11,8 +11,10 @@ import 'package:wander_nova/core/utils/storage/shared_preference.dart';
 import 'package:wander_nova/injection_container.dart';
 
 import '../../../../core/services/bank_offer_service.dart';
+import '../../../../core/services/payment_gateway_service.dart';
 import '../../../../newUIWidgets/payment_bank_offers_card.dart';
 import '../../../flight_payment/data/razorpay_custom_checkout_service.dart';
+import '../../../flight_payment/presentation/screen/nomod_payment_methods.dart';
 import '../../../wallet/data/data_source/wallet_api_service.dart';
 import '../../../wallet/wallet/screen/checkout/card_form.dart';
 import '../../../wallet/wallet/screen/checkout/checkout_ui.dart';
@@ -478,6 +480,27 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                           ]),
                         _sectionLabel(context, 'Pay Online'),
                         SizedBox(height: context.h(10)),
+                        if (PaymentGatewayService.isNomod) ...[
+                          NomodPaymentMethods(
+                            amount: widget.amountInr,
+                            currency: PaymentGatewayService.currency,
+                            referenceId: _bookingRef,
+                            transactionType: 'visa',
+                            email: widget.email,
+                            phone: widget.phone,
+                            processing: _processing,
+                            onPaymentComplete: (result) async {
+                              await _complete(
+                                mode: 'nomod',
+                                reference: result.paymentId,
+                                orderId: result.orderId,
+                              );
+                            },
+                            onError: (error) {
+                              if (mounted) setState(() => _errorMessage = error);
+                            },
+                          ),
+                        ] else ...[
                         _googlePayTile(context),
                         SizedBox(height: context.h(8)),
                         CheckoutAccordion(
@@ -560,6 +583,7 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                                 )
                               : const SizedBox.shrink(),
                         ),
+                        ],
                       ],
                     ],
                   ),

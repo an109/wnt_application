@@ -244,51 +244,85 @@ class _HomeScreenState extends State<HomeScreen> {
           // is signed in now instead of stale data from before.
           if (!isOpened) _loadRecentSearches();
         },
-        bottomNavigationBar: SafeArea(
-          top: false,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: context.h(12)),
-            child: CustomBottomNav(
-              currentIndex: selectedNavIndex,
-              scrollController: _scrollController,
-              onItemSelected: (index) {
-                setState(() {
-                  selectedNavIndex = index;
-                });
+        // bottomNavigationBar: SafeArea(
+        //   top: false,
+        //   child: CustomBottomNav(
+        //     currentIndex: selectedNavIndex,
+        //     scrollController: _scrollController,
+        //     onItemSelected: (index) {
+        //       setState(() {
+        //         selectedNavIndex = index;
+        //       });
+        //
+        //       // Navigation logic
+        //       if (index == 0) {
+        //         // Home
+        //       } else if (index == 1) {
+        //         // Trip — the home tab stays selected underneath.
+        //         setState(() => selectedNavIndex = 0);
+        //         Navigator.push(
+        //           context,
+        //           MaterialPageRoute(builder: (_) => const MyBookingScreen()),
+        //         );
+        //       } else if (index == 2) {
+        //         // Offer — the home tab stays selected underneath.
+        //         setState(() => selectedNavIndex = 0);
+        //         Navigator.push(
+        //           context,
+        //           MaterialPageRoute(builder: (_) => const OffersScreen()),
+        //         );
+        //       } else if (index == 3) {
+        //         setState(() => selectedNavIndex = 0);
+        //         Navigator.push(
+        //           context,
+        //           MaterialPageRoute(builder: (_) => const WishlistScreen()),
+        //         );
+        //       }
+        //     },
+        //     onCenterTap: () {
+        //       Navigator.push(
+        //         context,
+        //         MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+        //       );
+        //     },
+        //   ),
+        // ),
+        bottomNavigationBar: CustomBottomNav(
+          currentIndex: selectedNavIndex,
+          scrollController: _scrollController,
+          onItemSelected: (index) {
+            setState(() {
+              selectedNavIndex = index;
+            });
 
-                // Navigation logic
-                if (index == 0) {
-                  // Home
-                } else if (index == 1) {
-                  // Trip — the home tab stays selected underneath.
-                  setState(() => selectedNavIndex = 0);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const MyBookingScreen()),
-                  );
-                } else if (index == 2) {
-                  // Offer — the home tab stays selected underneath.
-                  setState(() => selectedNavIndex = 0);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const OffersScreen()),
-                  );
-                } else if (index == 3) {
-                  setState(() => selectedNavIndex = 0);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const WishlistScreen()),
-                  );
-                }
-              },
-              onCenterTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
-                );
-              },
-            ),
-          ),
+            if (index == 0) {
+              // Home
+            } else if (index == 1) {
+              setState(() => selectedNavIndex = 0);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const MyBookingScreen()),
+              );
+            } else if (index == 2) {
+              setState(() => selectedNavIndex = 0);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const OffersScreen()),
+              );
+            } else if (index == 3) {
+              setState(() => selectedNavIndex = 0);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const WishlistScreen()),
+              );
+            }
+          },
+          onCenterTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+            );
+          },
         ),
         body: Stack(
           children: [
@@ -384,7 +418,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // section is separated by the same 44px gap.
   // =========================================================================
   static const List<Widget> _sections = [
-    HomePopularDestinations(),
+    // HomePopularDestinations(),
     HomeTravelRoutes(),
     HomeStaySection(),
     HomeTravelStories(),
@@ -579,11 +613,11 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: AnimatedSearchHints(
                   hints: const [
-                    'Search flights to Goa',
-                    'Search hotels in Delhi',
-                    'Plan a trip to Manali',
-                    'Search holidays in Bali',
-                    'Find cabs in Mumbai',
+                    'Dreaming of Goa? Your getaway starts here.',
+                    'Turn your holiday dreams into reality.',
+                    // 'Your next adventure is calling. Let’s go!',
+                    'Explore your next adventure with Wander Nova',
+                    'It \'s time to turn your travel plans into reality.',
                   ],
                   style: TextStyle(
                     color: const Color(0xFF757575),

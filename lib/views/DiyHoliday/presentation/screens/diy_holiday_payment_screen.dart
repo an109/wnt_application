@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
+import 'package:wander_nova/views/flight_payment/presentation/screen/nomod_payment_methods.dart';
 import 'package:wander_nova/views/wallet/wallet/screen/checkout/card_form.dart';
 import 'package:wander_nova/views/wallet/wallet/screen/checkout/checkout_ui.dart';
 import 'package:wander_nova/views/wallet/wallet/screen/checkout/method_sections.dart';
@@ -706,6 +708,29 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
         ),
         SizedBox(height: context.h(14)),
       ],
+      if (PaymentGatewayService.isNomod) ...[
+        _label('Payment Options'),
+        SizedBox(height: context.h(10)),
+        NomodPaymentMethods(
+          amount: _amount,
+          currency: PaymentGatewayService.currency,
+          referenceId: widget.booking.reference,
+          transactionType: 'diy_holiday',
+          phone: _leadPhone,
+          customerName: _leadName,
+          processing: _processing,
+          onPaymentComplete: (result) async {
+            await _verify(
+              orderId: result.orderId ?? '',
+              paymentId: result.paymentId,
+              signature: '',
+            );
+          },
+          onError: (error) {
+            if (mounted) setState(() => _error = error);
+          },
+        ),
+      ] else ...[
       _label('Suggested options'),
       SizedBox(height: context.h(10)),
       _googlePayTile(),
@@ -804,6 +829,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
               )
             : const SizedBox.shrink(),
       ),
+      ],
       SizedBox(height: context.h(14)),
       Center(
         child: Row(

@@ -24,7 +24,10 @@ import 'package:wander_nova/core/services/bank_offer_service.dart';
 import 'package:wander_nova/core/services/fee_service.dart';
 import 'package:wander_nova/newUIWidgets/payment_bank_offers_card.dart';
 import 'package:wander_nova/core/services/push_notification_service.dart';
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
+import 'package:wander_nova/views/flight_payment/data/nomod_checkout_service.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
+import 'package:wander_nova/views/flight_payment/presentation/screen/nomod_payment_methods.dart';
 import 'package:wander_nova/views/flight_search/presentation/screen/booking_screen.dart';
 import 'package:wander_nova/views/wallet/wallet/screen/checkout/card_form.dart';
 import 'package:wander_nova/views/wallet/wallet/screen/checkout/checkout_ui.dart';
@@ -1591,6 +1594,24 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                       PaymentBankOffersCard(amountInr: _chargeableInInr),
                       _sectionLabel(context, 'Pay Online'),
                       SizedBox(height: context.h(10)),
+                      if (PaymentGatewayService.isNomod) ...[
+                        NomodPaymentMethods(
+                          amount: _chargeableInInr,
+                          currency: PaymentGatewayService.currency,
+                          referenceId: _sanitizedOrderId(_sessionId),
+                          transactionType: 'flight',
+                          email: (widget.leadPassenger['email'] ?? '').toString(),
+                          phone: (widget.leadPassenger['mobileNumber'] ?? '').toString(),
+                          processing: _processing,
+                          onPaymentComplete: (result) async {
+                            _transactionId = result.paymentId;
+                            await _runStartPayWithRetry(gateway: 'nomod');
+                          },
+                          onError: (error) {
+                            if (mounted) setState(() => _errorMessage = error);
+                          },
+                        ),
+                      ] else ...[
                       _googlePayTile(context),
                       SizedBox(height: context.h(8)),
                       CheckoutAccordion(
@@ -1662,6 +1683,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                           onPayLater: (p) => _payWithMethod({'method': 'paylater', 'provider': p}),
                         ) : const SizedBox.shrink(),
                       ),
+                      ],
                   ],
                 ),
               ),

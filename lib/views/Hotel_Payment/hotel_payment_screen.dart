@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import '../../core/services/payment_gateway_service.dart';
+import '../flight_payment/data/nomod_checkout_service.dart';
+import '../flight_payment/presentation/screen/nomod_checkout_screen.dart';
 import 'package:wander_nova/injection_container.dart' as di;
 import 'package:wander_nova/views/Hotel_Payment/hotel_confirmation_screen.dart';
 import '../../UI_helper/currency_converter.dart';
@@ -166,7 +169,53 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
   // ============================================================
   Future<void> _initiatePayment() async {
     setState(() => _error = null);
-    await _initiateRazorpayPayment();
+    if (PaymentGatewayService.isNomod) {
+      await _initiateNomodPayment();
+    } else {
+      await _initiateRazorpayPayment();
+    }
+  }
+
+  Future<void> _initiateNomodPayment() async {
+    setState(() { _isCreatingOrder = true; _error = null; });
+    try {
+      final service = NomodCheckoutService();
+      final userId = di.sl<PreferencesManager>().getUserId();
+      final reference = 'hotel_${DateTime.now().millisecondsSinceEpoch}';
+      final checkout = await service.createCheckout(
+        amount: widget.totalFare,
+        currency: PaymentGatewayService.currency,
+        referenceId: reference,
+        transactionType: 'hotel',
+        paymentMethod: 'card',
+        email: widget.email,
+        phone: widget.phone,
+        customerName: '${widget.guestFirstName} ${widget.guestLastName}'.trim(),
+        userId: userId,
+      );
+      if (!mounted) return;
+      setState(() => _isCreatingOrder = false);
+
+      final result = await Navigator.push<NomodPaymentResult>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => NomodCheckoutScreen(
+            checkoutUrl: checkout.checkoutUrl,
+            checkoutId: checkout.checkoutId,
+            referenceId: reference,
+          ),
+        ),
+      );
+      if (result != null && result.success && mounted) {
+        await _callBookApi(result.paymentId);
+      }
+    } on NomodCheckoutException catch (e) {
+      if (!mounted) return;
+      setState(() { _isCreatingOrder = false; _error = e.message; });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() { _isCreatingOrder = false; _error = 'Could not start payment. Please try again.'; });
+    }
   }
 
   Future<void> _initiateRazorpayPayment() async {

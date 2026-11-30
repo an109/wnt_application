@@ -6,7 +6,10 @@ import '../../../../core/constants/urls.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/utils/storage/shared_preference.dart';
 import '../../../../injection_container.dart';
+import '../../../../core/services/payment_gateway_service.dart';
+import '../../../flight_payment/data/nomod_checkout_service.dart';
 import '../../../flight_payment/data/razorpay_custom_checkout_service.dart';
+import '../../../flight_payment/presentation/screen/nomod_checkout_screen.dart';
 import '../../../flight_payment/presentation/screen/ak_custom_checkout_args.dart';
 import '../../../flight_payment/presentation/screen/ak_unified_checkout_screen.dart';
 import '../../data/diy_holiday_api.dart';
@@ -158,6 +161,12 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
 
   Future<void> _pay() async {
     if (_busy) return;
+
+    if (PaymentGatewayService.isNomod) {
+      await _payWithNomod();
+      return;
+    }
+
     if (!await _ensureOrder() || !mounted) return;
 
     final result = await Navigator.of(context)
@@ -181,6 +190,50 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
     // Customer backed out of the method screen — not an error.
     if (result == null || !mounted) return;
     await _verifyAndRecord(result);
+  }
+
+  Future<void> _payWithNomod() async {
+    setState(() { _busy = true; _error = null; });
+    try {
+      final service = NomodCheckoutService();
+      final userId = sl<PreferencesManager>().getUserId();
+      final checkout = await service.createCheckout(
+        amount: widget.amount,
+        currency: PaymentGatewayService.currency,
+        referenceId: _reference,
+        transactionType: 'diy_holiday',
+        paymentMethod: 'card',
+        email: widget.contactEmail,
+        phone: widget.contactPhone,
+        customerName: _leadName,
+        userId: userId,
+      );
+      if (!mounted) return;
+      setState(() => _busy = false);
+
+      final result = await Navigator.push<NomodPaymentResult>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => NomodCheckoutScreen(
+            checkoutUrl: checkout.checkoutUrl,
+            checkoutId: checkout.checkoutId,
+            referenceId: _reference,
+          ),
+        ),
+      );
+      if (result == null || !result.success || !mounted) return;
+      await _verifyAndRecord(RazorpayCustomPaymentResult(
+        paymentId: result.paymentId,
+        orderId: result.orderId,
+        signature: null,
+      ));
+    } on NomodCheckoutException catch (e) {
+      if (!mounted) return;
+      setState(() { _busy = false; _error = e.message; });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() { _busy = false; _error = 'Could not start payment. Please try again.'; });
+    }
   }
 
   // ------------------------------------------ 3/4/5. verify, record, enquire

@@ -1,11 +1,37 @@
 class Urls {
+  ///  India Based
+  // static const String _indiaBaseUrl = 'https://thewandernova.com/api/';
+  static const String _indiaBaseUrl = 'http://167.71.233.208:8032/api/';
+  // static const String _indiaBaseUrl = 'http://192.168.1.25:8000/api/';
+  // static const String _indiaBasesUrl = 'https://thewandernova.com/api';
+  static const String _indiaBasesUrl = 'http://167.71.233.208:8032/api';
+  // static const String _indiaBasesUrl = 'http://192.168.1.25:8000/api';
 
-  static const String baseUrl = 'https://thewandernova.com/api/';
-  // static const String baseUrl = 'http://167.71.233.208:8032/api/';
-  // static const String baseUrl = 'http://192.168.1.13:8000/api/';
-  static const String basesUrl = 'https://thewandernova.com/api';
-  // static const String basesUrl = 'http://167.71.233.208:8032/api';
-  // static const String basesUrl = 'http://192.168.1.13:8000/api';
+
+  ///  Dubai Based
+  // static const String _uaeBaseUrl = 'http://167.71.233.208:8002/api/';
+  static const String _uaeBaseUrl = 'http://192.168.1.25:8001/api/';
+  // static const String _uaeBaseUrl = 'http://167.71.233.208:8080/api/';
+  // static const String _uaeBasesUrl = 'http://167.71.233.208:8002/api';
+  static const String _uaeBasesUrl = 'http://192.168.1.25:8001/api';
+  // static const String _uaeBasesUrl = 'http://167.71.233.208:8080/api';
+
+  static String _selectedCountry = 'IN';
+
+  static void setCountry(String isoCode) {
+    _selectedCountry = isoCode;
+  }
+
+  /// True when the user picked UAE, i.e. the app is talking to [_uaeBaseUrl].
+  static bool get isUae => _selectedCountry == 'AE';
+
+  // static String get baseUrl => _indiaBaseUrl;
+  // static String get basesUrl => _indiaBasesUrl;
+
+  static String get baseUrl =>
+      _selectedCountry == 'AE' ? _uaeBaseUrl : _indiaBaseUrl;
+  static String get basesUrl =>
+      _selectedCountry == 'AE' ? _uaeBasesUrl : _indiaBasesUrl;
 
   // Thrisha AI chat service: the live service.
   static const String trishaBaseUrl = trishaProductionUrl;
@@ -14,99 +40,109 @@ class Urls {
   /// Thrisha AI on the production server (nginx → thrisha-ai service).
   static const String trishaProductionUrl = 'https://thewandernova.com/thrisha';
 
-  static const String airports = '$basesUrl/flights/airports';
-  static const String flightSearch = '$basesUrl/akbar/ExpressSearch/';
-  static const String multiCitySearch = '$basesUrl/akbar/MultiCity/Search/';
-  static const String multiCityPoll = '$basesUrl/akbar/MultiCity/Poll/';
-  static const String multiCitySmartPricer = '$basesUrl/akbar/MultiCity/SmartPricer/';
-  static const String multiCityGetSPricer = '$basesUrl/akbar/MultiCity/GetSPricer/';
-  static const String multiCityCreateItinerary = '$basesUrl/akbar/MultiCity/CreateItinerary/';
-  static const String getExpSearch = '$basesUrl/akbar/GetExpSearch/';
-  static const String flightInfo = '$basesUrl/akbar/FlightInfo/';
-  static const String fareFamilyDetails = '$basesUrl/akbar/FareFamilyDetails/';
-  static const String smartPricer = '$basesUrl/akbar/SmartPricer/';
-  static const String getSPricer = '$basesUrl/akbar/GetSPricer/';
-  static const String akFareRule = '$basesUrl/akbar/FareRule/';
-  static const String acceptFareChange = '$basesUrl/akbar/AcceptFareChange/';
-  static const String getTravelCheckList = '$basesUrl/akbar/GetTravelCheckList/';
-  static const String createItinerary = '$basesUrl/akbar/CreateItinerary/';
-  static const String startPay = '$basesUrl/akbar/StartPay/';
-  static const String retrieveBooking = '$basesUrl/akbar/RetrieveBooking/';
-  static const String akFlightCancel = '$basesUrl/akbar/Cancel/';
-  static const String akSsr = '$basesUrl/akbar/SSR/';
-  static const String akSelectSsr = '$basesUrl/akbar/SelectSSR/';
-  static const String akSeatLayout = '$basesUrl/akbar/SeatLayout/';
-  static const String akSelectSeats = '$basesUrl/akbar/SelectSeats/';
-  static const String tboflightSearch = '$basesUrl/tbo/Search/';
-  static const String fareRule = '$basesUrl/tbo/FareRule/';
-  static const String fareQuote = '$basesUrl/tbo/FareQuote/';
-  static const String googleAuth = '$basesUrl/auth/google/';
-  static const String googleLogin = '$basesUrl/auth/google_login/';
-  static const String appleAuth = '$basesUrl/auth/apple/';
-  static const String resetPassword = '$basesUrl/auth/reset-password/';
-  static const String ssr = '$basesUrl/tbo/SSR/';
-  static const String book = '$basesUrl/tbo/Book/';
-  static const String ticket = '$basesUrl/tbo/Ticket/';
-  static const String getBookingDetails = '$basesUrl/tbo/GetBookingDetails/';
+  static String get airports => '$basesUrl/flights/airports';
+  static String get flightSearch => '$basesUrl/akbar/ExpressSearch/';
+  static String get multiCitySearch => '$basesUrl/akbar/MultiCity/Search/';
+  static String get multiCityPoll => '$basesUrl/akbar/MultiCity/Poll/';
+  static String get multiCitySmartPricer => '$basesUrl/akbar/MultiCity/SmartPricer/';
+  static String get multiCityGetSPricer => '$basesUrl/akbar/MultiCity/GetSPricer/';
+  static String get multiCityCreateItinerary => '$basesUrl/akbar/MultiCity/CreateItinerary/';
+  static String get getExpSearch => '$basesUrl/akbar/GetExpSearch/';
+  static String get flightInfo => '$basesUrl/akbar/FlightInfo/';
+  static String get fareFamilyDetails => '$basesUrl/akbar/FareFamilyDetails/';
+  static String get smartPricer => '$basesUrl/akbar/SmartPricer/';
+  static String get getSPricer => '$basesUrl/akbar/GetSPricer/';
+  static String get akFareRule => '$basesUrl/akbar/FareRule/';
+  static String get acceptFareChange => '$basesUrl/akbar/AcceptFareChange/';
+  static String get getTravelCheckList => '$basesUrl/akbar/GetTravelCheckList/';
+  static String get createItinerary => '$basesUrl/akbar/CreateItinerary/';
+  static String get startPay => '$basesUrl/akbar/StartPay/';
+  static String get retrieveBooking => '$basesUrl/akbar/RetrieveBooking/';
+  static String get akFlightCancel => '$basesUrl/akbar/Cancel/';
+  static String get akSsr => '$basesUrl/akbar/SSR/';
+  static String get akSelectSsr => '$basesUrl/akbar/SelectSSR/';
+  static String get akSeatLayout => '$basesUrl/akbar/SeatLayout/';
+  static String get akSelectSeats => '$basesUrl/akbar/SelectSeats/';
+  static String get tboflightSearch => '$basesUrl/tbo/Search/';
+  static String get fareRule => '$basesUrl/tbo/FareRule/';
+  static String get fareQuote => '$basesUrl/tbo/FareQuote/';
+  static String get googleAuth => '$basesUrl/auth/google/';
+  static String get googleLogin => '$basesUrl/auth/google_login/';
+  static String get appleAuth => '$basesUrl/auth/apple/';
+  static String get resetPassword => '$basesUrl/auth/reset-password/';
+  static String get ssr => '$basesUrl/tbo/SSR/';
+  static String get book => '$basesUrl/tbo/Book/';
+  static String get ticket => '$basesUrl/tbo/Ticket/';
+  static String get getBookingDetails => '$basesUrl/tbo/GetBookingDetails/';
   /// The site this app belongs to, sent as X-Domain on the bank-offer calls the
   /// way the website does. Offers are kept per site; without this header the
   /// server only returns offers meant for every site, so an offer created for
   /// thewandernova.com never shows up in the app.
   static String get siteDomain => Uri.parse(baseUrl).host;
 
-  static const String razorpayBankOffers =
+  static String get razorpayBankOffers =>
       '${baseUrl}payments/razorpay/offers/';
-  static const String razorpayCreateOrder =
+  static String get razorpayCreateOrder =>
       '${baseUrl}payments/razorpay/create-order/';
-  static const String razorpayVerify = '${baseUrl}payments/razorpay/verify/';
+  static String get razorpayVerify => '${baseUrl}payments/razorpay/verify/';
+
+  // ----- Nomod (UAE payment gateway) -----
+  static String get nomodCreateCheckout =>
+      '${baseUrl}payments/nomod/create-checkout/';
+  static String get nomodVerify => '${baseUrl}payments/nomod/verify/';
+  static String get nomodBankOffers => '${baseUrl}payments/nomod/offers/';
+  static String nomodCheckoutStatus(String checkoutId) =>
+      '${baseUrl}payments/nomod/status/$checkoutId/';
+
+
   // DIY holiday instalments go through OUR backend, exactly as the website
   // does: it owns the coupon rules, mints the order on our Razorpay account
   // and records the RazorpayTransaction / HolidayPackageBooking.
-  static const String diyHolidayOrder =
+  static String get diyHolidayOrder =>
       '${baseUrl}payments/razorpay/diy-holiday/order/';
-  static const String diyHolidayVerify =
+  static String get diyHolidayVerify =>
       '${baseUrl}payments/razorpay/diy-holiday/verify/';
   // Razorpay UPI QR for wallet top-ups (no order): create → poll status.
   // Not deployed on either server as of 2026-09-28 — confirm the final paths
   // with the backend (every other Razorpay route lives under payments/).
-  static const String razorpayCreateQr = '${baseUrl}razorpay/create-qr-code/';
+  static String get razorpayCreateQr => '${baseUrl}razorpay/create-qr-code/';
   static String razorpayQrStatus(String qrId) =>
       '${baseUrl}razorpay/qr-status/$qrId/';
 
   // ----- CCAvenue (hosted checkout) -----
-  static const String ccavenueCreateCheckout =
+  static String get ccavenueCreateCheckout =>
       '${baseUrl}payments/ccavenue/create-checkout/';
   static String ccavenueStatus(String orderId) =>
       '${baseUrl}payments/ccavenue/status/$orderId/';
 
   // ----- Server-side ticketing (payment-safe) -----
-  static const String prepareTicket = '${basesUrl}/flights/prepare-ticket/';
-  static const String finalizeTicket = '${basesUrl}/flights/finalize/';
+  static String get prepareTicket => '${basesUrl}/flights/prepare-ticket/';
+  static String get finalizeTicket => '${basesUrl}/flights/finalize/';
 
   static const String ccavenueSuccessUrl =
       'https://wandernova.com/payment/success';
   static const String ccavenueFailureUrl =
       'https://wandernova.com/payment/failed';
-  static const String hotelsByCity = '$basesUrl/tbo-hotel/hotels-by-city/';
-  static const String hotelDetails = '$basesUrl/tbo-hotel/hotel-details/';
-  static const String hotelPrebook = '$basesUrl/tbo-hotel/prebook/';
-  static const String hotelBook = '$basesUrl/tbo-hotel/book/';
-  static const String hotelBookingDetail =
+  static String get hotelsByCity => '$basesUrl/tbo-hotel/hotels-by-city/';
+  static String get hotelDetails => '$basesUrl/tbo-hotel/hotel-details/';
+  static String get hotelPrebook => '$basesUrl/tbo-hotel/prebook/';
+  static String get hotelBook => '$basesUrl/tbo-hotel/book/';
+  static String get hotelBookingDetail =>
       '$basesUrl/tbo-hotel/booking-detail/';
-  static const String hotelCancel = '$basesUrl/tbo-hotel/cancel/';
-  static const String hotelHcnStatus = '$basesUrl/tbo-hotel/hcn-status/';
-  static const String hotelBookings = '$basesUrl/tbo-hotel/bookings/';
+  static String get hotelCancel => '$basesUrl/tbo-hotel/cancel/';
+  static String get hotelHcnStatus => '$basesUrl/tbo-hotel/hcn-status/';
+  static String get hotelBookings => '$basesUrl/tbo-hotel/bookings/';
 
-  static const String hotelDestinationSearch =
+  static String get hotelDestinationSearch =>
       '$basesUrl/tbo-hotel/destination-search/';
-  static const String hotelCachedCountries =
+  static String get hotelCachedCountries =>
       '$basesUrl/tbo-hotel/cached-countries/';
 
   // ----- Akbar Hotels (new provider, replacing tbo-hotel search above) -----
 
-  static const String akHotelAutosuggest =
+  static String get akHotelAutosuggest =>
       '$basesUrl/akbar-hotels/autosuggest/';
-  static const String akHotelSearchInit =
+  static String get akHotelSearchInit =>
       '$basesUrl/akbar-hotels/search/init/';
   static String akHotelResultContent(String searchId) =>
       '$basesUrl/akbar-hotels/search/result/$searchId/content/';
@@ -125,11 +161,11 @@ class Urls {
       String recommendationId,
       ) =>
       '$basesUrl/akbar-hotels/search/$searchId/$hotelId/price/$priceProvider/$recommendationId/';
-  static const String akHotelCreateItinerary =
+  static String get akHotelCreateItinerary =>
       '$basesUrl/akbar-hotels/create-itinerary/';
-  static const String akHotelStartPay = '$basesUrl/akbar-hotels/start-pay/';
-  static const String akHotelCancel = '$basesUrl/akbar-hotels/cancel-booking/';
-  static const String akHotelRetrieveBooking =
+  static String get akHotelStartPay => '$basesUrl/akbar-hotels/start-pay/';
+  static String get akHotelCancel => '$basesUrl/akbar-hotels/cancel-booking/';
+  static String get akHotelRetrieveBooking =>
       '$basesUrl/akbar-hotels/retrieve-booking/';
 
   /// ----- Akbar Insurance (Trip Secure add-on on the flight booking flow) -----
@@ -138,111 +174,111 @@ class Urls {
   // server-side in .env, so the client never sends them. The remaining three
   // are public (no auth), which is why guests can price a plan too.
 
-  static const String insuranceSignature = '$basesUrl/akbar-insurance/Signature/';
-  static const String insuranceProviderChecklist =
+  static String get insuranceSignature => '$basesUrl/akbar-insurance/Signature/';
+  static String get insuranceProviderChecklist =>
       '$basesUrl/akbar-insurance/ProviderChecklist/';
-  static const String insuranceQuotesListing =
+  static String get insuranceQuotesListing =>
       '$basesUrl/akbar-insurance/QuotesListing/';
-  static const String insurancePlanDetails =
+  static String get insurancePlanDetails =>
       '$basesUrl/akbar-insurance/PlanDetails/';
   // Step 5/7 — JWT required (WanderNova user token, attached automatically by
   // DioClient). Validates the traveller's ID document before a plan can be
   // paid for.
-  static const String insuranceValidateKyc =
+  static String get insuranceValidateKyc =>
       '$basesUrl/akbar-insurance/ValidateKYC/';
   // Step 6/7 — payment-gated: issues a real policy against WanderNova's
   // Akbar/Benzy agent balance. Never live-tested, same reason flight
   // Book/Ticket never is.
-  static const String insuranceStartPay = '$basesUrl/akbar-insurance/StartPay/';
+  static String get insuranceStartPay => '$basesUrl/akbar-insurance/StartPay/';
   // Step 7/7 — JWT required. Read-only lookup of a booked policy.
-  static const String insuranceGetItinerary =
+  static String get insuranceGetItinerary =>
       '$basesUrl/akbar-insurance/GetItinerary/';
-  static const String insuranceBookings = '$basesUrl/akbar-insurance/bookings/';
+  static String get insuranceBookings => '$basesUrl/akbar-insurance/bookings/';
 
   // ------------------------------------------------------------------------------
 
-  static const String taxMargin = '$basesUrl/tax-margin/';
-  static const String exclusiveDeals = '$basesUrl/exclusive-deals/';
-  static const String transportSearch = '$basesUrl/transport/search/';
+  static String get taxMargin => '$basesUrl/tax-margin/';
+  static String get exclusiveDeals => '$basesUrl/exclusive-deals/';
+  static String get transportSearch => '$basesUrl/transport/search/';
   static String tpollSearch(String searchId) =>
       '$basesUrl/transport/search/$searchId/poll/';
   static String transportSearchResult(String searchId, String resultId) {
     return '$basesUrl/transport/search/$searchId/$resultId/';
   }
 
-  static const String transportReservations =
+  static String get transportReservations =>
       '$basesUrl/transport/reservations/';
 
-  static const String popularsDestinations =
+  static String get popularsDestinations =>
       '$basesUrl/flights-popular-destinations/';
-  static const String trendingRoutes = '$basesUrl/trending-routes/live/';
-  static const String travelStories = '$basesUrl/travel-stories/';
-  static const String footerSettings = '${baseUrl}settings/footer/';
+  static String get trendingRoutes => '$basesUrl/trending-routes/live/';
+  static String get travelStories => '$basesUrl/travel-stories/';
+  static String get footerSettings => '${baseUrl}settings/footer/';
 
   // ----- VISA -----
-  static const String visaPopularDestinations =
+  static String get visaPopularDestinations =>
       '$basesUrl/visa-popular-destinations/';
-  static const String visaDestinations =
+  static String get visaDestinations =>
       '${baseUrl}visa-destination-page-content/';
 
-  static const String visaEnquiry = '${baseUrl}visa-enquiry/';
+  static String get visaEnquiry => '${baseUrl}visa-enquiry/';
 
   // ----- Main API -----
-  static const String popularDestinations =
+  static String get popularDestinations =>
       '$basesUrl/flights-popular-destinations/';
 
   // ----- Holidays -----
-  static const String holidaysPopularDestinations =
+  static String get holidaysPopularDestinations =>
       '$basesUrl/holidays-popular-destinations/';
   // Saves a holiday package booking after a successful CCAvenue/wallet payment.
-  static const String holidayBookings = '$basesUrl/holidays/bookings/';
+  static String get holidayBookings => '$basesUrl/holidays/bookings/';
 
   // Exchange rates, tried in order: our backend (ExchangeRate-API, cached
   // 6 h), ExchangeRate-API directly (same key the website uses), then the
   // keyless public feed as a last resort.
-  static const String currencyRates = '$basesUrl/currency/rates/';
-  static const String exchangeRatePrimary = '${currencyRates}?base=USD';
+  static String get currencyRates => '$basesUrl/currency/rates/';
+  static String get exchangeRatePrimary => '${currencyRates}?base=USD';
   static const String exchangeRateFallback =
       'https://v6.exchangerate-api.com/v6/d0b3edbb25befab9de9f4786/latest/USD';
   static const String exchangeRateLastResort = 'https://open.er-api.com/v6/latest/USD';
 
-  static const String sendOtp = '$basesUrl/auth/send-otp/';
-  static const String verifyOtp = '$basesUrl/auth/verify-otp/';
-  static const String signup = '$basesUrl/auth/signup/';
-  static const String login = '$basesUrl/auth/login/';
-  static const String walletBalance = '$basesUrl/wallet/balance/';
+  static String get sendOtp => '$basesUrl/auth/send-otp/';
+  static String get verifyOtp => '$basesUrl/auth/verify-otp/';
+  static String get signup => '$basesUrl/auth/signup/';
+  static String get login => '$basesUrl/auth/login/';
+  static String get walletBalance => '$basesUrl/wallet/balance/';
   // User notification feed (wallet transaction / low-balance alerts).
-  static const String walletNotifications = '$basesUrl/wallet/notifications/';
-  static const String walletNotificationsMarkRead =
+  static String get walletNotifications => '$basesUrl/wallet/notifications/';
+  static String get walletNotificationsMarkRead =>
       '$basesUrl/wallet/notifications/mark-read/';
-  static const String walletNotificationPreferences =
+  static String get walletNotificationPreferences =>
       '$basesUrl/wallet/notification-preferences/';
 
   // Push notifications (FCM): device token + offers the admin has pushed.
-  static const String deviceRegister = '$basesUrl/devices/register/';
-  static const String deviceUnregister = '$basesUrl/devices/unregister/';
-  static const String pushNotifications = '$basesUrl/notifications/';
-  static const String logout = '$basesUrl/auth/logout/';
-  static const String tokenRefresh = '$basesUrl/auth/token/refresh/';
-  static const String deleteAccount = '$basesUrl/auth/delete-account/';
-  static const String userProfile = '$basesUrl/user/profile/';
-  static const String updateUserProfile = '$basesUrl/user/profile/';
+  static String get deviceRegister => '$basesUrl/devices/register/';
+  static String get deviceUnregister => '$basesUrl/devices/unregister/';
+  static String get pushNotifications => '$basesUrl/notifications/';
+  static String get logout => '$basesUrl/auth/logout/';
+  static String get tokenRefresh => '$basesUrl/auth/token/refresh/';
+  static String get deleteAccount => '$basesUrl/auth/delete-account/';
+  static String get userProfile => '$basesUrl/user/profile/';
+  static String get updateUserProfile => '$basesUrl/user/profile/';
   // My Bookings ----
-  static const String transportBookings = '$basesUrl/transport/bookings/';
-  static const String hotelBookingsList = '$basesUrl/tbo-hotel/bookings/list/';
-  static const String bookings = '$basesUrl/flights/bookings';
-  static const String myRefunds = '$basesUrl/refunds/my/';
-  static const String autoRefund = '$basesUrl/refunds/auto-refund/';
-  static const String cancellationSettings = '$basesUrl/settings/cancellation/';
+  static String get transportBookings => '$basesUrl/transport/bookings/';
+  static String get hotelBookingsList => '$basesUrl/tbo-hotel/bookings/list/';
+  static String get bookings => '$basesUrl/flights/bookings';
+  static String get myRefunds => '$basesUrl/refunds/my/';
+  static String get autoRefund => '$basesUrl/refunds/auto-refund/';
+  static String get cancellationSettings => '$basesUrl/settings/cancellation/';
 
   // Visa Applications / Upcoming Trips
-  static const String visaApplications = '$basesUrl/visa-applications/';
-  static const String visaApplicationDetail = '$basesUrl/visa-applications/';
+  static String get visaApplications => '$basesUrl/visa-applications/';
+  static String get visaApplicationDetail => '$basesUrl/visa-applications/';
   // Marks a visa application as paid after a successful CCAvenue/wallet payment.
   static String visaCompletePayment(dynamic applicationId) =>
       '$basesUrl/visa-applications/$applicationId/complete-payment/';
   // Referral endpoint
-  static const String userReferral = '$basesUrl/user/referral/';
+  static String get userReferral => '$basesUrl/user/referral/';
 
   // ── Benefit programme ────────────────────────────────────────────────────
   // Signup credit, milestones, capped redemption and loyalty tiers. Every cap
@@ -251,35 +287,35 @@ class Urls {
   // quote → hold → capture/release is the split-payment sequence. The hold is
   // what makes "₹500 benefit + ₹4,500 UPI" safe: the credit is reserved before
   // the gateway opens, and either captured on success or released on failure.
-  static const String benefitSummary = '$basesUrl/benefits/summary/';
-  static const String benefitClaim = '$basesUrl/benefits/claim/';
-  static const String benefitQuote = '$basesUrl/benefits/quote/';
-  static const String benefitHold = '$basesUrl/benefits/hold/';
-  static const String benefitCapture = '$basesUrl/benefits/capture/';
-  static const String benefitRelease = '$basesUrl/benefits/release/';
-  static const String benefitLedger = '$basesUrl/benefits/ledger/';
+  static String get benefitSummary => '$basesUrl/benefits/summary/';
+  static String get benefitClaim => '$basesUrl/benefits/claim/';
+  static String get benefitQuote => '$basesUrl/benefits/quote/';
+  static String get benefitHold => '$basesUrl/benefits/hold/';
+  static String get benefitCapture => '$basesUrl/benefits/capture/';
+  static String get benefitRelease => '$basesUrl/benefits/release/';
+  static String get benefitLedger => '$basesUrl/benefits/ledger/';
   // New Loyalty Endpoint
-  static const String userLoyalty = '$basesUrl/user/loyalty/';
+  static String get userLoyalty => '$basesUrl/user/loyalty/';
   // Wallet Transactions endpoint
-  static const String walletTransactions = '$basesUrl/wallet/transactions/';
+  static String get walletTransactions => '$basesUrl/wallet/transactions/';
   // Wallet add-money (creates pending wallet transaction + returns CCAvenue checkout URL)
-  static const String walletAddMoney = '$basesUrl/wallet/add-money/';
+  static String get walletAddMoney => '$basesUrl/wallet/add-money/';
   // Wallet verify payment (credits the wallet after a successful CCAvenue top-up)
-  static const String walletVerifyPayment = '$basesUrl/wallet/verify-payment/';
+  static String get walletVerifyPayment => '$basesUrl/wallet/verify-payment/';
   // Wallet debit for a booking — must succeed before StartPay / reservation
   // when the customer pays with their wallet balance.
-  static const String walletPayBooking = '$basesUrl/wallet/pay-booking/';
+  static String get walletPayBooking => '$basesUrl/wallet/pay-booking/';
 
   static String reservationPoll(String searchId) =>
       '$basesUrl/transport/reservations/$searchId/poll/';
-  static const String holidayDestinations =
+  static String get holidayDestinations =>
       '$basesUrl/holidays-popular-destinations';
 
   // Saved travellers (Profile > Add Traveller)
-  static const String travellers = '$basesUrl/travellers/';
+  static String get travellers => '$basesUrl/travellers/';
   static String travellersByEmail(String email) =>
       '$travellers?user_email=$email';
 
   // Customer Support (Dashboard > Customer Support)
-  static const String supportQuerySubmit = '$basesUrl/support-query/submit/';
+  static String get supportQuerySubmit => '$basesUrl/support-query/submit/';
 }

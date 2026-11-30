@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../common_widgets/fast_network_image_cache_manager.dart';
 import '../../../../injection_container.dart' as di;
 import '../../../Visa_popularDestinaton/domain/entities/visa_destination_entity.dart';
 import '../../../Visa_popularDestinaton/presentation/bloc/visa_destination_bloc.dart';
@@ -91,25 +93,41 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: BlocBuilder<VisaPopularDestinationBloc, VisaPopularDestinationState>(
-        builder: (context, state) {
-          final all = state is VisaDestinationLoaded
-              ? state.destinations.where((d) => d.isActive).toList()
-              : <VisaPopularDestinationEntity>[];
-          return RefreshIndicator(
-            color: VisaColors.primary,
-            onRefresh: () async => context
-                .read<VisaPopularDestinationBloc>()
-                .add(const RefreshVisaDestinations(domain: _domain)),
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(child: _hero(all)),
-                ..._body(state, all),
-                const SliverToBoxAdapter(child: SizedBox(height: 32)),
-              ],
-            ),
-          );
+      body: BlocListener<VisaPopularDestinationBloc, VisaPopularDestinationState>(
+        listener: (context, state) {
+          if (state is VisaDestinationLoaded) {
+            for (final d in state.destinations) {
+              final url = d.cardImage;
+              if (url.isNotEmpty) {
+                precacheImage(
+                  CachedNetworkImageProvider(url, cacheManager: FastNetworkImageCacheManager.instance),
+                  context,
+                  onError: (_, __) {},
+                );
+              }
+            }
+          }
         },
+        child: BlocBuilder<VisaPopularDestinationBloc, VisaPopularDestinationState>(
+          builder: (context, state) {
+            final all = state is VisaDestinationLoaded
+                ? state.destinations.where((d) => d.isActive).toList()
+                : <VisaPopularDestinationEntity>[];
+            return RefreshIndicator(
+              color: VisaColors.primary,
+              onRefresh: () async => context
+                  .read<VisaPopularDestinationBloc>()
+                  .add(const RefreshVisaDestinations(domain: _domain)),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(child: _hero(all)),
+                  ..._body(state, all),
+                  const SliverToBoxAdapter(child: SizedBox(height: 32)),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -130,11 +148,19 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
       ];
     }
     if (state is! VisaDestinationLoaded) {
-      return const [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.only(top: 80),
-            child: Center(child: CircularProgressIndicator(color: VisaColors.primary, strokeWidth: 2)),
+      return [
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverGrid.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 32,
+              childAspectRatio: 3 / (4 + 0.8),
+            ),
+            itemCount: 4,
+            itemBuilder: (_, __) => const _ShimmerCard(),
           ),
         ),
       ];
@@ -280,10 +306,10 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
                           child: Text('Search places',
                               style: visaText(10, weight: FontWeight.w500, color: VisaColors.text)),
                         ),
-                        GestureDetector(
-                          onTap: () => _openSearch(all, voice: true),
-                          child: SvgPicture.asset('assets/visa/ic_mic.svg', width: 18, height: 18),
-                        ),
+                        // GestureDetector(
+                        //   onTap: () => _openSearch(all, voice: true),
+                        //   child: SvgPicture.asset('assets/visa/ic_mic.svg', width: 18, height: 18),
+                        // ),
                       ],
                     ),
                   ),
@@ -408,6 +434,74 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
           TextButton(
             onPressed: onAction,
             child: Text(action, style: visaText(12, weight: FontWeight.w700, color: VisaColors.primary)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShimmerCard extends StatefulWidget {
+  const _ShimmerCard();
+
+  @override
+  State<_ShimmerCard> createState() => _ShimmerCardState();
+}
+
+class _ShimmerCardState extends State<_ShimmerCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+  late final Animation<double> _anim;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..repeat(reverse: true);
+    _anim = Tween<double>(begin: 0.3, end: 0.9)
+        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _anim,
+      builder: (_, __) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300.withValues(alpha: _anim.value),
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 12,
+            width: 80,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade300.withValues(alpha: _anim.value),
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            height: 10,
+            width: 50,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade200.withValues(alpha: _anim.value),
+              borderRadius: BorderRadius.circular(4),
+            ),
           ),
         ],
       ),

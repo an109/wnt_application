@@ -14,7 +14,10 @@ import '../../../AKHotelRetrieveBooking/domain/entity/AKHotelRetrieveBooking_ent
 import '../../../AKHotelRetrieveBooking/domain/usecase/AKHotelRetrieveBooking_usecase.dart';
 import '../../../AKHotelStartPay/domain/entity/AKHotelStartPay_entity.dart';
 import '../../../AKHotelStartPay/domain/usecase/AKHotelStartPay_usecase.dart';
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
+import '../../../flight_payment/data/nomod_checkout_service.dart';
 import '../../../flight_payment/data/razorpay_custom_checkout_service.dart';
+import '../../../flight_payment/presentation/screen/nomod_payment_methods.dart';
 import '../../../wallet/data/data_source/wallet_api_service.dart';
 import '../../../wallet/wallet/screen/checkout/card_form.dart';
 import '../../../wallet/wallet/screen/checkout/checkout_ui.dart';
@@ -1020,6 +1023,21 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
                       PaymentBankOffersCard(amountInr: _payableInInr, type: 'hotel'),
                       _sectionLabel(context, 'Pay Online'),
                       SizedBox(height: context.h(10)),
+                      if (PaymentGatewayService.isNomod) ...[
+                        NomodPaymentMethods(
+                          amount: _payableInInr,
+                          currency: PaymentGatewayService.currency,
+                          referenceId: widget.transactionId,
+                          transactionType: 'hotel',
+                          processing: _processing,
+                          onPaymentComplete: (result) async {
+                            await _runStartPay(gateway: 'nomod', paymentReference: widget.transactionId);
+                          },
+                          onError: (error) {
+                            if (mounted) setState(() => _errorMessage = error);
+                          },
+                        ),
+                      ] else ...[
                       _googlePayTile(context),
                       SizedBox(height: context.h(8)),
                       CheckoutAccordion(
@@ -1091,6 +1109,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
                           onPayLater: (p) => _payWithMethod({'method': 'paylater', 'provider': p}),
                         ) : const SizedBox.shrink(),
                       ),
+                      ],
                   ],
                 ),
               ),

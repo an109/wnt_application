@@ -1024,7 +1024,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                   _type.isFree ? 'FREE' : _money(_visaFeeInr * _count),
                   free: _type.isFree,
                 ),
-                _priceRow('WNTProtect™ Full Guarantee', 'FREE', free: true),
+                // _priceRow('WNTProtect™ Full Guarantee', 'FREE', free: true),
                 if (_insuranceDays != null)
                   _priceRow(
                     'Travel insurance · $_insuranceDays days',

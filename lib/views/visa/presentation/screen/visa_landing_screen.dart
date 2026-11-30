@@ -148,7 +148,7 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  processing == null ? 'made simple' : 'guaranteed in ${processing.humanized}',
+                  processing == null ? 'made simple' : 'expected in ${processing.humanized}',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.goblinOne(fontSize: 20, color: Colors.white, letterSpacing: 1),
                 ),

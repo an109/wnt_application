@@ -682,6 +682,7 @@ class _RouteCard extends StatelessWidget {
       onTap: () => searchTrendingRouteFlights(context, route),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(context.fx(12)),
+        // borderRadius: BorderRadius.circular(context.fx(68)),
         child: SizedBox(
           width: context.fx(144),
           height: context.fx(192),

@@ -10,7 +10,9 @@ import '../../../../core/constants/urls.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/utils/storage/shared_preference.dart';
 import '../../../../injection_container.dart' as di;
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
 import '../../../flight_payment/data/razorpay_custom_checkout_service.dart';
+import '../../../flight_payment/presentation/screen/nomod_payment_methods.dart';
 import '../../../wallet/data/data_source/wallet_api_service.dart';
 import '../../../wallet/wallet/screen/checkout/card_form.dart';
 import '../../../wallet/wallet/screen/checkout/checkout_ui.dart';
@@ -463,6 +465,28 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       PaymentBankOffersCard(amountInr: _payableInInr, type: 'transport'),
                       _sectionLabel(context, 'Pay Online'),
                       SizedBox(height: context.h(10)),
+                      if (PaymentGatewayService.isNomod) ...[
+                        NomodPaymentMethods(
+                          amount: _payableInInr,
+                          currency: PaymentGatewayService.currency,
+                          referenceId: _orderReferenceId,
+                          transactionType: 'transport',
+                          email: widget.passengerEmail,
+                          phone: widget.passengerPhone,
+                          customerName: widget.passengerName,
+                          processing: _isProcessing,
+                          onPaymentComplete: (result) async {
+                            await _verifyAndConfirmBooking(
+                              paymentId: result.paymentId,
+                              orderId: result.orderId,
+                              signature: null,
+                            );
+                          },
+                          onError: (error) {
+                            if (mounted) setState(() => _errorMessage = error);
+                          },
+                        ),
+                      ] else ...[
                       _googlePayTile(context),
                       SizedBox(height: context.h(8)),
                       CheckoutAccordion(
@@ -534,6 +558,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           onPayLater: (p) => _payWithMethod({'method': 'paylater', 'provider': p}),
                         ) : const SizedBox.shrink(),
                       ),
+                      ],
                     ],
                   ],
                 ),

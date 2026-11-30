@@ -46,10 +46,7 @@ class HotelLuxePackagesSection extends StatelessWidget {
               ),
               SizedBox(height: context.h(14)),
               SizedBox(
-                // Same row height AkHotelSectionCard's own sections use —
-                // this card shares that widget's text-block structure, so
-                // it needs the same slack to avoid a RenderFlex overflow.
-                height: context.h(240),
+                height: context.h(140),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: deals.length,
@@ -59,9 +56,9 @@ class HotelLuxePackagesSection extends StatelessWidget {
                     return HotelHomeCard(
                       images: [deal.imageUrl],
                       title: deal.title,
-                      subtitle: deal.brand.isNotEmpty ? deal.brand : deal.category,
-                      subtitleIcon: Icons.local_offer_outlined,
-                      badgeText: deal.discountText.isNotEmpty ? deal.discountText : null,
+                      // subtitle: deal.brand.isNotEmpty ? deal.brand : deal.category,
+                      // subtitleIcon: Icons.local_offer_outlined,
+                      // badgeText: deal.discountText.isNotEmpty ? deal.discountText : null,
                       width: 170,
                       onTap: () => Navigator.push(
                         context,

@@ -18,8 +18,8 @@ import '../core/resources/app_colours.dart';
 class HotelHomeCard extends StatefulWidget {
   final List<String> images;
   final String title;
-  final String subtitle;
-  final IconData subtitleIcon;
+  final String? subtitle;
+  // final IconData subtitleIcon;
   final String? badgeText;
   final String? priceLabel;
   final String priceSuffix;
@@ -33,8 +33,8 @@ class HotelHomeCard extends StatefulWidget {
     super.key,
     required this.images,
     required this.title,
-    required this.subtitle,
-    this.subtitleIcon = Icons.location_on,
+     this.subtitle,
+    // this.subtitleIcon = Icons.location_on,
     this.badgeText,
     this.priceLabel,
     this.priceSuffix = ' /night',
@@ -100,21 +100,21 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w600, color: _navy),
                     ),
-                    SizedBox(height: context.h(4)),
-                    Row(
-                      children: [
-                        Icon(widget.subtitleIcon, size: context.w(12), color: _muted),
-                        SizedBox(width: context.w(3)),
-                        Expanded(
-                          child: Text(
-                            widget.subtitle,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ],
-                    ),
+                    // SizedBox(height: context.h(4)),
+                    // Row(
+                    //   children: [
+                    //     Icon(widget.subtitleIcon, size: context.w(12), color: _muted),
+                    //     SizedBox(width: context.w(3)),
+                    //     Expanded(
+                    //       child: Text(
+                    //         widget.subtitle ?? "",
+                    //         maxLines: 2,
+                    //         overflow: TextOverflow.ellipsis,
+                    //         style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w600),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                     // Pushes the rating/price rows to the bottom edge
                     // regardless of how much text sits above them.
                     const Spacer(),

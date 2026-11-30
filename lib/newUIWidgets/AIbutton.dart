@@ -22,7 +22,7 @@ class AIFloatingButton extends StatefulWidget {
     this.right,
     this.size,
     this.frameImagePath = 'assets/Newgif/ai_frame.png',
-    this.gifImagePath = 'assets/Newgif/home_ai.gif',
+    this.gifImagePath = 'assets/trisha/thrisha.png',
     this.backgroundColor = Colors.white,
     this.shadowColor = Colors.black26,
     this.blurRadius,
@@ -100,20 +100,14 @@ class _AIFloatingButtonState extends State<AIFloatingButton>
             ),
           ],
         ),
-        child: Container(
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: Color(0xFFD6E6F9),
-          ),
-          child: ClipOval(
-            child: Image.asset(
-              'assets/trisha/trisha_orb.gif',
-              width: buttonSize,
-              height: buttonSize,
-              fit: BoxFit.cover,
-              gaplessPlayback: true,
-              filterQuality: FilterQuality.medium,
-            ),
+        child: ClipOval(
+          child: Image.asset(
+            'assets/trisha/thrisha.png',
+            width: buttonSize,
+            height: buttonSize,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            filterQuality: FilterQuality.medium,
           ),
         ),
       ),

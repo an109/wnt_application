@@ -12,7 +12,7 @@ import '../../../countries/domain/entities/country_entity.dart';
 import '../../../countries/presentation/bloc/country_bloc.dart';
 import '../../../countries/presentation/bloc/country_event.dart';
 import '../../../countries/presentation/bloc/country_state.dart';
-import '../../../flight_popularDestination/presentation/screen/popular_destination.dart';
+// import '../../../flight_popularDestination/presentation/screen/popular_destination.dart';
 import '../../../home/presentation/screens/deals.dart';
 import '../../../trending_route/presentation/screen/trending_routes.dart';
 import '../bloc/AKInsurance_bloc.dart';
@@ -176,7 +176,7 @@ class _InsHomeScreenState extends State<InsHomeScreen> {
                       ),
                     ),
                     SliverToBoxAdapter(child: SizedBox(height: context.h(24))),
-                    const SliverToBoxAdapter(child: PopularDestinations()),
+                    // const SliverToBoxAdapter(child: PopularDestinations()),
                     SliverToBoxAdapter(child: SizedBox(height: context.h(15))),
                     const SliverToBoxAdapter(child: TrendingPackages()),
                     SliverToBoxAdapter(child: SizedBox(height: context.h(28))),

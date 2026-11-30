@@ -21,7 +21,7 @@ class TrishaStyle {
 
   // Exported from the Figma file (frame "AI 1"). Until a file is added, the
   // widgets below fall back to a plain placeholder rather than crashing.
-  static const orbAsset = 'assets/trisha/trisha_orb.gif'; // "FULL ai"
+  static const orbAsset = 'assets/trisha/thrisha.png'; // Trisha AI image (static)
   static const cardFlightAsset = 'assets/NewIcons/aiflight.png';
   static const cardStayAsset = 'assets/NewIcons/aihotel.png';
   static const cardHolidayAsset = 'assets/NewIcons/aiholiday.png';
@@ -89,21 +89,15 @@ class TrishaOrb extends StatelessWidget {
     final orb = SizedBox(
       width: size,
       height: size,
-      child: Container(
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(0xFFD6E6F9),
-        ),
-        child: ClipOval(
-          child: Image.asset(
-            TrishaStyle.orbAsset,
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-            gaplessPlayback: true,
-            filterQuality: FilterQuality.medium,
-            errorBuilder: (_, __, ___) => const _OrbFallback(),
-          ),
+      child: ClipOval(
+        child: Image.asset(
+          TrishaStyle.orbAsset,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, __, ___) => const _OrbFallback(),
         ),
       ),
     );

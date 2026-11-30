@@ -7,7 +7,9 @@ import 'package:wander_nova/core/network/dio_client.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/core/utils/storage/shared_preference.dart';
 import 'package:wander_nova/injection_container.dart';
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
+import 'package:wander_nova/views/flight_payment/presentation/screen/nomod_payment_methods.dart';
 
 import 'checkout/card_form.dart';
 import 'checkout/checkout_ui.dart';
@@ -440,9 +442,29 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                           // only way into the UPI *intent* flow (paying by
                           // opening a UPI app), which the UPI row's body does
                           // not offer. Removing it would drop a payment path.
-                          _googlePayTile(context),
-                          SizedBox(height: context.h(14)),
-                          ..._sections(context),
+                          if (PaymentGatewayService.isNomod) ...[
+                            NomodPaymentMethods(
+                              amount: _amount,
+                              currency: PaymentGatewayService.currency,
+                              referenceId: _reference ?? 'wallet_topup',
+                              transactionType: 'wallet',
+                              processing: _processing,
+                              onPaymentComplete: (result) async {
+                                await _verifyAndCredit(RazorpayCustomPaymentResult(
+                                  paymentId: result.paymentId,
+                                  orderId: result.orderId,
+                                  signature: null,
+                                ));
+                              },
+                              onError: (error) {
+                                if (mounted) setState(() => _errorMessage = error);
+                              },
+                            ),
+                          ] else ...[
+                            _googlePayTile(context),
+                            SizedBox(height: context.h(14)),
+                            ..._sections(context),
+                          ],
                           _trustFooter(context),
                         ],
                       ),

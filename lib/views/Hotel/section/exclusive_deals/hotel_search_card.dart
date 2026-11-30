@@ -32,14 +32,92 @@ import '../../../AKHotelBooking/presentation/screen/ak_hotel_results_screen.dart
 import '../../screen/hotel_calendar_screen.dart';
 
 
-class HotelSearchCard extends StatefulWidget {
-  const HotelSearchCard({super.key});
+class HotelSearchSummary {
+  final String destination;
+  final String dates;
+  final String guests;
 
-  @override
-  State<HotelSearchCard> createState() => _HotelSearchCardState();
+  const HotelSearchSummary({
+    required this.destination,
+    required this.dates,
+    required this.guests,
+  });
 }
 
-class _HotelSearchCardState extends State<HotelSearchCard> {
+class HotelSearchCard extends StatefulWidget {
+  final ValueNotifier<HotelSearchSummary?>? summaryNotifier;
+
+  const HotelSearchCard({super.key, this.summaryNotifier});
+
+  /// Show the search card in a top-sliding drawer overlay.
+  static Future<void> showAsDrawer(BuildContext context) {
+    return showGeneralDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Hotel Search',
+      barrierColor: Colors.black54,
+      transitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (ctx, anim, secondAnim) => const SizedBox.shrink(),
+      transitionBuilder: (ctx, anim, secondAnim, child) {
+        final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, -1),
+            end: Offset.zero,
+          ).animate(curved),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Material(
+              color: Colors.transparent,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: MediaQuery.sizeOf(ctx).width,
+                    constraints: BoxConstraints(
+                      maxHeight: MediaQuery.sizeOf(ctx).height * 0.78,
+                    ),
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
+                    ),
+                    child: const SafeArea(
+                      bottom: false,
+                      child: SingleChildScrollView(
+                        child: HotelSearchCard(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  GestureDetector(
+                    onTap: () => Navigator.of(ctx).pop(),
+                    child: Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8),
+                        ],
+                      ),
+                      child: const Icon(Icons.close, size: 22, color: Colors.black87),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  State<HotelSearchCard> createState() => HotelSearchCardState();
+}
+
+class HotelSearchCardState extends State<HotelSearchCard> {
   DateTime? _checkInDate;
   DateTime? _checkOutDate;
   AkHotelLocationEntity? _selectedLocation;
@@ -59,6 +137,25 @@ class _HotelSearchCardState extends State<HotelSearchCard> {
 
   static const String _lastHotelSearchKey = 'last_hotel_search_data';
 
+  void _notifySummary() {
+    final notifier = widget.summaryNotifier;
+    if (notifier == null) return;
+    final dest = _selectedLocation?.name ?? '';
+    final dateFmt = DateFormat('dd MMM');
+    final checkIn = _checkInDate != null ? dateFmt.format(_checkInDate!) : '';
+    final checkOut = _checkOutDate != null ? dateFmt.format(_checkOutDate!) : '';
+    final dates = checkIn.isNotEmpty ? '$checkIn - $checkOut' : '';
+    final totalGuests = _rooms.fold<int>(0, (s, r) => s + r.adults + r.children);
+    final guests = '${totalGuests} Guest${totalGuests != 1 ? 's' : ''} | ${_rooms.length} Room${_rooms.length != 1 ? 's' : ''}';
+    notifier.value = HotelSearchSummary(destination: dest, dates: dates, guests: guests);
+  }
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _notifySummary();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -70,6 +167,7 @@ class _HotelSearchCardState extends State<HotelSearchCard> {
     _detectNationalityFromIP();
     // Prefill from the user's last hotel search (details are stored in prefs).
     _loadLastSearch();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _notifySummary());
   }
 
   Future<void> _saveLastSearch() async {
@@ -680,6 +778,8 @@ class _HotelSearchCardState extends State<HotelSearchCard> {
   /// New Akbar Hotels flow: Search Init needs the Autosuggest-picked
   /// locationId (not free text), MM/DD/YYYY dates (not ISO), and rooms
   /// shaped as {adults, children, childAges}.
+  Future<void> triggerSearch() => _onSearchPressed();
+
   Future<void> _onSearchPressed() async {
     if (_selectedLocation == null) {
       ScaffoldMessenger.of(context).showSnackBar(

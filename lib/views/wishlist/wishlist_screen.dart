@@ -41,17 +41,24 @@ class WishlistScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       extendBody: true,
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.only(bottom: context.h(12)),
-          child: CustomBottomNav(
-            currentIndex: 3,
-            onItemSelected: (index) => _onNavTap(context, index),
-            onCenterTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
-            ),
-          ),
+      // bottomNavigationBar: SafeArea(
+      //   top: false,
+      //   child: Padding(
+      //     padding: EdgeInsets.only(bottom: context.h(12)),
+      //     child: CustomBottomNav(
+      //       currentIndex: 3,
+      //       onItemSelected: (index) => _onNavTap(context, index),
+      //       onCenterTap: () => Navigator.of(context).push(
+      //         MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+      //       ),
+      //     ),
+      //   ),
+      // ),
+      bottomNavigationBar: CustomBottomNav(
+        currentIndex: 3,
+        onItemSelected: (index) => _onNavTap(context, index),
+        onCenterTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
         ),
       ),
 
@@ -104,15 +111,15 @@ class _Header extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // if (Navigator.of(context).canPop()) ...[
-          //   GestureDetector(
-          //     onTap: () => Navigator.of(context).pop(),
-          //     child: Padding(
-          //       padding: EdgeInsets.only(bottom: context.h(22), right: context.w(8)),
-          //       child: Icon(Icons.arrow_back_ios_new, size: context.w(18), color: AppColors.authInk),
-          //     ),
-          //   ),
-          // ],
+          if (Navigator.of(context).canPop()) ...[
+            GestureDetector(
+              onTap: () => Navigator.of(context).pop(),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: context.h(22), right: context.w(8)),
+                child: Icon(Icons.arrow_back, size: context.w(18), color: AppColors.authInk),
+              ),
+            ),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -310,22 +317,22 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/images/wishlist_empty.png', width: context.w(240)),
+            Image.asset('assets/images/wishlist.png', width: context.w(240)),
             SizedBox(height: context.h(12)),
             Text(
               'No more places in wishlist',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: context.fs(17),
-                fontWeight: FontWeight.w500,
+                fontSize: context.fs(16),
+                fontWeight: FontWeight.w700,
                 color: AppColors.authInk,
               ),
             ),
-            SizedBox(height: context.h(6)),
+            SizedBox(height: context.h(4)),
             Text(
-              'Keep exploring and save your next favorite destinations here.',
+              'Keep exploring and save your next favorite \n destinations here.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.fs(13), color: AppColors.authSubtle, height: 1.4),
+              style: TextStyle(fontSize: context.fs(12), color: AppColors.authSubtle, height: 1.4),
             ),
             SizedBox(height: context.h(60)),
           ],

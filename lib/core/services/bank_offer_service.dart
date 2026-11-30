@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../constants/urls.dart';
 import '../../injection_container.dart';
 import '../network/dio_client.dart';
+import 'payment_gateway_service.dart';
 
 class BankOffer {
   final int id;
@@ -54,8 +55,11 @@ class BankOfferService {
   final Dio _dio = sl<DioClient>().instance;
 
   Future<List<BankOffer>> fetchOffers({String type = 'flight'}) async {
+    final url = PaymentGatewayService.isNomod
+        ? Urls.nomodBankOffers
+        : Urls.razorpayBankOffers;
     final response = await _dio.get(
-      Urls.razorpayBankOffers,
+      url,
       queryParameters: {'type': type},
       options: Options(headers: {'X-Domain': Urls.siteDomain}),
     );

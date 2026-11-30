@@ -10,6 +10,7 @@ import '../../core/utils/storage/shared_preference.dart';
 import '../home/presentation/screens/home_screen.dart';
 import '../login/presentation/screen/login.dart';
 import 'screen/choose_country_screen.dart';
+import 'screen/no_internet_screen.dart';
 import 'widgets/wander_logo.dart';
 
 /// Cross-fade between the screens of the splash flow.
@@ -119,9 +120,23 @@ class _SplashScreenState extends State<SplashScreen>
     _routeOnward();
   }
 
-  void _routeOnward() {
+  Future<void> _routeOnward() async {
     if (_routed) return;
     _routed = true;
+
+    final online = await hasInternetConnection();
+    if (!mounted) return;
+
+    if (!online) {
+      Navigator.of(context).pushReplacement(
+        fadeRoute(NoInternetScreen(onConnected: () {
+          if (!mounted) return;
+          _routed = false;
+          _routeOnward();
+        })),
+      );
+      return;
+    }
 
     switch (splashDestination()) {
       case SplashDestination.home:

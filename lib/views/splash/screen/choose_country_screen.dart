@@ -4,6 +4,7 @@ import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/injection_container.dart' as di;
 
 import '../../../common_widgets/country_flag_image.dart';
+import '../../../core/constants/urls.dart';
 import '../../../core/utils/storage/shared_preference.dart';
 import '../widgets/wander_logo.dart';
 
@@ -116,14 +117,24 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
         for (final country in SplashCountry.all)
           PopupMenuItem<SplashCountry>(
             value: country,
-            enabled: !country.comingSoon,
+            enabled: true,
             height: context.w(42),
             padding: EdgeInsets.symmetric(horizontal: context.w(14)),
             child: _buildMenuRow(country),
           ),
       ],
     );
-    if (picked == null || picked.comingSoon || !mounted) return;
+    if (picked == null || !mounted) return;
+
+    if (picked.comingSoon) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${picked.name} is Coming Soon!'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
 
     setState(() => _country = picked);
     // Let the row repaint with the new country before moving on.
@@ -202,6 +213,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
 
     final prefs = di.sl<PreferencesManager>();
     await prefs.saveSelectedCountry(_country.isoCode);
+    Urls.setCountry(_country.isoCode);
     // The user chose explicitly, so stop re-detecting from their IP.
     await prefs.savePreferredCurrency(_country.currency);
     await prefs.setCurrencyAutoDetect(false);
