@@ -143,6 +143,11 @@ flutter:
     - assets/appLogo/
 
   fonts:
+    # UAE Dirham sign (U+20C3), glyph from CBUAE via the MIT "dirham" package.
+    # Used as a fallback font so the symbol renders until devices ship it natively.
+    - family: Dirham
+      fonts:
+        - asset: assets/fonts/Dirham.ttf
     # Display face for the splash / auth headings. Bundled rather than fetched
     # at runtime so it renders on a first launch with no network.
     - family: CaveatBrush

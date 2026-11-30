@@ -468,7 +468,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       if (PaymentGatewayService.isNomod) ...[
                         NomodPaymentMethods(
                           amount: _payableInInr,
-                          currency: PaymentGatewayService.currency,
+                          // currency: PaymentGatewayService.currency, // labelled the INR amount as AED
+                          // Amount is in INR; backend-uae converts INR → AED at today's rate.
+                          currency: 'INR',
                           referenceId: _orderReferenceId,
                           transactionType: 'transport',
                           email: widget.passengerEmail,
@@ -476,11 +478,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           customerName: widget.passengerName,
                           processing: _isProcessing,
                           onPaymentComplete: (result) async {
-                            await _verifyAndConfirmBooking(
-                              paymentId: result.paymentId,
-                              orderId: result.orderId,
-                              signature: null,
-                            );
+                            // Razorpay's verify endpoint does not exist on
+                            // the UAE backend; NomodCheckoutScreen already
+                            // confirmed the checkout is paid.
+                            // await _verifyAndConfirmBooking(
+                            //   paymentId: result.paymentId,
+                            //   orderId: result.orderId,
+                            //   signature: null,
+                            // );
+                            await _confirmNomodBooking(result.paymentId);
                           },
                           onError: (error) {
                             if (mounted) setState(() => _errorMessage = error);
@@ -513,7 +519,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         expanded: _open == 'card',
                         onTap: () => _toggle('card'),
                         child: _open == 'card' ? CardForm(
-                          payLabel: 'Pay ${formatInr(_payableInInr)}',
+                          payLabel: 'Pay ${PaymentGatewayService.aedDisplay(_payableInInr) ?? formatInr(_payableInInr)}',
                           busy: _isProcessing,
                           onSubmit: (card) => _payWithMethod({'method': 'card', 'card': card}),
                         ) : const SizedBox.shrink(),
@@ -647,7 +653,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ),
           ),
           Text(
-            '₹ ${_amount(_payableInInr)}',
+            _money(_payableInInr, sep: ' '),
             style: TextStyle(
               fontSize: context.fs(22),
               fontWeight: FontWeight.w800,
@@ -660,6 +666,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ),
     );
   }
+
+  /// ₹ amount, or AED when UAE is selected (see PaymentGatewayService.aedDisplay).
+  String _money(double v, {String sep = ''}) =>
+      PaymentGatewayService.aedDisplay(v) ?? '₹$sep${_amount(v)}';
 
   String _amount(double v) {
     final s = v.toStringAsFixed(v.truncateToDouble() == v ? 0 : 2);
@@ -779,7 +789,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 ),
                               ),
                               Text(
-                                '₹ ${_amount(_payableInInr)}',
+                                _money(_payableInInr, sep: ' '),
                                 style: TextStyle(
                                   fontSize: context.fs(22),
                                   fontWeight: FontWeight.w800,
@@ -795,10 +805,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       ),
                     ),
                     SizedBox(height: context.h(14)),
-                    _fareLine(context, 'Fare', '₹${_amount(widget.baseFare)}'),
+                    _fareLine(context, 'Fare', _money(widget.baseFare)),
                     if (widget.addOnsAmount > 0) ...[
                       SizedBox(height: context.h(14)),
-                      _fareLine(context, 'Add-ons', '+ ₹${_amount(widget.addOnsAmount)}'),
+                      _fareLine(context, 'Add-ons', '+ ${_money(widget.addOnsAmount)}'),
                     ],
                     if (widget.discountAmount > 0) ...[
                       SizedBox(height: context.h(14)),
@@ -807,23 +817,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         widget.couponCode != null && widget.couponCode!.isNotEmpty
                             ? 'Discount (${widget.couponCode})'
                             : 'Discount',
-                        '- ₹${_amount(widget.discountAmount)}',
+                        '- ${_money(widget.discountAmount)}',
                       ),
                     ],
                     if (_fees.convenienceFee > 0) ...[
                       SizedBox(height: context.h(14)),
                       _fareLine(context, 'Convenience Fee',
-                          '+ ₹${_amount(_fees.convenienceFee)}'),
+                          '+ ${_money(_fees.convenienceFee)}'),
                     ],
                     if (_fees.platformFee > 0) ...[
                       SizedBox(height: context.h(14)),
                       _fareLine(context, 'Platform Fee',
-                          '+ ₹${_amount(_fees.platformFee)}'),
+                          '+ ${_money(_fees.platformFee)}'),
                     ],
                     if (_fees.bookingMgmtFee > 0) ...[
                       SizedBox(height: context.h(14)),
                       _fareLine(context, 'Booking Management Fee',
-                          '+ ₹${_amount(_fees.bookingMgmtFee)}'),
+                          '+ ${_money(_fees.bookingMgmtFee)}'),
                     ],
                     SizedBox(height: context.h(14)),
                     Align(
@@ -2069,6 +2079,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
         ),
       );
     }
+  }
+
+  /// Nomod path: the checkout was already confirmed paid (through the
+  /// backend's /payments/nomod/checkout/<id>/), so record the reservation
+  /// straight away. The reservation API takes payment_gateway +
+  /// payment_reference_id (the Nomod checkout's reference_id).
+  Future<void> _confirmNomodBooking(String paymentId) async {
+    setState(() {
+      _isProcessing = true;
+      _statusMessage = 'Confirming your booking...';
+    });
+    await _createReservation(
+      gateway: 'nomod',
+      // Not a Razorpay id, so it is not sent as razorpay_payment_id; the
+      // backend finds the Nomod payment by payment_reference_id.
+      paymentReferenceId: _orderReferenceId,
+    );
+    if (mounted) setState(() => _isProcessing = false);
   }
 
   String _formatDateTime(DateTime date) {

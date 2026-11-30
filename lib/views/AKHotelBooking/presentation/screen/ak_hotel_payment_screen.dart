@@ -256,7 +256,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
       } else {
         setState(() {
           _processing = false;
-          _errorMessage = 'Insufficient wallet balance (₹${balance.toStringAsFixed(2)} available)';
+          _errorMessage = 'Insufficient wallet balance (${PaymentGatewayService.aedDisplay(balance) ?? '₹${balance.toStringAsFixed(2)}'} available)';
         });
       }
     } catch (e) {
@@ -274,7 +274,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
   /// stray tap or a back gesture never spends the balance.
   Future<bool> _confirmWalletPayment(double balance) async {
     final remaining = balance - _payableInInr;
-    String money(double v) => '₹${v.toStringAsFixed(2)}';
+    String money(double v) => PaymentGatewayService.aedDisplay(v) ?? '₹${v.toStringAsFixed(2)}';
 
     final result = await showModalBottomSheet<bool>(
       context: context,
@@ -903,7 +903,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
           ),
         ),
         content: Text(
-          'This room is held at ₹${_payableInInr.toStringAsFixed(2)} '
+          'This room is held at ${PaymentGatewayService.aedDisplay(_payableInInr) ?? '₹${_payableInInr.toStringAsFixed(2)}'} '
           'only until the timer runs out. Going back ends the session — you '
           'will have to search again, where the rate may be different.',
           style: TextStyle(
@@ -1026,9 +1026,15 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
                       if (PaymentGatewayService.isNomod) ...[
                         NomodPaymentMethods(
                           amount: _payableInInr,
-                          currency: PaymentGatewayService.currency,
+                          // currency: PaymentGatewayService.currency, // labelled the INR amount as AED
+                          // Amount is in INR; backend-uae converts INR → AED at today's rate.
+                          currency: 'INR',
                           referenceId: widget.transactionId,
                           transactionType: 'hotel',
+                          // Nomod rejects a checkout without a valid phone.
+                          email: widget.leadGuestEmail,
+                          phone: widget.leadGuestPhone,
+                          customerName: widget.leadGuestName,
                           processing: _processing,
                           onPaymentComplete: (result) async {
                             await _runStartPay(gateway: 'nomod', paymentReference: widget.transactionId);
@@ -1064,7 +1070,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
                         expanded: _open == 'card',
                         onTap: () => _toggle('card'),
                         child: _open == 'card' ? CardForm(
-                          payLabel: 'Pay ${formatInr(_payableInInr)}',
+                          payLabel: 'Pay ${PaymentGatewayService.aedDisplay(_payableInInr) ?? formatInr(_payableInInr)}',
                           busy: _processing,
                           onSubmit: (card) => _payWithMethod({'method': 'card', 'card': card}),
                         ) : const SizedBox.shrink(),
@@ -1165,7 +1171,8 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
           SizedBox(height: context.h(8)),
         ],
         _totalDueRow(context),
-        if (hint.isNotEmpty)
+        // UAE already shows AED, so no "≈ … · charged in INR" line.
+        if (hint.isNotEmpty && !PaymentGatewayService.isNomod)
           Text('$hint · charged in INR', style: TextStyle(fontSize: context.fs(12), color: _muted)),
         if (_activeBankOffer != null)
           Padding(
@@ -1193,7 +1200,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
             child: Text(label, style: TextStyle(fontSize: context.fs(13), color: _muted)),
           ),
           Text(
-            '₹${amount.toStringAsFixed(2)}',
+            PaymentGatewayService.aedDisplay(amount) ?? '₹${amount.toStringAsFixed(2)}',
             style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w600, color: _ink),
           ),
         ],
@@ -1213,7 +1220,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
         ),
         SizedBox(width: context.w(8)),
         Text(
-          '₹${_payableInInr.toStringAsFixed(0)}',
+          PaymentGatewayService.aedDisplay(_payableInInr) ?? '₹${_payableInInr.toStringAsFixed(0)}',
           style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: Colors.black),
         ),
       ],

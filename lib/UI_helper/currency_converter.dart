@@ -180,7 +180,7 @@ class CurrencyConverter {
   static const Map<String, String> _symbols = {
     'INR': '₹',
     'USD': '\$',
-    'AED': 'د.إ ',
+    'AED': '\u20C3', // UAE Dirham sign, rendered by the bundled Dirham font
     'EUR': '€',
     'GBP': '£',
     'AUD': 'A\$',

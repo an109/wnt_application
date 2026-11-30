@@ -112,6 +112,12 @@ class InsurancePaymentScreen extends StatefulWidget {
 }
 
 class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
+  /// Nomod checkout reference_id. StartPay must get this same value as
+  /// payment_reference: the backend looks the paid Nomod transaction up by
+  /// it (flights.views_tbo._payment_is_confirmed).
+  late final String _nomodReference =
+      'insurance-${DateTime.now().millisecondsSinceEpoch}';
+
   static const Color _brandBlue = Color(0xFF003B95);
   static const Color _accentOrange = Color(0xFFE23A1E);
 
@@ -229,7 +235,7 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                     Text('Total Premium',
                         style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: Colors.black87)),
                     const Spacer(),
-                    Text('₹${numberFormat.format(widget.totalAmount)}',
+                    Text(PaymentGatewayService.aedDisplay(widget.totalAmount.toDouble()) ?? '₹${numberFormat.format(widget.totalAmount)}',
                         style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _accentOrange)),
                   ],
                 ),
@@ -249,8 +255,14 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
               if (PaymentGatewayService.isNomod) ...[
                 NomodPaymentMethods(
                   amount: widget.totalAmount.toDouble(),
-                  currency: PaymentGatewayService.currency,
-                  referenceId: 'insurance-${DateTime.now().millisecondsSinceEpoch}',
+                  // currency: PaymentGatewayService.currency, // labelled the ₹ premium as AED
+                  // Premium is in INR; backend-uae converts INR → AED.
+                  currency: 'INR',
+                  // referenceId: 'insurance-${DateTime.now().millisecondsSinceEpoch}', // new value every rebuild
+                  referenceId: _nomodReference,
+                  customerName: widget.travellers.isEmpty
+                      ? null
+                      : '${widget.travellers.first.firstName} ${widget.travellers.first.lastName}'.trim(),
                   transactionType: 'insurance',
                   email: widget.proposer.email,
                   phone: widget.proposer.mobile,
@@ -258,7 +270,9 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                   onPaymentComplete: (result) async {
                     final issued = await _issueInsurancePolicy(
                       gateway: 'nomod',
-                      paymentReference: result.paymentId,
+                      // Was result.paymentId (Nomod charge id), which the
+                      // backend can't match to a paid transaction.
+                      paymentReference: _nomodReference,
                     );
                     if (!mounted) return;
                     setState(() => _isProcessing = false);
@@ -298,7 +312,7 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                           child: const CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(Colors.white)),
                         )
                       : Text(
-                          _selectedMethod == null ? 'SELECT A PAYMENT METHOD' : 'PAY ₹${numberFormat.format(widget.totalAmount)}',
+                          _selectedMethod == null ? 'SELECT A PAYMENT METHOD' : 'PAY ${PaymentGatewayService.aedDisplay(widget.totalAmount.toDouble()) ?? '₹${numberFormat.format(widget.totalAmount)}'}',
                           style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w800),
                         ),
                 ),
@@ -411,7 +425,7 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
 
       if (balance < widget.totalAmount) {
         setState(() => _isProcessing = false);
-        _snack('Insufficient wallet balance (₹${balance.toStringAsFixed(2)} available). '
+        _snack('Insufficient wallet balance (${PaymentGatewayService.aedDisplay(balance) ?? '₹${balance.toStringAsFixed(2)}'} available). '
             'Please choose Razorpay.');
         return;
       }

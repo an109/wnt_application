@@ -8,15 +8,23 @@ import '../../newUIWidgets/Home_nav.dart';
 import '../MyBookings/Screen/MyBooking_Screen.dart';
 import '../TrishaAI/presentation/screen/trisha_chat_screen.dart';
 import '../offers/offers_screen.dart';
+import '../home/presentation/screens/home_screen.dart';
 import 'wishlist_heart.dart';
 import 'wishlist_store.dart';
 
 /// Figma "Wishlist all" / "Wishlist empty".
 class WishlistScreen extends StatelessWidget {
-  const WishlistScreen({super.key});
+  /// Shown as a tab inside [HomeScreen], which owns the single bottom nav.
+  final bool inHomeShell;
+
+  const WishlistScreen({super.key, this.inHomeShell = false});
 
   /// Back to the home screen to keep exploring.
   void _addNew(BuildContext context) {
+    if (inHomeShell) {
+      HomeScreen.showHomeTab(context);
+      return;
+    }
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
@@ -54,13 +62,15 @@ class WishlistScreen extends StatelessWidget {
       //     ),
       //   ),
       // ),
-      bottomNavigationBar: CustomBottomNav(
-        currentIndex: 3,
-        onItemSelected: (index) => _onNavTap(context, index),
-        onCenterTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
-        ),
-      ),
+      bottomNavigationBar: inHomeShell
+          ? null
+          : CustomBottomNav(
+              currentIndex: 3,
+              onItemSelected: (index) => _onNavTap(context, index),
+              onCenterTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+              ),
+            ),
 
       body: SafeArea(
         child: ListenableBuilder(
@@ -71,6 +81,7 @@ class WishlistScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _Header(
+                  showBack: !inHomeShell,
                   showAddNew: items.isNotEmpty,
                   onAddNew: () => _addNew(context),
                 ),
@@ -102,7 +113,14 @@ class _Header extends StatelessWidget {
   final bool showAddNew;
   final VoidCallback onAddNew;
 
-  const _Header({required this.showAddNew, required this.onAddNew});
+  /// False inside the home shell, where there is no page to go back to.
+  final bool showBack;
+
+  const _Header({
+    required this.showAddNew,
+    required this.onAddNew,
+    this.showBack = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +129,7 @@ class _Header extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          if (Navigator.of(context).canPop()) ...[
+          if (showBack && Navigator.of(context).canPop()) ...[
             GestureDetector(
               onTap: () => Navigator.of(context).pop(),
               child: Padding(

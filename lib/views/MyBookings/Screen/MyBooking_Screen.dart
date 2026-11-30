@@ -105,7 +105,15 @@ class MyBookingScreen extends StatefulWidget {
   /// The Trip tab of the home bottom bar; hide it when opened elsewhere.
   final bool showBottomNav;
 
-  const MyBookingScreen({super.key, this.showBottomNav = true});
+  /// Shown as a tab inside [HomeScreen], which owns the single bottom nav:
+  /// hide this screen's own copy but keep the tab layout.
+  final bool inHomeShell;
+
+  const MyBookingScreen({
+    super.key,
+    this.showBottomNav = true,
+    this.inHomeShell = false,
+  });
 
   @override
   State<MyBookingScreen> createState() => _MyBookingScreenState();
@@ -375,7 +383,7 @@ class _MyBookingScreenState extends State<MyBookingScreen> {
         //         ),
         //       )
         //     : null,
-        bottomNavigationBar: widget.showBottomNav
+        bottomNavigationBar: widget.showBottomNav && !widget.inHomeShell
             ? CustomBottomNav(
           currentIndex: 1,
           onItemSelected: _onNavTap,

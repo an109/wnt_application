@@ -521,7 +521,8 @@ class _TicketVoucherScreenState extends State<TicketVoucherScreen> {
           fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
           color: bold ? PdfColors.grey900 : PdfColors.grey700,
         )),
-        pw.Text(value, style: pw.TextStyle(
+        // The PDF font has no UAE Dirham sign, so spell the code out there.
+        pw.Text(value.replaceAll('\u20C3', 'AED '), style: pw.TextStyle(
           fontSize: bold ? 14 : 12,
           fontWeight: pw.FontWeight.bold,
           color: bold ? PdfColors.red700 : PdfColors.grey900,

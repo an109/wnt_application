@@ -223,7 +223,7 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
       if (balance < widget.amountInr) {
         setState(() {
           _processing = false;
-          _errorMessage = 'Insufficient wallet balance (₹${balance.toStringAsFixed(2)} available)';
+          _errorMessage = 'Insufficient wallet balance (${PaymentGatewayService.aedDisplay(balance) ?? '₹${balance.toStringAsFixed(2)}'} available)';
         });
         return;
       }
@@ -483,7 +483,9 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                         if (PaymentGatewayService.isNomod) ...[
                           NomodPaymentMethods(
                             amount: widget.amountInr,
-                            currency: PaymentGatewayService.currency,
+                            // currency: PaymentGatewayService.currency, // labelled the INR amount as AED
+                            // Amount is in INR; backend-uae converts INR → AED at today's rate.
+                            currency: 'INR',
                             referenceId: _bookingRef,
                             transactionType: 'visa',
                             email: widget.email,
@@ -530,7 +532,7 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                           onTap: () => _toggle('card'),
                           child: _open == 'card'
                               ? CardForm(
-                                  payLabel: 'Pay ${formatInr(widget.amountInr)}',
+                                  payLabel: 'Pay ${PaymentGatewayService.aedDisplay(widget.amountInr) ?? formatInr(widget.amountInr)}',
                                   busy: _processing,
                                   onSubmit: (card) => _payWithMethod({'method': 'card', 'card': card}),
                                 )
@@ -639,7 +641,8 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
               ),
             ),
           ),
-        if (hint.isNotEmpty)
+        // UAE already shows AED, so no "≈ … · charged in INR" line.
+        if (hint.isNotEmpty && !PaymentGatewayService.isNomod)
           Text('$hint · charged in INR', style: TextStyle(fontSize: context.fs(12), color: _muted)),
       ],
     );
@@ -654,7 +657,7 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
               style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w700, color: Colors.black)),
         ),
         SizedBox(width: context.w(8)),
-        Text(formatInr(widget.amountInr),
+        Text(PaymentGatewayService.aedDisplay(widget.amountInr) ?? formatInr(widget.amountInr),
             style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: Colors.black)),
       ],
     );

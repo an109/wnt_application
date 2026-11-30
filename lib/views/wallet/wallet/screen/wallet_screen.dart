@@ -440,7 +440,7 @@ class _WalletScreenState extends State<WalletScreen> {
     const symbols = {
       'INR': '₹',
       'USD': '\$',
-      'AED': 'د.إ',
+      'AED': '\u20C3',
       'EUR': '€',
       'GBP': '£',
     };

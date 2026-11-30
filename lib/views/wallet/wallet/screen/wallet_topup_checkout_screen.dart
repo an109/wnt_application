@@ -10,6 +10,8 @@ import 'package:wander_nova/injection_container.dart';
 import 'package:wander_nova/core/services/payment_gateway_service.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
 import 'package:wander_nova/views/flight_payment/presentation/screen/nomod_payment_methods.dart';
+import 'package:wander_nova/views/flight_payment/data/nomod_checkout_service.dart';
+import 'package:wander_nova/UI_helper/currency_converter.dart';
 
 import 'checkout/card_form.dart';
 import 'checkout/checkout_ui.dart';
@@ -354,6 +356,71 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
     await _creditWallet(reference: _reference!, supportRef: supportRef);
   }
 
+  /// Reference of the pending WalletTransaction /wallet/add-money/ created
+  /// for the current Nomod top-up.
+  String? _nomodReference;
+
+  static const Map<String, String> _nomodSubModes = {
+    'card': 'cards',
+    'google_pay': 'google_pay',
+    'apple_pay': 'apple_pay',
+    'tabby': 'tabby',
+    'tamara': 'tamara',
+  };
+
+  /// UAE top-up: Nomod is charged in AED. The amount field is in rupees, so
+  /// it is converted here; the backend works out the INR credit itself from
+  /// today's rate (it never trusts the client for that).
+  Future<NomodCheckoutResult> _createNomodTopUp(String methodKey) async {
+    if (!_amountIsPayable) {
+      throw const NomodCheckoutException('Enter an amount to add.');
+    }
+    final aed = double.parse(CurrencyConverter.convert(
+      amount: _amount,
+      fromCurrency: 'INR',
+      toCurrency: 'AED',
+    ).toStringAsFixed(2));
+    try {
+      final res = await sl<DioClient>().instance.post(
+        Urls.walletAddMoney,
+        data: {
+          'amount': aed,
+          'currency': 'AED',
+          if (_nomodSubModes[methodKey] != null)
+            'nomod_sub_mode': _nomodSubModes[methodKey],
+          // Base for the backend's return URLs (/wallet?payment=success&ref=…),
+          // which NomodCheckoutScreen watches for.
+          'base_url': 'https://thewandernova.com',
+        },
+      );
+      final body = (res.data as Map?)?.cast<String, dynamic>() ?? {};
+      final checkoutId = body['checkout_id']?.toString();
+      final checkoutUrl = body['checkout_url']?.toString();
+      final reference = body['reference']?.toString();
+      if (body['success'] != true ||
+          checkoutId == null ||
+          checkoutUrl == null ||
+          reference == null) {
+        throw NomodCheckoutException(
+          body['error']?.toString() ??
+              'Could not start the top-up. Please try again.',
+        );
+      }
+      _nomodReference = reference;
+      return NomodCheckoutResult(
+        checkoutId: checkoutId,
+        checkoutUrl: checkoutUrl,
+        orderId: reference,
+      );
+    } on DioException catch (e) {
+      final body = e.response?.data;
+      final msg = body is Map ? (body['error'] ?? body['message']) : null;
+      throw NomodCheckoutException(
+        msg?.toString() ?? 'Could not start the top-up. Please try again.',
+      );
+    }
+  }
+
   /// Returns whether the wallet was credited (the screen then closes).
   Future<bool> _creditWallet({
     required String reference,
@@ -449,12 +516,26 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                               referenceId: _reference ?? 'wallet_topup',
                               transactionType: 'wallet',
                               processing: _processing,
+                              // The wallet has its own Nomod routes on the
+                              // backend: /wallet/add-money/ creates the
+                              // checkout and the pending credit,
+                              // /wallet/verify-payment/ credits it.
+                              createCheckout: _createNomodTopUp,
                               onPaymentComplete: (result) async {
-                                await _verifyAndCredit(RazorpayCustomPaymentResult(
-                                  paymentId: result.paymentId,
-                                  orderId: result.orderId,
-                                  signature: null,
-                                ));
+                                // Razorpay verify doesn't exist on the UAE backend:
+                                // await _verifyAndCredit(RazorpayCustomPaymentResult(
+                                //   paymentId: result.paymentId,
+                                //   orderId: result.orderId,
+                                //   signature: null,
+                                // ));
+                                setState(() {
+                                  _processing = true;
+                                  _errorMessage = null;
+                                });
+                                await _creditWallet(
+                                  reference: result.orderId ?? _nomodReference ?? '',
+                                  supportRef: result.paymentId,
+                                );
                               },
                               onError: (error) {
                                 if (mounted) setState(() => _errorMessage = error);

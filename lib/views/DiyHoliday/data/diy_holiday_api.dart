@@ -1,3 +1,4 @@
+import 'package:wander_nova/views/flight_payment/data/nomod_checkout_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -656,6 +657,59 @@ class DiyHolidayApi {
       'razorpay_order_id': orderId,
       'razorpay_payment_id': paymentId,
       'razorpay_signature': signature,
+    });
+    return Map<String, dynamic>.from(data as Map);
+  }
+
+  /// UAE (Nomod): creates the instalment's hosted checkout on the backend
+  /// (`/api/payments/nomod/diy-holiday/order/`). The backend works the amount
+  /// out from the DIY booking (minus any first-payment promo) — the app does
+  /// not send one. Returns checkout_id, checkout_url, amount, payable, ….
+  Future<Map<String, dynamic>> createNomodBookingCheckout({
+    required String bookingId,
+    required int percent,
+    String? promoCode,
+    String? userId,
+    String name = '',
+    String email = '',
+    String phone = '',
+  }) async {
+    final data = await _postMainBackend(
+        '${Urls.baseUrl}payments/nomod/diy-holiday/order/', {
+      'booking_id': bookingId,
+      'percent': percent,
+      if (promoCode != null && promoCode.isNotEmpty) 'promo_code': promoCode,
+      if (userId != null && userId.isNotEmpty) 'user_id': userId,
+      // Same return URLs as every other Nomod checkout in the app, which
+      // NomodCheckoutScreen watches for.
+      'success_url': NomodCheckoutService.defaultSuccessUrl,
+      'failure_url': NomodCheckoutService.defaultFailureUrl,
+      'cancelled_url': NomodCheckoutService.defaultCancelledUrl,
+      'customer': {'name': name, 'email': email, 'phone': phone},
+    });
+    return Map<String, dynamic>.from(data as Map);
+  }
+
+  /// UAE (Nomod): confirms the instalment's checkout is paid and records the
+  /// holiday booking (`/api/payments/nomod/diy-holiday/verify/`). Same
+  /// payload shape as [verifyBookingPayment]'s response (payment_id, amount,
+  /// reference, discount, balance_after, balance_due_on, …).
+  Future<Map<String, dynamic>> verifyNomodBookingPayment({
+    required String bookingId,
+    required String checkoutId,
+    String? userId,
+    String name = '',
+    String email = '',
+    String phone = '',
+  }) async {
+    final data = await _postMainBackend(
+        '${Urls.baseUrl}payments/nomod/diy-holiday/verify/', {
+      'booking_id': bookingId,
+      'checkout_id': checkoutId,
+      if (userId != null && userId.isNotEmpty) 'user_id': userId,
+      'name': name,
+      'email': email,
+      'phone': phone,
     });
     return Map<String, dynamic>.from(data as Map);
   }

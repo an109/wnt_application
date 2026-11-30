@@ -431,7 +431,7 @@ class PopularVisaDestinations extends StatelessWidget {
       } else if (currencyCode == 'GBP') {
         return '£${priceValue.toStringAsFixed(0)}';
       } else if (currencyCode == 'AED') {
-        return 'د.إ ${priceValue.toStringAsFixed(0)}';
+        return '\u20C3${priceValue.toStringAsFixed(0)}';
       }
 
       // Default: show currency code + price

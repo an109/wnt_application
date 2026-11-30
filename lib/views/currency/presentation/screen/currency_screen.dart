@@ -77,7 +77,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     'INR': '₹',
     'EUR': '€',
     'GBP': '£',
-    'AED': 'د.إ',
+    'AED': '\u20C3',
     'AUD': 'A\$',
     'CAD': 'C\$',
     'SGD': 'S\$',

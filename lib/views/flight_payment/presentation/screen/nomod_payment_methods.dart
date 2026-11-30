@@ -29,6 +29,13 @@ class NomodPaymentMethods extends StatelessWidget {
   final Future<void> Function(NomodPaymentResult result) onPaymentComplete;
   final void Function(String error) onError;
 
+  /// Optional: create the checkout through a module's own backend route
+  /// instead of /payments/nomod/create-checkout/ (wallet top-up and DIY
+  /// holidays have dedicated Nomod endpoints). Gets the method key
+  /// ('card', 'apple_pay', …). The returned [NomodCheckoutResult.orderId]
+  /// is passed back on the [NomodPaymentResult].
+  final Future<NomodCheckoutResult> Function(String methodKey)? createCheckout;
+
   const NomodPaymentMethods({
     super.key,
     required this.amount,
@@ -41,6 +48,7 @@ class NomodPaymentMethods extends StatelessWidget {
     this.phone,
     this.customerName,
     this.processing = false,
+    this.createCheckout,
   });
 
   @override
@@ -91,7 +99,10 @@ class NomodPaymentMethods extends StatelessWidget {
     if (method == NomodPaymentMethod.googlePay && !Platform.isAndroid) return;
 
     try {
-      final checkout = await service.createCheckout(
+      final custom = createCheckout;
+      final checkout = custom != null
+          ? await custom(methodKey)
+          : await service.createCheckout(
         amount: amount,
         currency: currency,
         referenceId: referenceId,
@@ -117,7 +128,14 @@ class NomodPaymentMethods extends StatelessWidget {
       );
 
       if (result != null && result.success) {
-        await onPaymentComplete(result);
+        await onPaymentComplete(
+          custom != null && checkout.orderId != null
+              ? NomodPaymentResult(
+                  paymentId: result.paymentId,
+                  orderId: checkout.orderId,
+                )
+              : result,
+        );
       }
     } on NomodCheckoutException catch (e) {
       onError(e.message);

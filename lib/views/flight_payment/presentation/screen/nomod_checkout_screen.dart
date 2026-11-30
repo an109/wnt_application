@@ -32,6 +32,43 @@ class _NomodCheckoutScreenState extends State<NomodCheckoutScreen> {
   late final WebViewController _controller;
   bool _loading = true;
   bool _processing = false;
+
+  /// Set once a success/failure/cancel redirect has been handled, so the
+  /// same redirect seen twice (navigation request + page start) can never
+  /// verify twice or pop the screen twice.
+  bool _resolved = false;
+
+  /// Routes a Nomod redirect to success_url / failure_url / cancelled_url
+  /// (see NomodCheckoutService defaults). Returns true when [rawUrl] was one
+  /// of them and has been handled.
+  bool _handleRedirect(String rawUrl) {
+    final url = rawUrl.toLowerCase();
+    // '?payment=…' is what backend-made checkouts return to (wallet top-up:
+    // /wallet?payment=success&ref=…).
+    final isSuccess = url.contains('/payment/success') ||
+        url.contains('status=success') ||
+        url.contains('payment_status=paid') ||
+        url.contains('payment=success');
+    final isFailure = url.contains('/payment/failed') ||
+        url.contains('status=failed') ||
+        url.contains('payment_status=failed') ||
+        url.contains('payment=failed') ||
+        url.contains('payment=failure');
+    final isCancel = url.contains('/payment/cancel') ||
+        url.contains('status=cancelled') ||
+        url.contains('payment=cancelled');
+    if (!isSuccess && !isFailure && !isCancel) return false;
+    if (_resolved) return true;
+    _resolved = true;
+    if (isSuccess) {
+      _handleSuccess();
+    } else if (isFailure) {
+      _handleFailure('Payment was not completed. Please try again.');
+    } else {
+      _handleFailure(null);
+    }
+    return true;
+  }
   final _nomodService = NomodCheckoutService();
 
   @override
@@ -40,26 +77,17 @@ class _NomodCheckoutScreenState extends State<NomodCheckoutScreen> {
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(NavigationDelegate(
-        onPageStarted: (_) {
+        onPageStarted: (url) {
+          // Fallback for redirects that don't go through onNavigationRequest
+          // (e.g. some server-side 302s on Android).
+          if (_handleRedirect(url)) return;
           if (mounted) setState(() => _loading = true);
         },
         onPageFinished: (_) {
           if (mounted) setState(() => _loading = false);
         },
         onNavigationRequest: (request) {
-          final url = request.url.toLowerCase();
-          if (url.contains('/payment/success') || url.contains('status=success') || url.contains('payment_status=paid')) {
-            _handleSuccess();
-            return NavigationDecision.prevent;
-          }
-          if (url.contains('/payment/failed') || url.contains('status=failed') || url.contains('payment_status=failed')) {
-            _handleFailure('Payment was not completed. Please try again.');
-            return NavigationDecision.prevent;
-          }
-          if (url.contains('/payment/cancel') || url.contains('status=cancelled')) {
-            _handleFailure(null);
-            return NavigationDecision.prevent;
-          }
+          if (_handleRedirect(request.url)) return NavigationDecision.prevent;
           return NavigationDecision.navigate;
         },
       ))

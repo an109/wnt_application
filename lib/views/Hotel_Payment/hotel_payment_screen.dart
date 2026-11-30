@@ -138,7 +138,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
     if (code == 'USD') return '\$${intAmount.toStringAsFixed(0)}';
     if (code == 'EUR') return '€${intAmount.toStringAsFixed(0)}';
     if (code == 'GBP') return '£${intAmount.toStringAsFixed(0)}';
-    if (code == 'AED') return 'د.إ ${intAmount.toStringAsFixed(0)}';
+    if (code == 'AED') return '\u20C3${intAmount.toStringAsFixed(0)}';
 
     return '$code ${intAmount.toStringAsFixed(0)}';
   }
@@ -158,7 +158,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
 
   String _getCurrencySymbol(String currency) {
     const symbols = {
-      'INR': '₹', 'USD': '\$', 'EUR': '€', 'GBP': '£', 'AED': 'د.إ',
+      'INR': '₹', 'USD': '\$', 'EUR': '€', 'GBP': '£', 'AED': '\u20C3',
       'JPY': '¥', 'AUD': 'A\$', 'CAD': 'C\$',
     };
     return symbols[currency.toUpperCase()] ?? '${currency.toUpperCase()} ';
@@ -183,8 +183,11 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
       final userId = di.sl<PreferencesManager>().getUserId();
       final reference = 'hotel_${DateTime.now().millisecondsSinceEpoch}';
       final checkout = await service.createCheckout(
-        amount: widget.totalFare,
-        currency: PaymentGatewayService.currency,
+        // amount: widget.totalFare,
+        // currency: PaymentGatewayService.currency, // fare is in widget.currency, not necessarily AED
+        // Sent in INR; backend-uae converts INR → AED at today's rate.
+        amount: _getInrAmount(),
+        currency: 'INR',
         referenceId: reference,
         transactionType: 'hotel',
         paymentMethod: 'card',

@@ -1,3 +1,4 @@
+import 'package:wander_nova/views/flight_payment/data/nomod_checkout_service.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -245,6 +246,77 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
   /// The DIY backend checks the signature and records what Razorpay
   /// captured. If the money has not shown up yet, it asks a few more times —
   /// a captured payment is recorded by the webhook or the sync either way.
+  /// UAE: /payments/nomod/diy-holiday/order/. orderId carries the
+  /// checkout id through to [_verifyNomod].
+  Future<NomodCheckoutResult> _createNomodCheckout(String methodKey) async {
+    try {
+      final data = await _api.createNomodBookingCheckout(
+        bookingId: widget.booking.bookingId,
+        percent: widget.instalment.percent,
+        userId: sl<PreferencesManager>().getUserId()?.toString(),
+        name: _leadName,
+        email: sl<PreferencesManager>().getUserEmail() ?? '',
+        phone: NomodCheckoutService.internationalPhone(_leadPhone),
+      );
+      final checkoutId = data['checkout_id']?.toString();
+      final checkoutUrl = data['checkout_url']?.toString();
+      if (data['success'] != true || checkoutId == null || checkoutUrl == null) {
+        throw NomodCheckoutException(
+          data['error']?.toString() ?? 'Could not start the payment. Please try again.',
+        );
+      }
+      return NomodCheckoutResult(
+        checkoutId: checkoutId,
+        checkoutUrl: checkoutUrl,
+        orderId: checkoutId,
+      );
+    } on NomodCheckoutException {
+      rethrow;
+    } catch (e) {
+      throw NomodCheckoutException(e.toString().replaceFirst('Exception: ', ''));
+    }
+  }
+
+  /// UAE: /payments/nomod/diy-holiday/verify/ — confirms the checkout is
+  /// paid and records the holiday booking. Same response shape as the
+  /// Razorpay verify, so the confirmation screen is reused.
+  Future<void> _verifyNomod({required String checkoutId}) async {
+    setState(() {
+      _processing = true;
+      _status = 'Verifying payment...';
+    });
+    try {
+      final result = await _api.verifyNomodBookingPayment(
+        bookingId: widget.booking.bookingId,
+        checkoutId: checkoutId,
+        userId: sl<PreferencesManager>().getUserId()?.toString(),
+        name: _leadName,
+        email: sl<PreferencesManager>().getUserEmail() ?? '',
+        phone: _leadPhone,
+      );
+      if (!mounted) return;
+      if (result['success'] == true) {
+        _confirmed(result, checkoutId);
+      } else {
+        setState(() {
+          _processing = false;
+          _error =
+              'We have your payment ($checkoutId) but could not confirm it '
+              'yet. It will show on your booking ${widget.booking.reference} '
+              'shortly — please do not pay again.';
+        });
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _processing = false;
+        _error =
+            'Could not verify the payment ($checkoutId). Please contact '
+            'support with booking ${widget.booking.reference} — do not pay again.';
+      });
+    }
+  }
+
   Future<void> _verify({
     required String orderId,
     required String paymentId,
@@ -719,12 +791,17 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
           phone: _leadPhone,
           customerName: _leadName,
           processing: _processing,
+          // DIY holidays have their own Nomod routes on the backend; it
+          // prices the instalment itself from the booking.
+          createCheckout: _createNomodCheckout,
           onPaymentComplete: (result) async {
-            await _verify(
-              orderId: result.orderId ?? '',
-              paymentId: result.paymentId,
-              signature: '',
-            );
+            // Razorpay verify doesn't exist on the UAE backend:
+            // await _verify(
+            //   orderId: result.orderId ?? '',
+            //   paymentId: result.paymentId,
+            //   signature: '',
+            // );
+            await _verifyNomod(checkoutId: result.orderId ?? result.paymentId);
           },
           onError: (error) {
             if (mounted) setState(() => _error = error);

@@ -185,7 +185,10 @@ class MyApp extends StatelessWidget {
             secondary: const Color(0xFFFF6600),
           ),
           scaffoldBackgroundColor: const Color(0xFFFFFFFF),
-          textTheme: GoogleFonts.manropeTextTheme(Theme.of(context).textTheme),
+          // 'Dirham' supplies the UAE Dirham sign (U+20C3) that system fonts lack.
+          fontFamilyFallback: const ['Dirham'],
+          textTheme: GoogleFonts.manropeTextTheme(Theme.of(context).textTheme)
+              .apply(fontFamilyFallback: const ['Dirham']),
         ),
         home: const SplashScreen(),
       ),

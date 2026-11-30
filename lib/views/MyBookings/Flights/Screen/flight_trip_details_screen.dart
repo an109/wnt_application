@@ -27,7 +27,7 @@ const Color _kOrange = Color(0xFFEE7330);
 const Color _kRed = Color(0xFFE53935);
 const Color _kGreen = Color(0xFF34A853);
 
-const Map<String, String> _kCurrencySymbols = {'INR': '₹', 'USD': '\$', 'EUR': '€', 'GBP': '£', 'AED': 'AED '};
+const Map<String, String> _kCurrencySymbols = {'INR': '₹', 'USD': '\$', 'EUR': '€', 'GBP': '£', 'AED': '\u20C3'};
 
 String _money(num amount, String currency) {
   final symbol = _kCurrencySymbols[currency.toUpperCase()] ?? '${currency.toUpperCase()} ';
@@ -1018,9 +1018,9 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
             ? const []
             : [
                 ('Status', titleCase(r.status)),
-                ('Refund amount', _money(r.refundAmount, r.currency.isEmpty ? cur : r.currency).replaceAll('₹', 'INR ')),
-                if (r.providerPenalty > 0) ('Airline penalty', _money(r.providerPenalty, r.currency).replaceAll('₹', 'INR ')),
-                if (r.platformFee > 0) ('Processing fee', _money(r.platformFee, r.currency).replaceAll('₹', 'INR ')),
+                ('Refund amount', _money(r.refundAmount, r.currency.isEmpty ? cur : r.currency).replaceAll('₹', 'INR ').replaceAll('\u20C3', 'AED ')),
+                if (r.providerPenalty > 0) ('Airline penalty', _money(r.providerPenalty, r.currency).replaceAll('₹', 'INR ').replaceAll('\u20C3', 'AED ')),
+                if (r.platformFee > 0) ('Processing fee', _money(r.platformFee, r.currency).replaceAll('₹', 'INR ').replaceAll('\u20C3', 'AED ')),
                 ('Refund to', r.refundType == 'wallet' ? 'WanderNova Wallet' : 'Original payment method'),
                 if (r.reference.isNotEmpty) ('Reference', r.reference),
               ],

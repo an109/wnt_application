@@ -118,6 +118,12 @@ class HomeHeroBanner {
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  /// Switches the home shell back to its Home tab (used by tab pages such
+  /// as Wishlist's "Add new"). No-op when not inside a [HomeScreen].
+  static void showHomeTab(BuildContext context) {
+    context.findAncestorStateOfType<_HomeScreenState>()?._selectTab(0);
+  }
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -157,6 +163,31 @@ class _HomeScreenState extends State<HomeScreen> {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
+  }
+
+  // ---------------------------------------------------------------------
+  // Single persistent bottom nav: Trip / Offer / Wishlist are shown as tabs
+  // inside this screen instead of being pushed as new pages that each build
+  // their own copy of the nav. The Home tab is kept alive (IndexedStack) so
+  // its scroll position and loaded sections survive tab switches; the other
+  // tabs are rebuilt each time they are opened, exactly like the old push.
+  // ---------------------------------------------------------------------
+  void _selectTab(int index) {
+    if (index == selectedNavIndex) return;
+    setState(() => selectedNavIndex = index);
+  }
+
+  Widget _buildTabPage() {
+    switch (selectedNavIndex) {
+      case 1:
+        return const MyBookingScreen(inHomeShell: true);
+      case 2:
+        return const OffersScreen(inHomeShell: true);
+      case 3:
+        return const WishlistScreen(inHomeShell: true);
+      default:
+        return const SizedBox.shrink();
+    }
   }
 
   void _onScroll() {
@@ -234,7 +265,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
+      child: PopScope(
+        canPop: selectedNavIndex == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _selectTab(0);
+        },
+        child: Scaffold(
         key: _scaffoldKey,
         extendBody: true,
         drawer: const CustomDrawer(),
@@ -287,36 +323,50 @@ class _HomeScreenState extends State<HomeScreen> {
         //     },
         //   ),
         // ),
+        // Previous nav pushed MyBooking/Offers/Wishlist as new pages, each
+        // with its own copy of the bottom nav. Kept for reference:
+        // bottomNavigationBar: CustomBottomNav(
+        //   currentIndex: selectedNavIndex,
+        //   scrollController: _scrollController,
+        //   onItemSelected: (index) {
+        //     setState(() {
+        //       selectedNavIndex = index;
+        //     });
+
+        //     if (index == 0) {
+        //       // Home
+        //     } else if (index == 1) {
+        //       setState(() => selectedNavIndex = 0);
+        //       Navigator.push(
+        //         context,
+        //         MaterialPageRoute(builder: (_) => const MyBookingScreen()),
+        //       );
+        //     } else if (index == 2) {
+        //       setState(() => selectedNavIndex = 0);
+        //       Navigator.push(
+        //         context,
+        //         MaterialPageRoute(builder: (_) => const OffersScreen()),
+        //       );
+        //     } else if (index == 3) {
+        //       setState(() => selectedNavIndex = 0);
+        //       Navigator.push(
+        //         context,
+        //         MaterialPageRoute(builder: (_) => const WishlistScreen()),
+        //       );
+        //     }
+        //   },
+        //   onCenterTap: () {
+        //     Navigator.push(
+        //       context,
+        //       MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+        //     );
+        //   },
+        // ),
         bottomNavigationBar: CustomBottomNav(
           currentIndex: selectedNavIndex,
-          scrollController: _scrollController,
-          onItemSelected: (index) {
-            setState(() {
-              selectedNavIndex = index;
-            });
-
-            if (index == 0) {
-              // Home
-            } else if (index == 1) {
-              setState(() => selectedNavIndex = 0);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const MyBookingScreen()),
-              );
-            } else if (index == 2) {
-              setState(() => selectedNavIndex = 0);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const OffersScreen()),
-              );
-            } else if (index == 3) {
-              setState(() => selectedNavIndex = 0);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const WishlistScreen()),
-              );
-            }
-          },
+          // Hide-on-scroll only follows the Home tab's list.
+          scrollController: selectedNavIndex == 0 ? _scrollController : null,
+          onItemSelected: _selectTab,
           onCenterTap: () {
             Navigator.push(
               context,
@@ -324,7 +374,11 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
-        body: Stack(
+        body: IndexedStack(
+          index: selectedNavIndex == 0 ? 0 : 1,
+          sizing: StackFit.expand,
+          children: [
+        Stack(
           children: [
             RefreshIndicator(
               onRefresh: () async {
@@ -409,6 +463,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _buildFloatingSearchBar(context),
           ],
         ),
+            _buildTabPage(),
+          ],
+        ),
+      ),
       ),
     );
   }

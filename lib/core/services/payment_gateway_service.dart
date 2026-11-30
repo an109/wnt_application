@@ -1,3 +1,4 @@
+import '../../UI_helper/currency_converter.dart';
 import '../utils/storage/shared_preference.dart';
 import '../../injection_container.dart';
 
@@ -19,6 +20,21 @@ class PaymentGatewayService {
   static String get currency => isNomod ? 'AED' : 'INR';
 
   static String get gatewayName => isNomod ? 'nomod' : 'razorpay';
+
+  /// UAE (Nomod) display of an amount the app computes in INR: payment
+  /// screens keep charging in INR (backend-uae converts it to AED), but show
+  /// the customer AED, which is what Nomod charges them. Null outside UAE
+  /// (or with no INR→AED rate), so callers keep their own ₹ formatting:
+  /// `PaymentGatewayService.aedDisplay(x) ?? '₹…'`.
+  static String? aedDisplay(double amountInInr) {
+    if (!isNomod || !CurrencyConverter.canConvert('INR', 'AED')) return null;
+    final aed = CurrencyConverter.convert(
+      amount: amountInInr,
+      fromCurrency: 'INR',
+      toCurrency: 'AED',
+    );
+    return '${CurrencyConverter.getSymbol('AED')}${aed.toStringAsFixed(2)}';
+  }
 
   static List<NomodPaymentMethod> get nomodMethods => const [
         NomodPaymentMethod.card,

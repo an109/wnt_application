@@ -19,7 +19,7 @@ const Map<String, String> kCurrencySymbols = {
   'USD': '\$',
   'EUR': '€',
   'GBP': '£',
-  'AED': 'AED ',
+  'AED': '\u20C3',
 };
 
 String formatMoney(num amount, String currency) {

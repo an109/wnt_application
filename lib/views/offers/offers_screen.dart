@@ -186,7 +186,10 @@ class OffersScreen extends StatefulWidget {
   /// Offer to lead the banner with (the one tapped on the home screen).
   final int? focusDealId;
 
-  const OffersScreen({super.key, this.focusDealId});
+  /// Shown as a tab inside [HomeScreen], which owns the single bottom nav.
+  final bool inHomeShell;
+
+  const OffersScreen({super.key, this.focusDealId, this.inHomeShell = false});
 
   @override
   State<OffersScreen> createState() => _OffersScreenState();
@@ -301,13 +304,15 @@ class _OffersScreenState extends State<OffersScreen> {
         //     ),
         //   ),
         // ),
-        bottomNavigationBar: CustomBottomNav(
-          currentIndex: 2,
-          onItemSelected: _onNavTap,
-          onCenterTap: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const TrishaChatScreen())),
-        ),
+        bottomNavigationBar: widget.inHomeShell
+            ? null
+            : CustomBottomNav(
+                currentIndex: 2,
+                onItemSelected: _onNavTap,
+                onCenterTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+                ),
+              ),
         body: BlocBuilder<ExclusiveDealsBloc, ExclusiveDealsState>(
           builder: (context, state) {
             if (state is ExclusiveDealsLoaded) {

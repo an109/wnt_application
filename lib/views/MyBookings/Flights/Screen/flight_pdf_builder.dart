@@ -70,6 +70,7 @@ class FlightPdfBuilder {
     '“': '"', '”': '"', // “ ”
     '»': '>>', '«': '<<',
     '→': '->', '⇌': '<->', // → ⇌
+    '\u20C3': 'AED ', // UAE Dirham sign: the PDF font can't draw it
   };
 
   static String _ascii(String s) {

@@ -222,7 +222,22 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
   /// Shown exactly as it is charged, paise included: [CurrencyConverter.format]
   /// drops the decimals for INR, which is why the header read "Total Due 4"
   /// while the pay button read "4.09".
-  String _displayAmount(double amountInInr) => formatInr(amountInInr);
+  ///
+  /// UAE (Nomod): every amount is still computed in INR (that is what the
+  /// backend checks and converts), but shown to the user in AED, since
+  /// that is what Nomod actually charges them.
+  String _displayAmount(double amountInInr) {
+    if (PaymentGatewayService.isNomod &&
+        CurrencyConverter.canConvert('INR', 'AED')) {
+      final aed = CurrencyConverter.convert(
+        amount: amountInInr,
+        fromCurrency: 'INR',
+        toCurrency: 'AED',
+      );
+      return '${CurrencyConverter.getSymbol('AED')}${aed.toStringAsFixed(2)}';
+    }
+    return formatInr(amountInInr);
+  }
 
   /// The Trip Secure premium, in raw INR — never the user's display currency.
   /// [AkInsuranceQuotesModel] defaults a missing currency to 'INR' already,
@@ -1597,11 +1612,16 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                       if (PaymentGatewayService.isNomod) ...[
                         NomodPaymentMethods(
                           amount: _chargeableInInr,
-                          currency: PaymentGatewayService.currency,
+                          // currency: PaymentGatewayService.currency, // labelled the INR amount as AED
+                          // Amount is in INR; backend-uae converts INR → AED at today's rate.
+                          currency: 'INR',
                           referenceId: _sanitizedOrderId(_sessionId),
                           transactionType: 'flight',
                           email: (widget.leadPassenger['email'] ?? '').toString(),
                           phone: (widget.leadPassenger['mobileNumber'] ?? '').toString(),
+                          customerName: '${widget.leadPassenger['firstName'] ?? ''} '
+                                  '${widget.leadPassenger['lastName'] ?? ''}'
+                              .trim(),
                           processing: _processing,
                           onPaymentComplete: (result) async {
                             _transactionId = result.paymentId;
@@ -1638,7 +1658,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                         expanded: _open == 'card',
                         onTap: () => _toggle('card'),
                         child: _open == 'card' ? CardForm(
-                          payLabel: 'Pay ${formatInr(_chargeableInInr)}',
+                          payLabel: 'Pay ${_displayAmount(_chargeableInInr)}',
                           busy: _processing,
                           onSubmit: (card) => _payWithMethod({'method': 'card', 'card': card}),
                         ) : const SizedBox.shrink(),
@@ -1783,7 +1803,9 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: context.fs(13), color: _muted),
                 ),
-                if (context.moneyHint(_chargeableInInr).isNotEmpty)
+                // UAE already shows AED above, so no "≈ … · charged in INR" line.
+                if (!PaymentGatewayService.isNomod &&
+                    context.moneyHint(_chargeableInInr).isNotEmpty)
                   Text(
                     '${context.moneyHint(_chargeableInInr)} · charged in INR',
                     style: TextStyle(fontSize: context.fs(12), color: _muted),
