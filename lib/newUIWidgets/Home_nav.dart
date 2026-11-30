@@ -260,6 +260,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/views/TrishaAI/presentation/widgets/trisha_style.dart';
+import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 
 /// Home bottom bar from the "MAIN HOME" Figma frame: Home, Booking, the AI
 /// button, Offer and Wishlist (indices 0–3, AI excluded).
@@ -366,8 +367,8 @@ class _CustomBottomNavState extends State<CustomBottomNav>
   @override
   Widget build(BuildContext context) {
     final barHeight = context.fx(78);
-    final aiSize = context.fx(65);   // total AI circle diameter
-    final aiLift = context.fx(28);   // how far it peeks above the bar top
+    // final aiSize = context.fx(65); // old thrisha.png orb diameter (AiScanButton sizes itself)
+    final aiLift = context.fx(22);   // how far it peeks above the bar top
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
 
     // The Stack gets extra height on top so the lifted AI button isn't clipped.
@@ -387,52 +388,54 @@ class _CustomBottomNavState extends State<CustomBottomNav>
     // ── AI button: outer white ring + inner gradient + orb ─────────────
     final aiButton = GestureDetector(
       onTap: widget.onCenterTap,
-      child: Container(
-        width: aiSize,
-        height: aiSize,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.white, // socket ring that blends with the bar
-          // boxShadow: [
-          //   BoxShadow(
-          //     color: Colors.black.withOpacity(0.08),
-          //     blurRadius: context.fx(10),
-          //     offset: Offset(0, context.fx(4)),
-          //   ),
-          // ],
-        ),
-        // padding: EdgeInsets.all(context.fx(2)), // white ring thickness
-        child: Container(
-          // decoration: const BoxDecoration(
-          //   shape: BoxShape.circle,
-          //   gradient: LinearGradient(
-          //     begin: Alignment.topLeft,
-          //     end: Alignment.bottomRight,
-          //     colors: [
-          //       Color(0xFF5EB8FF),
-          //       Color(0xFFD66BFF),
-          //     ],
-          //   ),
-          // ),
-          // padding: EdgeInsets.all(context.fx(3)),
-          // Clockwise turn around the image's centre (RotationTransition
-          // turns clockwise for increasing values); the white ring stays still.
-          child: ClipOval(
-            // child: Image.asset(
-            //   TrishaStyle.orbAsset,
-            child: Image.asset(
-              'assets/trisha/thrisha.png',
-              fit: BoxFit.cover,
-              gaplessPlayback: true,
-              filterQuality: FilterQuality.medium,
-              errorBuilder: (_, __, ___) => Image.asset(
-                'assets/Newgif/home_ai.gif',
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        ),
-      ),
+      // Old AI orb (thrisha.png) replaced by the Figma "scan" button below.
+      // child: Container(
+      //   width: aiSize,
+      //   height: aiSize,
+      //   decoration: BoxDecoration(
+      //     shape: BoxShape.circle,
+      //     color: Colors.white, // socket ring that blends with the bar
+      //     // boxShadow: [
+      //     //   BoxShadow(
+      //     //     color: Colors.black.withOpacity(0.08),
+      //     //     blurRadius: context.fx(10),
+      //     //     offset: Offset(0, context.fx(4)),
+      //     //   ),
+      //     // ],
+      //   ),
+      //   // padding: EdgeInsets.all(context.fx(2)), // white ring thickness
+      //   child: Container(
+      //     // decoration: const BoxDecoration(
+      //     //   shape: BoxShape.circle,
+      //     //   gradient: LinearGradient(
+      //     //     begin: Alignment.topLeft,
+      //     //     end: Alignment.bottomRight,
+      //     //     colors: [
+      //     //       Color(0xFF5EB8FF),
+      //     //       Color(0xFFD66BFF),
+      //     //     ],
+      //     //   ),
+      //     // ),
+      //     // padding: EdgeInsets.all(context.fx(3)),
+      //     // Clockwise turn around the image's centre (RotationTransition
+      //     // turns clockwise for increasing values); the white ring stays still.
+      //     child: ClipOval(
+      //       // child: Image.asset(
+      //       //   TrishaStyle.orbAsset,
+      //       child: Image.asset(
+      //         'assets/trisha/thrisha.png',
+      //         fit: BoxFit.cover,
+      //         gaplessPlayback: true,
+      //         filterQuality: FilterQuality.medium,
+      //         errorBuilder: (_, __, ___) => Image.asset(
+      //           'assets/Newgif/home_ai.gif',
+      //           fit: BoxFit.cover,
+      //         ),
+      //       ),
+      //     ),
+      //   ),
+      // ),
+      child: const AiScanButton(),
     );
 
     // ── Flat white bar body ───────────────────────────────────────────

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -86,20 +87,31 @@ class TrishaOrb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final orb = SizedBox(
+    // Old Trisha orb (thrisha.png) replaced by the AI scan icon below.
+    // final orb = SizedBox(
+    //   width: size,
+    //   height: size,
+    //   child: ClipOval(
+    //     child: Image.asset(
+    //       TrishaStyle.orbAsset,
+    //       width: size,
+    //       height: size,
+    //       fit: BoxFit.cover,
+    //       gaplessPlayback: true,
+    //       filterQuality: FilterQuality.medium,
+    //       errorBuilder: (_, __, ___) => const _OrbFallback(),
+    //     ),
+    //   ),
+    // );
+    final orb = Container(
       width: size,
       height: size,
-      child: ClipOval(
-        child: Image.asset(
-          TrishaStyle.orbAsset,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-          filterQuality: FilterQuality.medium,
-          errorBuilder: (_, __, ___) => const _OrbFallback(),
-        ),
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
       ),
+      child: AiScanIcon(size: size * 0.7, animate: animate),
     );
 
     if (!glow) return orb;
@@ -115,14 +127,14 @@ class TrishaOrb extends StatelessWidget {
             height: size * 1.4,
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  Color(0x553D9BE9),
-                  Color(0x1A3D9BE9),
-                  Color(0x003D9BE9),
-                ],
-                stops: [0.3, 0.65, 1.0],
-              ),
+              // gradient: RadialGradient(
+              //   colors: [
+              //     Color(0x553D9BE9),
+              //     Color(0x1A3D9BE9),
+              //     Color(0x003D9BE9),
+              //   ],
+              //   stops: [0.3, 0.65, 1.0],
+              // ),
             ),
           ),
           orb,
@@ -132,6 +144,7 @@ class TrishaOrb extends StatelessWidget {
   }
 }
 
+// ignore: unused_element (kept for the commented-out thrisha.png orb)
 class _OrbFallback extends StatelessWidget {
   const _OrbFallback();
   @override

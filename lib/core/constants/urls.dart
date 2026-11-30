@@ -10,10 +10,10 @@ class Urls {
 
   ///  Dubai Based
   // static const String _uaeBaseUrl = 'http://167.71.233.208:8002/api/';
-  static const String _uaeBaseUrl = 'http://192.168.1.25:8001/api/';
+  static const String _uaeBaseUrl = 'http://192.168.1.8:8000/api/';
   // static const String _uaeBaseUrl = 'http://167.71.233.208:8080/api/';
   // static const String _uaeBasesUrl = 'http://167.71.233.208:8002/api';
-  static const String _uaeBasesUrl = 'http://192.168.1.25:8001/api';
+  static const String _uaeBasesUrl = 'http://192.168.1.8:8000/api';
   // static const String _uaeBasesUrl = 'http://167.71.233.208:8080/api';
 
   static String _selectedCountry = 'IN';

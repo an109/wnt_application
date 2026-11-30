@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
+import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 
 class AIFloatingButton extends StatefulWidget {
   final VoidCallback? onTap;
@@ -100,16 +101,19 @@ class _AIFloatingButtonState extends State<AIFloatingButton>
             ),
           ],
         ),
-        child: ClipOval(
-          child: Image.asset(
-            'assets/trisha/thrisha.png',
-            width: buttonSize,
-            height: buttonSize,
-            fit: BoxFit.cover,
-            gaplessPlayback: true,
-            filterQuality: FilterQuality.medium,
-          ),
-        ),
+        // Old Trisha orb (thrisha.png) replaced by the AI scan icon below.
+        // child: ClipOval(
+        //   child: Image.asset(
+        //     'assets/trisha/thrisha.png',
+        //     width: buttonSize,
+        //     height: buttonSize,
+        //     fit: BoxFit.cover,
+        //     gaplessPlayback: true,
+        //     filterQuality: FilterQuality.medium,
+        //   ),
+        // ),
+        alignment: Alignment.center,
+        child: AiScanIcon(size: buttonSize * 0.7),
       ),
     );
 
