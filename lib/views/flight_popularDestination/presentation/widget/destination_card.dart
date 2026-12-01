@@ -89,6 +89,7 @@ class DestinationCard extends StatelessWidget {
                         Text('Starting from', style: TextStyle(fontSize: context.labelSmall, color: Colors.grey.shade500)),
                         RichText(
                           text: TextSpan(
+                            style: const TextStyle(fontFamilyFallback: ['Dirham']), // AED sign; RichText skips the theme
                             children: [
                               TextSpan(
                                 text: destination.price.isNotEmpty

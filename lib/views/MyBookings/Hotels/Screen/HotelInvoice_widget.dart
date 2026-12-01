@@ -381,6 +381,7 @@ class HotelInvoiceWidget extends StatelessWidget {
       child: RichText(
         text: TextSpan(
           style: TextStyle(
+            fontFamilyFallback: const ['Dirham'], // AED sign; RichText skips the theme
             color: Colors.black,
             fontSize: context.fs(11),
           ),

@@ -72,10 +72,46 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
 
   late Future<List<DiyTheme>> _future;
 
+  /// slug → photo. GET /themes/ sends no artwork, so each tile borrows the
+  /// photo of the first package tagged with its theme. Cached for the app
+  /// session so the home section and the results "Collection" share it.
+  static final Map<String, String> _themeImages = {};
+
   @override
   void initState() {
     super.initState();
-    _future = sl<DiyHolidayApi>().getThemes();
+    // _future = sl<DiyHolidayApi>().getThemes();
+    _future = sl<DiyHolidayApi>().getThemes().then((themes) {
+      _loadThemeImages(themes);
+      return themes;
+    });
+  }
+
+  /// Fills [_themeImages] in the background; tiles show their gradient until
+  /// a photo arrives, and keep it if a theme has no package photo.
+  Future<void> _loadThemeImages(List<DiyTheme> themes) async {
+    final api = sl<DiyHolidayApi>();
+    await Future.wait(themes
+        .where((t) => !t.hasImage && !_themeImages.containsKey(t.slug))
+        .map((t) async {
+      try {
+        final page = await api.searchPackages(theme: t.slug);
+        final photos = page.results.where((p) => p.image.isNotEmpty);
+        if (photos.isEmpty) return;
+        _themeImages[t.slug] = photos.first.image;
+        if (mounted) setState(() {});
+      } catch (_) {
+        // No photo for this theme — the gradient tile stays.
+      }
+    }));
+  }
+
+  /// The theme with a package photo filled in when the API sent none.
+  DiyTheme _withImage(DiyTheme t) {
+    if (t.hasImage) return t;
+    final img = _themeImages[t.slug];
+    if (img == null || img.isEmpty) return t;
+    return DiyTheme(slug: t.slug, label: t.label, blurb: t.blurb, image: img);
   }
 
   void _open(DiyTheme theme) {
@@ -207,7 +243,9 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
     );
   }
 
-  Widget _tile(DiyTheme theme) {
+  // Widget _tile(DiyTheme theme) {
+  Widget _tile(DiyTheme apiTheme) {
+    final theme = _withImage(apiTheme);
     final colors =
         _gradients[theme.slug] ?? const [Color(0xFF1F3A5F), Color(0xFF4F7CAC)];
     final icon = _icons[theme.slug] ?? Icons.explore_rounded;
@@ -234,6 +272,14 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
               Image.network(
                 theme.image,
                 fit: BoxFit.cover,
+                // Fade in over the gradient once the photo arrives.
+                frameBuilder: (_, child, frame, sync) => sync
+                    ? child
+                    : AnimatedOpacity(
+                        opacity: frame == null ? 0 : 1,
+                        duration: const Duration(milliseconds: 300),
+                        child: child,
+                      ),
                 errorBuilder: (_, __, ___) => const SizedBox.shrink(),
               ),
             // Scrim, so the label stays readable over any photo.

@@ -412,6 +412,9 @@ class DiyPackageCard extends StatelessWidget {
             children: [
               RichText(
                 text: TextSpan(
+                  // RichText skips the app theme, so give it the Dirham fallback
+                  // or the AED sign (U+20C3) draws as a box.
+                  style: const TextStyle(fontFamilyFallback: ['Dirham']),
                   children: [
                     TextSpan(
                       text: diyMoney(perPerson, currency: package.currency),

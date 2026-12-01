@@ -387,6 +387,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
                   ),
                   RichText(
                     text: TextSpan(
+                      style: const TextStyle(fontFamilyFallback: ['Dirham']), // AED sign; RichText skips the theme
                       children: [
                         TextSpan(
                           text: SsrPriceFormatter.format(option.price, option.currency),

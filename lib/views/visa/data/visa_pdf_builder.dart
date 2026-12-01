@@ -1,3 +1,5 @@
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
+import 'package:wander_nova/core/utils/pdf_currency.dart';
 import 'package:flutter/material.dart' show Color;
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
@@ -56,6 +58,12 @@ class VisaPdfBuilder {
         ? DateFormat('dd MMM yyyy').format(trip.departureDate!)
         : '--';
     final money = NumberFormat.decimalPattern('en_IN');
+    // UAE (Nomod) bookings are charged in AED, so the invoice shows AED there
+    // (same conversion as the payment screen); India keeps Rs.
+    String rs(double v) {
+      final aed = PaymentGatewayService.aedDisplay(v);
+      return aed != null ? pdfCurrency(aed) : 'Rs.${money.format(v.round())}';
+    }
 
     final pdf = pw.Document();
     pdf.addPage(pw.MultiPage(
@@ -158,14 +166,14 @@ class VisaPdfBuilder {
               borderRadius: pw.BorderRadius.circular(6),
             ),
             child: pw.Column(children: [
-              _payRow('Visa Fee (per applicant)', 'Rs.${money.format(visaFeeInr.round())}'),
+              _payRow('Visa Fee (per applicant)', rs(visaFeeInr) /* 'Rs.${money.format(visaFeeInr.round())}' */),
               _payRow('No. of Applicants', 'x $count'),
-              _payRow('Subtotal (Visa Fee)', 'Rs.${money.format(baseFare.round())}'),
+              _payRow('Subtotal (Visa Fee)', rs(baseFare) /* 'Rs.${money.format(baseFare.round())}' */),
               pw.Divider(color: _c(_divider), thickness: 0.5),
               if (insuranceDays != null && insuranceDays > 0)
-                _payRow('Travel Insurance ($insuranceDays days)', 'Rs.${money.format(taxes.round())}')
+                _payRow('Travel Insurance ($insuranceDays days)', rs(taxes) /* 'Rs.${money.format(taxes.round())}' */)
               else
-                _payRow('Taxes & Fees', 'Rs.${money.format(taxes.round())}'),
+                _payRow('Taxes & Fees', rs(taxes) /* 'Rs.${money.format(taxes.round())}' */),
               pw.Divider(color: _c(_divider), thickness: 0.5),
               pw.SizedBox(height: 4),
               pw.Row(
@@ -176,7 +184,7 @@ class VisaPdfBuilder {
                           fontSize: 13,
                           fontWeight: pw.FontWeight.bold,
                           color: _c(_navy))),
-                  pw.Text('Rs.${money.format(totalInr.round())}',
+                  pw.Text(rs(totalInr) /* 'Rs.${money.format(totalInr.round())}' */,
                       style: pw.TextStyle(
                           fontSize: 15,
                           fontWeight: pw.FontWeight.bold,

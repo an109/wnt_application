@@ -71,7 +71,20 @@ class FlightPdfBuilder {
     '»': '>>', '«': '<<',
     '→': '->', '⇌': '<->', // → ⇌
     '\u20C3': 'AED ', // UAE Dirham sign: the PDF font can't draw it
+    // Other currency signs the PDF font can't draw — spelled as their code
+    // instead of being silently dropped.
+    '₹': 'INR ', '€': 'EUR ', '£': 'GBP ', '¥': 'JPY ',
   };
+
+  /// [amount] with its currency exactly once: an amount that already carries
+  /// a sign/code ("AED 120", "\$120") is used as is; a bare number gets
+  /// [currency] in front. Avoids "INRAED 120".
+  static String _withCurrency(String currency, String amount) {
+    final a = amount.trim();
+    if (a.isEmpty) return a;
+    final bare = RegExp(r'^[\d.,\s+-]+$').hasMatch(a);
+    return bare ? '$currency$a' : a;
+  }
 
   static String _ascii(String s) {
     var out = s;
@@ -130,6 +143,9 @@ class FlightPdfBuilder {
     final safeAmount = _ascii(displayAmount);
     final safeFlightClass = _ascii(flightClass);
     final safeCurrency = _ascii(currency);
+    // '$safeCurrency$safeAmount' printed "INRAED 120" when the amount was
+    // already formatted with its own sign.
+    final paidLabel = _withCurrency(safeCurrency, safeAmount);
     final wntNumber = bookingId != null ? '$bookingId' : pnr;
     final safeTxnId = transactionId == null ? null : _ascii(transactionId);
     final tn = ticketNumber ?? '176 ${safeTxnId ?? wntNumber}';
@@ -239,10 +255,10 @@ class FlightPdfBuilder {
                 pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 12, 8, 2), child: pw.Text('Form of payment', style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold, color: _c(_vNavy)))),
               ]),
               pw.TableRow(decoration: pw.BoxDecoration(color: _c(const Color(0xFFE7EEF8))), children: [
-                pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text('$safeCurrency$safeAmount', style: const pw.TextStyle(fontSize: 8.5))),
+                pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text(paidLabel /* '$safeCurrency$safeAmount' */, style: const pw.TextStyle(fontSize: 8.5))),
                 pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text('-', style: const pw.TextStyle(fontSize: 8.5))),
                 pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text('Included in total', style: const pw.TextStyle(fontSize: 8.5))),
-                pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text('$safeCurrency$safeAmount', style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold))),
+                pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text(paidLabel /* '$safeCurrency$safeAmount' */, style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold))),
                 pw.Padding(padding: const pw.EdgeInsets.fromLTRB(12, 4, 8, 14), child: pw.Text(_paymentLabel(paidVia), style: const pw.TextStyle(fontSize: 8.5))),
               ]),
             ],

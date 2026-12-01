@@ -186,6 +186,7 @@ class InsPlanCard extends StatelessWidget {
                                   text: TextSpan(
                                     text: 'Coverage : ',
                                     style: TextStyle(
+                                      fontFamilyFallback: const ['Dirham'], // AED sign; RichText skips the theme
                                       fontSize: context.fs(10),
                                       fontWeight: FontWeight.w500,
                                       color: InsTokens.subGrey,

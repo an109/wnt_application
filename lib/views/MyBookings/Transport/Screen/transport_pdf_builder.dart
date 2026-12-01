@@ -429,7 +429,12 @@ class TransportPdfBuilder {
     return '${booking.currency} ${_amount(booking)}';
   }
 
-  static String _currencySymbol(String currency) {
+  // The PDF font can't draw ₹/€/£ — print the code, matching the
+  // '${booking.currency} …' rows around it.
+  static String _currencySymbol(String currency) => '${currency.toUpperCase()} ';
+
+  // ignore: unused_element
+  static String _currencySymbolOld(String currency) {
     switch (currency.toUpperCase()) {
       case 'USD':
         return '\$';

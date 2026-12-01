@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' show Color;
 import 'package:pdf/pdf.dart';
+import 'package:wander_nova/core/utils/pdf_currency.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../UpcomingTrips/data/models/tripModel.dart';
@@ -74,11 +75,11 @@ class VisaPdfBuilder {
           ]),
           pw.SizedBox(height: 10),
           _sectionCard('FARE SUMMARY', [
-            _fareRow('Visa Fee', trip.getFormattedPrice()),
+            _fareRow('Visa Fee', pdfCurrency(trip.getFormattedPrice())),
             _fareRow('Service Fee', '0'),
             _fareRow('Tax & Charges', '0'),
             pw.Divider(height: 16, color: _c(_divider)),
-            _fareRow('Total Paid', trip.getFormattedPrice(), big: true),
+            _fareRow('Total Paid', pdfCurrency(trip.getFormattedPrice()), big: true),
           ]),
           pw.SizedBox(height: 10),
           _sectionCard('BOOKING INFORMATION', [
@@ -143,11 +144,11 @@ class VisaPdfBuilder {
               pw.Expanded(
                 child: pw.Column(
                   children: [
-                    _amountRow('VISA FEE', trip.getFormattedPrice()),
+                    _amountRow('VISA FEE', pdfCurrency(trip.getFormattedPrice())),
                     _amountRow('TAX & FEES', '0'),
                     pw.Divider(color: _c(_divider)),
                     pw.SizedBox(height: 8),
-                    _amountRow('TOTAL', trip.getFormattedPrice(), big: true),
+                    _amountRow('TOTAL', pdfCurrency(trip.getFormattedPrice()), big: true),
                   ],
                 ),
               ),
@@ -399,7 +400,7 @@ class VisaPdfBuilder {
                 pw.Expanded(flex: 3, child: pw.Text('Total Amount', style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, color: PdfColors.white))),
                 pw.Expanded(
                   flex: 2,
-                  child: pw.Text(trip.getFormattedPrice(), style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, color: PdfColors.white), textAlign: pw.TextAlign.right),
+                  child: pw.Text(pdfCurrency(trip.getFormattedPrice()), style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, color: PdfColors.white), textAlign: pw.TextAlign.right),
                 ),
               ],
             ),
