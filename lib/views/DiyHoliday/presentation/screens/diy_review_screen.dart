@@ -17,6 +17,8 @@ import '../../data/diy_features.dart';
 import '../../data/diy_search_query.dart';
 import '../../data/diy_traveller.dart';
 import '../../data/models/diy_models.dart';
+import '../utils/diy_nomod_promo.dart';
+import 'package:wander_nova/core/services/payment_gateway_service.dart';
 import '../widgets/diy_common.dart';
 import '../../data/diy_holiday_api.dart';
 import 'diy_holiday_payment_screen.dart';
@@ -108,6 +110,10 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
   bool _promoCodeApplied = false;
   String _appliedPromoCode = '';
   double _promoDiscountAmount = 0.0;
+  // The code's percentage for a percent code (null for a flat one). The UAE
+  // backend works a percent code out on the pre-tax package price, so the
+  // payment screens need the rate, not just the amount shown here.
+  double? _promoPercent;
   final TextEditingController _promoCodeController = TextEditingController();
 
   /// Everything a ticket or voucher needs: both names and a gender, and for a
@@ -312,6 +318,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
         travellers: _travellers.length,
         couponCode: _promoCodeApplied ? _appliedPromoCode : null,
         couponDiscount: _promoDiscountAmount,
+        couponPercent: _promoCodeApplied ? _promoPercent : null,
       ),
     );
     if (picked == null || !mounted) return;
@@ -332,6 +339,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
           travellers: _travellers,
           couponCode: _promoCodeApplied ? _appliedPromoCode : null,
           couponDiscount: _promoDiscountAmount,
+          couponPercent: _promoCodeApplied ? _promoPercent : null,
         ),
       ),
     );
@@ -1081,6 +1089,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
       _promoCodeApplied = false;
       _appliedPromoCode = '';
       _promoDiscountAmount = 0.0;
+      _promoPercent = null;
       _promoCodeController.clear();
     });
   }
@@ -1097,7 +1106,28 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     );
   }
 
-  double get _promoEligibilityAmount => widget.quotedTotal;
+  // double get _promoEligibilityAmount => widget.quotedTotal;
+
+  /// The package price before tax — what the UAE backend works a promo out
+  /// on (its minimum purchase and its percentage), `sub_total`.
+  double get _preTaxTotal {
+    final b = _booking?.subTotal ?? 0;
+    if (b > 0) return b;
+    return widget.subTotal > 0 ? widget.subTotal : widget.quotedTotal;
+  }
+
+  /// UAE (Nomod): the backend checks the minimum purchase on the pre-tax
+  /// price, so the app does too; India is unchanged.
+  double get _promoEligibilityAmount =>
+      PaymentGatewayService.isNomod ? _preTaxTotal : widget.quotedTotal;
+
+  /// UAE (Nomod) only takes codes tagged 'all' or 'packages' for a DIY
+  /// holiday (nomod_payments/diy_holiday.py, same as the website's holiday
+  /// checkout) — any other code would be refused at payment.
+  bool _nomodAcceptsCategory(String category) {
+    final cat = category.trim().toLowerCase();
+    return cat.isEmpty || cat == 'all' || cat == 'packages';
+  }
 
   Future<void> _applyPromoCode() async {
     final code = _promoCodeController.text.trim().toUpperCase();
@@ -1129,7 +1159,10 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     if (listedPromo.code.isEmpty) {
       final result = await PromoValidationService.validate(
         code: code,
-        scope: PromoScope.diyHoliday,
+        // scope: PromoScope.diyHoliday,
+        scope: PaymentGatewayService.isNomod
+            ? PromoScope.holidayPackages
+            : PromoScope.diyHoliday,
         amountInInr: eligibility,
       );
       if (!mounted) return;
@@ -1146,6 +1179,12 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
       matchedPromo = listedPromo;
     }
 
+    if (PaymentGatewayService.isNomod &&
+        !_nomodAcceptsCategory(matchedPromo.category)) {
+      _promoToast("This promo code isn't valid for holiday packages");
+      return;
+    }
+
     if (!matchedPromo.isEligibleFor(eligibility)) {
       _promoToast(matchedPromo.minPurchaseHint);
       return;
@@ -1154,7 +1193,11 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     double discount = 0;
     final discountValue = double.tryParse(matchedPromo.discountValue) ?? 0;
     if (matchedPromo.discountType == 'percent') {
-      discount = (widget.quotedTotal * discountValue) / 100;
+      // discount = (widget.quotedTotal * discountValue) / 100;
+      // UAE: on the pre-tax price, to 2 decimals, as the backend charges it.
+      discount = PaymentGatewayService.isNomod
+          ? ((_preTaxTotal * discountValue / 100) * 100).round() / 100
+          : (widget.quotedTotal * discountValue) / 100;
     } else {
       discount = discountValue;
     }
@@ -1163,6 +1206,8 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
       _promoCodeApplied = true;
       _appliedPromoCode = matchedPromo.code;
       _promoDiscountAmount = discount;
+      _promoPercent =
+          matchedPromo.discountType == 'percent' ? discountValue : null;
     });
 
     _showCelebrationDialog(discount, matchedPromo.code);
@@ -1257,6 +1302,10 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 .where((p) =>
                     () {
                       final cat = p.category.trim().toLowerCase();
+                      // UAE: only the codes its backend will take.
+                      if (PaymentGatewayService.isNomod) {
+                        return _nomodAcceptsCategory(cat);
+                      }
                       return cat == 'holiday_booking' ||
                           cat == 'holidays' ||
                           cat == 'holiday' ||
@@ -1854,12 +1903,14 @@ class _BookingOptionsSheet extends StatefulWidget {
   final int travellers;
   final String? couponCode;
   final double couponDiscount;
+  final double? couponPercent;
 
   const _BookingOptionsSheet({
     required this.booking,
     required this.travellers,
     this.couponCode,
     this.couponDiscount = 0,
+    this.couponPercent,
   });
 
   @override
@@ -1878,7 +1929,20 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
   String _money(double v) => diyMoney(v, currency: widget.booking.currency);
 
   double get _discount => widget.couponDiscount;
-  double _discounted(double amount) {
+  double _discounted(double amount, {bool isBalance = false}) {
+    // UAE (Nomod): show what the backend will charge — the whole promo off
+    // the first payment, the remaining balance untouched.
+    if (PaymentGatewayService.isNomod) {
+      if (isBalance) return amount;
+      return amount -
+          diyNomodPromoDiscount(
+            booking: widget.booking,
+            payNow: amount,
+            couponCode: widget.couponCode,
+            couponDiscount: widget.couponDiscount,
+            couponPercent: widget.couponPercent,
+          );
+    }
     final total = widget.booking.grandTotal;
     if (total <= 0 || _discount <= 0) return amount;
     final ratio = amount / total;
@@ -2184,7 +2248,8 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                       2,
                       due.isEmpty ? 'Before departure' : 'Before $due',
                       'Remaining balance',
-                      _discounted(i.balance),
+                      // _discounted(i.balance),
+                      _discounted(i.balance, isBalance: true),
                     ),
                   ],
                 ),

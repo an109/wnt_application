@@ -285,7 +285,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
             ),
           ),
           Positioned(
-            top: -context.h(4),
+            top: -context.h(39),
             right: context.w(16),
             child: GestureDetector(
               onTap: () => Navigator.pop(context),

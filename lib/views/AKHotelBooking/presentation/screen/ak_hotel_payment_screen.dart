@@ -54,6 +54,12 @@ class AkHotelPaymentScreen extends StatefulWidget {
   final String checkOut;
   final String searchTracingKey;
 
+  /// Promo applied on the price screen ('' / 0 when none). [promoDiscount] is
+  /// in INR and comes off the customer's charge only; [netAmount] (the
+  /// supplier's price) is unchanged.
+  final String promoCode;
+  final double promoDiscount;
+
   /// Optional display-only extras for the summary card — all real data
   /// threaded from [AkHotelPriceConfirmScreen] when available; every one
   /// defaults to empty so a caller that doesn't have them yet just gets a
@@ -90,6 +96,8 @@ class AkHotelPaymentScreen extends StatefulWidget {
     required this.checkIn,
     required this.checkOut,
     required this.searchTracingKey,
+    this.promoCode = '',
+    this.promoDiscount = 0,
     this.hotelImage = '',
     this.checkInTime = '',
     this.checkOutTime = '',
@@ -177,7 +185,12 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
 
   /// What the customer pays: the room fare plus the fees. [widget.netAmount]
   /// stays the supplier cost and is what StartPay sends as NetAmount.
-  double get _payableInInr => widget.netAmount + _fees.total;
+  // double get _payableInInr => widget.netAmount + _fees.total;
+  // The promo comes off the room fare; the fees stay worked out on the full
+  // fare (same as the website), so a promo never removes them.
+  double get _promoOff =>
+      widget.promoDiscount.clamp(0, widget.netAmount).toDouble();
+  double get _payableInInr => widget.netAmount - _promoOff + _fees.total;
 
   @override
   void initState() {
@@ -771,6 +784,8 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
         feeBreakdown: {
           'base_fare': widget.netAmount,
           ..._fees.toJson(),
+          'promo_code': widget.promoCode.isEmpty ? null : widget.promoCode,
+          'promo_discount': _promoOff,
           'amount_paid': _payableInInr,
           'supplier_net': widget.netAmount,
         },
@@ -1163,8 +1178,15 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (!fees.isZero) ...[
+        // if (!fees.isZero) ...[
+        if (!fees.isZero || _promoOff > 0) ...[
           _feeRow(context, 'Room fare', widget.netAmount),
+          if (_promoOff > 0)
+            _feeRow(
+              context,
+              widget.promoCode.isEmpty ? 'Promo discount' : 'Promo (${widget.promoCode})',
+              -_promoOff,
+            ),
           if (fees.convenienceFee > 0) _feeRow(context, 'Convenience Fee', fees.convenienceFee),
           if (fees.platformFee > 0) _feeRow(context, 'Platform Fee', fees.platformFee),
           if (fees.bookingMgmtFee > 0) _feeRow(context, 'Booking Management Fee', fees.bookingMgmtFee),
@@ -1200,7 +1222,9 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
             child: Text(label, style: TextStyle(fontSize: context.fs(13), color: _muted)),
           ),
           Text(
-            PaymentGatewayService.aedDisplay(amount) ?? '₹${amount.toStringAsFixed(2)}',
+            // PaymentGatewayService.aedDisplay(amount) ?? '₹${amount.toStringAsFixed(2)}',
+            // A negative amount is a discount: show it as "- AED 12.00".
+            '${amount < 0 ? '- ' : ''}${PaymentGatewayService.aedDisplay(amount.abs()) ?? '₹${amount.abs().toStringAsFixed(2)}'}',
             style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w600, color: _ink),
           ),
         ],

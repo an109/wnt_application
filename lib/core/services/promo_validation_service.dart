@@ -8,7 +8,10 @@ enum PromoScope {
   flights('flight_booking'),
   hotels('hotel_booking'),
   transport('transport_booking'),
-  diyHoliday('holiday_booking');
+  diyHoliday('holiday_booking'),
+  /// Holiday packages as the UAE backend and the website's holiday checkout
+  /// tag them (DIY Nomod payments only take 'all' / 'packages' codes).
+  holidayPackages('packages');
 
   final String category;
   const PromoScope(this.category);

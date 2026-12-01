@@ -460,7 +460,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
         // booking `priced.totalRate` alone was only one room's rate, which
         // would undercharge/mismatch what the vendor computed for the whole
         // itinerary.
-        netAmount: _totalPayable.toString(),
+        // netAmount: _totalPayable.toString(),
+        // NetAmount is the supplier's price for the rooms. A promo is our own
+        // discount to the customer, so it must not be taken off what Akbar is
+        // told (the website sends the full total here too); the discount is
+        // taken off the customer's charge on the payment screen instead.
+        netAmount: _totalBeforePromo.toString(),
         checkInDate: checkInIso,
         checkOutDate: checkOutIso,
         contactInfo: AkHotelContactInfoEntity(
@@ -534,6 +539,10 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             leadGuestName: leadName.isEmpty ? 'Guest' : leadName,
             leadGuestEmail: leadEmail,
             leadGuestPhone: leadPhone,
+            // The applied promo travels to the payment screen, which takes it
+            // off the customer's charge (it used to be dropped here).
+            promoCode: _promoApplied ? _appliedPromoCode : '',
+            promoDiscount: _promoApplied ? _promoDiscount : 0,
           ),
         ),
       );
@@ -1792,6 +1801,10 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
     } else {
       discount = discountVal;
     }
+
+    // Whole rupees, as the website does (Math.round), and never more than
+    // the fare itself.
+    discount = discount.roundToDouble().clamp(0, amount).toDouble();
 
     setState(() {
       _promoApplied = true;

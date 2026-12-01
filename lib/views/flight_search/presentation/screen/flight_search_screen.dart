@@ -40,6 +40,8 @@ import 'package:wander_nova/views/AKFlights/presentation/bloc/AKFlights_state.da
 import 'detail_popup.dart';
 import 'filter_screen.dart';
 import '../../../airport/presentation/screen/search_card.dart';
+import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
+import 'package:wander_nova/views/TrishaAI/presentation/screen/trisha_chat_screen.dart';
 import 'package:wander_nova/newUIWidgets/flight_offer_banner_carousel.dart';
 import 'package:wander_nova/newUIWidgets/bannerOffer.dart';
 
@@ -1278,7 +1280,23 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   // The search card
-                  const SearchCard(),
+                  // const SearchCard(),
+                  // SearchCard has no background of its own (it sat on the
+                  // white home page), so over the dim layer it looked fully
+                  // transparent. Give it the white panel with rounded bottom
+                  // corners the other modules' edit drawers use.
+                  Container(
+                    width: double.infinity,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(context.r(24)),
+                        bottomRight: Radius.circular(context.r(24)),
+                      ),
+                    ),
+                    child: const SearchCard(),
+                  ),
                   // Cross icon below card
                   Padding(
                     padding: EdgeInsets.only(top: context.h(16), bottom: context.h(12)),
@@ -1583,14 +1601,54 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             // ==================================================
             // FLOATING AI BUTTON
             // ==================================================
+            // Old AI button (trisha_orb.gif, tap did nothing) — replaced by
+            // the home bottom nav's AI mark (AiScanIcon) and the same tap
+            // action (opens Trisha chat).
+            // GestureDetector(
+            //   onTap: () {
+            //     debugPrint("AI button tapped in FlightScreen");
+            //     // Add your AI functionality here
+            //   },
+            //   child: Container(
+            //     width: context.w(48),
+            //     height: context.h(48),
+            //     decoration: const BoxDecoration(
+            //       color: Colors.white,
+            //       shape: BoxShape.circle,
+            //       boxShadow: [
+            //         BoxShadow(
+            //           color: Colors.black26,
+            //           blurRadius: 10,
+            //           offset: Offset(0, 4),
+            //         ),
+            //       ],
+            //     ),
+            //     child: Container(
+            //       decoration: const BoxDecoration(
+            //         shape: BoxShape.circle,
+            //         color: Color(0xFFD6E6F9),
+            //       ),
+            //       child: ClipOval(
+            //         child: Image.asset(
+            //           'assets/trisha/trisha_orb.gif',
+            //           width: context.w(62),
+            //           height: context.h(62),
+            //           fit: BoxFit.cover,
+            //           gaplessPlayback: true,
+            //           filterQuality: FilterQuality.medium,
+            //         ),
+            //       ),
+            //     ),
+            //   ),
+            // ),
             GestureDetector(
-              onTap: () {
-                debugPrint("AI button tapped in FlightScreen");
-                // Add your AI functionality here
-              },
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+              ),
               child: Container(
-                width: context.w(48),
-                height: context.h(48),
+                width: context.fx(53),
+                height: context.fx(53),
+                padding: EdgeInsets.all(context.fx(8)),
                 decoration: const BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,
@@ -1602,21 +1660,10 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     ),
                   ],
                 ),
-                child: Container(
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Color(0xFFD6E6F9),
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/trisha/trisha_orb.gif',
-                      width: context.w(62),
-                      height: context.h(62),
-                      fit: BoxFit.cover,
-                      gaplessPlayback: true,
-                      filterQuality: FilterQuality.medium,
-                    ),
-                  ),
+                child: OverflowBox(
+                  maxWidth: context.fx(37),
+                  maxHeight: context.fx(37),
+                  child: AiScanIcon(size: context.fx(37)),
                 ),
               ),
             ),

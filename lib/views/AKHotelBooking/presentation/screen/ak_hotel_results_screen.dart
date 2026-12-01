@@ -146,12 +146,13 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
 
   void _onCurrencyChanged() {
     if (mounted) {
-      setState(() {});
+      setState(_markDataChanged);
     }
   }
 
   void _retrySearch() {
     setState(() {
+      _markDataChanged();
       _error = null;
       _rateTimedOut = false;
       _ratePollCount = 0;
@@ -160,7 +161,8 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
       _autoLoadContentUntilMerged().then((_) {
         if (widget.searchedByHotelName) _autoLoadContentForMatch();
       });
-    } else if (widget.searchedByHotelName && _matchedHotels.isEmpty) {
+    // } else if (widget.searchedByHotelName && _matchedHotels.isEmpty) {
+    } else if (widget.searchedByHotelName && !_searchedHotelLoaded) {
       _autoLoadContentForMatch();
     }
     if (!_rateCompleted) _pollRate();
@@ -210,19 +212,29 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   /// keep paging forever hunting for one that was never coming.
   Future<void> _autoLoadContentForMatch() async {
     if (_disposed || !mounted) return;
-    if (_matchedHotels.isNotEmpty) return;
+    // if (_matchedHotels.isNotEmpty) return;
+    if (_searchedHotelLoaded) return;
     setState(() => _matchSearchInProgress = true);
     try {
-      const maxExtraPages = 4;
+      // const maxExtraPages = 4;
+      // 4 more pages of 50 only ever reached the first ~250-550 hotels, but
+      // Content lists the whole area (Kochi: 2,055 hotels) and the searched
+      // hotel is often far down it ("Zostel Kochi (Fort Kochi)" was #641), so
+      // it never showed. Page in big chunks like the web frontend does
+      // (runAkbarHotelSearch: 1000-hotel pages, up to 8000) until it turns up.
+      const maxExtraPages = 8;
+      const matchPageSize = 1000;
       int extraPagesLoaded = 0;
       while (!_disposed &&
           mounted &&
           extraPagesLoaded < maxExtraPages &&
-          _matchedHotels.isEmpty &&
+          // _matchedHotels.isEmpty &&
+          !_searchedHotelLoaded &&
           _error == null &&
           !_lastContentPageFailed &&
           !(_contentTotal > 0 && _contentById.length >= _contentTotal)) {
-        await _loadNextContentPage();
+        // await _loadNextContentPage();
+        await _loadNextContentPage(limit: matchPageSize);
         extraPagesLoaded++;
         if (_disposed || !mounted) return;
         await Future.delayed(const Duration(milliseconds: 150));
@@ -235,7 +247,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   bool _lastContentPageFailed = false;
   int _lastContentSizeBefore = 0;
 
-  Future<void> _loadNextContentPage() async {
+  Future<void> _loadNextContentPage({int limit = 50}) async {
     if (_disposed || !mounted || _contentLoading) return;
     setState(() => _contentLoading = true);
     _lastContentPageFailed = false;
@@ -246,7 +258,8 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
       AkHotelResultContentRequestEntity(
         searchId: widget.searchId,
         searchTracingKey: widget.searchTracingKey,
-        limit: 50,
+        // limit: 50,
+        limit: limit,
         offset: offset,
       ),
     );
@@ -262,6 +275,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
         if (!_contentById.containsKey(h.id)) _curatedById[h.id] = h;
       }
       setState(() {
+        _markDataChanged();
         _contentTotal = data.total;
         if (data.locationName.isNotEmpty) _locationName = data.locationName;
         _contentLoading = false;
@@ -279,7 +293,10 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
 
   Future<void> _pollRate() async {
     if (_disposed || !mounted) return;
-    setState(() => _ratePollingActive = true);
+    setState(() {
+      _markDataChanged();
+      _ratePollingActive = true;
+    });
     int emptyPollStreak = 0;
     while (!_disposed && mounted && !_rateCompleted && _ratePollCount < _maxRatePolls) {
       _ratePollCount++;
@@ -300,6 +317,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
           emptyPollStreak = 0;
         }
         setState(() {
+          _markDataChanged();
           _currency = data.currency.isNotEmpty ? data.currency : _currency;
           _rateCompleted = data.isCompleted;
           _initialLoading = false;
@@ -319,9 +337,17 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
     }
 
     if (mounted && !_rateCompleted && _ratePollCount >= _maxRatePolls) {
-      setState(() => _rateTimedOut = true);
+      setState(() {
+        _markDataChanged();
+        _rateTimedOut = true;
+      });
     }
-    if (mounted) setState(() => _ratePollingActive = false);
+    if (mounted) {
+      setState(() {
+        _markDataChanged(); // pending cards' "Fetching price…" text changes
+        _ratePollingActive = false;
+      });
+    }
   }
 
   /// True if [hotelName] looks like the place/hotel the user actually typed
@@ -332,11 +358,52 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   /// still counts as a match. A generic city search (locationName == "Kochi")
   /// essentially never matches a hotel's own name, so this only ever kicks
   /// in for a property-style search — it doesn't reorder a normal city list.
+  // bool _matchesSearchedName(String hotelName) {
+  //   final target = widget.locationName.trim().toLowerCase();
+  //   final name = hotelName.trim().toLowerCase();
+  //   if (target.isEmpty || name.isEmpty) return false;
+  //   return name.contains(target) || target.contains(name);
+  // }
+  // locationName is the Autosuggest *fullName* ("Zostel Kochi (Fort Kochi),
+  // Kochi, Kerala, IN"), so a hotel merely named after the city could match
+  // it. Name matching now uses the hotel's own Autosuggest name; the
+  // primary match is by id (see [_isSearchedHotel]).
   bool _matchesSearchedName(String hotelName) {
-    final target = widget.locationName.trim().toLowerCase();
+    if (!widget.searchedByHotelName) return false;
+    final target = (widget.location.name.isNotEmpty
+            ? widget.location.name
+            : widget.locationName)
+        .trim()
+        .toLowerCase();
     final name = hotelName.trim().toLowerCase();
     if (target.isEmpty || name.isEmpty) return false;
     return name.contains(target) || target.contains(name);
+  }
+
+  /// Autosuggest's `referenceId` for a hotel-type pick is that hotel's
+  /// Content/Rate `id` (e.g. "Zostel Kochi (Fort Kochi)": referenceId
+  /// 15218872 == content id 15218872) — the same id the web frontend pins
+  /// the searched hotel by (HotelsResult.jsx, hotelCode match).
+  String get _searchedHotelId =>
+      widget.searchedByHotelName ? (widget.location.referenceId ?? '').trim() : '';
+
+  /// The searched-for hotel: matched by id first, by name as a fallback.
+  bool _isSearchedHotel(AkHotelContentItemEntity c) {
+    final id = _searchedHotelId;
+    if (id.isNotEmpty && c.id == id) return true;
+    return _matchesSearchedName(c.name);
+  }
+
+  /// Whether the searched hotel's content has been loaded yet (priced or
+  /// not) — cheap, builds no UI models.
+  bool get _searchedHotelLoaded {
+    final id = _searchedHotelId;
+    if (id.isNotEmpty &&
+        (_contentById.containsKey(id) || _curatedById.containsKey(id))) {
+      return true;
+    }
+    return _curatedById.values.any(_isSearchedHotel) ||
+        _contentById.values.any(_isSearchedHotel);
   }
 
   /// Queues a one-shot Hotel Content fetch to backfill [item]'s missing
@@ -390,7 +457,10 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
           ? data.heroImage
           : (data.images.isNotEmpty ? data.images.first : '');
       if (image.isNotEmpty) {
-        setState(() => _backfilledImages[hotelId] = image);
+        setState(() {
+          _markDataChanged();
+          _backfilledImages[hotelId] = image;
+        });
       }
     }
     // A failure here just leaves the card on its placeholder — already
@@ -410,40 +480,93 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   /// property-style search, e.g. "Zostel Kochi"). Surfaced on its own as the
   /// results screen's "Match" section.
   List<HotelUiModel> get _matchedHotels {
+    _ensureHotelLists();
+    return _cachedMatched!;
+  }
+
+  List<HotelUiModel> get _restHotels {
+    _ensureHotelLists();
+    return _cachedRest!;
+  }
+
+  // The hotel lists used to be rebuilt from scratch (every card, 3 currency
+  // conversions each — and every conversion JSON-decodes the cached rates)
+  // several times per build, on every rate poll / content page / photo
+  // backfill. That was the stutter while loading. They're now built once per
+  // data change and reused until [_dataVersion] or the currency changes.
+  int _dataVersion = 0;
+  int _cachedVersion = -1;
+  String _cachedCurrency = '';
+  List<HotelUiModel>? _cachedMatched;
+  List<HotelUiModel>? _cachedRest;
+
+  /// Call (inside setState) whenever the content/rate/image data changes.
+  void _markDataChanged() => _dataVersion++;
+
+  void _ensureHotelLists() {
+    final currency = CurrencyConverter.getPreferredCurrency();
+    if (_cachedMatched != null &&
+        _cachedVersion == _dataVersion &&
+        _cachedCurrency == currency) {
+      return;
+    }
+    // One conversion factor for the whole pass instead of one JSON decode
+    // per amount.
+    final fx = CurrencyConverter.convert(
+      amount: 1,
+      fromCurrency: _currency,
+      toCurrency: currency,
+    );
+    _cachedMatched = _buildMatchedHotels(fx);
+    _cachedRest = _buildRestHotels(fx);
+    _cachedVersion = _dataVersion;
+    _cachedCurrency = currency;
+  }
+
+  List<HotelUiModel> _buildMatchedHotels(double fx) {
     final matched = <HotelUiModel>[];
     for (final entry in _curatedById.entries) {
-      if (!_matchesSearchedName(entry.value.name)) continue;
+      // if (!_matchesSearchedName(entry.value.name)) continue;
+      if (!_isSearchedHotel(entry.value)) continue;
       final rate = _rateById[entry.key];
       // Backfill is scheduled lazily from _buildSection's itemBuilder now
       // (only for cards actually built), not here — this getter runs many
       // times per build (see _mergedHotels' callers), so scheduling it here
       // fired a Content call for every matching hotel on every build,
       // whether or not its card ever rendered.
-      matched.add(rate == null ? _toPendingUiModel(entry.value) : _toUiModel(entry.value, rate));
+      matched.add(rate == null ? _toPendingUiModel(entry.value) : _toUiModel(entry.value, rate, fx: fx));
     }
     for (final entry in _contentById.entries) {
+      // final rate = _rateById[entry.key];
+      // if (rate == null) continue;
+      // if (!_matchesSearchedName(entry.value.name)) continue;
+      // matched.add(_toUiModel(entry.value, rate));
+      if (!_isSearchedHotel(entry.value)) continue;
+      // The searched hotel is shown even before (or without) a price, like
+      // the curated match above — otherwise a hotel Rate hasn't priced
+      // simply never appears in "Match Result".
       final rate = _rateById[entry.key];
-      if (rate == null) continue;
-      if (!_matchesSearchedName(entry.value.name)) continue;
-      matched.add(_toUiModel(entry.value, rate));
+      matched.add(rate == null ? _toPendingUiModel(entry.value) : _toUiModel(entry.value, rate, fx: fx));
     }
     return matched;
   }
 
   /// Every other loaded hotel — i.e. [_mergedHotels] minus [_matchedHotels].
-  List<HotelUiModel> get _restHotels {
+  List<HotelUiModel> _buildRestHotels(double fx) {
     final rest = <HotelUiModel>[];
     for (final entry in _curatedById.entries) {
-      if (_matchesSearchedName(entry.value.name)) continue;
+      // if (_matchesSearchedName(entry.value.name)) continue;
+      if (_isSearchedHotel(entry.value)) continue;
       final rate = _rateById[entry.key];
       if (rate == null) continue;
-      rest.add(_toUiModel(entry.value, rate));
+      rest.add(_toUiModel(entry.value, rate, fx: fx));
     }
     for (final entry in _contentById.entries) {
       final rate = _rateById[entry.key];
       if (rate == null) continue;
-      if (_matchesSearchedName(entry.value.name)) continue;
-      rest.add(_toUiModel(entry.value, rate));
+      // if (_matchesSearchedName(entry.value.name)) continue;
+      if (_isSearchedHotel(entry.value)) continue;
+      rest.add(_toUiModel(entry.value, rate, fx: fx));
     }
     return rest;
   }
@@ -519,17 +642,27 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   //     countryName: c.countryCode,
   //   );
   // }
-  HotelUiModel _toUiModel(AkHotelContentItemEntity c, AkHotelRateItemEntity r) {
+  HotelUiModel _toUiModel(AkHotelContentItemEntity c, AkHotelRateItemEntity r, {double? fx}) {
     final image = _resolveImage(c);
     // Get current currency from CurrencyConverter
     final currentCurrency = CurrencyConverter.getPreferredCurrency();
+    // [fx] (_currency → currentCurrency, worked out once per list build)
+    // replaces a JSON decode of the cached rates for every amount below.
+    double conv(double amount) => fx != null
+        ? amount * fx
+        : CurrencyConverter.convert(
+            amount: amount,
+            fromCurrency: _currency,
+            toCurrency: currentCurrency,
+          );
 
     // Convert price from _currency to currentCurrency
-    final convertedPrice = CurrencyConverter.convert(
-      amount: r.total,
-      fromCurrency: _currency,
-      toCurrency: currentCurrency,
-    );
+    // final convertedPrice = CurrencyConverter.convert(
+    //   amount: r.total,
+    //   fromCurrency: _currency,
+    //   toCurrency: currentCurrency,
+    // );
+    final convertedPrice = conv(r.total);
 
     return HotelUiModel(
       image: image,
@@ -537,14 +670,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
       address: c.address,
       price: CurrencyConverter.format(convertedPrice, currentCurrency),
       numericPrice: convertedPrice,
-      taxes: CurrencyConverter.format(
-        CurrencyConverter.convert(
-          amount: r.taxes,
-          fromCurrency: _currency,
-          toCurrency: currentCurrency,
-        ),
-        currentCurrency,
-      ),
+      taxes: CurrencyConverter.format(conv(r.taxes), currentCurrency),
       rating: c.starRating.round().clamp(0, 5),
       reviewRating: c.reviewRating,
       reviewCount: c.reviewCount,
@@ -552,11 +678,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
       description: '',
       images: c.images,
       currency: currentCurrency, // Store converted currency
-      originalPrice: CurrencyConverter.convert(
-        amount: r.baseRate,
-        fromCurrency: _currency,
-        toCurrency: currentCurrency,
-      ),
+      originalPrice: conv(r.baseRate),
       hotelCode: c.id,
       bookingCode: r.provider,
       isRefundable: r.isRefundable,
@@ -575,7 +697,12 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
       image: image,
       hotelName: c.name,
       address: c.address,
-      price: _rateTimedOut ? 'Price unavailable' : 'Fetching price…',
+      // price: _rateTimedOut ? 'Price unavailable' : 'Fetching price…',
+      // Once Rate has stopped without pricing it, the hotel has no rooms for
+      // these dates — don't keep saying "Fetching".
+      price: (_rateTimedOut || _rateCompleted || !_ratePollingActive)
+          ? 'Price unavailable'
+          : 'Fetching price…',
       numericPrice: 0,
       taxes: '',
       rating: c.starRating.round().clamp(0, 5),
@@ -600,10 +727,14 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
 
   void _navigateToDetail(HotelUiModel hotel) {
     if (hotel.bookingCode.isEmpty) {
+      final rateDone = _rateTimedOut || _rateCompleted || !_ratePollingActive;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Still fetching live pricing for this hotel — try again in a moment.'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          // content: Text('Still fetching live pricing for this hotel — try again in a moment.'),
+          content: Text(rateDone
+              ? 'Rooms are not available at this hotel for the selected dates.'
+              : 'Still fetching live pricing for this hotel — try again in a moment.'),
+          duration: const Duration(seconds: 2),
         ),
       );
       return;
@@ -869,7 +1000,11 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
               hotels: sortedCollections.take(AkHotelCollectionsSection.minHotelsRequired).toList(),
               onSelect: _navigateToDetail,
             ),
-            if (sortedNearby.isNotEmpty) _buildNearbyExpandedList(sortedNearby),
+            // if (sortedNearby.isNotEmpty) _buildNearbyExpandedList(sortedNearby),
+            // One ListView child per card (not one big Column) so only the
+            // cards on screen are built — the Column built every near-by
+            // hotel, and queued a photo fetch for each, on every rebuild.
+            if (sortedNearby.isNotEmpty) ..._buildNearbyExpandedItems(sortedNearby),
           ],
         ),
         Positioned(
@@ -977,6 +1112,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   /// into [AkHotelViewAllScreen]. Rendered as a plain [Column]: the page's
   /// own outer [ListView] already provides the vertical scroll, so this
   /// doesn't need (and must not have) a scrollable of its own.
+  // ignore: unused_element
   Widget _buildNearbyExpandedList(List<HotelUiModel> hotels) {
     return Padding(
       key: _nearbyExpandedKey,
@@ -1015,12 +1151,55 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
     );
   }
 
+  /// [_buildNearbyExpandedList], split into separate rows for the page's
+  /// outer [ListView] so it builds them lazily. Same header, card, height
+  /// and spacing as before.
+  List<Widget> _buildNearbyExpandedItems(List<HotelUiModel> hotels) {
+    return [
+      Padding(
+        key: _nearbyExpandedKey,
+        padding: EdgeInsets.fromLTRB(context.gapLarge, context.h(6), context.gapLarge, context.gapLarge),
+        child: Text(
+          'All Near by Hotels',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: AppColors.navy),
+        ),
+      ),
+      for (final hotel in hotels)
+        Padding(
+          key: ValueKey('nearby_${hotel.hotelCode}'),
+          padding: EdgeInsets.fromLTRB(context.gapLarge, 0, context.gapLarge, context.gapMedium),
+          child: Builder(builder: (context) {
+            // Runs only when this card is actually built (scrolled near).
+            _scheduleImageBackfillForHotel(hotel.hotelCode);
+            return SizedBox(
+              height: context.h(340),
+              width: double.infinity,
+              child: AkHotelSectionCard(hotel: hotel, onTap: () => _navigateToDetail(hotel), width: null),
+            );
+          }),
+        ),
+    ];
+  }
+
   /// "Near by"'s "View more" — slides the page down until the full list
   /// (already rendered below Collections) comes into view, rather than
   /// toggling anything or navigating away.
-  void _scrollToNearbyExpandedList() {
+  void _scrollToNearbyExpandedList([int attempt = 0]) {
     final target = _nearbyExpandedKey.currentContext;
-    if (target == null) return;
+    // if (target == null) return;
+    if (target == null) {
+      // The list is built lazily, so its header may not exist yet: step down
+      // a screen at a time until it's built, then scroll to it.
+      if (attempt >= 6 || !_scrollController.hasClients) return;
+      final pos = _scrollController.position;
+      final next = (pos.pixels + pos.viewportDimension).clamp(0.0, pos.maxScrollExtent);
+      if (next == pos.pixels) return;
+      _scrollController.jumpTo(next);
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToNearbyExpandedList(attempt + 1));
+      return;
+    }
     Scrollable.ensureVisible(
       target,
       duration: const Duration(milliseconds: 450),

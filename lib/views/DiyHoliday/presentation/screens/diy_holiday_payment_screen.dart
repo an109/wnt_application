@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/core/services/payment_gateway_service.dart';
+import '../utils/diy_nomod_promo.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
 import 'package:wander_nova/views/flight_payment/presentation/screen/nomod_payment_methods.dart';
 import 'package:wander_nova/views/wallet/wallet/screen/checkout/card_form.dart';
@@ -48,6 +49,11 @@ class DiyHolidayPaymentScreen extends StatefulWidget {
   final String? couponCode;
   final double couponDiscount;
 
+  /// The code's percentage for a percent code, null for a flat one. Needed
+  /// to show the UAE (Nomod) charge, which the backend works out on the
+  /// pre-tax package price.
+  final double? couponPercent;
+
   const DiyHolidayPaymentScreen({
     super.key,
     required this.booking,
@@ -60,6 +66,7 @@ class DiyHolidayPaymentScreen extends StatefulWidget {
     required this.travellers,
     this.couponCode,
     this.couponDiscount = 0,
+    this.couponPercent,
   });
 
   @override
@@ -108,7 +115,27 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
     return (amount - (discount * ratio)).clamp(0, double.infinity);
   }
 
-  double get _amount => _discountedAmount(widget.instalment.payNow);
+  // double get _amount => _discountedAmount(widget.instalment.payNow);
+
+  /// UAE (Nomod): the discount the backend takes off this instalment (the
+  /// whole promo, first payment only, on the pre-tax price). 0 elsewhere.
+  double get _nomodDiscount => diyNomodPromoDiscount(
+        booking: widget.booking,
+        payNow: widget.instalment.payNow,
+        couponCode: widget.couponCode,
+        couponDiscount: widget.couponDiscount,
+        couponPercent: widget.couponPercent,
+      );
+
+  /// What this payment charges. UAE shows exactly what the backend charges
+  /// (it prices the checkout itself); India keeps the spread-out discount.
+  double get _amount => PaymentGatewayService.isNomod
+      ? widget.instalment.payNow - _nomodDiscount
+      : _discountedAmount(widget.instalment.payNow);
+
+  /// The discount row's amount.
+  double get _shownDiscount =>
+      PaymentGatewayService.isNomod ? _nomodDiscount : widget.couponDiscount;
 
   @override
   void initState() {
@@ -253,6 +280,9 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
       final data = await _api.createNomodBookingCheckout(
         bookingId: widget.booking.bookingId,
         percent: widget.instalment.percent,
+        // The promo was never sent, so the backend charged the full
+        // instalment while this screen showed the discounted one.
+        promoCode: widget.couponCode,
         userId: sl<PreferencesManager>().getUserId()?.toString(),
         name: _leadName,
         email: sl<PreferencesManager>().getUserEmail() ?? '',
@@ -293,6 +323,24 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
         name: _leadName,
         email: sl<PreferencesManager>().getUserEmail() ?? '',
         phone: _leadPhone,
+        package: {
+          'title': widget.packageTitle,
+          'destination': widget.destination,
+          'origin': widget.origin,
+          if (widget.departureDate != null)
+            'departure': widget.departureDate!.toIso8601String().substring(0, 10),
+          'nights': widget.nights,
+          'guests': widget.travellers.isEmpty ? 1 : widget.travellers.length,
+        },
+        travellers: [
+          for (final t in widget.travellers)
+            {
+              'title': t.title,
+              'first_name': t.firstName,
+              'last_name': t.lastName,
+              'pax_type': t.paxType,
+            },
+        ],
       );
       if (!mounted) return;
       if (result['success'] == true) {
@@ -721,7 +769,8 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               line('Package total (incl. taxes)', b.grandTotal),
-              if (widget.couponCode != null && widget.couponDiscount > 0)
+              // if (widget.couponCode != null && widget.couponDiscount > 0)
+              if (widget.couponCode != null && _shownDiscount > 0)
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: context.h(7)),
                   child: Row(
@@ -736,7 +785,8 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                         ),
                       ),
                       Text(
-                        '- ${diyChargeMoney(widget.couponDiscount, currency: b.currency)}',
+                        // '- ${diyChargeMoney(widget.couponDiscount, currency: b.currency)}',
+                        '- ${diyChargeMoney(_shownDiscount, currency: b.currency)}',
                         style: TextStyle(
                           fontSize: context.fs(12.5),
                           fontWeight: FontWeight.w500,
@@ -752,7 +802,12 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                   i.balanceDueOn.isEmpty
                       ? 'Remaining balance'
                       : 'Remaining balance (by ${diyDayDate(i.balanceDueOn)})',
-                  _discountedAmount(i.balance),
+                  // _discountedAmount(i.balance),
+                  // UAE: the promo all comes off the first payment, so the
+                  // balance is not reduced.
+                  PaymentGatewayService.isNomod
+                      ? i.balance
+                      : _discountedAmount(i.balance),
                 ),
               const Divider(color: _stroke),
               line(

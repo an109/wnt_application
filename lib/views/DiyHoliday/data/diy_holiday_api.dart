@@ -674,8 +674,11 @@ class DiyHolidayApi {
     String email = '',
     String phone = '',
   }) async {
+    // The backend looks the promo up per site (domain query / X-Domain) and
+    // refuses it with "Unable to identify site" otherwise — same domain the
+    // promo validation call uses.
     final data = await _postMainBackend(
-        '${Urls.baseUrl}payments/nomod/diy-holiday/order/', {
+        '${Urls.baseUrl}payments/nomod/diy-holiday/order/?domain=thewandernova.com', {
       'booking_id': bookingId,
       'percent': percent,
       if (promoCode != null && promoCode.isNotEmpty) 'promo_code': promoCode,
@@ -701,6 +704,11 @@ class DiyHolidayApi {
     String name = '',
     String email = '',
     String phone = '',
+    // What the backend saves on the My Bookings / admin record (package
+    // name, destination, departure, nights, guests) — without it the record
+    // read "DIY Holiday", 0 nights, 1 guest.
+    Map<String, dynamic>? package,
+    List<Map<String, dynamic>>? travellers,
   }) async {
     final data = await _postMainBackend(
         '${Urls.baseUrl}payments/nomod/diy-holiday/verify/', {
@@ -710,6 +718,8 @@ class DiyHolidayApi {
       'name': name,
       'email': email,
       'phone': phone,
+      if (package != null) 'package': package,
+      if (travellers != null) 'travellers': travellers,
     });
     return Map<String, dynamic>.from(data as Map);
   }
