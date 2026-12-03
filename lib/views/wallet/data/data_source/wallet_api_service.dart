@@ -24,6 +24,7 @@ abstract class WalletApiService {
     required String bookingType,
     required String bookingRef,
     required String description,
+    bool useReward = false,
   });
 }
 
@@ -61,6 +62,7 @@ class WalletApiServiceImpl implements WalletApiService {
     required String bookingType,
     required String bookingRef,
     required String description,
+    bool useReward = false,
   }) async {
     try {
       final response = await dio.post(
@@ -70,6 +72,7 @@ class WalletApiServiceImpl implements WalletApiService {
           'booking_type': bookingType,
           'booking_ref': bookingRef,
           'description': description,
+          if (useReward) 'use_reward': true,
         },
       );
       final data = response.data is Map ? response.data as Map : const {};

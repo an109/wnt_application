@@ -2,6 +2,7 @@ import 'package:wander_nova/views/MyBookings/Screen/MyBooking_Screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/views/wishlist/wishlist_screen.dart';
+import 'package:wander_nova/views/ScratchReward/scratch_reward_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -155,6 +156,9 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadRecentSearches();
+    // Scratch & Win: ask for the QR-page code (or show the reward) once the customer is logged in.
+    ScratchRewardService.init();
+    WidgetsBinding.instance.addPostFrameCallback((_) => ScratchRewardService.check());
     _scrollController.addListener(_onScroll);
   }
 

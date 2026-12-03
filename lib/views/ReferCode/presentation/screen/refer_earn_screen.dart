@@ -141,6 +141,8 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
               ],
             ),
             SizedBox(height: context.fx(28)),
+            _RewardWallet(referral: referral),
+            SizedBox(height: context.fx(28)),
             const _HowItWorks(),
           ],
         ),
@@ -430,6 +432,126 @@ class _StatCard extends StatelessWidget {
   }
 }
 
+/// Reward wallet: balance, how much of a booking it can pay, and every credit and use.
+class _RewardWallet extends StatelessWidget {
+  final ReferralEntity referral;
+
+  const _RewardWallet({required this.referral});
+
+  String _money(String v) => CurrencyConverter.format(double.tryParse(v) ?? 0, 'INR');
+
+  String _when(String iso) {
+    final d = DateTime.tryParse(iso)?.toLocal();
+    if (d == null) return '';
+    const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
+    return '${d.day} ${m[d.month - 1]} ${d.year}, $h:${d.minute.toString().padLeft(2, '0')} ${d.hour >= 12 ? 'pm' : 'am'}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Reward wallet', style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: kAccountInk)),
+        SizedBox(height: context.fx(4)),
+        Text(
+          'Each booking can use up to ${referral.redeemPercent}% of your reward balance.',
+          style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+        ),
+        SizedBox(height: context.fx(12)),
+        Row(
+          children: [
+            Expanded(
+              child: _StatCard(
+                icon: Icons.savings_rounded,
+                iconColor: const Color(0xFF2EAD5B),
+                label: 'BALANCE',
+                value: _money(referral.rewardBalance),
+              ),
+            ),
+            SizedBox(width: context.fx(16)),
+            Expanded(
+              child: _StatCard(
+                icon: Icons.shopping_bag_rounded,
+                iconColor: const Color(0xFFEE7330),
+                label: 'USED',
+                value: _money(referral.rewardUsed),
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: context.fx(12)),
+        if (referral.rewards.isEmpty)
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(context.fx(20)),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF5F8FB),
+              borderRadius: BorderRadius.circular(context.fx(8)),
+            ),
+            child: Text(
+              'No rewards yet. When a friend signs up with your code, your reward lands here.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+            ),
+          )
+        else
+          ...referral.rewards.map((t) {
+            final used = t.kind == 'used';
+            final detail = [
+              _when(t.createdAt),
+              if (used && t.bookingAmount != null) 'on a ${_money(t.bookingAmount!)} ${t.bookingType.isEmpty ? 'booking' : t.bookingType}',
+              if (t.bookingRef.isNotEmpty) t.bookingRef,
+            ].where((e) => e.isNotEmpty).join(' · ');
+            return Container(
+              margin: EdgeInsets.only(bottom: context.fx(8)),
+              padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(10)),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(context.fx(8)),
+                border: Border.all(color: kAccountLine),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          t.description,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w500, color: kAccountInk),
+                        ),
+                        SizedBox(height: context.fx(2)),
+                        Text(detail, style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted)),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: context.fx(8)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '${used ? '−' : '+'} ${_money(t.amount)}',
+                        style: TextStyle(
+                          fontSize: context.ffs(13),
+                          fontWeight: FontWeight.w600,
+                          color: used ? const Color(0xFFD93025) : const Color(0xFF2EAD5B),
+                        ),
+                      ),
+                      Text('Balance ${_money(t.balanceAfter)}', style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted)),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          }),
+      ],
+    );
+  }
+}
+
 /// Short explainer under the stats — fills the empty space in a useful way.
 class _HowItWorks extends StatelessWidget {
   const _HowItWorks();
@@ -472,7 +594,7 @@ class _HowItWorks extends StatelessWidget {
         SizedBox(height: context.fx(12)),
         step(1, 'Share your code or link with friends.'),
         step(2, 'They sign up on WanderNova using your code.'),
-        step(3, 'Your reward is added to your wallet automatically.'),
+        step(3, 'Your reward is added to your reward wallet. Use up to 10% of it on each booking.'),
       ],
     );
   }

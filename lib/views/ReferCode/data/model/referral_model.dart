@@ -9,6 +9,10 @@ class ReferralModel extends ReferralEntity {
     required super.totalEarned,
     super.referrerBonus,
     super.bonusEnabled,
+    super.rewardBalance,
+    super.rewardUsed,
+    super.redeemPercent,
+    super.rewards,
   });
 
   factory ReferralModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +24,15 @@ class ReferralModel extends ReferralEntity {
       totalEarned: json['total_earned'] ?? '0.00',
       referrerBonus: json['referrer_bonus']?.toString(),
       bonusEnabled: json['referral_bonus_enabled'] as bool?,
+      rewardBalance: (json['reward_balance'] ?? '0.00').toString(),
+      rewardUsed: (json['reward_used'] ?? '0.00').toString(),
+      redeemPercent: (json['reward_redeem_percent'] ?? '10').toString(),
+      rewards: json['reward_transactions'] is List
+          ? (json['reward_transactions'] as List)
+                .whereType<Map>()
+                .map((e) => RewardTxnEntity.fromJson(Map<String, dynamic>.from(e)))
+                .toList()
+          : const [],
     );
   }
 

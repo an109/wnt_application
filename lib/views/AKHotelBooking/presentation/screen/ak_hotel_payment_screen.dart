@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:wander_nova/views/ReferCode/presentation/widget/reward_tick.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -161,6 +162,10 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
   // Set once /wallet/pay-booking/ has charged the wallet for this booking —
   // StartPay is never re-run blindly, and the wallet is never charged twice.
   String? _walletDebitRef;
+  // Reward wallet: offered as a tick-box on the wallet confirmation.
+  final ValueNotifier<bool> _useReward = ValueNotifier(false);
+  RewardInfo? _reward;
+  double _rewardShare = 0;
 
   // Inline accordion payment sections
   String? _open;
@@ -253,12 +258,21 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
 
       if (!mounted) return;
 
-      if (balance >= _payableInInr) {
+      _reward = await fetchRewardInfo();
+      _rewardShare = rewardShareFor(_reward, _payableInInr);
+      _useReward.value = _rewardShare > 0;
+      if (!mounted) return;
+
+      if (balance + _rewardShare >= _payableInInr) {
         // Same last word as the flight flow: a wallet debit has no gateway
         // sheet to pause on, so it gets its own confirmation.
         setState(() => _processing = false);
         final confirmed = await _confirmWalletPayment(balance);
         if (!mounted || !confirmed) return;
+        if (!_useReward.value && balance < _payableInInr) {
+          setState(() => _errorMessage = 'Insufficient wallet balance. Tick the reward option or add money.');
+          return;
+        }
         setState(() {
           _processing = true;
           _errorMessage = null;
@@ -338,6 +352,10 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
                 ),
               ),
               SizedBox(height: context.h(18)),
+              if (_reward != null && _rewardShare > 0) ...[
+                RewardTick(use: _useReward, reward: _reward!, share: _rewardShare, money: money),
+                SizedBox(height: context.h(14)),
+              ],
               _walletConfirmRow(context, 'Amount to pay',
                   money(_payableInInr), emphasise: true),
               SizedBox(height: context.h(10)),
@@ -346,8 +364,13 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
                 padding: EdgeInsets.symmetric(vertical: context.h(10)),
                 child: const Divider(height: 1, color: Color(0xFFE6E8EC)),
               ),
-              _walletConfirmRow(context, 'Balance after payment',
-                  money(remaining < 0 ? 0 : remaining)),
+              ValueListenableBuilder<bool>(
+                valueListenable: _useReward,
+                builder: (context, on, _) {
+                  final left = remaining + (on ? _rewardShare : 0);
+                  return _walletConfirmRow(context, 'Balance after payment', money(left < 0 ? 0 : left));
+                },
+              ),
               SizedBox(height: context.h(20)),
               Row(
                 children: [
@@ -443,6 +466,7 @@ class _AkHotelPaymentScreenState extends State<AkHotelPaymentScreen> {
     final debit = await sl<WalletApiService>().payBooking(
       amount: _payableInInr.ceilToDouble(),
       bookingType: 'hotel',
+      useReward: _useReward.value && _rewardShare > 0,
       bookingRef: widget.transactionId,
       description: 'Hotel: ${widget.hotelName}',
     );

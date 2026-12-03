@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
+import 'package:wander_nova/views/ReferCode/presentation/widget/reward_tick.dart';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -163,6 +164,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
   // Set once /wallet/pay-booking/ has charged the wallet for this booking, so
   // it is never charged twice.
   String? _walletDebitRef;
+  // Reward wallet: offered as a tick-box before the wallet is charged.
+  final ValueNotifier<bool> _useReward = ValueNotifier(false);
+  double _rewardShare = 0;
 
   /// Cosmetic checkout-hold countdown (Figma header) — purely visual, never
   /// blocks payment. Matches the 15-minute hold shown on the Ak flight
@@ -1636,7 +1640,47 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
       if (!mounted) return;
 
-      if (balance >= _payableInInr) {
+      final reward = await fetchRewardInfo();
+      _rewardShare = rewardShareFor(reward, _payableInInr);
+      _useReward.value = _rewardShare > 0;
+      if (!mounted) return;
+
+      if (balance + _rewardShare >= _payableInInr) {
+        if (reward != null && _rewardShare > 0) {
+          String money(double v) => 'INR ${v.toStringAsFixed(2)}';
+          setState(() => _isProcessing = false);
+          final go = await showDialog<bool>(
+            context: context,
+            builder: (dialogContext) => AlertDialog(
+              title: const Text('Confirm wallet payment'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Amount to pay: ${money(_payableInInr)}'),
+                  const SizedBox(height: 12),
+                  RewardTick(use: _useReward, reward: reward, share: _rewardShare, money: money),
+                ],
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: const Text('CANCEL')),
+                TextButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: const Text('PAY')),
+              ],
+            ),
+          );
+          if (!mounted || go != true) return;
+          if (!_useReward.value && balance < _payableInInr) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Insufficient wallet balance (INR ${balance.toStringAsFixed(2)} available). Tick the reward option or add money.'),
+                backgroundColor: Colors.red,
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            return;
+          }
+          setState(() => _isProcessing = true);
+        }
         if (!await _debitWallet()) return;
         setState(() => _statusMessage = 'Confirming your booking...');
         ScaffoldMessenger.of(context).showSnackBar(
@@ -1685,6 +1729,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final debit = await di.sl<WalletApiService>().payBooking(
       amount: double.parse(_payableInInr.toStringAsFixed(2)),
       bookingType: 'transport',
+      useReward: _useReward.value && _rewardShare > 0,
       bookingRef: _orderReferenceId,
       description: 'Transport: ${widget.vehicleName} from '
           '${widget.pickupLocation} to ${widget.dropoffLocation}',
