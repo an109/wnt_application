@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:wander_nova/views/ReferCode/presentation/widget/reward_tick.dart';
 import 'package:flutter/material.dart';
 // Standard Checkout (razorpay_flutter) is retired for this screen in favour
 // of Razorpay Custom Checkout below — kept commented, not deleted, per the
@@ -210,6 +211,10 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
   // Set once /wallet/pay-booking/ has charged the wallet for this booking, so
   // a retry after a failed StartPay never charges it a second time.
   String? _walletDebitRef;
+  // Reward wallet: offered as a tick-box on the wallet confirmation.
+  final ValueNotifier<bool> _useReward = ValueNotifier(false);
+  RewardInfo? _reward;
+  double _rewardShare = 0;
 
   static const _maxStartPayAttempts = 6;
   static const _defaultRetryDelaySeconds = 5;
@@ -518,13 +523,22 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
 
       if (!mounted) return;
 
-      if (balance >= _chargeableInInr) {
+      _reward = await fetchRewardInfo();
+      _rewardShare = rewardShareFor(_reward, _chargeableInInr);
+      _useReward.value = _rewardShare > 0;
+      if (!mounted) return;
+
+      if (balance + _rewardShare >= _chargeableInInr) {
         // Last word before the money leaves the wallet. A wallet debit has
         // no gateway sheet of its own to pause on, so without this the tap
         // that opens "My Wallet" is also the tap that spends the balance.
         setState(() => _processing = false);
         final confirmed = await _confirmWalletPayment(balance);
         if (!mounted || !confirmed) return;
+        if (!_useReward.value && balance < _chargeableInInr) {
+          setState(() => _errorMessage = 'Insufficient wallet balance (${_displayAmount(balance)} available). Tick the reward option or add money.');
+          return;
+        }
         setState(() {
           _processing = true;
           _errorMessage = null;
@@ -599,6 +613,10 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                 ),
               ),
               SizedBox(height: context.h(18)),
+              if (_reward != null && _rewardShare > 0) ...[
+                RewardTick(use: _useReward, reward: _reward!, share: _rewardShare, money: _displayAmount),
+                SizedBox(height: context.h(14)),
+              ],
               _walletConfirmRow(context, 'Amount to pay',
                   _displayAmount(_chargeableInInr), emphasise: true),
               SizedBox(height: context.h(10)),
@@ -608,8 +626,13 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                 padding: EdgeInsets.symmetric(vertical: context.h(10)),
                 child: const Divider(height: 1, color: Color(0xFFE6E8EC)),
               ),
-              _walletConfirmRow(context, 'Balance after payment',
-                  _displayAmount(remaining < 0 ? 0 : remaining)),
+              ValueListenableBuilder<bool>(
+                valueListenable: _useReward,
+                builder: (context, on, _) {
+                  final left = remaining + (on ? _rewardShare : 0);
+                  return _walletConfirmRow(context, 'Balance after payment', _displayAmount(left < 0 ? 0 : left));
+                },
+              ),
               SizedBox(height: context.h(20)),
               Row(
                 children: [
@@ -705,6 +728,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
     final debit = await sl<WalletApiService>().payBooking(
       amount: _chargeableInInr.ceilToDouble(),
       bookingType: 'flight',
+      useReward: _useReward.value && _rewardShare > 0,
       bookingRef: _sessionId,
       description: 'Flight: ${widget.route.from} → ${widget.route.to}',
     );

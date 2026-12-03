@@ -280,6 +280,10 @@ class Urls {
   // Referral endpoint
   static String get userReferral => '$basesUrl/user/referral/';
 
+  // Scratch & Win (mall QR campaign). Runs on the India backend only.
+  static String get scratchMine => '$_indiaBasesUrl/scratch/mine/';
+  static String get scratchRedeem => '$_indiaBasesUrl/scratch/redeem/';
+
   // ── Benefit programme ────────────────────────────────────────────────────
   // Signup credit, milestones, capped redemption and loyalty tiers. Every cap
   // is decided server-side; the app only renders what /quote/ returns.
