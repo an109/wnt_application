@@ -37,6 +37,7 @@ class VisaPopularDestinationModel extends VisaPopularDestinationEntity {
     super.faqs,
     super.requiredDocuments,
     super.appInsights,
+    super.visaKind,
   });
 
   factory VisaPopularDestinationModel.fromJson(Map<String, dynamic> json) {
@@ -88,6 +89,7 @@ class VisaPopularDestinationModel extends VisaPopularDestinationEntity {
       appInsights: json['app_insights'] is Map
           ? (json['app_insights'] as Map).cast<String, dynamic>()
           : const {},
+      visaKind: json['visa_kind']?.toString().trim() ?? '',
     );
   }
 
@@ -106,6 +108,7 @@ class VisaPopularDestinationModel extends VisaPopularDestinationEntity {
       'price_includes_items': priceIncludesItems,
       'show_in_popular': showInPopular,
       'is_active': isActive,
+      'visa_kind': visaKind,
     };
   }
 }

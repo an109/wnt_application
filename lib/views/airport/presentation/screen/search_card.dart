@@ -77,8 +77,41 @@ class _MultiCityLeg {
   DateTime? date;
 }
 
+/// The search a [SearchCard] should open on instead of today / the saved
+/// search — used by the results screen's edit drawer so it shows what the
+/// user actually searched.
+class FlightSearchPrefill {
+  final AirportEntity fromAirport;
+  final AirportEntity toAirport;
+  final DateTime? departureDate;
+  final DateTime? returnDate;
+  final bool isRoundTrip;
+  final bool isSpecialFare;
+  final int adults;
+  final int children;
+  final int infants;
+  final String travelClass;
+
+  const FlightSearchPrefill({
+    required this.fromAirport,
+    required this.toAirport,
+    required this.departureDate,
+    this.returnDate,
+    this.isRoundTrip = false,
+    this.isSpecialFare = false,
+    this.adults = 1,
+    this.children = 0,
+    this.infants = 0,
+    this.travelClass = 'Economy',
+  });
+}
+
 class SearchCard extends StatefulWidget {
-  const SearchCard({super.key});
+  // const SearchCard({super.key});
+  /// Null on the home page (opens on today + the saved search, as before).
+  final FlightSearchPrefill? prefill;
+
+  const SearchCard({super.key, this.prefill});
 
   @override
   State<SearchCard> createState() => _SearchCardState();
@@ -110,6 +143,7 @@ class _SearchCardState extends State<SearchCard> {
     // Applied before the (async) saved search loads so the first frame shows
     // a real route instead of "Select" flashing into place a moment later.
     _applyDefaultRoute();
+    _applyPrefill();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<AirportBloc>().add(LoadAirports());
     });
@@ -191,6 +225,10 @@ class _SearchCardState extends State<SearchCard> {
         children = lastSearch['children'] ?? 0;
         infants = lastSearch['infants'] ?? 0;
         travelClass = lastSearch['travelClass'] ?? 'Economy';
+
+        // Opened from the results screen: the search on screen wins over the
+        // saved one (the saved airports only lend their country codes).
+        _applyPrefill(known: [savedFromAirport, savedToAirport]);
       });
     } catch (e) {
       debugPrint('Error loading last search: $e');
@@ -213,6 +251,48 @@ class _SearchCardState extends State<SearchCard> {
     toAirport ??= fromAirport!.airportCode == _kDefaultToAirport.airportCode
         ? _kDefaultFromAirport
         : _kDefaultToAirport;
+  }
+
+  /// Puts [SearchCard.prefill] (the search the results screen is showing)
+  /// into the card. No-op on the home page. [known] airports (from the saved
+  /// search) fill in a missing country code for the same airport code.
+  void _applyPrefill({List<AirportEntity?> known = const []}) {
+    final p = widget.prefill;
+    if (p == null) return;
+
+    AirportEntity withCountry(AirportEntity a) {
+      if (a.countryCode.isNotEmpty) return a;
+      for (final k in known) {
+        if (k != null && k.airportCode == a.airportCode && k.countryCode.isNotEmpty) {
+          return AirportEntity(
+            airportCode: a.airportCode,
+            airportName: a.airportName.isNotEmpty ? a.airportName : k.airportName,
+            cityCode: a.cityCode.isNotEmpty ? a.cityCode : k.cityCode,
+            cityName: a.cityName.isNotEmpty ? a.cityName : k.cityName,
+            countryCode: k.countryCode,
+          );
+        }
+      }
+      return a;
+    }
+
+    if (p.fromAirport.airportCode.isNotEmpty) fromAirport = withCountry(p.fromAirport);
+    if (p.toAirport.airportCode.isNotEmpty) toAirport = withCountry(p.toAirport);
+
+    // A date already in the past can't be searched again; fall back to today.
+    final today = DateUtils.dateOnly(DateTime.now());
+    final depart = p.departureDate == null ? today : DateUtils.dateOnly(p.departureDate!);
+    departureDate = depart.isBefore(today) ? today : depart;
+
+    isRoundTrip = p.isRoundTrip;
+    isSpecialFare = p.isSpecialFare;
+    final ret = p.returnDate == null ? null : DateUtils.dateOnly(p.returnDate!);
+    returnDate = p.isRoundTrip && ret != null && !ret.isBefore(departureDate!) ? ret : null;
+
+    adults = p.adults < 1 ? 1 : p.adults;
+    children = p.children;
+    infants = p.infants;
+    if (p.travelClass.isNotEmpty) travelClass = p.travelClass;
   }
 
   AirportEntity? _airportFromJson(dynamic json) {

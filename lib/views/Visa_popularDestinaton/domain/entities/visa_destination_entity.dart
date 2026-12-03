@@ -25,6 +25,9 @@ class VisaPopularDestinationEntity extends Equatable {
   /// Admin-entered stats for the app visa page (forecast, portal uptime …);
   /// empty when not filled in.
   final Map<String, dynamic> appInsights;
+  /// Admin's visa type for the destination (`visa_kind`: "e-visa",
+  /// "sticker", …); empty when not set.
+  final String visaKind;
 
   const VisaPopularDestinationEntity({
     required this.id,
@@ -46,6 +49,7 @@ class VisaPopularDestinationEntity extends Equatable {
     this.faqs = const [],
     this.requiredDocuments = const [],
     this.appInsights = const {},
+    this.visaKind = '',
   });
 
   @override
@@ -69,6 +73,7 @@ class VisaPopularDestinationEntity extends Equatable {
     faqs,
     requiredDocuments,
     appInsights,
+    visaKind,
   ];
 
   /// Plain labels, for the places that only list the documents as text.

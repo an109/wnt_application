@@ -39,6 +39,7 @@ import 'package:wander_nova/views/AKFlights/presentation/bloc/AKFlights_event.da
 import 'package:wander_nova/views/AKFlights/presentation/bloc/AKFlights_state.dart';
 import 'detail_popup.dart';
 import 'filter_screen.dart';
+import '../../../airport/domain/entities/airport_entities.dart';
 import '../../../airport/presentation/screen/search_card.dart';
 import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 import 'package:wander_nova/views/TrishaAI/presentation/screen/trisha_chat_screen.dart';
@@ -265,6 +266,38 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     _returnDate = widget.returnDate;
     _triggerFlightSearch();
     _fetchDisplayMarkup();
+  }
+
+  /// What the edit drawer's search card opens on: the search on this screen
+  /// (including a date picked on the date strip). Multi-city searches keep
+  /// the old behaviour (null → today + saved search).
+  FlightSearchPrefill? _drawerPrefill() {
+    final fare = widget.fareType.toUpperCase();
+    if (fare == 'DM' || fare == 'IM') return null;
+    return FlightSearchPrefill(
+      fromAirport: AirportEntity(
+        airportCode: widget.fromCode,
+        airportName: widget.fromAirport,
+        cityCode: widget.fromCode,
+        cityName: widget.from,
+        countryCode: '',
+      ),
+      toAirport: AirportEntity(
+        airportCode: widget.toCode,
+        airportName: widget.toAirport,
+        cityCode: widget.toCode,
+        cityName: widget.to,
+        countryCode: '',
+      ),
+      departureDate: _selectedDate ?? widget.date,
+      returnDate: _returnDate ?? widget.returnDate,
+      isRoundTrip: widget.isRoundTrip,
+      isSpecialFare: fare == 'RS',
+      adults: widget.adults,
+      children: widget.children,
+      infants: widget.infants,
+      travelClass: widget.travelClass,
+    );
   }
 
   Future<void> _fetchDisplayMarkup() async {
@@ -1295,7 +1328,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         bottomRight: Radius.circular(context.r(24)),
                       ),
                     ),
-                    child: const SearchCard(),
+                    // child: const SearchCard(),
+                    // Open on the search shown here, not today's date.
+                    child: SearchCard(prefill: _drawerPrefill()),
                   ),
                   // Cross icon below card
                   Padding(

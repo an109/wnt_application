@@ -196,6 +196,10 @@ extension VisaDestinationRules on VisaPopularDestinationEntity {
   /// Visa category of [type]: what its title states, else sticker for
   /// Schengen and embassy countries and e-Visa for the rest.
   VisaKind kindOf(VisaTypeEntity type) {
+    // The admin's `visa_kind` for the destination wins; the old guess below
+    // only runs when it is empty or not a known value.
+    final admin = adminKind;
+    if (admin != null) return admin;
     final stated = type.statedKind;
     if (stated != null) return stated;
     if (region.toLowerCase().contains('schengen') || _stickerCountries.contains(countryCode)) {
@@ -204,7 +208,33 @@ extension VisaDestinationRules on VisaPopularDestinationEntity {
     return VisaKind.eVisa;
   }
 
-  Set<VisaKind> get kinds => visaTypes.map(kindOf).toSet();
+  /// The API's `visa_kind` ("e-visa", "sticker", "visa-free", "on-arrival",
+  /// in any of -, _ or space spelling) as a [VisaKind]; null when empty or
+  /// unknown.
+  VisaKind? get adminKind {
+    final k = visaKind.toLowerCase().replaceAll(RegExp(r'[\s\-_]'), '');
+    switch (k) {
+      case 'evisa':
+        return VisaKind.eVisa;
+      case 'sticker':
+      case 'stickervisa':
+        return VisaKind.sticker;
+      case 'visafree':
+      case 'free':
+        return VisaKind.visaFree;
+      case 'onarrival':
+      case 'visaonarrival':
+      case 'voa':
+        return VisaKind.onArrival;
+    }
+    return null;
+  }
+
+  Set<VisaKind> get kinds {
+    final admin = adminKind;
+    if (admin != null) return {admin};
+    return visaTypes.map(kindOf).toSet();
+  }
 
   /// Visa-free and on-arrival visas use the short entry-form flow (Thailand
   /// TDAC design); every other visa uses the full "cost visa" flow.

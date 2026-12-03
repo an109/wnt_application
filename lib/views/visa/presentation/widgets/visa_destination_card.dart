@@ -85,7 +85,15 @@ class VisaDestinationCard extends StatelessWidget {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(child: _stat('TYPE', type == null ? '—' : destination.kindOf(type).badge)),
+                              // Expanded(child: _stat('TYPE', type == null ? '—' : destination.kindOf(type).badge)),
+                              Expanded(
+                                child: _stat(
+                                  'TYPE',
+                                  type != null
+                                      ? destination.kindOf(type).badge
+                                      : destination.adminKind?.badge ?? '—',
+                                ),
+                              ),
                               Expanded(
                                 child: _stat(
                                   'VALID',
