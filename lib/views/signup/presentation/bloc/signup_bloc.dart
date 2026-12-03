@@ -4,6 +4,7 @@ import '../../domain/entity/signup_entity.dart';
 import '../../domain/usecase/signup_usecase.dart';
 import 'signup_event.dart';
 import 'signup_state.dart';
+import '../../../home/presentation/festive/welcome_reward.dart';
 
 class SignupBloc extends Bloc<SignupEvent, SignupState> {
   final SignupUseCase signupUseCase;
@@ -29,6 +30,9 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
     );
 
     if (result is DataSuccess<SignupEntity>) {
+      // New account: backend credited the welcome bonus; home shows the
+      // ₹500 wallet congrats popup once.
+      await WelcomeReward.markPending();
       emit(SignupSuccess(result.data!));
     } else if (result is DataFailed<SignupEntity>) {
       final errorMessage = _handleError(result.error);

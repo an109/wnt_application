@@ -41,6 +41,11 @@ import '../widgets/home_sections.dart';
 import '../widgets/animated_search_hints.dart';
 import '../widgets/shimmer_border.dart';
 import '../widgets/home_top_widgets.dart';
+import '../festive/festive_config.dart';
+import '../festive/festive_welcome_popup.dart';
+import '../festive/santa_feature_tour.dart';
+// import '../festive/santa_mascot.dart'; // floating Santa removed
+import '../festive/welcome_reward.dart';
 
 /// Remembers the hero banner URL the General Settings API last returned and
 /// keeps it warm in the image caches.
@@ -152,14 +157,189 @@ class _HomeScreenState extends State<HomeScreen> {
   // ---------------------------------------------------------------------
   bool _showFloatingSearchBar = false;
 
+  // ---------------------------------------------------------------------
+  // Festive season: once-a-day congrats popup + Santa's feature tour.
+  // Keys mark the widgets Santa spotlights. See festive/festive_config.dart.
+  // ---------------------------------------------------------------------
+  final GlobalKey _tourSearchKey = GlobalKey();
+  final GlobalKey _tourOffersKey = GlobalKey();
+  final GlobalKey _tourAiKey = GlobalKey();
+  final bool _isFestive = FestiveConfig.isSeason();
+  bool _tourRunning = false;
+
   @override
   void initState() {
     super.initState();
     _loadRecentSearches();
     // Scratch & Win: ask for the QR-page code (or show the reward) once the customer is logged in.
     ScratchRewardService.init();
-    WidgetsBinding.instance.addPostFrameCallback((_) => ScratchRewardService.check());
+    // WidgetsBinding.instance.addPostFrameCallback((_) => ScratchRewardService.check());
+    // Now run from _maybeShowWelcomeReward(), so the unique-code prompt
+    // always comes first and the congrats popup right after it.
     _scrollController.addListener(_onScroll);
+    // if (_isFestive) {
+    //   WidgetsBinding.instance.addPostFrameCallback((_) => _startFestive());
+    // }
+    // The welcome-reward popup isn't seasonal, so always check on open.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startFestive());
+  }
+
+  // Old flow: seasonal congrats popup once a day for everyone.
+  // Future<void> _startFestive() async {
+  //   await Future.delayed(const Duration(milliseconds: 900));
+  //   if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+  //   if (await FestiveConfig.shouldShowPopupToday()) {
+  //     await FestiveConfig.markPopupShown();
+  //     if (!mounted) return;
+  //     await showFestiveWelcomePopup(context);
+  //   }
+  //   if (!mounted) return;
+  //   if (!await FestiveConfig.hasSeenTour()) await _runSantaTour();
+  // }
+
+  /// On open: the ₹500 wallet congrats popup (only right after a brand-new
+  /// account's first login), then Santa's tour once (festive season only).
+  Future<void> _startFestive() async {
+    // Let the home screen settle (and the splash transition finish) first.
+    await Future.delayed(const Duration(milliseconds: 900));
+    // if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    // Bailing out when something sat on top of home (the code prompt opened
+    // by the sign-in hook, a dialog, the signup transition) silently dropped
+    // both the congrats popup and the intro steps. Wait for home instead.
+    if (!await _waitUntilHomeOnTop()) return;
+    await _maybeShowWelcomeReward();
+    if (!mounted) return;
+    final seen = await FestiveConfig.hasSeenTour();
+    debugPrint('Festive: season=$_isFestive tourSeen=$seen');
+    if (!_isFestive || seen) return;
+    if (!await _waitUntilHomeOnTop()) return;
+    await _runSantaTour();
+  }
+
+  /// Waits (up to [timeout]) until this home route is on top and the Home
+  /// tab is showing. false if it never got there or the screen went away.
+  Future<bool> _waitUntilHomeOnTop({Duration timeout = const Duration(seconds: 20)}) async {
+    final end = DateTime.now().add(timeout);
+    while (mounted && DateTime.now().isBefore(end)) {
+      final onTop = ModalRoute.of(context)?.isCurrent ?? true;
+      if (onTop && selectedNavIndex == 0) return true;
+      await Future.delayed(const Duration(milliseconds: 400));
+    }
+    return false;
+  }
+
+  bool _rewardPopupOpen = false;
+
+  Future<void> _maybeShowWelcomeReward() async {
+    // Scratch & Win first: the unique-code prompt (or its reward screen).
+    // Waits for it to be closed; also joins a check already started by the
+    // sign-in hook.
+    await ScratchRewardService.check();
+    if (!mounted) return;
+    final pending = await WelcomeReward.isPending();
+    debugPrint('Festive: welcome popup pending=$pending '
+        'kind=${pending ? await WelcomeReward.pendingKind() : '-'}');
+    if (_rewardPopupOpen || !pending) return;
+    _rewardPopupOpen = true;
+    try {
+      // final amount = await WelcomeReward.fetchAmount();
+      // // Bonus switched off in admin: nothing was credited, so no popup.
+      // await WelcomeReward.clearPending();
+      // if (amount == null || !mounted) return;
+      // if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      // await showFestiveWelcomePopup(context, amount: amount);
+
+      // Every login gets a welcome popup. A new signup's popup adds the
+      // wallet bonus + free Goa trip — but only when the backend really
+      // credited a bonus; otherwise it falls back to the plain welcome.
+      // final kind = await WelcomeReward.pendingKind();
+      // final amount = kind == WelcomeReward.kindSignup
+      //     ? await WelcomeReward.fetchAmount()
+      //     : null;
+      // final name = await WelcomeReward.firstName();
+      // await WelcomeReward.clearPending();
+      // if (!mounted) return;
+      // if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      // await showFestiveWelcomePopup(context, amount: amount, name: name);
+
+      // New signup: the popup depends on what was entered in the code prompt
+      //  * referral code → ₹ wallet + ₹ reward wallet
+      //  * unique (scratch) code → ₹ wallet + chance to win a free Goa trip
+      //  * skipped → ₹ wallet only
+      final kind = await WelcomeReward.pendingKind();
+      final isSignup = kind == WelcomeReward.kindSignup;
+      final claim = isSignup ? ScratchRewardService.takeLastClaim() : null;
+      double? amount = isSignup ? await WelcomeReward.fetchAmount() : null;
+      if (isSignup && amount == null && claim != null && claim.bonusAmount > 0) {
+        amount = claim.bonusAmount;
+      }
+      final rewardKind = claim == null
+          ? SignupRewardKind.walletOnly
+          : (claim.isReferral ? SignupRewardKind.referral : SignupRewardKind.uniqueCode);
+      final name = await WelcomeReward.firstName();
+      await WelcomeReward.clearPending();
+      if (!mounted) return;
+      // if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      if (!await _waitUntilHomeOnTop()) return;
+      await showFestiveWelcomePopup(
+        context,
+        amount: amount,
+        name: name,
+        rewardKind: rewardKind,
+        rewardBonus: claim?.rewardBonus ?? 0,
+        referrerName: claim?.referrerName ?? '',
+      );
+    } finally {
+      _rewardPopupOpen = false;
+    }
+  }
+
+  Future<void> _runSantaTour() async {
+    if (_tourRunning || selectedNavIndex != 0 || _showSlidingSearch) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    _tourRunning = true;
+    try {
+      // The highlighted widgets live at the top; scroll back so they (and
+      // the hide-on-scroll bottom nav) are on screen.
+      if (_scrollController.hasClients && _scrollController.offset > 0) {
+        await _scrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeOut,
+        );
+        await Future.delayed(const Duration(milliseconds: 350));
+      }
+      if (!mounted) return;
+      await FestiveConfig.markTourSeen();
+      if (!mounted) return;
+      await showSantaFeatureTour(context, [
+        SantaTourStep(
+          targetKey: _tourSearchKey,
+          title: 'Ho ho ho! Search anything ✨',
+          message:
+              'Type or speak where you want to go — flights, hotels, holidays '
+              'and more, all from this one search bar.',
+          radius: 28,
+        ),
+        SantaTourStep(
+          targetKey: _tourOffersKey,
+          title: 'Festive deals 🎁',
+          message:
+              'Swipe through the latest offers here. Grab a deal before '
+              'the season ends!',
+        ),
+        SantaTourStep(
+          targetKey: _tourAiKey,
+          title: 'Meet Trisha, your AI helper 🤖',
+          message:
+              'Tap here to chat with Trisha — plan trips, ask questions or scan '
+              'documents in seconds.',
+          radius: 40,
+        ),
+      ]);
+    } finally {
+      _tourRunning = false;
+    }
   }
 
   @override
@@ -282,7 +462,12 @@ class _HomeScreenState extends State<HomeScreen> {
           // Drawer login/logout/delete-account actions can switch the active
           // user; refresh once it closes so Recent Searches reflects whoever
           // is signed in now instead of stale data from before.
-          if (!isOpened) _loadRecentSearches();
+          // if (!isOpened) _loadRecentSearches();
+          if (!isOpened) {
+            _loadRecentSearches();
+            // Signed up from the drawer → show the wallet reward popup now.
+            _maybeShowWelcomeReward();
+          }
         },
         // bottomNavigationBar: SafeArea(
         //   top: false,
@@ -371,6 +556,7 @@ class _HomeScreenState extends State<HomeScreen> {
           // Hide-on-scroll only follows the Home tab's list.
           scrollController: selectedNavIndex == 0 ? _scrollController : null,
           onItemSelected: _selectTab,
+          aiButtonKey: _tourAiKey,
           onCenterTap: () {
             Navigator.push(
               context,
@@ -465,6 +651,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             _buildFloatingSearchBar(context),
+
+            // Floating Santa removed: Santa only appears during the tour.
+            // if (_isFestive) _buildFestiveSanta(context),
           ],
         ),
             _buildTabPage(),
@@ -499,6 +688,33 @@ class _HomeScreenState extends State<HomeScreen> {
     //   child: const TransportExclusiveDealsSection(),
     // ),
   }
+
+  // Floating Santa (tap to replay the tour) — removed on request.
+  // /// Mini Santa floating above the bottom nav; tap to replay the tour.
+  // Widget _buildFestiveSanta(BuildContext context) {
+  //   final bottom = MediaQuery.of(context).padding.bottom + context.fx(108);
+  //   return Positioned(
+  //     right: context.fx(10),
+  //     bottom: bottom,
+  //     child: AnimatedOpacity(
+  //       duration: const Duration(milliseconds: 250),
+  //       opacity: _showSlidingSearch ? 0 : 1,
+  //       child: IgnorePointer(
+  //         ignoring: _showSlidingSearch,
+  //         child: Semantics(
+  //           button: true,
+  //           label: 'Santa: show app tour',
+  //           child: GestureDetector(
+  //             onTap: _runSantaTour,
+  //             child: SantaMascot(size: context.fx(74))
+  //                 .animate(onPlay: (c) => c.repeat(reverse: true))
+  //                 .moveY(begin: 0, end: -6, duration: 1400.ms, curve: Curves.easeInOut),
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildFloatingSearchBar(BuildContext context) {
     final topInset = MediaQuery.of(context).padding.top;
@@ -580,10 +796,12 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           _buildTopBar(context),
           SizedBox(height: context.fx(12)),
-          _buildSearchBar(context),
+          // _buildSearchBar(context),
+          KeyedSubtree(key: _tourSearchKey, child: _buildSearchBar(context)),
           SizedBox(height: context.fx(26)),
           // Offers from the backend, shown in the info-banner design.
-          const HomeOffersCarousel(),
+          // const HomeOffersCarousel(),
+          KeyedSubtree(key: _tourOffersKey, child: const HomeOffersCarousel()),
           SizedBox(height: context.fx(44)),
           _buildServiceIconGrid(context),
           SizedBox(height: context.fx(45)),

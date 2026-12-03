@@ -7,6 +7,7 @@ import 'package:wander_nova/core/utils/storage/shared_preference.dart';
 import 'package:wander_nova/injection_container.dart';
 import 'package:wander_nova/views/ScratchReward/scratch_code_sheet.dart';
 import 'package:wander_nova/views/ScratchReward/scratch_reward_screen.dart';
+import 'package:wander_nova/views/home/presentation/festive/welcome_reward.dart';
 
 /// What the customer won by claiming a scratch code.
 class ScratchRewardData {
@@ -57,6 +58,14 @@ class ScratchRewardService {
   static bool _running = false;
 
   static const _promptDone = 'scratch_prompt_done_v1';
+
+  /// "Prompt answered" is remembered per account, not per phone: the old
+  /// device-wide flag meant that once anyone on the phone had seen (or
+  /// dismissed) the prompt, later signups were never asked for a code.
+  static String _promptDoneFor() {
+    final id = sl<PreferencesManager>().getUserId();
+    return id == null ? _promptDone : '${_promptDone}_$id';
+  }
   static String _celebrated(String code) => 'scratch_celebrated_$code';
 
   /// Runs [check] whenever someone signs in (keeps any callback already set, e.g. push notifications).
@@ -66,7 +75,15 @@ class ScratchRewardService {
     final previous = PreferencesManager.onSignedIn;
     PreferencesManager.onSignedIn = () {
       previous?.call();
-      Future.delayed(const Duration(seconds: 2), check);
+      // Future.delayed(const Duration(seconds: 2), check);
+      // A new signup is asked for the code by the home screen, right before
+      // its congrats popup. Asking here (2s after the token is saved) put
+      // the prompt on the signup confirmation screen, where tapping
+      // Continue swept it away unanswered — so the user was never asked.
+      Future.delayed(const Duration(seconds: 2), () async {
+        if (await _signupPopupWillShow()) return;
+        await check();
+      });
     };
   }
 
@@ -74,11 +91,50 @@ class ScratchRewardService {
 
   static Dio get _dio => sl<Dio>();
 
+  /// The check in progress, so a second caller (e.g. the home screen, which
+  /// shows its signup congrats popup only after this finishes) can wait for
+  /// it instead of returning straight away.
+  static Future<ScratchRewardData?>? _inFlight;
+
   /// Looks at the customer's claim and shows the code prompt or the reward screen when one is due.
-  static Future<void> check() async {
-    if (_running || Urls.isUae) return;
+  /// Completes once the prompt / reward screen has been closed, with the
+  /// code the customer claimed (unique or referral), or null when they
+  /// skipped / nothing was claimed. The home screen uses it to pick the
+  /// signup popup: referral → ₹ wallet + ₹ reward wallet, unique code →
+  /// ₹ wallet + Goa trip, none → ₹ wallet only.
+  static Future<ScratchRewardData?> check() {
+    return _inFlight ??= _check().then((data) {
+      if (data != null) _lastClaim = data;
+      return data;
+    }).whenComplete(() => _inFlight = null);
+  }
+
+  /// The last code claimed in this app run. The sign-in hook may run the
+  /// prompt before the home screen asks, so the home screen reads the claim
+  /// from here rather than from its own [check] call. Cleared once read.
+  static ScratchRewardData? _lastClaim;
+  static ScratchRewardData? takeLastClaim() {
+    final data = _lastClaim;
+    _lastClaim = null;
+    return data;
+  }
+
+  /// A brand-new signup gets the home screen's congrats popup (congrats.gif,
+  /// ₹ wallet bonus, Goa trip) right after the code prompt, so the separate
+  /// reward screen is skipped for them.
+  static Future<bool> _signupPopupWillShow() async {
+    try {
+      return await WelcomeReward.isPending() &&
+          await WelcomeReward.pendingKind() == WelcomeReward.kindSignup;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<ScratchRewardData?> _check() async {
+    if (_running || Urls.isUae) return null;
     final token = sl<PreferencesManager>().getToken();
-    if (token == null) return;
+    if (token == null) return null;
     _running = true;
     try {
       final prefs = sl<SharedPreferences>();
@@ -86,22 +142,36 @@ class ScratchRewardService {
       final body = Map<String, dynamic>.from(res.data as Map);
       if (body['claimed'] == true) {
         final data = ScratchRewardData.fromJson(body);
-        if (prefs.getBool(_celebrated(data.code)) == true) return;
+        if (prefs.getBool(_celebrated(data.code)) == true) return null;
         await prefs.setBool(_celebrated(data.code), true);
-        await _show(data);
-        return;
+        // await _show(data);
+        // return;
+        // New signup: the home screen's popup covers this claim instead.
+        if (!await _signupPopupWillShow()) await _show(data);
+        return data;
       }
-      if (prefs.getBool(_promptDone) == true) return;
+      // if (prefs.getBool(_promptDone) == true) return null;
+      // New signups are always asked; anyone else once per account.
+      final isSignup = await _signupPopupWillShow();
+      if (!isSignup && prefs.getBool(_promptDoneFor()) == true) return null;
       final context = _context;
-      if (context == null || !context.mounted) return;
+      if (context == null || !context.mounted) {
+        debugPrint('ScratchReward: no navigator context, code prompt not shown');
+        return null;
+      }
       final data = await showScratchCodeSheet(context);
-      await prefs.setBool(_promptDone, true);
+      // await prefs.setBool(_promptDone, true);
+      await prefs.setBool(_promptDoneFor(), true);
       if (data != null) {
         await prefs.setBool(_celebrated(data.code), true);
-        await _show(data);
+        // await _show(data);
+        if (!await _signupPopupWillShow()) await _show(data);
       }
-    } catch (_) {
+      return data;
+    } catch (e) {
       // Offline or the offer is off: the customer simply does not see the prompt.
+      debugPrint('ScratchReward: check failed, code prompt not shown: $e');
+      return null;
     } finally {
       _running = false;
     }

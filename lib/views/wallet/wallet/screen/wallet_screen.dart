@@ -11,6 +11,7 @@ import '../../../ReferCredit/presentation/bloc/transaction_bloc.dart';
 import '../../../ReferCredit/presentation/bloc/transaction_event.dart';
 import '../../../ReferCredit/presentation/bloc/transaction_state.dart';
 import '../../presentation/bloc/wallet_bloc.dart';
+import '../../../benefits/data/data_source/benefit_api_service.dart';
 import '../../presentation/bloc/wallet_event.dart';
 import '../../presentation/bloc/wallet_state.dart';
 import '../model/wallet_model.dart';
@@ -67,7 +68,80 @@ class _WalletScreenState extends State<WalletScreen> {
     if (sl<PreferencesManager>().isLoggedIn()) {
       _walletBloc.add(const FetchWalletBalance());
       _transactionBloc.add(const FetchTransactions());
+      _loadRewardCredits();
     }
+  }
+
+  // ---------------------------------------------------------------------
+  // Reward credits. With the backend's benefit programme on, the signup
+  // bonus (and other milestones) are paid into Wallet.promo_balance, not
+  // Wallet.balance — so /wallet/balance/ alone shows ₹0 after signup. The
+  // backend reports it separately ("never present the total as spendable
+  // cash"), so it gets its own card under the balance.
+  // ---------------------------------------------------------------------
+  double _rewardCredits = 0;
+
+  Future<void> _loadRewardCredits() async {
+    try {
+      final summary = await sl<BenefitApiService>().getSummary();
+      if (!mounted || summary == null) return;
+      setState(() => _rewardCredits = summary.benefitBalance);
+    } catch (e) {
+      debugPrint('Reward credits load failed: $e');
+    }
+  }
+
+  Widget _rewardCreditsCard(BuildContext context) {
+    final amount = _rewardCredits == _rewardCredits.roundToDouble()
+        ? _rewardCredits.toStringAsFixed(0)
+        : _rewardCredits.toStringAsFixed(2);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(context.w(16), context.h(14), context.w(16), 0),
+      child: Container(
+        padding: EdgeInsets.all(context.w(14)),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(
+            colors: [Color(0xFFFFF4EC), Color(0xFFFFE7CC)],
+          ),
+          border: Border.all(color: const Color(0xFFFFC98A)),
+        ),
+        child: Row(
+          children: [
+            const Text('🎁', style: TextStyle(fontSize: 26)),
+            SizedBox(width: context.w(12)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Wander Nova Reward Credits',
+                    style: TextStyle(
+                      fontSize: context.fs(13),
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF7A4A12),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Use on flights, hotels & holidays at checkout',
+                    style: TextStyle(fontSize: context.fs(11), color: const Color(0xFF9A6B3A)),
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              '₹$amount',
+              style: TextStyle(
+                fontSize: context.fs(20),
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF7A4A12),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -256,6 +330,7 @@ class _WalletScreenState extends State<WalletScreen> {
                     onRefresh: () async {
                       _walletBloc.add(const RefreshWalletBalance());
                       _fetchTransactions(reset: true);
+                      _loadRewardCredits();
                     },
                     child: CustomScrollView(
                       physics: const BouncingScrollPhysics(
@@ -263,6 +338,8 @@ class _WalletScreenState extends State<WalletScreen> {
                       ),
                       slivers: [
                         SliverToBoxAdapter(child: _balanceCard(context)),
+                        if (_rewardCredits > 0)
+                          SliverToBoxAdapter(child: _rewardCreditsCard(context)),
                         SliverToBoxAdapter(
                           child: SizedBox(height: context.h(28)),
                         ),

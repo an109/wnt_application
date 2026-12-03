@@ -22,6 +22,7 @@ import '../../../Verify_otp/presentation/bloc/verify_otp_state.dart';
 import '../../../ResetPassword/presentation/bloc/reset_password_bloc.dart';
 import '../../../ResetPassword/presentation/bloc/reset_password_event.dart';
 import '../../../ResetPassword/presentation/bloc/reset_password_state.dart';
+import 'package:wander_nova/views/home/presentation/festive/welcome_reward.dart';
 import '../../../../main.dart'; // ← HomeScreen import (adjust path if needed)
 
 enum _ForgotStage { none, email, otp, newPassword }
@@ -709,6 +710,8 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
     await prefs.saveUserData(userData);
     await prefs.saveIsSocialLogin(false);
     await prefs.saveUserPassword(_passwordController.text);
+    // Home shows the "Welcome back" popup after this login.
+    await WelcomeReward.markLogin();
 
     // Save additional fields if needed
     if (loginEntity.user.id != null) {

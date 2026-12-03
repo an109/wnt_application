@@ -274,12 +274,16 @@ class CustomBottomNav extends StatefulWidget {
   final VoidCallback? onCenterTap;
   final ScrollController? scrollController;
 
+  /// Optional key on the center AI button (used by the festive Santa tour).
+  final GlobalKey? aiButtonKey;
+
   const CustomBottomNav({
     super.key,
     required this.currentIndex,
     required this.onItemSelected,
     this.onCenterTap,
     this.scrollController,
+    this.aiButtonKey,
   });
 
   // static const _items = [
@@ -500,7 +504,9 @@ class _CustomBottomNavState extends State<CustomBottomNav>
           // AI button floats above the bar top, centered horizontally.
           Positioned(
             top: 0,
-            child: aiButton,
+            // child: aiButton,
+            // Keyed so Santa's home tour can spotlight the AI button.
+            child: KeyedSubtree(key: widget.aiButtonKey, child: aiButton),
           ),
         ],
       ),

@@ -5,6 +5,7 @@ import '../../../../injection_container.dart' as di;
 import '../../domain/entity/user_entity.dart';
 import '../../domain/repository/auth_repository.dart';
 import '../../../../core/constants/urls.dart';
+import '../../../home/presentation/festive/welcome_reward.dart';
 import '../data_source/auth_api_source.dart';
 import '../model/apple_auth_request_model.dart';
 import '../model/google_auth_request_model.dart';
@@ -36,6 +37,15 @@ class AuthRepositoryImpl implements AuthRepository {
             await prefs.saveRefreshToken(response.tokens!['refresh']);
           }
           // await prefs.saveUserType(response.user!.userType);
+        }
+
+        // Brand-new Google account → show the welcome wallet popup on home.
+        // if (response.created == true) await WelcomeReward.markPending();
+        // Existing account → plain "Welcome back" popup.
+        if (response.created == true) {
+          await WelcomeReward.markPending();
+        } else {
+          await WelcomeReward.markLogin();
         }
 
         return DataSuccess(response.user!);
@@ -94,6 +104,14 @@ class AuthRepositoryImpl implements AuthRepository {
         if (response.tokens != null) {
           final prefs = di.sl<PreferencesManager>();
           await prefs.saveToken(response.tokens!['access']);
+        }
+        // Brand-new Apple account → show the welcome wallet popup on home.
+        // if (response.created == true) await WelcomeReward.markPending();
+        // Existing account → plain "Welcome back" popup.
+        if (response.created == true) {
+          await WelcomeReward.markPending();
+        } else {
+          await WelcomeReward.markLogin();
         }
         return DataSuccess(response.user!);
       } else {
