@@ -14,17 +14,21 @@ class AiScanButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconBox = context.fx(37);
+    // final iconBox = context.fx(37);
+    // Bigger so the robot GIF reads clearly; fills the 45px inside of the
+    // white ring, spilling a touch over it like the old icon did.
+    final iconBox = context.fx(AiScanIcon.useRoboGif ? 55 : 42);
 
     return Container(
-      width: context.fx(61.5),
-      height: context.fx(70),
-      padding: EdgeInsets.only(bottom: context.fx(18)),
+      width: context.fx(64),
+      height: context.fx(73),
+      padding: EdgeInsets.only(bottom: context.fx(14)),
       alignment: Alignment.topCenter,
       child: Container(
-        width: context.fx(53),
-        height: context.fx(53),
-        padding: EdgeInsets.all(context.fx(8)),
+        width: context.fx(62),
+        height: context.fx(62),
+        // padding: EdgeInsets.all(context.fx(8)),
+        padding: EdgeInsets.all(context.fx(AiScanIcon.useRoboGif ? 2 : 8)),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(100),
@@ -56,6 +60,9 @@ class AiScanIcon extends StatefulWidget {
   final bool animate;
 
   const AiScanIcon({super.key, required this.size, this.animate = true});
+
+  /// Mirrors [_AiScanIconState.useRobo] for callers sizing around the icon.
+  static const bool useRoboGif = true;
 
   @override
   State<AiScanIcon> createState() => _AiScanIconState();
@@ -162,9 +169,31 @@ class _AiScanIconState extends State<AiScanIcon> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  /// Animated robot mascot that replaces the gradient-circles mark
+  /// everywhere [AiScanIcon] is used (bottom nav, AI buttons, Trisha orb).
+  /// A square crop of assets/trisha/robo.gif so the robot fills the circle.
+  static const String roboGif = 'assets/trisha/robo_ai.gif';
+
+  /// false brings back the old gradient-circles + sparkle icon below.
+  static const bool useRobo = true;
+
   @override
   Widget build(BuildContext context) {
     final s = widget.size;
+    if (useRobo) {
+      return SizedBox(
+        width: s,
+        height: s,
+        child: Image.asset(
+          roboGif,
+          width: s,
+          height: s,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+          filterQuality: FilterQuality.medium,
+        ),
+      );
+    }
     final k = s / _grid;
     final sparkleSize = _sparkleSize * k;
     final masks = [

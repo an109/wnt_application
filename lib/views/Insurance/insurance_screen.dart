@@ -133,7 +133,8 @@ class InsuranceScreen extends StatelessWidget {
                       ),
                       ClipOval(
                         child: Image.asset(
-                          'assets/Newgif/home_ai.gif',
+                          // 'assets/Newgif/home_ai.gif',
+                          'assets/trisha/robo_ai.gif',
                           width: context.w(65),
                           height: context.h(65),
                           fit: BoxFit.contain,

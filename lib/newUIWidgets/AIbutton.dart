@@ -113,7 +113,7 @@ class _AIFloatingButtonState extends State<AIFloatingButton>
         //   ),
         // ),
         alignment: Alignment.center,
-        child: AiScanIcon(size: buttonSize * 0.7),
+        child: AiScanIcon(size: buttonSize * 0.9),
       ),
     );
 

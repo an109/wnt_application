@@ -21,8 +21,16 @@ class TrishaUserBubble extends StatelessWidget {
         margin: EdgeInsets.only(left: context.fx(48), bottom: context.fx(24)),
         padding: EdgeInsets.symmetric(horizontal: context.fx(16), vertical: context.fx(10)),
         decoration: BoxDecoration(
-          color: TrishaStyle.userBubble,
+          // color: TrishaStyle.userBubble,
+          gradient: TrishaStyle.userBubbleGradient,
           borderRadius: BorderRadius.only(topLeft: r, bottomLeft: r, bottomRight: r, topRight: Radius.circular(context.fx(2))),
+          boxShadow: [
+            BoxShadow(
+              color: TrishaStyle.brandBlue.withValues(alpha: 0.22),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Text(
           text,
@@ -116,8 +124,23 @@ class TrishaLabel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Thrisha', style: TrishaStyle.display(context, 15, weight: FontWeight.w500).copyWith(letterSpacing: 1)),
-          Icon(Icons.auto_awesome, size: context.fx(12), color: TrishaStyle.brandBlue),
+          // Text('Thrisha', style: TrishaStyle.display(context, 15, weight: FontWeight.w500).copyWith(letterSpacing: 1)),
+          // Icon(Icons.auto_awesome, size: context.fx(12), color: TrishaStyle.brandBlue),
+          // "Thrisha ✦" in the AI gradient.
+          ShaderMask(
+            blendMode: BlendMode.srcIn,
+            shaderCallback: TrishaStyle.welcomeGradient.createShader,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Thrisha',
+                    style: TrishaStyle.display(context, 15, weight: FontWeight.w600)
+                        .copyWith(letterSpacing: 0.6, color: Colors.white)),
+                Icon(Icons.auto_awesome, size: context.fx(12), color: Colors.white),
+              ],
+            ),
+          ),
         ],
       );
 }

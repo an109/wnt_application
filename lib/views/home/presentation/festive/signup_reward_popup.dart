@@ -100,6 +100,17 @@ class SignupRewardPopup extends StatelessWidget {
                         .animate()
                         .fadeIn(delay: 350.ms)
                         .slideY(begin: 0.2, curve: Curves.easeOut),
+                    SizedBox(height: u(22)),
+                    // Goa offer validity + T&C, under the Goa card.
+                    Text(
+                      'Valid up to 10 Jan 2027  •  Terms & Conditions apply',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: u(20),
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.85),
+                      ),
+                    ).animate().fadeIn(delay: 450.ms),
                   ],
                   if (kind == SignupRewardKind.referral && rewardBonus > 0) ...[
                     SizedBox(height: u(36)),

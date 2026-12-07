@@ -370,9 +370,9 @@ class _CustomBottomNavState extends State<CustomBottomNav>
 
   @override
   Widget build(BuildContext context) {
-    final barHeight = context.fx(78);
+    final barHeight = context.fx(68);
     // final aiSize = context.fx(65); // old thrisha.png orb diameter (AiScanButton sizes itself)
-    final aiLift = context.fx(22);   // how far it peeks above the bar top
+    final aiLift = context.fx(20);   // how far it peeks above the bar top
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
 
     // The Stack gets extra height on top so the lifted AI button isn't clipped.

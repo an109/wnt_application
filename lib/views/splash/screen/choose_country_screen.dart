@@ -41,7 +41,7 @@ class SplashCountry {
       name: 'UAE',
       flag: '\u{1F1E6}\u{1F1EA}',
       currency: 'AED',
-      // comingSoon: true,
+      comingSoon: true,
     ),
   ];
 }

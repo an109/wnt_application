@@ -31,8 +31,17 @@ class TrishaStyle {
 
 // inside TrishaStyle:
 
+  // ── AI typography ──────────────────────────────────────────────────────
+  // Headings: Sora (geometric, "AI product" feel). Body/UI: Plus Jakarta
+  // Sans (clean, very readable in chat). Old fonts kept in comments.
+
+  /// Body/UI font for the whole Trisha screen (also applied as the screen's
+  /// text theme, so plain TextStyles in cards pick it up too).
+  static TextTheme textTheme(TextTheme base) => GoogleFonts.plusJakartaSansTextTheme(base);
+
   /// "Hi, ANJLI" — Manrope Bold 24 / 100% / 0 tracking (Figma AI 2).
-  static TextStyle welcomeGreeting(BuildContext context) => GoogleFonts.manuale(
+  // static TextStyle welcomeGreeting(BuildContext context) => GoogleFonts.manuale(
+  static TextStyle welcomeGreeting(BuildContext context) => GoogleFonts.sora(
     fontSize: context.ffs(24),
     fontWeight: FontWeight.w700,
     height: 1.0,
@@ -41,7 +50,8 @@ class TrishaStyle {
 
   /// Greeting sub-line — Manrope 12 / 18px / 1px tracking (Figma AI 2).
   static TextStyle welcomeSub(BuildContext context, {FontWeight weight = FontWeight.w400}) =>
-      GoogleFonts.manrope(
+      // GoogleFonts.manrope(
+      GoogleFonts.plusJakartaSans(
         fontSize: context.ffs(12),
         fontWeight: weight,
         height: 18 / 12,        // 1.5
@@ -61,12 +71,24 @@ class TrishaStyle {
   );
 
   /// Display serif used for "Thrisha.AI", "Hi, NAME" and the "Thrisha" label.
+  // static TextStyle display(BuildContext context, double size, {FontWeight weight = FontWeight.w700}) =>
+  //     GoogleFonts.gelasio(fontSize: context.ffs(size), fontWeight: weight, color: brandBlue);
   static TextStyle display(BuildContext context, double size, {FontWeight weight = FontWeight.w700}) =>
-      GoogleFonts.gelasio(fontSize: context.ffs(size), fontWeight: weight, color: brandBlue);
+      GoogleFonts.sora(fontSize: context.ffs(size), fontWeight: weight, color: brandBlue);
 
+  // static TextStyle body(BuildContext context, double size,
+  //         {Color color = text, FontWeight weight = FontWeight.w400, double height = 1.45}) =>
+  //     TextStyle(fontSize: context.ffs(size), color: color, fontWeight: weight, height: height);
   static TextStyle body(BuildContext context, double size,
-          {Color color = text, FontWeight weight = FontWeight.w400, double height = 1.45}) =>
-      TextStyle(fontSize: context.ffs(size), color: color, fontWeight: weight, height: height);
+          {Color color = text, FontWeight weight = FontWeight.w400, double height = 1.5}) =>
+      GoogleFonts.plusJakartaSans(fontSize: context.ffs(size), color: color, fontWeight: weight, height: height);
+
+  /// User-bubble fill: brand blue gradient instead of a flat colour.
+  static const LinearGradient userBubbleGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF3D8BE8), Color(0xFF479FE1), Color(0xFF5BB5F0)],
+  );
 
   static List<BoxShadow> get softShadow => const [
         BoxShadow(color: Color(0x1A000000), blurRadius: 8, offset: Offset(0, 2)),

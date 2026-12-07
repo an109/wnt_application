@@ -195,8 +195,13 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
         }
       },
       builder: (context, state) {
-        return Scaffold(
-          backgroundColor: Colors.white,
+        // AI typography for everything on this screen (see TrishaStyle).
+        final theme = Theme.of(context);
+        return Theme(
+          data: theme.copyWith(textTheme: TrishaStyle.textTheme(theme.textTheme)),
+          child: Scaffold(
+          // backgroundColor: Colors.white,
+          backgroundColor: const Color(0xFFFAFCFF), // faint cool tint
           resizeToAvoidBottomInset: true,
           body: Stack(
             children: [
@@ -300,6 +305,7 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
                 ),
             ],
           ),
+        ),
         );
       },
     );

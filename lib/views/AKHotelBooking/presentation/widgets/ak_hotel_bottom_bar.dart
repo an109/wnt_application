@@ -105,7 +105,8 @@ class AkHotelBottomBar extends StatelessWidget {
                   ),
                   child: ClipOval(
                     child: Image.asset(
-                      'assets/trisha/trisha_orb.gif',
+                      // 'assets/trisha/trisha_orb.gif',
+                      'assets/trisha/robo_ai.gif',
                       width: context.w(62),
                       height: context.h(62),
                       fit: BoxFit.cover,
