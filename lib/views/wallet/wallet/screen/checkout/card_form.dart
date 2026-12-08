@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -84,7 +85,7 @@ class _CardFormState extends State<CardForm> {
     if (_network == CardNetwork.unknown) {
       return Icon(
         Icons.credit_card_rounded,
-        color: CheckoutColors.muted,
+        color: context.tFg(CheckoutColors.muted),
         size: context.w(20),
       );
     }
@@ -101,7 +102,7 @@ class _CardFormState extends State<CardForm> {
               fontWeight: FontWeight.w900,
               fontStyle: FontStyle.italic,
               letterSpacing: 0.5,
-              color: const Color(0xFF1A1F71),
+              color: context.tFg(const Color(0xFF1A1F71)),
             ),
           ),
         ),
@@ -214,7 +215,7 @@ class _CardFormState extends State<CardForm> {
                             ? Icons.visibility_off_rounded
                             : Icons.visibility_rounded,
                         size: context.w(18),
-                        color: CheckoutColors.muted,
+                        color: context.tFg(CheckoutColors.muted),
                       ),
                       onPressed: () => setState(() => _showCvv = !_showCvv),
                     ),

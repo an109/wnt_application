@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -18,7 +20,7 @@ class GeneralInfoScreen extends StatelessWidget {
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(context.fx(16), context.fx(8), context.fx(16), 0),
@@ -27,37 +29,37 @@ class GeneralInfoScreen extends StatelessWidget {
             children: [
               const AccountTopBar(title: 'General Information'),
               SizedBox(height: context.fx(16)),
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(context.fx(16)), child: Container(
                 padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(4)),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.fx(16)),
-                  border: Border.all(color: kAccountLine),
+                  border: Border.all(color: context.tLine(kAccountLine)),
                 ),
                 child: Column(
                   children: [
                     _InfoRow(
                       icon: Icons.info_rounded,
                       title: Text.rich(
-                        const TextSpan(
+                        TextSpan(
                           text: 'About ',
                           children: [
-                            TextSpan(text: 'Wander', style: TextStyle(color: AppColors.AppBlue)),
-                            TextSpan(text: 'Nova', style: TextStyle(color: kAccountOrange)),
+                            TextSpan(text: 'Wander', style: TextStyle(color: context.tFg(AppColors.AppBlue))),
+                            TextSpan(text: 'Nova', style: TextStyle(color: context.tFg(kAccountOrange))),
                           ],
                         ),
                         style: _rowStyle(context),
                       ),
                       onTap: () => push(const AboutUsScreen()),
                     ),
-                    const Divider(height: 1, color: Color(0xFFF0F1F4)),
+                    Divider(height: 1, color: context.tLine(Color(0xFFF0F1F4))),
                     _InfoRow(
                       icon: FontAwesomeIcons.fileCircleExclamation.data,
                       iconSize: 15,
                       title: Text('Terms & Services', style: _rowStyle(context)),
                       onTap: () => push(const LegalDocumentScreen.terms()),
                     ),
-                    const Divider(height: 1, color: Color(0xFFF0F1F4)),
+                    Divider(height: 1, color: context.tLine(Color(0xFFF0F1F4))),
                     _InfoRow(
                       icon: Icons.verified_user_rounded,
                       title: Text('Privacy Policy', style: _rowStyle(context)),
@@ -65,7 +67,7 @@ class GeneralInfoScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
+              )),
             ],
           ),
         ),
@@ -75,7 +77,7 @@ class GeneralInfoScreen extends StatelessWidget {
 }
 
 TextStyle _rowStyle(BuildContext context) =>
-    TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: kAccountInk);
+    TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: context.tFg(kAccountInk));
 
 class _InfoRow extends StatelessWidget {
   final IconData icon;
@@ -95,11 +97,11 @@ class _InfoRow extends StatelessWidget {
           children: [
             SizedBox(
               width: context.fx(20),
-              child: Icon(icon, size: context.fx(iconSize), color: const Color(0xFF6B6B6B)),
+              child: Icon(icon, size: context.fx(iconSize), color: context.tFg(const Color(0xFF6B6B6B))),
             ),
             SizedBox(width: context.fx(12)),
             Expanded(child: title),
-            Icon(Icons.chevron_right_rounded, size: context.fx(22), color: AppColors.AppBlue),
+            Icon(Icons.chevron_right_rounded, size: context.fx(22), color: context.tFg(AppColors.AppBlue)),
           ],
         ),
       ),

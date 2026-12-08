@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -183,7 +185,7 @@ class InsSearchCard extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(14),
           fontWeight: FontWeight.w700,
-          color: InsTokens.navy,
+          color: context.tFg(InsTokens.navy),
         ),
         children: [
           if (extra > 0)
@@ -192,7 +194,7 @@ class InsSearchCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w700,
-                color: InsTokens.blue,
+                color: context.tFg(InsTokens.blue),
               ),
             ),
         ],
@@ -223,7 +225,7 @@ class InsSearchCard extends StatelessWidget {
   // -------------------------------------------------------------- dates
 
   Widget _dateCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(14),
         vertical: context.h(12),
@@ -253,7 +255,7 @@ class InsSearchCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _studentDateRow(BuildContext context) {
@@ -265,14 +267,14 @@ class InsSearchCard extends StatelessWidget {
           child: GestureDetector(
             onTap: () => _pickDates(context, startFirst: true),
             behavior: HitTestBehavior.opaque,
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: context.w(14),
                 vertical: context.h(12),
               ),
               decoration: insFieldDecoration(context, light: light),
               child: _dateColumn(context, 'START DATE', query.startDate),
-            ),
+            )),
           ),
         ),
         SizedBox(width: context.w(10)),
@@ -308,7 +310,7 @@ class InsSearchCard extends StatelessWidget {
               'assets/NewIcons/departureCalendar.png',
               width: context.w(22),
               height: context.h(22),
-              color: AppColors.AppBlue,
+              color: context.tFg(AppColors.AppBlue),
             ),
             SizedBox(width: context.w(8)),
             Text(
@@ -316,7 +318,7 @@ class InsSearchCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: date == null ? InsTokens.labelGrey : InsTokens.navy,
+                color: context.tFg(date == null ? InsTokens.labelGrey : InsTokens.navy),
               ),
             ),
           ],
@@ -328,7 +330,7 @@ class InsSearchCard extends StatelessWidget {
             date == null ? '—' : InsTokens.weekday(date),
             style: TextStyle(
               fontSize: context.fs(10),
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
         ),
@@ -348,28 +350,28 @@ class InsSearchCard extends StatelessWidget {
           Container(
             width: context.w(32),
             height: context.h(1),
-            color: InsTokens.orange,
+            color: context.tBg(InsTokens.orange),
           ),
           SizedBox(height: context.h(8)),
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: context.w(8),
               vertical: context.h(2),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(20)),
-              border: Border.all(color: Color(0xFFE2E8F0)),
+              border: Border.all(color: context.tLine(Color(0xFFE2E8F0))),
             ),
             child: Text(
               n == null ? '—' : '$n Day${n == 1 ? '' : 's'}',
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF94A3BB),
+                color: context.tFg(Color(0xFF94A3BB)),
               ),
             ),
-          ),
+          )),
         ],
       ),
     );
@@ -403,7 +405,7 @@ class InsSearchCard extends StatelessWidget {
   Widget _travellersCard(BuildContext context) {
     final lead = query.travellers.first.dob;
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(14),
         vertical: context.h(12),
@@ -418,7 +420,7 @@ class InsSearchCard extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.person_rounded,
-                  size: context.w(22), color: InsTokens.blue),
+                  size: context.w(22), color: context.tFg(InsTokens.blue)),
               SizedBox(width: context.w(8)),
               Expanded(
                 child: GestureDetector(
@@ -431,7 +433,7 @@ class InsSearchCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(context.r(10)),
-                      border: Border.all(color: InsTokens.line),
+                      border: Border.all(color: context.tLine(InsTokens.line)),
                     ),
                       child: RichText(
                         maxLines: 1,
@@ -443,7 +445,7 @@ class InsSearchCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: context.fs(12),
                                 fontWeight: FontWeight.w600,
-                                color: InsTokens.navy,
+                                color: context.tFg(InsTokens.navy),
                               ),
                             ),
                             TextSpan(
@@ -453,9 +455,9 @@ class InsSearchCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: context.fs(10),
                                 fontWeight: FontWeight.w600,
-                                color: lead == null
+                                color: context.tFg(lead == null
                                     ? InsTokens.labelGrey
-                                    : InsTokens.labelGrey,
+                                    : InsTokens.labelGrey),
                               ),
                             ),
                           ],
@@ -474,7 +476,7 @@ class InsSearchCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 
   static String _slashDate(DateTime d) =>
@@ -518,8 +520,8 @@ class InsSearchCard extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onExplore,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.orange,
-            foregroundColor: Colors.white,
+            backgroundColor: context.tBg(AppColors.orange),
+            foregroundColor: context.tFg(Colors.white),
             elevation: 6,
             shadowColor: AppColors.orange.withValues(alpha: 0.45),
             padding: EdgeInsets.symmetric(horizontal: context.fx(8)),
@@ -537,11 +539,11 @@ class InsSearchCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(14),
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
                 SizedBox(width: context.fx(10)),
-                Icon(Icons.arrow_forward, size: context.fx(18), color: Colors.white),
+                Icon(Icons.arrow_forward, size: context.fx(18), color: context.tFg(Colors.white)),
               ],
             ),
           ),
@@ -557,9 +559,10 @@ class InsSearchCard extends StatelessWidget {
 BoxDecoration insFieldDecoration(BuildContext context, {required bool light}) {
   if (light) return insCard(context, border: true, shadow: false);
   return BoxDecoration(
-    color: Colors.white,
+    color: context.tBg(Colors.white),
     borderRadius: BorderRadius.circular(context.fx(12)),
-    boxShadow: kRaisedCardShadow,
+    // Dark mode: glass rim (GlassCard) instead of the drop shadow.
+    boxShadow: context.isDarkMode ? kRaisedCardShadowDark : kRaisedCardShadow,
   );
 }
 
@@ -581,7 +584,7 @@ class _TopBar extends StatelessWidget {
               onTap: () => Navigator.of(context).maybePop(),
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: context.fx(6)),
-                child: Icon(Icons.arrow_back, size: context.fx(24), color: Colors.black),
+                child: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(Colors.black)),
               ),
             ),
           ),
@@ -591,16 +594,20 @@ class _TopBar extends StatelessWidget {
             style: TextStyle(
               fontSize: context.ffs(20),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           const Spacer(),
           const CurrencyChip(),
           SizedBox(width: context.fx(16)),
-          SvgPicture.asset(
+          context.isDarkMode
+                // Dark: dedicated dark-mode bell (orange dot built in).
+                ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(24), height: context.fx(24))
+                : SvgPicture.asset(
             'assets/home/notification.svg',
             width: context.fx(24),
             height: context.fx(24),
+            colorMapper: context.isDarkMode ? const _InkColorMapper(Colors.white) : null,
           ),
         ],
       ),
@@ -627,14 +634,14 @@ class _FieldLabel extends StatelessWidget {
           style: TextStyle(
             fontSize: context.ffs(9),
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF757575),
+            color: context.tFg(const Color(0xFF757575)),
             letterSpacing: 0.6,
           ),
         ),
         if (chevron) ...[
           SizedBox(width: context.w(3)),
           Icon(Icons.keyboard_arrow_down_rounded,
-              size: context.w(14), color: InsTokens.labelGrey),
+              size: context.w(14), color: context.tFg(InsTokens.labelGrey)),
         ],
       ],
     );
@@ -668,7 +675,7 @@ class _FieldCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: context.w(12),
           vertical: context.h(11),
@@ -682,7 +689,7 @@ class _FieldCard extends StatelessWidget {
             SizedBox(height: context.h(7)),
             Row(
               children: [
-                Icon(icon, size: context.w(21), color: InsTokens.blue),
+                Icon(icon, size: context.w(21), color: context.tFg(InsTokens.blue)),
                 SizedBox(width: context.w(7)),
                 Expanded(
                   child: valueWidget ??
@@ -693,9 +700,9 @@ class _FieldCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w700,
-                          color: placeholder
+                          color: context.tFg(placeholder
                               ? InsTokens.labelGrey
-                              : InsTokens.navy,
+                              : InsTokens.navy),
                         ),
                       ),
                 ),
@@ -703,7 +710,7 @@ class _FieldCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
@@ -722,7 +729,7 @@ class _TenureField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(12),
         vertical: context.h(11),
@@ -737,7 +744,7 @@ class _TenureField extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.schedule_rounded,
-                  size: context.w(21), color: InsTokens.blue),
+                  size: context.w(21), color: context.tFg(InsTokens.blue)),
               SizedBox(width: context.w(7)),
               Expanded(
                 child: DropdownButtonHideUnderline(
@@ -749,7 +756,7 @@ class _TenureField extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: InsTokens.navy,
+                      color: context.tFg(InsTokens.navy),
                     ),
                     items: [
                       for (int m = 1; m <= 24; m++)
@@ -765,7 +772,7 @@ class _TenureField extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -801,7 +808,7 @@ class _TypeTabs extends StatelessWidget {
     // off it.
     final track = DecoratedBox(
       decoration: BoxDecoration(
-        color: light ? const Color(0xFFF3F5F9) : const Color(0xFFEEF3FA),
+        color: context.isDarkMode ? Colors.transparent : (light ? const Color(0xFFF3F5F9) : const Color(0xFFEEF3FA)),
         borderRadius: BorderRadius.circular(context.r(26)),
       ),
       child: const SizedBox.expand(),
@@ -823,7 +830,10 @@ class _TypeTabs extends StatelessWidget {
           Positioned.fill(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(context.r(26)),
-              child: track,
+              child: GlassTrack(
+                borderRadius: BorderRadius.circular(context.r(26)),
+                child: track,
+              ),
             ),
           ),
           Padding(padding: EdgeInsets.all(context.w(5)), child: row),
@@ -838,16 +848,16 @@ class _TypeTabs extends StatelessWidget {
     final pill = GestureDetector(
       onTap: () => onSelected(type),
       behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
+      child: GlassPill(selected: isSelected, borderRadius: BorderRadius.circular(context.r(22)), child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: EdgeInsets.symmetric(
           horizontal: context.w(8),
           vertical: context.h(6),
         ),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
+          color: context.isDarkMode ? Colors.transparent : (isSelected ? Colors.white : Colors.transparent),
           borderRadius: BorderRadius.circular(context.r(22)),
-          boxShadow: isSelected
+          boxShadow: isSelected && !context.isDarkMode
               ? const [
                   BoxShadow(
                     color: Color(0x14000000),
@@ -862,12 +872,12 @@ class _TypeTabs extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(11),
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected
+            color: context.tFg(isSelected
                 ? InsTokens.blue
-                : (light ? InsTokens.subGrey : const Color(0xFF757575)),
+                : (light ? InsTokens.subGrey : const Color(0xFF757575))),
           ),
         ),
-      ),
+      )),
     );
 
     // Every tab reserves the badge's overhang at the top so the pills stay
@@ -899,7 +909,7 @@ class _TypeTabs extends StatelessWidget {
                 vertical: context.h(2),
               ),
               decoration: BoxDecoration(
-                color: InsTokens.orange,
+                color: context.tBg(InsTokens.orange),
                 borderRadius: BorderRadius.circular(context.r(8)),
               ),
               child: Text(
@@ -907,7 +917,7 @@ class _TypeTabs extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(8),
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),
@@ -915,5 +925,24 @@ class _TypeTabs extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+
+/// Recolours the black parts of an SVG (keeps accent colours).
+class _InkColorMapper extends ColorMapper {
+  const _InkColorMapper(this.ink);
+
+  final Color ink;
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final isBlack = color.r < 0.1 && color.g < 0.1 && color.b < 0.1;
+    return isBlack ? ink.withValues(alpha: color.a) : color;
   }
 }

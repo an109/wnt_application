@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -40,7 +41,7 @@ class PackageInfoSection extends StatelessWidget {
               vertical: context.hp(0.2),
             ),
             decoration: BoxDecoration(
-              border: Border.all(color: AppColors.textSecondary),
+              border: Border.all(color: context.tLine(AppColors.textSecondary)),
               borderRadius: BorderRadius.circular(context.borderRadiusSmall),
             ),
             child: Text(
@@ -48,7 +49,7 @@ class PackageInfoSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.labelMedium,
                 fontWeight: FontWeight.w500,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
             ),
           ),
@@ -60,7 +61,7 @@ class PackageInfoSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.headlineSmall,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: context.tFg(AppColors.textPrimary),
             ),
           ),
           SizedBox(height: context.gapXXSmall),
@@ -70,7 +71,7 @@ class PackageInfoSection extends StatelessWidget {
             location,
             style: TextStyle(
               fontSize: context.bodyMedium,
-              color: AppColors.textSecondary,
+              color: context.tFg(AppColors.textSecondary),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -82,7 +83,7 @@ class PackageInfoSection extends StatelessWidget {
               vertical: context.hp(1.5),
             ),
             decoration: BoxDecoration(
-              border: Border.all(color: AppColors.primary),
+              border: Border.all(color: context.tLine(AppColors.primary)),
               borderRadius: BorderRadius.circular(context.borderRadiusMedium),
             ),
             child: Row(
@@ -93,7 +94,7 @@ class PackageInfoSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.bodySmall,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.textPrimary,
+                      color: context.tFg(AppColors.textPrimary),
                     ),
                   ),
                 ),
@@ -104,7 +105,7 @@ class PackageInfoSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.labelMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.tFg(AppColors.primary),
                     ),
                   ),
                 ),

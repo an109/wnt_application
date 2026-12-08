@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -217,7 +219,7 @@ class _CardBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(14)),
         child: InkWell(
           onTap: onTap,
@@ -227,7 +229,7 @@ class _CardBox extends StatelessWidget {
             padding: EdgeInsets.all(context.fx(14)),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.fx(14)),
-              border: Border.all(color: TrishaStyle.cardBorder),
+              border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
             ),
             child: child,
           ),
@@ -255,8 +257,8 @@ class _PrimaryButton extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 shape: shape,
                 padding: padding,
-                side: const BorderSide(color: TrishaStyle.brandBlue),
-                foregroundColor: TrishaStyle.brandBlue,
+                side: BorderSide(color: context.tLine(TrishaStyle.brandBlue)),
+                foregroundColor: context.tFg(TrishaStyle.brandBlue),
               ),
               child: Text(label, style: style.copyWith(color: TrishaStyle.brandBlue)),
             )
@@ -266,7 +268,7 @@ class _PrimaryButton extends StatelessWidget {
                 shape: shape,
                 padding: padding,
                 elevation: 0,
-                backgroundColor: TrishaStyle.accent,
+                backgroundColor: context.tBg(TrishaStyle.accent),
                 disabledBackgroundColor: const Color(0xFFE5E7EB),
               ),
               child: Text(label, style: style.copyWith(color: onTap == null ? TrishaStyle.hint : Colors.white)),
@@ -290,7 +292,7 @@ class _ActionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: context.fx(20), color: TrishaStyle.brandBlue),
+                Icon(icon, size: context.fx(20), color: context.tFg(TrishaStyle.brandBlue)),
                 SizedBox(width: context.fx(8)),
                 Expanded(child: Text(text, style: TrishaStyle.body(context, 12))),
               ],
@@ -331,7 +333,7 @@ class _FlightOptionCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(3)),
                 decoration: BoxDecoration(
-                  color: TrishaStyle.listBg,
+                  color: context.tBg(TrishaStyle.listBg),
                   borderRadius: BorderRadius.circular(context.fx(10)),
                 ),
                 child: Text(
@@ -351,7 +353,7 @@ class _FlightOptionCard extends StatelessWidget {
                     Text('${data['duration']}', style: TrishaStyle.body(context, 10, color: TrishaStyle.hint)),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(2)),
-                      child: const Divider(height: 1, thickness: 1, color: TrishaStyle.cardBorder),
+                      child: Divider(height: 1, thickness: 1, color: context.tLine(TrishaStyle.cardBorder)),
                     ),
                     Text(
                       stops == 0 ? 'Non-stop' : '$stops stop${stops > 1 ? 's' : ''}',
@@ -373,7 +375,7 @@ class _FlightOptionCard extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(3)),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: context.tBg(const Color(0xFFEFF6FF)),
                       borderRadius: BorderRadius.circular(context.fx(10)),
                     ),
                     child: Text(h, style: TrishaStyle.body(context, 10, color: TrishaStyle.brandBlue, height: 1.2)),
@@ -540,7 +542,7 @@ class _FlightLines extends StatelessWidget {
                   Icon(
                     f['leg'] == 'return' ? Icons.flight_land_rounded : Icons.flight_takeoff_rounded,
                     size: context.fx(16),
-                    color: TrishaStyle.brandBlue,
+                    color: context.tFg(TrishaStyle.brandBlue),
                   ),
                   SizedBox(width: context.fx(8)),
                   Expanded(
@@ -573,7 +575,7 @@ class _BookingReviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _FlightLines(flights: data['flights'] as List? ?? []),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           Text(
             travellers.map((t) => '${t['name']} (${_paxNames[t['pax_type']] ?? t['pax_type']})').join('\n'),
             style: TrishaStyle.body(context, 12),
@@ -586,7 +588,7 @@ class _BookingReviewCard extends StatelessWidget {
                 style: TrishaStyle.body(context, 11, color: TrishaStyle.hint),
               ),
             ),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           Row(
             children: [
               Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
@@ -656,7 +658,7 @@ class _ConfirmedCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.check_circle_rounded, color: Colors.green.shade600, size: context.fx(22)),
+              Icon(Icons.check_circle_rounded, color: context.tFg(Colors.green.shade600), size: context.fx(22)),
               SizedBox(width: context.fx(8)),
               Text('Booking confirmed', style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
             ],
@@ -699,9 +701,9 @@ class _HotelImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final placeholder = Container(
       height: height,
-      color: TrishaStyle.listBg,
+      color: context.tBg(TrishaStyle.listBg),
       alignment: Alignment.center,
-      child: Icon(Icons.hotel_rounded, size: context.fx(28), color: TrishaStyle.hint),
+      child: Icon(Icons.hotel_rounded, size: context.fx(28), color: context.tFg(TrishaStyle.hint)),
     );
     if (url == null || url!.isEmpty) return placeholder;
     return CachedNetworkImage(
@@ -725,7 +727,7 @@ class _Stars extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var i = 0; i < stars.round().clamp(0, 5); i++)
-            Icon(Icons.star_rounded, size: context.fx(13), color: const Color(0xFFF5A623)),
+            Icon(Icons.star_rounded, size: context.fx(13), color: context.tFg(const Color(0xFFF5A623))),
         ],
       );
 }
@@ -740,7 +742,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(3)),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(context.fx(10))),
+        decoration: BoxDecoration(color: context.tBg(bg), borderRadius: BorderRadius.circular(context.fx(10))),
         child: Text(text, style: TrishaStyle.body(context, 10, color: color, height: 1.2)),
       );
 }
@@ -759,7 +761,7 @@ class _HotelOptionCard extends StatelessWidget {
     final rating = data['rating'] as num?;
     final highlights = (data['highlights'] as List? ?? []).map((e) => '$e').toList();
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(14)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -767,7 +769,7 @@ class _HotelOptionCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.fx(14)),
-            border: Border.all(color: TrishaStyle.cardBorder),
+            border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -885,7 +887,7 @@ class _RoomOptionCard extends StatelessWidget {
           Row(
             children: [
               Icon(withMeal ? Icons.free_breakfast_rounded : Icons.no_meals_rounded,
-                  size: context.fx(15), color: withMeal ? _green : TrishaStyle.hint),
+                  size: context.fx(15), color: context.tFg(withMeal ? _green : TrishaStyle.hint)),
               SizedBox(width: context.fx(6)),
               Expanded(
                 child: Text(meal.isEmpty ? 'Room only' : meal, maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -898,7 +900,7 @@ class _RoomOptionCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(refundable ? Icons.verified_rounded : Icons.info_outline_rounded,
-                  size: context.fx(15), color: refundable ? _green : TrishaStyle.hint),
+                  size: context.fx(15), color: context.tFg(refundable ? _green : TrishaStyle.hint)),
               SizedBox(width: context.fx(6)),
               Expanded(
                 child: Text(
@@ -943,7 +945,7 @@ class _StayLines extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: context.fx(15), color: TrishaStyle.brandBlue),
+              Icon(icon, size: context.fx(15), color: context.tFg(TrishaStyle.brandBlue)),
               SizedBox(width: context.fx(8)),
               Expanded(child: Text(text, style: TrishaStyle.body(context, 12, height: 1.35))),
             ],
@@ -978,12 +980,12 @@ class _HotelReviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final refundable = data['refundable'] == true;
     final cancellation = '${data['cancellation'] ?? ''}';
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(14)), child: Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(14)),
-        border: Border.all(color: TrishaStyle.cardBorder),
+        border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -999,13 +1001,13 @@ class _HotelReviewCard extends StatelessWidget {
                 if ('${data['address'] ?? ''}'.isNotEmpty)
                   Text('${data['address']}', maxLines: 2, overflow: TextOverflow.ellipsis,
                       style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.3)),
-                const Divider(color: TrishaStyle.cardBorder),
+                Divider(color: context.tLine(TrishaStyle.cardBorder)),
                 _StayLines(data: data),
                 Text(
                   refundable ? (cancellation.isNotEmpty ? cancellation : 'Free cancellation') : 'Non-refundable',
                   style: TrishaStyle.body(context, 11, color: refundable ? _green : TrishaStyle.hint),
                 ),
-                const Divider(color: TrishaStyle.cardBorder),
+                Divider(color: context.tLine(TrishaStyle.cardBorder)),
                 Row(
                   children: [
                     Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
@@ -1036,7 +1038,7 @@ class _HotelReviewCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -1054,7 +1056,7 @@ class _HotelConfirmedCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.check_circle_rounded, color: Colors.green.shade600, size: context.fx(22)),
+              Icon(Icons.check_circle_rounded, color: context.tFg(Colors.green.shade600), size: context.fx(22)),
               SizedBox(width: context.fx(8)),
               Text('Stay confirmed', style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
             ],
@@ -1102,9 +1104,9 @@ class _CarImage extends StatelessWidget {
     final placeholder = Container(
       width: width,
       height: height,
-      color: TrishaStyle.listBg,
+      color: context.tBg(TrishaStyle.listBg),
       alignment: Alignment.center,
-      child: Icon(Icons.directions_car_rounded, size: context.fx(26), color: TrishaStyle.hint),
+      child: Icon(Icons.directions_car_rounded, size: context.fx(26), color: context.tFg(TrishaStyle.hint)),
     );
     if (url == null || url!.isEmpty) return placeholder;
     return CachedNetworkImage(
@@ -1135,18 +1137,18 @@ class _CarFacts extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.person_outline_rounded, size: icon, color: TrishaStyle.hint),
+          Icon(Icons.person_outline_rounded, size: icon, color: context.tFg(TrishaStyle.hint)),
           SizedBox(width: context.fx(2)),
           Text('${data['seats']}', style: style),
         ]),
         Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.luggage_outlined, size: icon, color: TrishaStyle.hint),
+          Icon(Icons.luggage_outlined, size: icon, color: context.tFg(TrishaStyle.hint)),
           SizedBox(width: context.fx(2)),
           Text('${data['bags']}', style: style),
         ]),
         if (rating != null)
           Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.star_rounded, size: icon, color: const Color(0xFFF5A623)),
+            Icon(Icons.star_rounded, size: icon, color: context.tFg(const Color(0xFFF5A623))),
             SizedBox(width: context.fx(2)),
             Text('$rating${(data['provider_reviews'] as num? ?? 0) > 0 ? ' (${_inr.format(data['provider_reviews'])})' : ''}',
                 style: style),
@@ -1167,7 +1169,7 @@ class _TransferOptionCard extends StatelessWidget {
     final included = (data['included'] as List? ?? []).map((e) => '$e').toList();
     final vehicles = (data['num_vehicles'] as num?) ?? 1;
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(14)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1176,7 +1178,7 @@ class _TransferOptionCard extends StatelessWidget {
           padding: EdgeInsets.all(context.fx(12)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.fx(14)),
-            border: Border.all(color: TrishaStyle.cardBorder),
+            border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1264,7 +1266,7 @@ class _RideLines extends StatelessWidget {
     Widget line(IconData icon, String text) => Padding(
           padding: EdgeInsets.only(bottom: context.fx(6)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(icon, size: context.fx(14), color: TrishaStyle.brandBlue),
+            Icon(icon, size: context.fx(14), color: context.tFg(TrishaStyle.brandBlue)),
             SizedBox(width: context.fx(8)),
             Expanded(child: Text(text, style: TrishaStyle.body(context, 12, height: 1.35))),
           ]),
@@ -1306,12 +1308,12 @@ class _TransferReviewCard extends StatelessWidget {
               ]),
             ),
           ]),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           _RideLines(data: data),
           Text(_cancelText(data['free_cancel_hours']),
               style: TrishaStyle.body(context, 11,
                   color: data['free_cancel_hours'] != null ? _green : TrishaStyle.hint)),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           Row(children: [
             Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
             const Spacer(),
@@ -1340,7 +1342,7 @@ class _TransferConfirmedCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(Icons.check_circle_rounded, color: Colors.green.shade600, size: context.fx(22)),
+            Icon(Icons.check_circle_rounded, color: context.tFg(Colors.green.shade600), size: context.fx(22)),
             SizedBox(width: context.fx(8)),
             Text('Ride confirmed', style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
           ]),
@@ -1397,9 +1399,9 @@ class _WebSourcesCard extends StatelessWidget {
                     constraints: BoxConstraints(maxWidth: context.fx(220)),
                     padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(5)),
                     decoration: BoxDecoration(
-                      color: TrishaStyle.listBg,
+                      color: context.tBg(TrishaStyle.listBg),
                       borderRadius: BorderRadius.circular(context.fx(12)),
-                      border: Border.all(color: TrishaStyle.cardBorder),
+                      border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
                     ),
                     child: Text('${i + 1}. ${src['title']}', maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: TrishaStyle.body(context, 11, color: TrishaStyle.brandBlue, height: 1.2)),
@@ -1481,7 +1483,7 @@ class _HolidayOptionCard extends StatelessWidget {
     final withFlight = data['price_with_flight'];
     final withoutFlight = data['price_without_flight'];
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(14)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1489,7 +1491,7 @@ class _HolidayOptionCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.fx(14)),
-            border: Border.all(color: TrishaStyle.cardBorder),
+            border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1576,7 +1578,7 @@ class _DayPlan extends StatelessWidget {
                     padding: EdgeInsets.symmetric(vertical: context.fx(3)),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: context.tBg(const Color(0xFFEFF6FF)),
                       borderRadius: BorderRadius.circular(context.fx(8)),
                     ),
                     child: Text('Day ${d['day']}',
@@ -1610,12 +1612,12 @@ class _HolidayQuoteCard extends StatelessWidget {
     final notes = (data['notes'] as List? ?? []).map((e) => '$e').toList();
     final changes = (data['changes'] as List? ?? []).map((e) => '$e').toList();
     final flights = data['flight_included'] == true ? 'Flights from ${data['origin']}' : 'Without flights';
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(14)), child: Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(14)),
-        border: Border.all(color: TrishaStyle.cardBorder),
+        border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1631,24 +1633,24 @@ class _HolidayQuoteCard extends StatelessWidget {
                 Text('${_date(data['start_date'])} · ${data['nights']}N/${((data['nights'] as num?) ?? 0) + 1}D · '
                     '${_party(data)} · $flights',
                     style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.4)),
-                const Divider(color: TrishaStyle.cardBorder),
+                Divider(color: context.tLine(TrishaStyle.cardBorder)),
                 if (changes.isNotEmpty) ...[
                   Text('Your changes', style: TrishaStyle.body(context, 12, weight: FontWeight.w600, height: 1.3)),
                   for (final c in changes)
                     Padding(
                       padding: EdgeInsets.only(top: context.fx(3)),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Icon(Icons.check_circle_rounded, size: context.fx(13), color: _green),
+                        Icon(Icons.check_circle_rounded, size: context.fx(13), color: context.tFg(_green)),
                         SizedBox(width: context.fx(6)),
                         Expanded(child: Text(c, style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.35))),
                       ]),
                     ),
-                  const Divider(color: TrishaStyle.cardBorder),
+                  Divider(color: context.tLine(TrishaStyle.cardBorder)),
                 ],
                 _DayPlan(days: data['days'] as List? ?? []),
                 if (notes.isNotEmpty)
                   Text(notes.join('\n'), style: TrishaStyle.body(context, 11, color: TrishaStyle.accent)),
-                const Divider(color: TrishaStyle.cardBorder),
+                Divider(color: context.tLine(TrishaStyle.cardBorder)),
                 if (data['total'] != null) ...[
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -1672,7 +1674,7 @@ class _HolidayQuoteCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -1717,7 +1719,7 @@ class _PackageChoiceCard extends StatelessWidget {
           : _placeholder(context, kind, size),
     );
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(14)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1726,7 +1728,7 @@ class _PackageChoiceCard extends StatelessWidget {
           padding: EdgeInsets.all(context.fx(10)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.fx(14)),
-            border: Border.all(color: TrishaStyle.cardBorder),
+            border: Border.all(color: context.tLine(TrishaStyle.cardBorder)),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1792,9 +1794,9 @@ class _PackageChoiceCard extends StatelessWidget {
   Widget _placeholder(BuildContext context, String kind, double size) => Container(
         width: size,
         height: size,
-        color: TrishaStyle.listBg,
+        color: context.tBg(TrishaStyle.listBg),
         alignment: Alignment.center,
-        child: Icon(_icons[kind] ?? Icons.tune_rounded, size: context.fx(26), color: TrishaStyle.hint),
+        child: Icon(_icons[kind] ?? Icons.tune_rounded, size: context.fx(26), color: context.tFg(TrishaStyle.hint)),
       );
 }
 
@@ -1823,11 +1825,11 @@ class _HolidayReviewCard extends StatelessWidget {
             'guests': data['travellers'],
           }),
           Row(children: [
-            Icon(Icons.flight_rounded, size: context.fx(15), color: TrishaStyle.brandBlue),
+            Icon(Icons.flight_rounded, size: context.fx(15), color: context.tFg(TrishaStyle.brandBlue)),
             SizedBox(width: context.fx(8)),
             Text(flights, style: TrishaStyle.body(context, 12, height: 1.35)),
           ]),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           Row(children: [
             Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
             const Spacer(),
@@ -1878,7 +1880,7 @@ class _HolidayPayOptionsCard extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(bottom: context.fx(8)),
               child: Material(
-                color: TrishaStyle.listBg,
+                color: context.tBg(TrishaStyle.listBg),
                 borderRadius: BorderRadius.circular(context.fx(10)),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(context.fx(10)),
@@ -1938,7 +1940,7 @@ class _HolidayConfirmedCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(Icons.check_circle_rounded, color: Colors.green.shade600, size: context.fx(22)),
+            Icon(Icons.check_circle_rounded, color: context.tFg(Colors.green.shade600), size: context.fx(22)),
             SizedBox(width: context.fx(8)),
             Text('Holiday booked', style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
           ]),
@@ -1952,7 +1954,7 @@ class _HolidayConfirmedCard extends StatelessWidget {
               style: TrishaStyle.body(context, 11, color: TrishaStyle.hint)),
           if (_travellerNames(data).isNotEmpty)
             Text(_travellerNames(data), style: TrishaStyle.body(context, 12)),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           Text('Paid ${_money(data['amount_paid'])} of ${_money(data['grand_total'])}',
               style: TrishaStyle.body(context, 12, weight: FontWeight.w600)),
           if (balance > 0)

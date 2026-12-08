@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 /// Decorative dashed gold divider with three small star accents — Figma's
@@ -19,19 +20,19 @@ class HotelCollectionsDivider extends StatelessWidget {
         children: [
           CustomPaint(
             size: Size(double.infinity, 1),
-            painter: _DashedLinePainter(color: _gold.withOpacity(0.6)),
+            painter: _DashedLinePainter(color: context.tLine(_gold.withOpacity(0.6))),
           ),
           Align(
             alignment: const Alignment(-0.55, 0),
-            child: Icon(Icons.star_rounded, size: context.w(10), color: _gold),
+            child: Icon(Icons.star_rounded, size: context.w(10), color: context.tFg(_gold)),
           ),
           Align(
             alignment: Alignment.center,
-            child: Icon(Icons.star_rounded, size: context.w(10), color: _gold),
+            child: Icon(Icons.star_rounded, size: context.w(10), color: context.tFg(_gold)),
           ),
           Align(
             alignment: const Alignment(0.55, 0),
-            child: Icon(Icons.star_rounded, size: context.w(10), color: _gold),
+            child: Icon(Icons.star_rounded, size: context.w(10), color: context.tFg(_gold)),
           ),
         ],
       ),

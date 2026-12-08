@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -52,11 +54,11 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: diyAppBar(context, title: 'Upload Image'),
       body: Column(
         children: [
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           Expanded(child: _picked == null ? _emptyState() : _matchState()),
           Padding(
             padding: EdgeInsets.fromLTRB(
@@ -93,7 +95,7 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -102,7 +104,7 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.fs(12),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
         ],
@@ -132,7 +134,7 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
           clipBehavior: Clip.antiAlias,
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: Colors.white, width: 3),
+            border: Border.all(color: context.tLine(Colors.white), width: 3),
           ),
           child: Image.asset(asset, fit: BoxFit.cover),
         ),
@@ -162,13 +164,13 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
               width: context.w(58),
               height: context.h(96),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(10)),
-                border: Border.all(color: DiyTokens.navy, width: 2),
+                border: Border.all(color: context.tLine(DiyTokens.navy), width: 2),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.10),
@@ -178,10 +180,10 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
               ),
               child: Icon(
                 Icons.image_outlined,
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
                 size: context.w(22),
               ),
-            ),
+            )),
           ),
         ],
       ),
@@ -215,7 +217,7 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                     SizedBox(height: context.h(4)),
@@ -224,7 +226,7 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
                       'its packages.',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ],
@@ -233,7 +235,7 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
             ],
           ),
         ),
-        const Divider(height: 1, color: DiyTokens.line),
+        Divider(height: 1, color: context.tLine(DiyTokens.line)),
         Expanded(
           child: FutureBuilder<List<DiyDestination>>(
             future: _destinations,
@@ -249,13 +251,13 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
                 padding: EdgeInsets.symmetric(vertical: context.h(6)),
                 itemCount: list.length,
                 separatorBuilder: (_, __) =>
-                    const Divider(height: 1, color: DiyTokens.line),
+                    Divider(height: 1, color: context.tLine(DiyTokens.line)),
                 itemBuilder: (context, i) {
                   final d = list[i];
                   return ListTile(
                     leading: Icon(
                       Icons.location_on_outlined,
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                       size: context.w(20),
                     ),
                     title: Text(
@@ -263,14 +265,14 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w600,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                     subtitle: Text(
                       '${d.packageCount} Packages · ${d.kindLabel}',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                     onTap: () => Navigator.of(context).pop(d),

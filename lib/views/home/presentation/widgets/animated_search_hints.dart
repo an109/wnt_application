@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class AnimatedSearchHints extends StatefulWidget {
   final List<String> hints;
   final TextStyle? style;
@@ -77,7 +78,7 @@ class _AnimatedSearchHintsState extends State<AnimatedSearchHints>
   @override
   Widget build(BuildContext context) {
     final style = widget.style ??
-        TextStyle(color: const Color(0xFF757575), fontSize: 14, fontWeight: FontWeight.w500);
+        TextStyle(color: context.tFg(Color(0xFF757575)), fontSize: 14, fontWeight: FontWeight.w500);
 
     return ClipRect(
       child: AnimatedBuilder(

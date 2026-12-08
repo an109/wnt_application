@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -287,9 +289,9 @@ class _OffersScreenState extends State<OffersScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: context.isDarkMode ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         extendBody: true,
         // bottomNavigationBar: SafeArea(
         //   top: false,
@@ -419,7 +421,7 @@ class _OffersScreenState extends State<OffersScreen> {
                   style: TextStyle(
                     fontSize: context.ffs(24),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 SizedBox(height: context.fx(2)),
@@ -428,7 +430,7 @@ class _OffersScreenState extends State<OffersScreen> {
                   style: TextStyle(
                     fontSize: context.ffs(12),
                     fontWeight: FontWeight.w500,
-                    color: _grey,
+                    color: context.tFg(_grey),
                   ),
                 ),
               ],
@@ -448,7 +450,7 @@ class _OffersScreenState extends State<OffersScreen> {
                   icon: Icon(
                     Icons.grid_view_rounded,
                     size: context.fx(16),
-                    color: _filter == null ? Colors.white : AppColors.AppBlue,
+                    color: context.tFg(_filter == null ? Colors.white : AppColors.AppBlue),
                   ),
                   selected: _filter == null,
                   onTap: () => setState(() => _filter = null),
@@ -477,7 +479,7 @@ class _OffersScreenState extends State<OffersScreen> {
               child: Text(
                 'No offers in this category right now.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: context.ffs(13), color: _grey),
+                style: TextStyle(fontSize: context.ffs(13), color: context.tFg(_grey)),
               ),
             ),
           )
@@ -566,7 +568,7 @@ class _OffersScreenState extends State<OffersScreen> {
                         'No exclusive offers here yet.',
                         style: TextStyle(
                           fontSize: context.ffs(12),
-                          color: _grey,
+                          color: context.tFg(_grey),
                         ),
                       ),
                     )
@@ -648,7 +650,7 @@ class _SectionTitle extends StatelessWidget {
         style: TextStyle(
           fontSize: context.ffs(18),
           fontWeight: FontWeight.w500,
-          color: Colors.black,
+          color: context.tFg(Colors.black),
         ),
       ),
     );
@@ -670,16 +672,19 @@ class _CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = context.isDarkMode;
     return GestureDetector(
       onTap: onTap,
-      child: AnimatedContainer(
+      child: _glass(context, AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: EdgeInsets.symmetric(horizontal: context.fx(10)),
         alignment: Alignment.center,
-        decoration: BoxDecoration(
+        decoration: dark
+            ? BoxDecoration(borderRadius: BorderRadius.circular(context.fx(16)))
+            : BoxDecoration(
           color: selected ? AppColors.AppBlue : Colors.white,
           borderRadius: BorderRadius.circular(context.fx(16)),
-          border: selected ? null : Border.all(color: _stroke),
+          border: selected ? null : Border.all(color: context.tLine(_stroke)),
           boxShadow: selected
               ? const [
                   BoxShadow(
@@ -700,12 +705,38 @@ class _CategoryChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.ffs(12),
                 fontWeight: FontWeight.w500,
-                color: selected ? Colors.white : _grey,
+                color: dark
+                    ? (selected ? Colors.white : const Color(0xFFB5B5BA))
+                    : (selected ? Colors.white : _grey),
               ),
             ),
           ],
         ),
-      ),
+      )),
+    );
+  }
+
+  /// Dark: liquid-glass chip, tinted blue when selected (same as the
+  /// My Bookings service chips).
+  Widget _glass(BuildContext context, Widget chip) {
+    if (!context.isDarkMode) return chip;
+    return LiquidGlass(
+      borderRadius: BorderRadius.circular(context.fx(16)),
+      color: const Color(0x00000000),
+      intensity: selected ? 1 : 0.7,
+      tint: selected
+          ? const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xCC2F7FD8), Color(0x991E5FB0)],
+            )
+          : const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0x26FFFFFF), Color(0x0DFFFFFF), Color(0x1AFFFFFF)],
+              stops: [0.0, 0.55, 1.0],
+            ),
+      child: chip,
     );
   }
 }
@@ -722,8 +753,8 @@ class _CouponCard extends StatelessWidget {
     final code = deal.couponCode.trim();
     final summary = offerSummary(deal);
 
-    return Material(
-      color: Colors.white,
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Material(
+      color: context.isDarkMode ? const Color(0x14FFFFFF) : Colors.white  /* dark: see-through glass */,
       borderRadius: BorderRadius.circular(context.fx(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.fx(12)),
@@ -732,7 +763,7 @@ class _CouponCard extends StatelessWidget {
           padding: EdgeInsets.all(context.fx(12)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.fx(12)),
-            border: Border.all(color: _stroke),
+            border: Border.all(color: context.tLine(_stroke)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -742,7 +773,7 @@ class _CouponCard extends StatelessWidget {
                   Icon(
                     Icons.confirmation_number_outlined,
                     size: context.fx(20),
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                   SizedBox(width: context.fx(8)),
                   Expanded(
@@ -753,7 +784,7 @@ class _CouponCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.ffs(14),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ),
                   ),
@@ -765,7 +796,7 @@ class _CouponCard extends StatelessWidget {
                   summary,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(10), color: _grey),
+                  style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_grey)),
                 ),
               ],
               if (code.isNotEmpty) ...[
@@ -776,7 +807,7 @@ class _CouponCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -788,7 +819,7 @@ class _CouponStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _DashedRRectPainter(color: _stroke, radius: context.fx(8)),
+      painter: _DashedRRectPainter(color: context.tLine(_stroke), radius: context.fx(8)),
       child: SizedBox(
         height: context.fx(32),
         child: Row(
@@ -803,7 +834,7 @@ class _CouponStrip extends StatelessWidget {
                   fontSize: context.ffs(12),
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0.4,
-                  color: AppColors.OrangeColor,
+                  color: context.tFg(AppColors.OrangeColor),
                 ),
               ),
             ),
@@ -826,7 +857,7 @@ class _CopyButton extends StatelessWidget {
     final icon = Icon(
       Icons.copy_rounded,
       size: context.fx(16),
-      color: AppColors.AppBlue,
+      color: context.tFg(AppColors.AppBlue),
     );
     return Semantics(
       button: true,
@@ -837,14 +868,14 @@ class _CopyButton extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(context.fx(8)),
           child: filled
-              ? Container(
+              ? GlassCard(borderRadius: BorderRadius.circular(context.fx(6)), child: Container(
                   padding: EdgeInsets.all(context.fx(5)),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.circular(context.fx(6)),
                   ),
                   child: icon,
-                )
+                ))
               : icon,
         ),
       ),
@@ -940,9 +971,9 @@ class _OfferBannerCarouselState extends State<_OfferBannerCarousel> {
                   width: context.fx(i == _page ? 22 : 6),
                   height: context.fx(6),
                   decoration: BoxDecoration(
-                    color: i == _page
+                    color: context.tBg(i == _page
                         ? AppColors.AppBlue
-                        : AppColors.AppBlue.withValues(alpha: 0.24),
+                        : AppColors.AppBlue.withValues(alpha: 0.24)),
                     borderRadius: BorderRadius.circular(context.fx(6)),
                   ),
                 ),
@@ -972,12 +1003,12 @@ class _PromoCodeCard extends StatelessWidget {
         ? (category == null ? 'Promo code' : category.sectionTitle)
         : '$discount${category == null ? '' : ' on ${category.chipLabel}'}';
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.isDarkMode ? const Color(0x14FFFFFF) : Colors.white  /* dark: see-through glass */,
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -987,7 +1018,7 @@ class _PromoCodeCard extends StatelessWidget {
               Icon(
                 Icons.sell_outlined,
                 size: context.fx(20),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
               SizedBox(width: context.fx(8)),
               Expanded(
@@ -998,7 +1029,7 @@ class _PromoCodeCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(14),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ),
@@ -1010,21 +1041,21 @@ class _PromoCodeCard extends StatelessWidget {
               description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+              style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_grey)),
             ),
           ],
           if (promo.minPurchase > 0) ...[
             SizedBox(height: context.fx(4)),
             Text(
               promo.minPurchaseHint,
-              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+              style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_grey)),
             ),
           ],
           SizedBox(height: context.fx(12)),
           _CouponStrip(code: code),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -1043,29 +1074,29 @@ class _BankOfferCard extends StatelessWidget {
     final fallbackLogo = Icon(
       Icons.account_balance_rounded,
       size: context.fx(18),
-      color: _grey,
+      color: context.tFg(_grey),
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.isDarkMode ? const Color(0x14FFFFFF) : Colors.white  /* dark: see-through glass */,
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(context.fx(8)), child: Container(
                 width: context.fx(36),
                 height: context.fx(36),
                 padding: EdgeInsets.all(context.fx(5)),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Colors.white  /* keep-light: bank logos need white */,
                   borderRadius: BorderRadius.circular(context.fx(8)),
-                  border: Border.all(color: _stroke, width: 0.5),
+                  border: Border.all(color: context.tLine(_stroke), width: 0.5),
                 ),
                 child: logo.isEmpty
                     ? fallbackLogo
@@ -1074,7 +1105,7 @@ class _BankOfferCard extends StatelessWidget {
                         fit: BoxFit.contain,
                         errorWidget: (_, __, ___) => fallbackLogo,
                       ),
-              ),
+              )),
               SizedBox(width: context.fx(10)),
               Expanded(
                 child: Column(
@@ -1089,7 +1120,7 @@ class _BankOfferCard extends StatelessWidget {
                           fontSize: context.ffs(10),
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.6,
-                          color: _grey,
+                          color: context.tFg(_grey),
                         ),
                       ),
                     Text(
@@ -1099,7 +1130,7 @@ class _BankOfferCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.ffs(14),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ),
                   ],
@@ -1113,14 +1144,14 @@ class _BankOfferCard extends StatelessWidget {
               text,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+              style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_grey)),
             ),
           ],
           if (offer.minAmount > 0) ...[
             SizedBox(height: context.fx(4)),
             Text(
               'Min. booking amount: ₹${offer.minAmount.toStringAsFixed(0)}',
-              style: TextStyle(fontSize: context.ffs(10), color: _grey),
+              style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_grey)),
             ),
           ],
           if (code.isNotEmpty) ...[
@@ -1129,7 +1160,7 @@ class _BankOfferCard extends StatelessWidget {
           ],
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -1157,12 +1188,12 @@ class _DestinationOfferCard extends StatelessWidget {
     final discount = deal.discountText.trim();
     return GestureDetector(
       onTap: () => _openDeal(context, deal),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         width: context.fx(132),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.isDarkMode ? const Color(0x14FFFFFF) : Colors.white  /* dark: see-through glass */,
           borderRadius: BorderRadius.circular(context.fx(12)),
-          border: Border.all(color: _stroke),
+          border: Border.all(color: context.tLine(_stroke)),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -1183,14 +1214,14 @@ class _DestinationOfferCard extends StatelessWidget {
                     child: Container(
                       width: context.fx(20),
                       height: context.fx(20),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFFF383C),
+                      decoration: BoxDecoration(
+                        color: context.tBg(Color(0xFFFF383C)),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.local_offer,
                         size: context.fx(11),
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
                   ),
@@ -1210,7 +1241,7 @@ class _DestinationOfferCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.ffs(12),
                         fontWeight: FontWeight.w500,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     if (discount.isNotEmpty) ...[
@@ -1221,7 +1252,7 @@ class _DestinationOfferCard extends StatelessWidget {
                           vertical: context.fx(3),
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE8EDFF),
+                          color: context.tBg(const Color(0xFFE8EDFF)),
                           borderRadius: BorderRadius.circular(context.fx(10)),
                         ),
                         child: Text(
@@ -1231,7 +1262,7 @@ class _DestinationOfferCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.ffs(9),
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF3D5AFE),
+                            color: context.tFg(const Color(0xFF3D5AFE)),
                           ),
                         ),
                       ),
@@ -1242,7 +1273,7 @@ class _DestinationOfferCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
@@ -1270,7 +1301,7 @@ class _ExclusiveHeader extends StatelessWidget {
             fontSize: context.ffs(18),
             fontWeight: FontWeight.w500,
             height: 1.25,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         SizedBox(width: context.fx(14)),
@@ -1320,6 +1351,7 @@ class _StarsDivider extends StatelessWidget {
           gradient: LinearGradient(
             begin: from,
             end: -from,
+            // keep-light: gold divider reads on both themes.
             colors: [gold.withValues(alpha: 0), gold],
           ),
         ),
@@ -1380,11 +1412,11 @@ class _ExclusiveOfferCard extends StatelessWidget {
                       context.fx(4),
                       context.fx(4),
                     ),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
-                        colors: [Color(0xCC000000), Color(0x00000000)],
+                        colors: [context.tBg(Color(0xCC000000)), context.tBg(Color(0x00000000))],
                       ),
                     ),
                     child: Row(
@@ -1397,7 +1429,7 @@ class _ExclusiveOfferCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.ffs(12),
                               fontWeight: FontWeight.w700,
-                              color: AppColors.OrangeColor,
+                              color: context.tFg(AppColors.OrangeColor),
                               decoration: TextDecoration.underline,
                               decorationColor: AppColors.OrangeColor,
                             ),
@@ -1425,11 +1457,11 @@ class _OfferImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final placeholder = Container(
-      color: const Color(0xFFEFF6FF),
+      color: context.tBg(const Color(0xFFEFF6FF)),
       alignment: Alignment.center,
       child: Icon(
         Icons.local_offer_outlined,
-        color: AppColors.AppBlue.withValues(alpha: 0.5),
+        color: context.tFg(AppColors.AppBlue.withValues(alpha: 0.5)),
       ),
     );
     if (url.isEmpty) return placeholder;
@@ -1440,7 +1472,7 @@ class _OfferImage extends StatelessWidget {
       alignment: alignment,
       // The creatives are ~1500px wide; decode only what a card needs.
       memCacheWidth: 600,
-      placeholder: (_, __) => Container(color: Colors.grey.shade200),
+      placeholder: (_, __) => Container(color: context.tBg(Colors.grey.shade200)),
       errorWidget: (_, __, ___) => placeholder,
     );
   }
@@ -1460,7 +1492,7 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.wifi_off_rounded, size: context.fx(40), color: _grey),
+            Icon(Icons.wifi_off_rounded, size: context.fx(40), color: context.tFg(_grey)),
             SizedBox(height: context.fx(12)),
             Text(
               'Couldn’t load offers',
@@ -1473,12 +1505,12 @@ class _ErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.ffs(12), color: _grey),
+              style: TextStyle(fontSize: context.ffs(12), color: context.tFg(_grey)),
             ),
             SizedBox(height: context.fx(16)),
             FilledButton(
               onPressed: onRetry,
-              style: FilledButton.styleFrom(backgroundColor: AppColors.AppBlue),
+              style: FilledButton.styleFrom(backgroundColor: context.tBg(AppColors.AppBlue)),
               child: const Text('Try again'),
             ),
           ],

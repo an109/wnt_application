@@ -2,6 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/wishlist/wishlist_heart.dart';
 import 'package:wander_nova/views/wishlist/wishlist_store.dart';
 import 'package:flutter/rendering.dart';
@@ -387,7 +389,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
   Widget build(BuildContext context) {
     if (_contentLoading) return _buildLoadingScaffold();
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       body: CustomScrollView(
         controller: _scrollController,
         physics: context.scrollPhysics,
@@ -397,7 +399,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             surfaceTintColor: AppColors.white,
             shadowColor: Colors.transparent,
             expandedHeight: _appBarHeight,
-            backgroundColor: AppColors.white,
+            backgroundColor: context.tPage(AppColors.white),
             // elevation: _collapsed ? 2 : 0,
             elevation: 0,
             // leading: _CircleIconButton(
@@ -412,7 +414,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               child: _CircleIconButton(
                 icon: Icons.arrow_back,
                 overPhoto: !_collapsed,
-                iconColor: Colors.white,
+                iconColor: context.tFg(Colors.white),
                 onTap: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -424,7 +426,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                     style: TextStyle(
                       fontSize: context.fs(16),
                       fontWeight: FontWeight.w600,
-                      color: _navy,
+                      color: context.tFg(_navy),
                     ),
                   )
                 : null,
@@ -439,7 +441,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                       return _CircleIconButton(
                         icon: saved ? Icons.favorite : Icons.favorite_border,
                         overPhoto: true,
-                        iconColor: saved ? Colors.red : Colors.white,
+                        iconColor: context.tFg(saved ? Colors.red : Colors.white),
                         onTap: () {
                           WishlistStore.instance.toggle(_wishlistItem);
                           ScaffoldMessenger.of(context)
@@ -458,7 +460,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                 child: _CircleIconButton(
                   icon: Icons.share,
                   overPhoto: !_collapsed,
-                  iconColor: _collapsed ? _navy : Colors.white,
+                  iconColor: context.tFg(_collapsed ? _navy : Colors.white),
                   onTap: _shareHotel,
                 ),
               ),
@@ -497,15 +499,15 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
     Widget bar(double width, double height, {BorderRadius? radius}) => Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(color: Colors.white, borderRadius: radius ?? BorderRadius.circular(context.r(4))),
+      decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: radius ?? BorderRadius.circular(context.r(4))),
     );
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        iconTheme: const IconThemeData(color: _navy),
+        iconTheme: IconThemeData(color: context.tFg(_navy)),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
@@ -578,11 +580,11 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             children: [
               heroImage.isEmpty
                   ? Container(
-                      color: Colors.grey.shade300,
+                      color: context.tBg(Colors.grey.shade300),
                       child: Icon(
                         Icons.hotel,
                         size: context.w(56),
-                        color: Colors.grey.shade500,
+                        color: context.tFg(Colors.grey.shade500),
                       ),
                     )
                   : CachedNetworkImage(
@@ -593,14 +595,14 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                       placeholder: (context, url) => Shimmer.fromColors(
                         baseColor: Colors.grey.shade300,
                         highlightColor: Colors.grey.shade200,
-                        child: Container(color: Colors.white),
+                        child: Container(color: context.tBg(Colors.white)),
                       ),
                       errorWidget: (context, url, error) => Container(
-                        color: Colors.grey.shade300,
+                        color: context.tBg(Colors.grey.shade300),
                         child: Icon(
                           Icons.hotel,
                           size: context.w(56),
-                          color: Colors.grey.shade500,
+                          color: context.tFg(Colors.grey.shade500),
                         ),
                       ),
                     ),
@@ -616,8 +618,8 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.45),
+                        context.tBg(Colors.transparent),
+                        context.tBg(Colors.black.withValues(alpha: 0.45)),
                       ],
                     ),
                   ),
@@ -676,7 +678,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               horizontal: context.w(8),
               vertical: context.h(14),
             ),
-            color: AppColors.white,
+            color: context.tBg(AppColors.white),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: List.generate(visible.length, (i) {
@@ -695,12 +697,12 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                             _thumbImage(visible[i]),
                             if (showMore)
                               Container(
-                                color: Colors.black.withValues(alpha: 0.55),
+                                color: context.tBg(Colors.black.withValues(alpha: 0.55)),
                                 alignment: Alignment.center,
                                 child: Text(
                                   '+$remaining',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: context.tFg(Colors.white),
                                     fontWeight: FontWeight.w800,
                                     fontSize: context.fs(14),
                                   ),
@@ -721,22 +723,22 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
   }
 
   Widget _thumbImage(String url) {
-    if (url.isEmpty) return Container(color: Colors.grey.shade200);
+    if (url.isEmpty) return Container(color: context.tBg(Colors.grey.shade200));
     return CachedNetworkImage(
       imageUrl: url,
       cacheManager: FastNetworkImageCacheManager.instance,
       fit: BoxFit.cover,
       memCacheWidth: 200,
       fadeInDuration: const Duration(milliseconds: 150),
-      placeholder: (context, url) => Container(color: Colors.grey.shade200),
+      placeholder: (context, url) => Container(color: context.tBg(Colors.grey.shade200)),
       errorWidget: (context, url, error) =>
-          Container(color: Colors.grey.shade200),
+          Container(color: context.tBg(Colors.grey.shade200)),
     );
   }
 
   Widget _buildTabBar() {
     return Container(
-      color: AppColors.white,
+      color: context.tBg(AppColors.white),
       padding: EdgeInsets.symmetric(vertical: context.h(10)),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -757,18 +759,18 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                     vertical: context.h(4),
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected
+                    color: context.tBg(isSelected
                         ? _blue.withValues(alpha: 0.08)
-                        : Colors.white,
+                        : Colors.white),
                     borderRadius: BorderRadius.circular(context.r(6)),
-                    border: Border.all(color: isSelected ? _blue : _border, width: 0.5),
+                    border: Border.all(color: context.tLine(isSelected ? _blue : _border), width: 0.5),
                   ),
                   child: Text(
                     _tabs[index].label,
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w700,
-                      color: isSelected ? _blue : _muted,
+                      color: context.tFg(isSelected ? _blue : _muted),
                     ),
                   ),
                 ),
@@ -796,7 +798,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w600,
-              color: _navy,
+              color: context.tFg(_navy),
             ),
           ),
           if (c != null && c.starRating > 0) ...[
@@ -807,7 +809,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                   5,
                   (i) => Icon(
                     i < c.starRating.round() ? Icons.star : Icons.star_border,
-                    color: Colors.amber,
+                    color: context.tFg(Colors.amber),
                     size: context.w(15),
                   ),
                 ),
@@ -817,7 +819,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
               ],
@@ -851,12 +853,12 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                       ].where((s) => s.isNotEmpty).join(', '),
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: _muted,
+                        color: context.tFg(_muted),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
-                  Icon(Icons.chevron_right, size: context.w(20), color: AppColors.AppBlue),
+                  Icon(Icons.chevron_right, size: context.w(20), color: context.tFg(AppColors.AppBlue)),
                 ],
               ),
             ),
@@ -895,7 +897,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                 text: TextSpan(
                   style: TextStyle(
                     fontSize: context.fs(8),
-                    color: _muted,
+                    color: context.tFg(_muted),
                     fontWeight: FontWeight.w400,
                   ),
                   children: [
@@ -923,7 +925,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             ),
           ],
           SizedBox(height: context.gapMedium),
-          Divider(color: AppColors.lightsubhead, height: 11),
+          Divider(color: context.tLine(AppColors.lightsubhead), height: 11),
           SizedBox(height: context.gapLarge),
           _buildAmenitiesPreview(c),
         ],
@@ -939,7 +941,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(4)),
-        border: Border.all(color: AppColors.AppBlue, width: 0.5),
+        border: Border.all(color: context.tLine(AppColors.AppBlue), width: 0.5),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -951,9 +953,9 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             width: context.w(16),
             height: context.w(16),
             fit: BoxFit.contain,
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           )
-              : Icon(icon, size: context.w(16), color: _blue),
+              : Icon(icon, size: context.w(16), color: context.tFg(_blue)),
           SizedBox(width: context.w(6)),
           Flexible(
             child: Text(
@@ -963,7 +965,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               style: TextStyle(
                 fontSize: context.fs(8),
                 fontWeight: FontWeight.w700,
-                color: _blue,
+                color: context.tFg(_blue),
               ),
             ),
           ),
@@ -989,7 +991,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w800,
-            color: _navy,
+            color: context.tFg(_navy),
           ),
         ),
         SizedBox(height: context.gapSmall),
@@ -999,7 +1001,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             vertical: context.h(12),
           ),
           decoration: BoxDecoration(
-            border: Border.all(color: _border),
+            border: Border.all(color: context.tLine(_border)),
             borderRadius: BorderRadius.circular(context.r(12)),
           ),
           child: Row(
@@ -1020,7 +1022,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w700,
-                color: _blue,
+                color: context.tFg(_blue),
               ),
             ),
           ),
@@ -1033,7 +1035,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(_iconForFacility(facility), size: context.w(20), color: _navy),
+        Icon(_iconForFacility(facility), size: context.w(20), color: context.tFg(_navy)),
         SizedBox(height: context.h(6)),
         Text(
           facility,
@@ -1042,7 +1044,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: context.fs(10.5),
-            color: _navy,
+            color: context.tFg(_navy),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -1079,7 +1081,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
         top: context.gapLarge,
         bottom: context.gapMedium,
       ),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1088,7 +1090,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w700,
-              color: _navy,
+              color: context.tFg(_navy),
             ),
           ),
           if (c != null && c.addressLine1.isNotEmpty) ...[
@@ -1097,7 +1099,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               text: TextSpan(
                 style: TextStyle(
                   fontSize: context.fs(12),
-                  color: _navy,
+                  color: context.tFg(_navy),
                   height: 1,
                 ),
                 children: [
@@ -1123,7 +1125,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               height: context.h(160),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                color: context.tBg(Colors.grey.shade100),
                 borderRadius: BorderRadius.circular(context.r(12)),
               ),
               child: Column(
@@ -1132,12 +1134,12 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                   Icon(
                     Icons.location_off,
                     size: context.w(36),
-                    color: Colors.grey[400],
+                    color: context.tFg(Colors.grey[400]!),
                   ),
                   SizedBox(height: context.h(8)),
                   Text(
                     'Location not available',
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: context.tFg(Colors.grey[600]!)),
                   ),
                 ],
               ),
@@ -1153,27 +1155,27 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             padding: EdgeInsets.symmetric(horizontal: context.w(12)),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.r(10)),
-              border: Border.all(color: _border),
+              border: Border.all(color: context.tLine(_border)),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.search,
                   size: context.iconSmall,
-                  color: Colors.grey.shade500,
+                  color: context.tFg(Colors.grey.shade500),
                 ),
                 SizedBox(width: context.gapSmall),
                 Expanded(
                   child: TextField(
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: _navy,
+                      color: context.tFg(_navy),
                     ),
                     decoration: InputDecoration(
                       hintText: 'Search property distance from...',
                       hintStyle: TextStyle(
                         fontSize: context.bodyMedium,
-                        color: Colors.grey.shade500,
+                        color: context.tFg(Colors.grey.shade500),
                       ),
                       border: InputBorder.none,
                       isDense: true,
@@ -1193,7 +1195,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
       height: context.h(180),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: context.tBg(Colors.grey[200]!),
         borderRadius: BorderRadius.circular(context.r(12)),
         boxShadow: [
           BoxShadow(
@@ -1215,7 +1217,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                 width: double.infinity,
                 height: double.infinity,
                 errorBuilder: (context, error, stackTrace) => Container(
-                  color: Colors.grey.shade200,
+                  color: context.tBg(Colors.grey.shade200),
                   child: Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -1223,13 +1225,13 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                         Icon(
                           Icons.map,
                           size: context.w(40),
-                          color: Colors.grey[400],
+                          color: context.tFg(Colors.grey[400]!),
                         ),
                         SizedBox(height: context.h(8)),
                         Text(
                           'Map View',
                           style: TextStyle(
-                            color: Colors.grey[500],
+                            color: context.tFg(Colors.grey[500]!),
                             fontSize: context.fs(12),
                           ),
                         ),
@@ -1277,12 +1279,12 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
     if (_distanceKm != null) {
       return Row(
         children: [
-          Icon(Icons.my_location, size: context.w(14), color: Colors.green.shade700),
+          Icon(Icons.my_location, size: context.w(14), color: context.tFg(Colors.green.shade700)),
           SizedBox(width: context.w(6)),
           Expanded(
             child: Text(
               '${_distanceKm!.toStringAsFixed(1)} km from your current location',
-              style: TextStyle(fontSize: context.fs(11.5), color: Colors.green.shade700, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(Colors.green.shade700), fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -1300,13 +1302,13 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                   ? SizedBox(
                       width: context.w(13),
                       height: context.w(13),
-                      child: const CircularProgressIndicator(strokeWidth: 2, color: AppColors.AppBlue),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(AppColors.AppBlue)),
                     )
-                  : Icon(Icons.my_location, size: context.w(14), color: _blue),
+                  : Icon(Icons.my_location, size: context.w(14), color: context.tFg(_blue)),
               SizedBox(width: context.w(6)),
               Text(
                 _locating ? 'Calculating distance from you...' : 'Show distance from me',
-                style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: _blue),
+                style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(_blue)),
               ),
             ],
           ),
@@ -1318,7 +1320,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               _locationError!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: context.fs(10.5), color: Colors.red.shade400),
+              style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(Colors.red.shade400)),
             ),
           ),
         ],
@@ -1404,7 +1406,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w800,
-              color: _navy,
+              color: context.tFg(_navy),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -1415,7 +1417,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                 width: double.infinity,
                 padding: EdgeInsets.all(context.w(14)),
                 decoration: BoxDecoration(
-                  border: Border.all(color: _border, width: 0.5),
+                  border: Border.all(color: context.tLine(_border), width: 0.5),
                   borderRadius: BorderRadius.circular(context.r(8)),
                 ),
                 child: Column(
@@ -1429,8 +1431,8 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                             vertical: context.h(6),
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
-                            border: Border.all(color: AppColors.AppBlue),
+                            color: context.tBg(const Color(0xFFEFF6FF)),
+                            border: Border.all(color: context.tLine(AppColors.AppBlue)),
                             borderRadius: BorderRadius.circular(context.r(8)),
                           ),
                           child: Row(
@@ -1438,7 +1440,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                             children: [
                               Icon(
                                 Icons.star,
-                                color: Colors.amber,
+                                color: context.tFg(Colors.amber),
                                 size: context.w(16),
                               ),
                               SizedBox(width: context.w(4)),
@@ -1446,7 +1448,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                                 rating.toStringAsFixed(1),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.AppBlue,
+                                  color: context.tFg(AppColors.AppBlue),
                                 ),
                               ),
                             ],
@@ -1462,7 +1464,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                                 label.isNotEmpty ? label : 'Guest rating for this property',
                                 style: TextStyle(
                                   fontSize: context.fs(13),
-                                  color: _navy,
+                                  color: context.tFg(_navy),
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -1470,7 +1472,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                                 hasGuestReview
                                     ? '$reviewCount User Rating${reviewCount == 1 ? '' : 's'}'
                                     : '${starRating.toStringAsFixed(0)}-Star Hotel',
-                                style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w500),
+                                style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted), fontWeight: FontWeight.w500),
                               ),
                             ],
                           ),
@@ -1485,7 +1487,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: _muted,
+                          color: context.tFg(_muted),
                           height: 1.4,
                         ),
                       ),
@@ -1537,21 +1539,21 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w800,
-              color: _navy,
+              color: context.tFg(_navy),
             ),
           ),
           SizedBox(height: context.gapSmall),
           if (descriptions.isEmpty)
             Text(
               'No description available for this hotel yet.',
-              style: TextStyle(fontSize: context.fs(12), color: _muted),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
             )
           else
             _ClampedTextBox(
               text: descriptions.join(' '),
-              style: TextStyle(fontSize: context.fs(12.5), color: _muted, height: 1.45),
+              style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted), height: 1.45),
               padding: EdgeInsets.all(context.w(14)),
-              borderColor: _border,
+              borderColor: context.tLine(_border),
               borderRadius: context.r(12),
               onViewMore: () => _openAboutDrawer(descriptions),
             ),
@@ -1592,14 +1594,14 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w800,
-              color: _navy,
+              color: context.tFg(_navy),
             ),
           ),
           SizedBox(height: context.gapSmall),
           if (rules.isEmpty)
             Text(
               'No property rules listed for this hotel.',
-              style: TextStyle(fontSize: context.fs(12), color: _muted),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
             )
           else ...[
             for (final r in visible) _bulletLine(r),
@@ -1629,8 +1631,8 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             child: Container(
               width: context.w(4),
               height: context.w(4),
-              decoration: const BoxDecoration(
-                color: _muted,
+              decoration: BoxDecoration(
+                color: context.tBg(_muted),
                 shape: BoxShape.circle,
               ),
             ),
@@ -1641,7 +1643,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               text,
               style: TextStyle(
                 fontSize: context.fs(12.5),
-                color: _muted,
+                color: context.tFg(_muted),
                 height: 1.4,
               ),
             ),
@@ -1663,13 +1665,13 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w700,
-              color: _blue,
+              color: context.tFg(_blue),
             ),
           ),
           Icon(
             expanded ? Icons.expand_less : Icons.chevron_right,
             size: context.w(16),
-            color: _blue,
+            color: context.tFg(_blue),
           ),
         ],
       ),
@@ -1696,7 +1698,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
   Widget _buildBottomBar() {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -1725,7 +1727,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                       child: Container(
                         height: context.h(20),
                         width: context.w(90),
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                       ),
                     );
                   }
@@ -1744,7 +1746,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                   if (minPrice == null) {
                     return Text(
                       'Price unavailable',
-                      style: TextStyle(fontSize: context.fs(12), color: _muted),
+                      style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
                     );
                   }
                   final resolvedMinPrice = minPrice;
@@ -1769,21 +1771,21 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
                             style: TextStyle(
                               fontSize: context.fs(20),
                               fontWeight: FontWeight.w900,
-                              color: _navy,
+                              color: context.tFg(_navy),
                             ),
                           ),
                           Text(
                             'Includes taxes and fees',
                             style: TextStyle(
                               fontSize: context.fs(10),
-                              color: _muted,
+                              color: context.tFg(_muted),
                             ),
                           ),
                           Text(
                             'Per night (${widget.checkIn} - ${widget.checkOut})',
                             style: TextStyle(
                               fontSize: context.fs(10),
-                              color: _muted,
+                              color: context.tFg(_muted),
                             ),
                           ),
                         ],
@@ -1797,7 +1799,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
             ElevatedButton(
               onPressed: _openRoomOptions,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
                 elevation: 0,
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(28),
@@ -1810,7 +1812,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
               child: Text(
                 'SELECT ROOM',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontWeight: FontWeight.w800,
                   fontSize: context.fs(13),
                   letterSpacing: 0.4,
@@ -1889,6 +1891,7 @@ class _CircleIconButton extends StatelessWidget {
         height: context.w(24),
         alignment: Alignment.center,
         decoration: BoxDecoration(
+          // keep-light: heart/share keep their white circle in dark mode.
           color: overPhoto
               ? (isBackArrow
               ? AppColors.black
@@ -1899,7 +1902,11 @@ class _CircleIconButton extends StatelessWidget {
         child: Icon(
           icon,
           size: context.w(18),
-          color: isFavourite ? Colors.red : Colors.white,
+          color: isFavourite
+              ? Colors.red
+              : (context.isDarkMode && overPhoto && !isBackArrow
+                  ? Colors.black87
+                  : context.tFg(Colors.white)),
         ),
       ),
     );
@@ -1971,7 +1978,7 @@ class _ClampedTextBox extends StatelessWidget {
               width: double.infinity,
               padding: padding,
               decoration: BoxDecoration(
-                border: Border.all(color: borderColor),
+                border: Border.all(color: context.tLine(borderColor)),
                 borderRadius: BorderRadius.circular(borderRadius),
               ),
               child: Text(text, maxLines: _maxLines, overflow: TextOverflow.ellipsis, style: style),
@@ -1983,7 +1990,7 @@ class _ClampedTextBox extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: Text(
                   'View More',
-                  style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: AppColors.AppBlue),
+                  style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(AppColors.AppBlue)),
                 ),
               ),
             ],
@@ -2025,9 +2032,9 @@ class _AboutDrawerState extends State<_AboutDrawer> {
           child: Align(alignment: Alignment.centerRight, child: _closeButton(context)),
         ),
         Flexible(
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))), child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))),
             ),
             child: SafeArea(
@@ -2042,7 +2049,7 @@ class _AboutDrawerState extends State<_AboutDrawer> {
                     SizedBox(height: context.h(16)),
                     Text(
                       'About',
-                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: AppColors.black),
+                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(AppColors.black)),
                     ),
                     SizedBox(height: context.h(14)),
                     if (widget.categorized.length > 1) _buildChips(context),
@@ -2069,7 +2076,7 @@ class _AboutDrawerState extends State<_AboutDrawer> {
                 ),
               ),
             ),
-          ),
+          )),
         ),
       ],
     );
@@ -2090,15 +2097,15 @@ class _AboutDrawerState extends State<_AboutDrawer> {
                   padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(8)),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(context.r(12)),
-                    border: Border.all(color: _active == category ? AppColors.AppBlue : AppColors.lightsubhead,  width: _active == category ? 1.0 : 0.5,),
-                    color: _active == category ? AppColors.AppBlue.withValues(alpha: 0.06) : Colors.white,
+                    border: Border.all(color: context.tLine(_active == category ? AppColors.AppBlue : AppColors.lightsubhead),  width: _active == category ? 1.0 : 0.5,),
+                    color: context.tBg(_active == category ? AppColors.AppBlue.withValues(alpha: 0.06) : Colors.white),
                   ),
                   child: Text(
                     category,
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w400,
-                      color: _active == category ? AppColors.AppBlue : AppColors.subhead,
+                      color: context.tFg(_active == category ? AppColors.AppBlue : AppColors.subhead),
                     ),
                   ),
                 ),
@@ -2120,12 +2127,12 @@ class _AboutDrawerState extends State<_AboutDrawer> {
             child: Container(
               width: context.w(5),
               height: context.w(5),
-              decoration: const BoxDecoration(color: AppColors.subhead, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(AppColors.subhead), shape: BoxShape.circle),
             ),
           ),
           SizedBox(width: context.w(10)),
           Expanded(
-            child: Text(text, style: TextStyle(fontSize: context.fs(12), color: AppColors.subhead, height: 1.45, fontWeight: FontWeight.w400)),
+            child: Text(text, style: TextStyle(fontSize: context.fs(12), color: context.tFg(AppColors.subhead), height: 1.45, fontWeight: FontWeight.w400)),
           ),
         ],
       ),
@@ -2141,11 +2148,11 @@ class _AboutDrawerState extends State<_AboutDrawer> {
         height: context.w(34),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
           boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 8, offset: const Offset(0, 2))],
         ),
-        child: Icon(Icons.close_rounded, size: context.w(19), color: AppColors.black),
+        child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(19), color: context.tFg(AppColors.black))),
       ),
     );
   }
@@ -2154,7 +2161,7 @@ class _AboutDrawerState extends State<_AboutDrawer> {
     return Container(
       width: context.w(103),
       height: context.h(8),
-      decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(context.r(24))),
+      decoration: BoxDecoration(color: context.tBg(Colors.grey.shade300), borderRadius: BorderRadius.circular(context.r(24))),
     );
   }
 }

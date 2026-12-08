@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../UI_helper/responsive_layout.dart';
 import '../../../../../core/resources/app_colours.dart';
@@ -85,7 +86,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.message),
-              backgroundColor: Colors.red.shade400,
+              backgroundColor: context.tBg(Colors.red.shade400),
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -123,13 +124,13 @@ class _BaggageScreenState extends State<BaggageScreen> {
           Container(
             padding: EdgeInsets.all(context.gapLarge / 2),
             decoration: BoxDecoration(
-              color: Colors.red.shade50,
+              color: context.tBg(Colors.red.shade50),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.error_outline,
               size: context.iconLarge,
-              color: Colors.red.shade400,
+              color: context.tFg(Colors.red.shade400),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -148,7 +149,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
           ),
@@ -156,8 +157,8 @@ class _BaggageScreenState extends State<BaggageScreen> {
           ElevatedButton(
             onPressed: _loadSsrData,
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(Colors.blue),
+              foregroundColor: context.tFg(Colors.white),
               padding: EdgeInsets.symmetric(
                 horizontal: context.buttonWidth * 0.3,
                 vertical: context.gapMedium / 2,
@@ -181,13 +182,13 @@ class _BaggageScreenState extends State<BaggageScreen> {
           Container(
             padding: EdgeInsets.all(context.gapLarge / 2),
             decoration: BoxDecoration(
-              color: Colors.grey.shade100,
+              color: context.tBg(Colors.grey.shade100),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.luggage_outlined,
               size: context.iconLarge,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -196,7 +197,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
             style: TextStyle(
               fontSize: context.titleMedium,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -205,7 +206,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
             ),
           ),
         ],
@@ -227,7 +228,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
         : <BaggageOptionEntity>[];
 
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         children: [
           // Segment selector (if multiple segments) — the route/airline
@@ -291,10 +292,10 @@ class _BaggageScreenState extends State<BaggageScreen> {
                   vertical: context.gapSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.blue : Colors.white,
+                  color: context.tBg(isSelected ? Colors.blue : Colors.white),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: isSelected ? Colors.blue : Colors.grey.shade300,
+                    color: context.tLine(isSelected ? Colors.blue : Colors.grey.shade300),
                     width: isSelected ? 0 : 1,
                   ),
                   boxShadow: isSelected
@@ -313,7 +314,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
                     style: TextStyle(
                       fontSize: context.labelMedium,
                       fontWeight: FontWeight.w600,
-                      color: isSelected ? Colors.white : Colors.grey.shade700,
+                      color: context.tFg(isSelected ? Colors.white : Colors.grey.shade700),
                     ),
                   ),
                 ),
@@ -345,10 +346,10 @@ class _BaggageScreenState extends State<BaggageScreen> {
             child: Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.AppBlue.withValues(alpha: 0.04) : Colors.white,
+                color: context.tBg(isSelected ? AppColors.AppBlue.withValues(alpha: 0.04) : Colors.white),
                 borderRadius: BorderRadius.circular(context.r(8)),
                 border: Border.all(
-                  color: isSelected ? AppColors.AppBlue : const Color(0xFFCCCCCC),
+                  color: context.tLine(isSelected ? AppColors.AppBlue : const Color(0xFFCCCCCC)),
                   width: isSelected ? 0.5 : 0.5,
                 ),
               ),
@@ -360,7 +361,7 @@ class _BaggageScreenState extends State<BaggageScreen> {
                     alignment: Alignment.center,
                     child: Icon(
                       option.isNoBaggage ? Icons.no_luggage : Icons.luggage,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                       size: context.w(24),
                     ),
                   ),
@@ -374,13 +375,13 @@ class _BaggageScreenState extends State<BaggageScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: context.fs(14),
-                            color: const Color(0xFF111527),
+                            color: context.tFg(const Color(0xFF111527)),
                           ),
                         ),
                         if (option.displaySubtitle.isNotEmpty)
                           Text(
                             option.displaySubtitle,
-                            style: TextStyle(color: AppColors.subhead, fontSize: context.fs(8)),
+                            style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(8)),
                           ),
                       ],
                     ),
@@ -394,13 +395,13 @@ class _BaggageScreenState extends State<BaggageScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: context.fs(14),
-                            color: const Color(0xFF111527),
+                            color: context.tFg(const Color(0xFF111527)),
                           ),
                         ),
                         if (!option.isFree)
                           TextSpan(
                             text: '/person',
-                            style: TextStyle(color: AppColors.subhead, fontSize: context.fs(8)),
+                            style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(8)),
                           ),
                       ],
                     ),
@@ -417,8 +418,8 @@ class _BaggageScreenState extends State<BaggageScreen> {
             child: Container(
               width: context.w(24),
               height: context.w(24),
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-              child: Icon(Icons.check_circle, color: AppColors.AppBlue, size: context.w(24)),
+              decoration: BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
+              child: Icon(Icons.check_circle, color: context.tFg(AppColors.AppBlue), size: context.w(24)),
             ),
           ),
       ],

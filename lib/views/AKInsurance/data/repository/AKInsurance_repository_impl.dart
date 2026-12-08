@@ -10,6 +10,16 @@ class AkInsuranceRepositoryImpl implements AkInsuranceRepository {
 
   AkInsuranceRepositoryImpl(this.apiService);
 
+  /// ProviderChecklist is account configuration (which policy types and
+  /// fields are enabled) — it barely changes, yet the insurance home waited
+  /// on it every time it opened. Successful answers are kept for a while,
+  /// and concurrent callers (prefetch + screen) share one request.
+  static const _checklistTtl = Duration(minutes: 30);
+  final Map<AkInsuranceProviderChecklistRequestEntity,
+      ({DateTime at, AkInsuranceProviderChecklistEntity data})> _checklistCache = {};
+  final Map<AkInsuranceProviderChecklistRequestEntity,
+      Future<DataState<AkInsuranceProviderChecklistEntity>>> _checklistInFlight = {};
+
   DataFailed<T> _failed<T>(String path, String message, {Response? response}) {
     return DataFailed<T>(
       DioException(
@@ -57,6 +67,23 @@ class AkInsuranceRepositoryImpl implements AkInsuranceRepository {
 
   @override
   Future<DataState<AkInsuranceProviderChecklistEntity>> providerChecklist(
+    AkInsuranceProviderChecklistRequestEntity request,
+  ) {
+    final cached = _checklistCache[request];
+    if (cached != null && DateTime.now().difference(cached.at) < _checklistTtl) {
+      return Future.value(DataSuccess(cached.data));
+    }
+    return _checklistInFlight[request] ??= _fetchChecklist(request).then((result) {
+      _checklistInFlight.remove(request);
+      final data = result.data;
+      if (result is DataSuccess<AkInsuranceProviderChecklistEntity> && data != null) {
+        _checklistCache[request] = (at: DateTime.now(), data: data);
+      }
+      return result;
+    });
+  }
+
+  Future<DataState<AkInsuranceProviderChecklistEntity>> _fetchChecklist(
     AkInsuranceProviderChecklistRequestEntity request,
   ) async {
     const path = '/api/akbar-insurance/ProviderChecklist/';

@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -622,7 +624,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: _buildAppBar(context),
       body: _pricing
           ? const AppLoadingView(message: 'Confirming room price…')
@@ -642,18 +644,18 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       title: Text(
         'Review Booking',
         style: TextStyle(
-          color: _navy,
+          color: context.tFg(_navy),
           fontWeight: FontWeight.w600,
           fontSize: context.fs(16),
         ),
       ),
       centerTitle: false,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       elevation: 4,
       scrolledUnderElevation: 4,
       shadowColor: Colors.black.withValues(alpha: 0.15),
       surfaceTintColor: Colors.transparent,
-      iconTheme: const IconThemeData(color: _navy),
+      iconTheme: IconThemeData(color: context.tFg(_navy)),
     );
   }
 
@@ -707,12 +709,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       orElse: () => _guests.first,
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -793,13 +795,13 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               Icon(
                 Icons.info_outline_rounded,
                 size: context.w(13),
-                color: _muted,
+                color: context.tFg(_muted),
               ),
               SizedBox(width: context.w(6)),
               Expanded(
                 child: Text(
                   'Booking confirmation and voucher will be sent here.',
-                  style: TextStyle(fontSize: context.fs(11), color: _muted),
+                  style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
                 ),
               ),
             ],
@@ -811,7 +813,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           _buildAddOtherGuestButton(context),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildError(String message, {required VoidCallback onRetry}) {
@@ -824,7 +826,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             Icon(
               Icons.error_outline,
               size: context.iconLarge * 2,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             SizedBox(height: context.gapLarge),
             Text(message, textAlign: TextAlign.center),
@@ -846,7 +848,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w600,
-            color: _navy,
+            color: context.tFg(_navy),
           ),
         ),
         SizedBox(height: context.h(10)),
@@ -860,9 +862,9 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               SizedBox(
                 width: context.w(14),
                 height: context.w(14),
-                child: const CircularProgressIndicator(
+                child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: _blue,
+                  color: context.tFg(_blue),
                 ),
               ),
             ],
@@ -894,12 +896,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
     ];
     final image = _summaryImage;
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -918,7 +920,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                       style: TextStyle(
                         fontSize: context.fs(16),
                         fontWeight: FontWeight.w800,
-                        color: _navy,
+                        color: context.tFg(_navy),
                       ),
                     ),
                     if (starRating > 0) ...[
@@ -936,9 +938,9 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                               // the remaining ones are a plain grey outline
                               // instead of a fainter gold, so an unfilled
                               // star doesn't read as "half-lit".
-                              color: i < starRating
+                              color: context.tFg(i < starRating
                                   ? const Color(0xFFFFB020)
-                                  : _border,
+                                  : _border),
                             ),
                         ],
                       ),
@@ -952,7 +954,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                                 : widget.roomGroup.roomName),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(12), color: _muted),
+                      style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
                     ),
                   ],
                 ),
@@ -964,10 +966,10 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                     ? Container(
                         width: context.w(76),
                         height: context.w(76),
-                        color: _pageBg,
+                        color: context.tBg(_pageBg),
                         child: Icon(
                           Icons.apartment_rounded,
-                          color: _muted,
+                          color: context.tFg(_muted),
                           size: context.w(24),
                         ),
                       )
@@ -979,12 +981,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                         fit: BoxFit.cover,
                         memCacheWidth: 220,
                         fadeInDuration: const Duration(milliseconds: 150),
-                        placeholder: (_, __) => Container(color: _pageBg),
+                        placeholder: (_, __) => Container(color: context.tBg(_pageBg)),
                         errorWidget: (_, __, ___) => Container(
-                          color: _pageBg,
+                          color: context.tBg(_pageBg),
                           child: Icon(
                             Icons.apartment_rounded,
-                            color: _muted,
+                            color: context.tFg(_muted),
                             size: context.w(24),
                           ),
                         ),
@@ -992,7 +994,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               ),
             ],
           ),
-          Divider(height: context.h(22), color: _border),
+          Divider(height: context.h(22), color: context.tLine(_border)),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1014,11 +1016,11 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               ),
             ],
           ),
-          Divider(height: context.h(22), color: _border),
+          Divider(height: context.h(22), color: context.tLine(_border)),
           _summaryStat(context, 'GUESTS & ROOMS', _guestsSummary, maxLines: 2),
         ],
       ),
-    );
+    ));
   }
 
   Widget _summaryStat(
@@ -1037,7 +1039,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           label,
           style: TextStyle(
             fontSize: context.fs(9),
-            color: _muted,
+            color: context.tFg(_muted),
             fontWeight: FontWeight.w800,
             letterSpacing: 0.4,
           ),
@@ -1050,7 +1052,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           textAlign: alignEnd ? TextAlign.end : TextAlign.start,
           style: TextStyle(
             fontSize: context.fs(12.5),
-            color: _navy,
+            color: context.tFg(_navy),
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -1067,7 +1069,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(width: context.w(26), height: 2, color: _accent),
+          Container(width: context.w(26), height: 2, color: context.tBg(_accent)),
           SizedBox(height: context.h(5)),
           Container(
             padding: EdgeInsets.symmetric(
@@ -1075,16 +1077,16 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               vertical: context.h(3),
             ),
             decoration: BoxDecoration(
-              color: _pageBg,
+              color: context.tBg(_pageBg),
               borderRadius: BorderRadius.circular(context.r(20)),
-              border: Border.all(color: _border),
+              border: Border.all(color: context.tLine(_border)),
             ),
             child: Text(
               '$nights NIGHT${nights == 1 ? '' : 'S'}',
               style: TextStyle(
                 fontSize: context.fs(9),
                 fontWeight: FontWeight.w800,
-                color: _muted,
+                color: context.tFg(_muted),
                 letterSpacing: 0.3,
               ),
             ),
@@ -1095,12 +1097,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
   }
 
   Widget _buildCancellationCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1110,7 +1112,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               Icon(
                 Icons.event_busy_outlined,
                 size: context.w(16),
-                color: _navy,
+                color: context.tFg(_navy),
               ),
               SizedBox(width: context.w(8)),
               Flexible(
@@ -1121,7 +1123,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w800,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
               ),
@@ -1135,12 +1137,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 rule.value == 0
                     ? 'Free cancellation until ${rule.end}'
                     : '${rule.valueType == 'Percentage' ? '${rule.value.toStringAsFixed(0)}%' : rule.value.toStringAsFixed(0)} charge from ${rule.start} to ${rule.end}',
-                style: TextStyle(fontSize: context.fs(12), color: _muted),
+                style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
               ),
             ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildLoginPrompt(BuildContext context) {
@@ -1148,20 +1150,20 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       margin: EdgeInsets.only(bottom: context.gapLarge),
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF7ED),
+        color: context.tBg(const Color(0xFFFFF7ED)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xFFFFE0B2)),
+        border: Border.all(color: context.tLine(const Color(0xFFFFE0B2))),
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline, color: Colors.orange),
+          Icon(Icons.info_outline, color: context.tFg(Colors.orange)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Text(
               'Hotel bookings require you to be logged in.',
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: const Color(0xFF9A3412),
+                color: context.tFg(const Color(0xFF9A3412)),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1175,15 +1177,15 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
   /// and drives [_applyBookingForSelf]. Hidden fields/data are never
   /// fabricated: "Myself" pulls the real signed-in profile, nothing else.
   Widget _buildBookingForRow(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(14),
         vertical: context.h(12),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
       ),
       child: Row(
         children: [
@@ -1192,7 +1194,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w600,
-              color: _navy,
+              color: context.tFg(_navy),
             ),
           ),
           SizedBox(width: context.w(18)),
@@ -1204,15 +1206,15 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             SizedBox(
               width: context.w(14),
               height: context.w(14),
-              child: const CircularProgressIndicator(
+              child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: _blue,
+                color: context.tFg(_blue),
               ),
             ),
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _bookingForOption(BuildContext context, String label, bool value) {
@@ -1228,7 +1230,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 ? Icons.radio_button_on_sharp
                 : Icons.radio_button_unchecked_rounded,
             size: context.w(18),
-            color: selected ? _blue : _border,
+            color: context.tFg(selected ? _blue : _border),
           ),
           SizedBox(width: context.w(8)),
           Text(
@@ -1236,7 +1238,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w400,
-              color: selected ? _navy : _border,
+              color: context.tFg(selected ? _navy : _border),
             ),
           ),
         ],
@@ -1261,7 +1263,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             Icon(
               Icons.add,
               size: context.w(22),
-              color: _blue,
+              color: context.tFg(_blue),
             ),
             SizedBox(width: context.w(8)),
             Text(
@@ -1269,7 +1271,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
-                color: _blue,
+                color: context.tFg(_blue),
                 letterSpacing: 0.3
               ),
             ),
@@ -1321,13 +1323,13 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           style: TextStyle(
             fontSize: context.fs(15),
             fontWeight: FontWeight.w800,
-            color: _navy,
+            color: context.tFg(_navy),
           ),
         ),
         SizedBox(height: context.h(2)),
         Text(
           subtitle,
-          style: TextStyle(fontSize: context.fs(11.5), color: _muted),
+          style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(_muted)),
         ),
       ],
     );
@@ -1380,7 +1382,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             vertical: context.h(5),
           ),
           decoration: BoxDecoration(
-            color: _navy,
+            color: context.tBg(_navy),
             borderRadius: BorderRadius.circular(context.r(8)),
           ),
           child: Text(
@@ -1388,24 +1390,24 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
         ),
         SizedBox(width: context.w(8)),
-        Expanded(child: Divider(color: _border, height: 1)),
+        Expanded(child: Divider(color: context.tLine(_border), height: 1)),
       ],
     );
   }
 
   Widget _buildGuestCard(BuildContext context, _GuestInput g, String label) {
     final isChild = g.paxType == 'C';
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1416,14 +1418,14 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 width: context.w(34),
                 height: context.w(34),
                 decoration: BoxDecoration(
-                  color: _blue.withValues(alpha: 0.10),
+                  color: context.tBg(_blue.withValues(alpha: 0.10)),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: Icon(
                   isChild
                       ? Icons.child_care_rounded
                       : Icons.person_outline_rounded,
-                  color: _blue,
+                  color: context.tFg(_blue),
                   size: context.w(19),
                 ),
               ),
@@ -1434,7 +1436,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w800,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
               ),
@@ -1505,13 +1507,13 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 Icon(
                   Icons.info_outline_rounded,
                   size: context.w(13),
-                  color: _muted,
+                  color: context.tFg(_muted),
                 ),
                 SizedBox(width: context.w(6)),
                 Expanded(
                   child: Text(
                     'Booking confirmation and voucher will be sent here.',
-                    style: TextStyle(fontSize: context.fs(11), color: _muted),
+                    style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
                   ),
                 ),
               ],
@@ -1519,7 +1521,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _tagChip(BuildContext context, String text, Color color) {
@@ -1529,14 +1531,14 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
         vertical: context.h(3),
       ),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
+        color: context.tBg(color.withValues(alpha: 0.10)),
         borderRadius: BorderRadius.circular(context.r(20)),
       ),
       child: Text(
         text,
         style: TextStyle(
           fontSize: context.fs(10),
-          color: color,
+          color: context.tFg(color),
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1557,7 +1559,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       }) {
     OutlineInputBorder border(Color color) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.r(8)),
-      borderSide: BorderSide(color: color, width: context.w(0.35)),
+      borderSide: BorderSide(color: context.tLine(color), width: context.w(0.35)),
     );
     return InputDecoration(
       labelText: label,
@@ -1565,12 +1567,12 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       floatLabel ? FloatingLabelBehavior.auto : FloatingLabelBehavior.never,  // ← CHANGED
       isDense: true,
       filled: true,
-      fillColor: _pageBg,
+      fillColor: context.tBg(_pageBg),
       prefixIcon: icon != null
-          ? Icon(icon, size: context.w(18), color: _muted)
+          ? Icon(icon, size: context.w(18), color: context.tFg(_muted))
           : null,
-      labelStyle: TextStyle(color: _muted, fontSize: context.fs(12.5)),
-      floatingLabelStyle: TextStyle(color: _muted, fontSize: context.fs(12)),
+      labelStyle: TextStyle(color: context.tFg(_muted), fontSize: context.fs(12.5)),
+      floatingLabelStyle: TextStyle(color: context.tFg(_muted), fontSize: context.fs(12)),
       contentPadding: EdgeInsets.symmetric(
         horizontal: context.w(12),
         vertical: context.h(14),
@@ -1599,7 +1601,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       textCapitalization: textCapitalization,
       style: TextStyle(
         fontSize: context.fs(13),
-        color: _navy,
+        color: context.tFg(_navy),
         fontWeight: FontWeight.w600,
       ),
       decoration: _boxedDecoration(
@@ -1624,7 +1626,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       isExpanded: true,
       style: TextStyle(
         fontSize: context.fs(13),
-        color: _navy,
+        color: context.tFg(_navy),
         fontWeight: FontWeight.w600,
       ),
       decoration: _boxedDecoration(context, label: label),
@@ -1650,7 +1652,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             isExpanded: true,
             style: TextStyle(
               fontSize: context.fs(13),
-              color: _navy,
+              color: context.tFg(_navy),
               fontWeight: FontWeight.w700,
             ),
             decoration: _boxedDecoration(
@@ -1707,19 +1709,19 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               TextSpan(
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: _muted,
+                  color: context.tFg(_muted),
                   height: 1.4,
                 ),
-                children: const [
+                children: [
                   TextSpan(text: "By proceeding, I agree to Wander Nova's "),
                   TextSpan(
                     text: 'User Agreement',
-                    style: TextStyle(color: _blue, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: context.tFg(_blue), fontWeight: FontWeight.w700),
                   ),
                   TextSpan(text: ', '),
                   TextSpan(
                     text: 'Terms of Service',
-                    style: TextStyle(color: _blue, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: context.tFg(_blue), fontWeight: FontWeight.w700),
                   ),
                   TextSpan(
                     text: ' and cancellation & property Booking Policies.',
@@ -1836,10 +1838,10 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 .toList()
             : <PromoCodeEntity>[];
 
-        return Container(
+        return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
           padding: EdgeInsets.all(context.w(16)),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.r(12)),
             boxShadow: [
               BoxShadow(
@@ -1855,14 +1857,14 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               Row(
                 children: [
                   Icon(Icons.local_offer_rounded,
-                      size: context.w(20), color: _blue),
+                      size: context.w(20), color: context.tFg(_blue)),
                   SizedBox(width: context.w(8)),
                   Text(
                     'Coupons & Offers',
                     style: TextStyle(
                       fontSize: context.fs(16),
                       fontWeight: FontWeight.w700,
-                      color: _navy,
+                      color: context.tFg(_navy),
                     ),
                   ),
                   if (filtered.isNotEmpty && !_promoApplied) ...[
@@ -1871,7 +1873,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                       padding: EdgeInsets.symmetric(
                           horizontal: context.w(8), vertical: context.h(3)),
                       decoration: BoxDecoration(
-                        color: Colors.orange.shade50,
+                        color: context.tBg(Colors.orange.shade50),
                         borderRadius: BorderRadius.circular(context.r(10)),
                       ),
                       child: Text(
@@ -1879,7 +1881,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: _accent,
+                          color: context.tFg(_accent),
                         ),
                       ),
                     ),
@@ -1900,7 +1902,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
               ],
             ],
           ),
-        );
+        ));
       },
     );
   }
@@ -1909,13 +1911,13 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffECFDF5),
+        color: context.tBg(const Color(0xffECFDF5)),
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: const Color(0xff10B981)),
+        border: Border.all(color: context.tLine(const Color(0xff10B981))),
       ),
       child: Row(
         children: [
-          Icon(Icons.check_circle, color: const Color(0xff10B981), size: context.w(20)),
+          Icon(Icons.check_circle, color: context.tFg(const Color(0xff10B981)), size: context.w(20)),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Column(
@@ -1926,14 +1928,14 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xff065F46),
+                    color: context.tFg(const Color(0xff065F46)),
                   ),
                 ),
                 Text(
                   'You saved ₹${_promoDiscount.toStringAsFixed(2)}',
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: const Color(0xff059669),
+                    color: context.tFg(const Color(0xff059669)),
                   ),
                 ),
               ],
@@ -1941,7 +1943,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
           ),
           GestureDetector(
             onTap: _removePromo,
-            child: Icon(Icons.close, size: context.w(18), color: Colors.grey),
+            child: Icon(Icons.close, size: context.w(18), color: context.tFg(Colors.grey)),
           ),
         ],
       ),
@@ -1957,16 +1959,16 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             textCapitalization: TextCapitalization.characters,
             decoration: InputDecoration(
               hintText: 'ENTER COUPON CODE',
-              hintStyle: TextStyle(fontSize: context.fs(13), color: _muted),
+              hintStyle: TextStyle(fontSize: context.fs(13), color: context.tFg(_muted)),
               contentPadding: EdgeInsets.symmetric(
                   horizontal: context.w(12), vertical: context.h(12)),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: BorderSide(color: _border),
+                borderSide: BorderSide(color: context.tLine(_border)),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: BorderSide(color: _border),
+                borderSide: BorderSide(color: context.tLine(_border)),
               ),
               isDense: true,
             ),
@@ -1977,7 +1979,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
         ElevatedButton(
           onPressed: _applyPromo,
           style: ElevatedButton.styleFrom(
-            backgroundColor: _blue,
+            backgroundColor: context.tBg(_blue),
             padding: EdgeInsets.symmetric(
                 horizontal: context.w(16), vertical: context.h(12)),
             shape: RoundedRectangleBorder(
@@ -1985,7 +1987,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
             ),
           ),
           child: Text('Apply',
-              style: TextStyle(fontSize: context.fs(13), color: Colors.white)),
+              style: TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.white))),
         ),
       ],
     );
@@ -2009,15 +2011,15 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
       child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: eligible ? Colors.white : Colors.grey.shade50,
+          color: context.tBg(eligible ? Colors.white : Colors.grey.shade50),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: eligible ? _blue.withValues(alpha: 0.3) : _border),
+          border: Border.all(color: context.tLine(eligible ? _blue.withValues(alpha: 0.3) : _border)),
         ),
         child: Row(
           children: [
             Icon(Icons.confirmation_number_outlined,
                 size: context.w(20),
-                color: eligible ? _blue : _muted),
+                color: context.tFg(eligible ? _blue : _muted)),
             SizedBox(width: context.w(10)),
             Expanded(
               child: Column(
@@ -2028,7 +2030,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w700,
-                      color: eligible ? _navy : _muted,
+                      color: context.tFg(eligible ? _navy : _muted),
                     ),
                   ),
                   SizedBox(height: context.h(2)),
@@ -2036,13 +2038,13 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                     discountLabel,
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: eligible ? const Color(0xff059669) : _muted,
+                      color: context.tFg(eligible ? const Color(0xff059669) : _muted),
                     ),
                   ),
                   if (!eligible)
                     Text(
                       promo.minPurchaseHint,
-                      style: TextStyle(fontSize: context.fs(10), color: _muted),
+                      style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted)),
                     ),
                 ],
               ),
@@ -2053,7 +2055,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w700,
-                  color: _blue,
+                  color: context.tFg(_blue),
                 ),
               ),
           ],
@@ -2071,7 +2073,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
         context.bottomBarHeight + context.h(12),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -2089,14 +2091,14 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 Icon(
                   Icons.error_outline,
                   size: context.w(16),
-                  color: Colors.red.shade400,
+                  color: context.tFg(Colors.red.shade400),
                 ),
                 SizedBox(width: context.w(8)),
                 Expanded(
                   child: Text(
                     _submitError!,
                     style: TextStyle(
-                      color: Colors.red.shade400,
+                      color: context.tFg(Colors.red.shade400),
                       fontSize: context.fs(12),
                     ),
                   ),
@@ -2119,7 +2121,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                         '₹${_totalBeforePromo.toStringAsFixed(0)}',
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: _muted,
+                          color: context.tFg(_muted),
                           decoration: TextDecoration.lineThrough,
                         ),
                       ),
@@ -2133,7 +2135,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w900,
-                        color: _promoApplied ? const Color(0xff059669) : _navy,
+                        color: context.tFg(_promoApplied ? const Color(0xff059669) : _navy),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -2141,7 +2143,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                       _promoApplied ? 'Promo applied' : 'Include taxes & fees',
                       style: TextStyle(
                         fontSize: context.fs(10.5),
-                        color: _muted,
+                        color: context.tFg(_muted),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -2158,7 +2160,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                 child: ElevatedButton(
                   onPressed: _submitting ? null : _confirmBooking,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _accent,
+                    backgroundColor: context.tBg(_accent),
                     disabledBackgroundColor: _accent.withValues(alpha: 0.5),
                     elevation: 0,
                     padding: EdgeInsets.zero,
@@ -2167,11 +2169,11 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                     ),
                   ),
                   child: _submitting
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             strokeWidth: 2,
                           ),
                         )
@@ -2179,7 +2181,7 @@ class _AkHotelPriceConfirmScreenState extends State<AkHotelPriceConfirmScreen> {
                           _isLoggedIn ? 'Continue' : 'Log-In to Book',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             fontWeight: FontWeight.w600,
                             fontSize: context.fs(14),
                           ),

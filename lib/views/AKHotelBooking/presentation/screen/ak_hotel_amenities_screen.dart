@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/rendering.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -101,7 +103,7 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
   Widget build(BuildContext context) {
     final visible = _visibleCategories;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -125,7 +127,7 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
                         ? Center(
                       child: Text(
                         'No amenities match "$_query"',
-                        style: TextStyle(color: _muted, fontSize: context.fs(13)),
+                        style: TextStyle(color: context.tFg(_muted), fontSize: context.fs(13)),
                       ),
                     )
                         : SingleChildScrollView(
@@ -164,7 +166,7 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
     return Container(
       height: context.h(100),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: context.r(10), offset: Offset(0, context.h(2))),
         ],
@@ -188,7 +190,7 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
                     'assets/NewIcons/arrowBack.png',
                     width: context.w(18),
                     height: context.h(18),
-                    color: AppColors.black,
+                    color: context.tFg(AppColors.black),
                   ),
                 ),
                 SizedBox(width: context.gapLarge),
@@ -198,10 +200,10 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
                           controller: _searchController,
                           autofocus: true,
                           onChanged: (v) => setState(() => _query = v),
-                          style: TextStyle(fontSize: context.fs(15), color: _navy),
+                          style: TextStyle(fontSize: context.fs(15), color: context.tFg(_navy)),
                           decoration: InputDecoration(
                             hintText: 'Search amenities...',
-                            hintStyle: TextStyle(fontSize: context.fs(14), color: Colors.grey.shade400),
+                            hintStyle: TextStyle(fontSize: context.fs(14), color: context.tFg(Colors.grey.shade400)),
                             border: InputBorder.none,
                             isDense: true,
                           ),
@@ -212,20 +214,20 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
                           children: [
                             Text(
                               'Amenities',
-                              style: TextStyle(fontSize: context.fs(19), fontWeight: FontWeight.w800, color: _navy),
+                              style: TextStyle(fontSize: context.fs(19), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                             ),
                             if (widget.hotelName.isNotEmpty)
                               Text(
                                 widget.hotelName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: context.fs(12), color: _muted, fontWeight: FontWeight.w500),
+                                style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted), fontWeight: FontWeight.w500),
                               ),
                           ],
                         ),
                 ),
                 IconButton(
-                  icon: Icon(_searching ? Icons.close : Icons.search, color: _border, size: context.w(24)),
+                  icon: Icon(_searching ? Icons.close : Icons.search, color: context.tFg(_border), size: context.w(24)),
                   onPressed: () => setState(() {
                     _searching = !_searching;
                     if (!_searching) {
@@ -254,13 +256,13 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
         children: [
           Text(
             'Popular Searches',
-            style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: _navy),
+            style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
           ),
           SizedBox(height: context.gapSmall),
           if (suggestions.isEmpty)
             Text(
               'Type to search amenities...',
-              style: TextStyle(fontSize: context.fs(12.5), color: _muted),
+              style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted)),
             )
           else
             Wrap(
@@ -270,23 +272,23 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
                 for (final term in suggestions)
                   GestureDetector(
                     onTap: () => _applyPopularSearch(term),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(context.r(4)), child: Container(
                       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(4)),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(context.r(4)),
-                        border: Border.all(color: _border),
-                        color: Colors.white,
+                        border: Border.all(color: context.tLine(_border)),
+                        color: context.tBg(Colors.white),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
                             term,
-                            style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w600, color: _navy),
+                            style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
                           ),
                         ],
                       ),
-                    ),
+                    )),
                   ),
               ],
             ),
@@ -313,15 +315,15 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
                     padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(4)),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(context.r(6)),
-                      border: Border.all(color: _activeCategory == category ? _blue : _border, width: 0.5),
-                      color: _activeCategory == category ? _blue.withValues(alpha: 0.04) : Colors.white,
+                      border: Border.all(color: context.tLine(_activeCategory == category ? _blue : _border), width: 0.5),
+                      color: context.tBg(_activeCategory == category ? _blue.withValues(alpha: 0.04) : Colors.white),
                     ),
                     child: Text(
                       shortAkHotelAmenityCategoryLabel(category),
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: _activeCategory == category ? _blue : _muted,
+                        color: context.tFg(_activeCategory == category ? _blue : _muted),
                       ),
                     ),
                   ),
@@ -339,23 +341,23 @@ class _AkHotelAmenitiesScreenState extends State<AkHotelAmenitiesScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        border: Border.all(color: _border, width: 0.5),
+        border: Border.all(color: context.tLine(_border), width: 0.5),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(name, style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: _navy)),
+          Text(name, style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(_navy))),
           SizedBox(height: context.gapSmall),
           for (final item in items)
             Padding(
               padding: EdgeInsets.only(bottom: context.h(11)),
               child: Row(
                 children: [
-                  Icon(iconForAkHotelAmenity(item), size: context.w(16), color: _muted),
+                  Icon(iconForAkHotelAmenity(item), size: context.w(16), color: context.tFg(_muted)),
                   SizedBox(width: context.w(8)),
                   Expanded(
-                    child: Text(item, style: TextStyle(fontSize: context.fs(12), color: _navy, fontWeight: FontWeight.w400)),
+                    child: Text(item, style: TextStyle(fontSize: context.fs(12), color: context.tFg(_navy), fontWeight: FontWeight.w400)),
                   ),
                 ],
               ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../domain/entities/hotel_booking_entity.dart';
 
@@ -15,9 +17,9 @@ class RoomInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         boxShadow: [
           BoxShadow(
@@ -37,7 +39,7 @@ class RoomInfoSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.bold,
-                color: Colors.blue[900],
+                color: context.tFg(Colors.blue[900]!),
               ),
             ),
             SizedBox(height: context.h(16)),
@@ -59,7 +61,7 @@ class RoomInfoSection extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildSectionTitle(BuildContext context, String title) {
@@ -70,7 +72,7 @@ class RoomInfoSection extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(15),
           fontWeight: FontWeight.w600,
-          color: Colors.grey[800],
+          color: context.tFg(Colors.grey[800]!),
         ),
       ),
     );
@@ -89,7 +91,7 @@ class RoomInfoSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
-                color: Colors.grey[700],
+                color: context.tFg(Colors.grey[700]!),
               ),
             ),
           ),
@@ -98,7 +100,7 @@ class RoomInfoSection extends StatelessWidget {
               value,
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: Colors.grey[600],
+                color: context.tFg(Colors.grey[600]!),
               ),
             ),
           ),
@@ -115,15 +117,15 @@ class RoomInfoSection extends StatelessWidget {
           vertical: context.h(8)
       ),
       decoration: BoxDecoration(
-        color: Colors.green[50],
+        color: context.tBg(Colors.green[50]!),
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: Colors.green[200]!),
+        border: Border.all(color: context.tLine(Colors.green[200]!)),
       ),
       child: Row(
         children: [
           Icon(
               Icons.check_circle,
-              color: Colors.green[700],
+              color: context.tFg(Colors.green[700]!),
               size: context.w(16)
           ),
           SizedBox(width: context.w(8)),
@@ -132,7 +134,7 @@ class RoomInfoSection extends StatelessWidget {
               promotion,
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: Colors.green[800],
+                color: context.tFg(Colors.green[800]!),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -153,7 +155,7 @@ class RoomInfoSection extends StatelessWidget {
           Icon(
               Icons.check,
               size: context.w(14),
-              color: Colors.grey[600]
+              color: context.tFg(Colors.grey[600]!)
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -161,7 +163,7 @@ class RoomInfoSection extends StatelessWidget {
               inclusion,
               style: TextStyle(
                 fontSize: context.fs(14),
-                color: Colors.grey[700],
+                color: context.tFg(Colors.grey[700]!),
               ),
             ),
           ),

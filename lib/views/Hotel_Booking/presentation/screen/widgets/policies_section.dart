@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../domain/entities/hotel_booking_entity.dart';
 
@@ -22,9 +24,9 @@ class _PoliciesSectionState extends State<PoliciesSection> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         boxShadow: [
           BoxShadow(
@@ -49,7 +51,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildCancellationPolicies(BuildContext context) {
@@ -61,16 +63,16 @@ class _PoliciesSectionState extends State<PoliciesSection> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: context.tFg(Colors.grey[800]!),
           ),
         ),
         SizedBox(height: context.h(12)),
         ...widget.cancelPolicies.map((policy) => Container(
           padding: EdgeInsets.all(context.w(12)),
           decoration: BoxDecoration(
-            color: Colors.red[50],
+            color: context.tBg(Colors.red[50]!),
             borderRadius: BorderRadius.circular(context.r(8)),
-            border: Border.all(color: Colors.red[100]!),
+            border: Border.all(color: context.tLine(Colors.red[100]!)),
           ),
           child: Row(
             children: [
@@ -79,7 +81,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
                   'From ${policy.fromDate} — ${policy.chargeType}',
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: Colors.grey[800],
+                    color: context.tFg(Colors.grey[800]!),
                   ),
                 ),
               ),
@@ -88,7 +90,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: Colors.red[700],
+                  color: context.tFg(Colors.red[700]!),
                 ),
               ),
             ],
@@ -194,7 +196,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.bold,
-            color: Colors.grey[800],
+            color: context.tFg(Colors.grey[800]!),
           ),
         ),
         SizedBox(height: context.h(12)),
@@ -217,14 +219,14 @@ class _PoliciesSectionState extends State<PoliciesSection> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w600,
-                    color: Colors.redAccent,
+                    color: context.tFg(Colors.redAccent),
                   ),
                 ),
                 SizedBox(width: context.w(8)),
                 Icon(
                   _isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                   size: context.w(20),
-                  color: Colors.redAccent,
+                  color: context.tFg(Colors.redAccent),
                 ),
               ],
             ),
@@ -254,7 +256,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
         style: TextStyle(
           fontSize: context.fs(14),
           fontWeight: FontWeight.w600,
-          color: Colors.grey[800],
+          color: context.tFg(Colors.grey[800]!),
         ),
       ),
     );
@@ -267,7 +269,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
         text,
         style: TextStyle(
           fontSize: context.fs(13),
-          color: Colors.grey[600],
+          color: context.tFg(Colors.grey[600]!),
           height: 1.5,
         ),
       ),
@@ -298,7 +300,7 @@ class _PoliciesSectionState extends State<PoliciesSection> {
                 item.trim(),
                 style: TextStyle(
                   fontSize: context.fs(13),
-                  color: Colors.grey[600],
+                  color: context.tFg(Colors.grey[600]!),
                   height: 1.5,
                 ),
               ),

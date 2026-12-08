@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ChangePasswordDialog extends StatefulWidget {
   final String email;
   final String name;
@@ -109,7 +111,9 @@ class _ChangePasswordDialogState
         horizontal: context.isMobile ? context.wp(5) : context.wp(20),
         vertical: context.hp(5),
       ),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(
+            context.dialogBorderRadius,
+          ), child: Container(
         width: context.isDesktop
             ? context.wp(30)
             : context.isTablet
@@ -117,7 +121,7 @@ class _ChangePasswordDialogState
             : double.infinity,
         padding: EdgeInsets.all(context.gapLarge),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(
             context.dialogBorderRadius,
           ),
@@ -146,7 +150,7 @@ class _ChangePasswordDialogState
                         style: TextStyle(
                           fontSize: context.titleLarge,
                           fontWeight: FontWeight.w700,
-                          color: Colors.red.shade600,
+                          color: context.tFg(Colors.red.shade600),
                         ),
                       ),
                     ),
@@ -158,11 +162,11 @@ class _ChangePasswordDialogState
                       borderRadius: BorderRadius.circular(100),
                       child: Padding(
                         padding: EdgeInsets.all(context.gapXSmall),
-                        child: Icon(
+                        child: GlassClose(size: context.w(28), child: Icon(
                           Icons.close,
                           size: context.iconSmall,
-                          color: Colors.grey.shade600,
-                        ),
+                          color: context.tFg(Colors.grey.shade600),
+                        )),
                       ),
                     ),
                   ],
@@ -176,7 +180,7 @@ class _ChangePasswordDialogState
                   widget.name,
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.grey.shade700,
+                    color: context.tFg(Colors.grey.shade700),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -188,7 +192,7 @@ class _ChangePasswordDialogState
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
-                    color: Colors.black87,
+                    color: context.tFg(Colors.black87),
                   ),
                 ),
 
@@ -283,8 +287,8 @@ class _ChangePasswordDialogState
                     onPressed: _submit,
                     style: ElevatedButton.styleFrom(
                       elevation: 0,
-                      backgroundColor: Colors.red.shade600,
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(Colors.red.shade600),
+                      foregroundColor: context.tFg(Colors.white),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
                           context.borderRadiusMedium,
@@ -314,7 +318,7 @@ class _ChangePasswordDialogState
                       "Cancel",
                       style: TextStyle(
                         fontSize: context.bodyMedium,
-                        color: Colors.red.shade600,
+                        color: context.tFg(Colors.red.shade600),
                         decoration: TextDecoration.underline,
                       ),
                     ),
@@ -324,7 +328,7 @@ class _ChangePasswordDialogState
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -344,7 +348,7 @@ class _ChangePasswordDialogState
           title,
           style: TextStyle(
             fontSize: context.bodySmall,
-            color: Colors.grey.shade700,
+            color: context.tFg(Colors.grey.shade700),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -383,7 +387,7 @@ class _ChangePasswordDialogState
             onChanged: _validatePassword,
             style: TextStyle(
               fontSize: context.bodyMedium,
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
             ),
             decoration: InputDecoration(
               hintText: hint,
@@ -391,11 +395,11 @@ class _ChangePasswordDialogState
 
               hintStyle: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
               ),
 
               filled: true,
-              fillColor: Colors.white,
+              fillColor: context.tBg(Colors.white),
 
               contentPadding: EdgeInsets.symmetric(
                 horizontal: context.gapMedium,
@@ -409,7 +413,7 @@ class _ChangePasswordDialogState
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
                   size: context.iconSmall,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
 
@@ -418,7 +422,7 @@ class _ChangePasswordDialogState
                   context.borderRadiusMedium,
                 ),
                 borderSide: BorderSide(
-                  color: Colors.grey.shade300,
+                  color: context.tLine(Colors.grey.shade300),
                 ),
               ),
 
@@ -427,7 +431,7 @@ class _ChangePasswordDialogState
                   context.borderRadiusMedium,
                 ),
                 borderSide: BorderSide(
-                  color: Colors.grey.shade300,
+                  color: context.tLine(Colors.grey.shade300),
                 ),
               ),
 
@@ -435,8 +439,8 @@ class _ChangePasswordDialogState
                 borderRadius: BorderRadius.circular(
                   context.borderRadiusMedium,
                 ),
-                borderSide: const BorderSide(
-                  color: Color(0xFF0054A0),
+                borderSide:  BorderSide(
+                  color: context.tLine(Color(0xFF0054A0)),
                   width: 1.4,
                 ),
               ),
@@ -445,8 +449,8 @@ class _ChangePasswordDialogState
                 borderRadius: BorderRadius.circular(
                   context.borderRadiusMedium,
                 ),
-                borderSide: const BorderSide(
-                  color: Colors.red,
+                borderSide:  BorderSide(
+                  color: context.tLine(Colors.red),
                 ),
               ),
 
@@ -454,8 +458,8 @@ class _ChangePasswordDialogState
                 borderRadius: BorderRadius.circular(
                   context.borderRadiusMedium,
                 ),
-                borderSide: const BorderSide(
-                  color: Colors.red,
+                borderSide:  BorderSide(
+                  color: context.tLine(Colors.red),
                 ),
               ),
             ),

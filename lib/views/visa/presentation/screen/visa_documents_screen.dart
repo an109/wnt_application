@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../UI_helper/navigation_queue.dart';
@@ -218,13 +219,13 @@ class _VisaDocumentsScreenState extends State<VisaDocumentsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: widget.header != null
           ? null
           : AppBar(
-              backgroundColor: Colors.white,
+              backgroundColor: context.tPage(Colors.white),
               elevation: 0,
-              iconTheme: const IconThemeData(color: VisaColors.title),
+              iconTheme: IconThemeData(color: context.tFg(VisaColors.title)),
               title: Text('Documents',
                   style: visaText(13, weight: FontWeight.w600, color: VisaColors.title)),
             ),
@@ -246,8 +247,8 @@ class _VisaDocumentsScreenState extends State<VisaDocumentsScreen> {
         top: false,
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, -2))],
           ),
           child: VisaPrimaryButton(

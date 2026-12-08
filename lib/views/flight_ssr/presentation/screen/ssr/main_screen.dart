@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../UI_helper/responsive_layout.dart';
@@ -183,7 +184,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
     return BlocProvider<SsrBloc>(
       create: (_) => _ssrBloc,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
@@ -254,14 +255,14 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
               'assets/NewIcons/arrowBack.png',
               width: context.w(24),
               height: context.h(24),
-              color: _title900,
+              color: context.tFg(_title900),
             ),
           ),
           SizedBox(width: context.w(12)),
           Expanded(
             child: Text(
               'Add-ons',
-              style: TextStyle(color: _title900, fontSize: context.fs(20), fontWeight: FontWeight.w600),
+              style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(20), fontWeight: FontWeight.w600),
             ),
           ),
           // Compact route badge — shown on Meals/Baggage tabs (Figma); the
@@ -289,7 +290,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
         SizedBox(width: context.w(8)),
         Text(
           '${route.from} - ${route.to}',
-          style: TextStyle(color: _title900, fontSize: context.fs(16), fontWeight: FontWeight.w700),
+          style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(16), fontWeight: FontWeight.w700),
         ),
       ],
     );
@@ -306,7 +307,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
         gradient: LinearGradient(
           begin: Alignment.centerRight,
           end: Alignment.centerLeft,
-          colors: [paleBlue, Colors.white],
+          colors: [context.tBg(paleBlue), context.tBg(Colors.white)],
         ),
       ),
       child: Row(
@@ -320,8 +321,8 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
                       width: context.w(38),
                       height: context.w(38),
                       padding: EdgeInsets.all(context.w(10)),
-                      decoration: BoxDecoration(color: const Color(0xFF000080), borderRadius: BorderRadius.circular(context.r(8))),
-                      child: Image.asset('assets/NewIcons/oneWay.png', color: Colors.white, fit: BoxFit.contain),
+                      decoration: BoxDecoration(color: context.tBg(const Color(0xFF000080)), borderRadius: BorderRadius.circular(context.r(8))),
+                      child: Image.asset('assets/NewIcons/oneWay.png', color: context.tFg(Colors.white), fit: BoxFit.contain),
                     ),
               SizedBox(width: context.w(16)),
               Column(
@@ -329,12 +330,12 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
                 children: [
                   Text(
                     route != null ? '${route.from} - ${route.to}' : 'Select flight',
-                    style: TextStyle(color: _title900, fontSize: context.fs(18), fontWeight: FontWeight.w700),
+                    style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(18), fontWeight: FontWeight.w700),
                   ),
                   if (route != null)
                     Text(
                       '${route.from} to ${route.to}',
-                      style: TextStyle(color: _title900, fontSize: context.fs(12)),
+                      style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(12)),
                     ),
                 ],
               ),
@@ -348,8 +349,8 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
   // ==================== TAB BAR (Figma: SEATS / MEALS / BAGGAGE) ====================
   Widget _tabBar(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.tLine(Color(0xFFE5E7EB)))),
       ),
       child: Row(
         children: [
@@ -364,7 +365,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: currentIndex == i ? AppColors.AppBlue : Colors.transparent,
+                        color: context.tLine(currentIndex == i ? AppColors.AppBlue : Colors.transparent),
                         width: 2,
                       ),
                     ),
@@ -372,7 +373,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
                   child: Text(
                     _tabLabels[i],
                     style: TextStyle(
-                      color: currentIndex == i ? AppColors.AppBlue : AppColors.subhead,
+                      color: context.tFg(currentIndex == i ? AppColors.AppBlue : AppColors.subhead),
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
                     ),
@@ -391,7 +392,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(19), vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, -4)),
         ],
@@ -407,7 +408,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
                 Text(
                   context.money(_runningTotal),
                   style: TextStyle(
-                    color: _title900,
+                    color: context.tFg(_title900),
                     fontSize: context.fs(24),
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.6,
@@ -415,7 +416,7 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
                 ),
                 Text(
                   'FOR ${widget.travellerCount} ADULT${widget.travellerCount > 1 ? 'S' : ''}',
-                  style: TextStyle(color: AppColors.subhead, fontSize: context.fs(8), fontWeight: FontWeight.w700),
+                  style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(8), fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -425,14 +426,14 @@ class _SSRMainScreenState extends State<SSRMainScreen> {
             child: ElevatedButton(
               onPressed: isLastTab ? () => requireLogin(context, _navigateToPayment) : nextPage,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
                 elevation: 0,
                 padding: EdgeInsets.symmetric(horizontal: context.w(20)),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
               ),
               child: Text(
                 isLastTab ? 'PROCEED TO PAYMENT' : 'CONTINUE',
-                style: TextStyle(color: Colors.white, fontSize: context.fs(14), fontWeight: FontWeight.w600),
+                style: TextStyle(color: context.tFg(Colors.white), fontSize: context.fs(14), fontWeight: FontWeight.w600),
               ),
             ),
           ),

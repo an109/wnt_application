@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// MMT-style animated voice listening overlay shown as a bottom sheet.
 ///
 /// Shows pulsing ripple rings around a mic icon, animated sound-wave bars,
@@ -65,8 +66,8 @@ class _VoiceListeningOverlayState extends State<VoiceListeningOverlay>
             ),
       decoration: isEmbedded
           ? null
-          : const BoxDecoration(
-              color: Colors.white,
+          :  BoxDecoration(
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
             ),
       child: Column(
@@ -77,7 +78,7 @@ class _VoiceListeningOverlayState extends State<VoiceListeningOverlay>
               width: context.fx(40),
               height: context.fx(4),
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: context.tBg(Colors.grey.shade300),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -106,7 +107,7 @@ class _VoiceListeningOverlayState extends State<VoiceListeningOverlay>
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          Color(0xFF00A1E4),
+                          context.tBg(Color(0xFF00A1E4)),
                           AppColors.AppBlue.withValues(alpha: 0.8),
                         ],
                       ),
@@ -131,7 +132,7 @@ class _VoiceListeningOverlayState extends State<VoiceListeningOverlay>
                     ),
                     child: Icon(
                       Icons.mic,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       size: context.fx(28),
                     ),
                   ),
@@ -200,7 +201,7 @@ class _VoiceListeningOverlayState extends State<VoiceListeningOverlay>
               'Speak now',
               style: TextStyle(
                 fontSize: context.ffs(12),
-                color: Colors.grey.shade400,
+                color: context.tFg(Colors.grey.shade400),
               ),
             ),
 

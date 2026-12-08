@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class PhotoGallerySection extends StatefulWidget {
@@ -66,7 +68,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                         child: Icon(
                           Icons.error,
                           size: context.w(48),
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       );
                     },
@@ -82,14 +84,14 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                   child: Container(
                     padding: EdgeInsets.all(context.w(8)),
                     decoration: BoxDecoration(
-                      color: Colors.black54,
+                      color: context.tBg(Colors.black54),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: GlassClose(size: context.w(28), child: Icon(
                       Icons.close,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       size: context.w(24),
-                    ),
+                    )),
                   ),
                 ),
               ),
@@ -114,7 +116,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
             height: context.hp(35),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.grey[300],
+              color: context.tBg(Colors.grey[300]!),
             ),
             child: widget.images.isNotEmpty
                 ? Image.network(
@@ -126,7 +128,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                   child: Icon(
                     Icons.hotel,
                     size: context.w(48),
-                    color: Colors.grey[400],
+                    color: context.tFg(Colors.grey[400]!),
                   ),
                 );
               },
@@ -146,7 +148,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
               child: Icon(
                 Icons.hotel,
                 size: context.w(48),
-                color: Colors.grey[400],
+                color: context.tFg(Colors.grey[400]!),
               ),
             ),
           ),
@@ -197,6 +199,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
               child: Container(
                 padding: EdgeInsets.all(context.w(5)),
                 decoration: BoxDecoration(
+                  // keep-light: white heart badge in both themes.
                   color: Colors.white,
                   shape: BoxShape.circle,
                   boxShadow: [
@@ -208,7 +211,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                 ),
                 child: Icon(
                   isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: isFavorite ? Colors.red : Colors.black,
+                  color: context.tFg(isFavorite ? Colors.red : Colors.black),
                   size: context.w(20),
                 ),
               ),
@@ -225,13 +228,13 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                 vertical: context.h(4),
               ),
               decoration: BoxDecoration(
-                color: Colors.black54,
+                color: context.tBg(Colors.black54),
                 borderRadius: BorderRadius.circular(context.r(6)),
               ),
               child: Text(
                 '${widget.images.length} photos',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontSize: context.fs(11),
                 ),
               ),
@@ -248,7 +251,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
 
     return Container(
       padding: EdgeInsets.all(context.w(12)),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -276,7 +279,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(context.r(8)),
                 border: Border.all(
-                  color: isSelected ? Colors.blue : Colors.transparent,
+                  color: context.tLine(isSelected ? Colors.blue : Colors.transparent),
                   width: 2,
                 ),
               ),
@@ -286,7 +289,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                   widget.images[actualIndex],
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
-                    return Container(color: Colors.grey[300]);
+                    return Container(color: context.tBg(Colors.grey[300]!));
                   },
                 ),
               ),
@@ -342,7 +345,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
   Widget _buildPhotoGrid() {
     return Container(
       padding: context.responsivePadding,
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -373,7 +376,7 @@ class _PhotoGallerySectionState extends State<PhotoGallerySection> {
                     widget.images[index],
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
-                      return Container(color: Colors.grey[300]);
+                      return Container(color: context.tBg(Colors.grey[300]!));
                     },
                   ),
                 ),

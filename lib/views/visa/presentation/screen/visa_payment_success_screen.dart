@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -162,7 +164,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -229,7 +231,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
             style: GoogleFonts.pottaOne(
               fontSize: context.ffs(24),
               fontWeight: FontWeight.w400,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               letterSpacing: -0.6,
             ),
           ),
@@ -241,7 +243,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(14),
             fontWeight: FontWeight.w500,
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ),
       ],
@@ -256,7 +258,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
         padding: EdgeInsets.symmetric(
             horizontal: context.fx(12), vertical: context.fx(4)),
         decoration: BoxDecoration(
-          color: const Color(0xFFD9F4FF),
+          color: context.tBg(const Color(0xFFD9F4FF)),
           borderRadius: BorderRadius.circular(context.fx(24)),
         ),
         child: Row(
@@ -270,7 +272,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                     style: TextStyle(
                       fontSize: context.ffs(10),
                       fontWeight: FontWeight.w500,
-                      color: _muted,
+                      color: context.tFg(_muted),
                       fontFamily: 'Manrope',
                     ),
                   ),
@@ -279,7 +281,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                     style: TextStyle(
                       fontSize: context.ffs(10),
                       fontWeight: FontWeight.w700,
-                      color: _pri,
+                      color: context.tFg(_pri),
                       fontFamily: 'Manrope',
                     ),
                   ),
@@ -318,10 +320,10 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
       padding: EdgeInsets.all(context.fx(16)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(16)),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFE6007A), Color(0xFF9D1C98), Color(0xFF581C87)],
+          colors: [context.tBg(Color(0xFFE6007A)), context.tBg(Color(0xFF9D1C98)), context.tBg(Color(0xFF581C87))],
         ),
         boxShadow: [
           BoxShadow(
@@ -345,7 +347,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(context.fx(6)),
                   border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.2), width: 1),
+                      color: context.tLine(Colors.white.withValues(alpha: 0.2)), width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.1),
@@ -360,9 +362,9 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                       'https://flagcdn.com/w320/${(_d.countryCode ?? 'ae').toLowerCase()}.png',
                   fit: BoxFit.cover,
                   errorWidget: (_, __, ___) => Container(
-                    color: Colors.white.withValues(alpha: 0.2),
+                    color: context.tBg(Colors.white.withValues(alpha: 0.2)),
                     child: Icon(Icons.flag,
-                        size: context.fx(22), color: Colors.white54),
+                        size: context.fx(22), color: context.tFg(Colors.white54)),
                   ),
                 ),
               ),
@@ -378,7 +380,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                     padding: EdgeInsets.symmetric(
                         horizontal: context.fx(10), vertical: context.fx(2)),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: context.tBg(Colors.white.withValues(alpha: 0.2)),
                       borderRadius: BorderRadius.circular(9999),
                     ),
                     child: Text(
@@ -386,7 +388,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                       style: TextStyle(
                         fontSize: context.ffs(12),
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         letterSpacing: 0.55,
                         fontFamily: 'Manrope',
                       ),
@@ -394,11 +396,11 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   ),
                   Padding(
                     padding: EdgeInsets.only(right: context.fx(8)),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(9999), child: Container(
                       padding: EdgeInsets.symmetric(
                           horizontal: context.fx(12), vertical: context.fx(2)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(9999),
                         boxShadow: [
                           BoxShadow(
@@ -413,10 +415,10 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                         style: TextStyle(
                           fontSize: context.ffs(11),
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF16A34A),
+                          color: context.tFg(const Color(0xFF16A34A)),
                         ),
                       ),
-                    ),
+                    )),
                   ),
                 ],
               ),
@@ -428,7 +430,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   style: TextStyle(
                     fontSize: context.ffs(14),
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     height: 1.35,
                     fontFamily: 'Manrope',
                   ),
@@ -440,7 +442,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                 style: TextStyle(
                   fontSize: context.ffs(12),
                   fontWeight: FontWeight.w400,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontFamily: 'Manrope',
                 ),
               ),
@@ -484,7 +486,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
               style: TextStyle(
                 fontSize: context.ffs(16),
                 fontWeight: FontWeight.w600,
-                color: _ink,
+                color: context.tFg(_ink),
                 fontFamily: 'Manrope',
               ),
             ),
@@ -512,11 +514,11 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
         ? DateFormat('dd/MM/yyyy').format(returnDate)
         : '--';
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(16)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(16)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -541,7 +543,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           'assets/NewIcons/calender.png',
                           width: context.w(14),
                           height: context.w(14),
-                          color: AppColors.AppBlue,
+                          color: context.tFg(AppColors.AppBlue),
                         ),
                         SizedBox(width: context.fx(8)),
                         Text(
@@ -549,7 +551,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           style: TextStyle(
                             fontSize: context.ffs(16),
                             fontWeight: FontWeight.w600,
-                            color: _ink,
+                            color: context.tFg(_ink),
                             letterSpacing: 0.55,
                             fontFamily: 'Manrope',
                           ),
@@ -577,7 +579,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           imageUrl: _d.cardImage,
                           fit: BoxFit.cover,
                           placeholder: (_, __) => Container(
-                            color: const Color(0xFFF1F5F9),
+                            color: context.tBg(const Color(0xFFF1F5F9)),
                             child: Center(
                               child: SizedBox(
                                 width: context.fx(20),
@@ -588,32 +590,32 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                             ),
                           ),
                           errorWidget: (_, __, ___) => Container(
-                            color: const Color(0xFFF1F5F9),
+                            color: context.tBg(const Color(0xFFF1F5F9)),
                             child: Icon(Icons.public,
-                                size: context.fx(32), color: _muted),
+                                size: context.fx(32), color: context.tFg(_muted)),
                           ),
                         )
                       : Container(
-                          color: const Color(0xFFF1F5F9),
+                          color: context.tBg(const Color(0xFFF1F5F9)),
                           child: Icon(Icons.public,
-                              size: context.fx(32), color: _muted),
+                              size: context.fx(32), color: context.tFg(_muted)),
                         ),
                   Positioned(
                     left: context.fx(6),
                     right: context.fx(6),
                     bottom: context.fx(6),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(context.fx(6)), child: Container(
                       padding: EdgeInsets.symmetric(
                           horizontal: context.fx(6), vertical: context.fx(4)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(context.fx(6)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.location_on,
-                              size: context.fx(12), color: _ink),
+                              size: context.fx(12), color: context.tFg(_ink)),
                           SizedBox(width: context.fx(4)),
                           Flexible(
                             child: Text(
@@ -623,14 +625,14 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                               style: TextStyle(
                                 fontSize: context.ffs(9),
                                 fontWeight: FontWeight.w600,
-                                color: _ink,
+                                color: context.tFg(_ink),
                                 fontFamily: 'Manrope',
                               ),
                             ),
                           ),
                         ],
                       ),
-                    ),
+                    )),
                   ),
                 ],
               ),
@@ -638,7 +640,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   // ==================== AMOUNT PAID CARD ====================
@@ -649,25 +651,25 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
       height: context.fx(109),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(12)),
-        gradient: const SweepGradient(
+        gradient: SweepGradient(
           center: Alignment.center,
           startAngle: math.pi / 2,
           colors: [
-            Color(0xFFF1F5F9),
-            Color(0xFFB5E0F4),
-            Color(0xFF79CBEF),
-            Color(0xFF5AC1EC),
-            Color(0xFF3CB6E9),
-            Color(0xFF1EACE7),
-            Color(0xFF0FA6E5),
-            Color(0xFF00A1E4),
-            Color(0xFF0FA6E5),
-            Color(0xFF1EACE7),
-            Color(0xFF3CB6E9),
-            Color(0xFF5AC1EC),
-            Color(0xFF79CBEF),
-            Color(0xFFB5E0F4),
-            Color(0xFFF1F5F9),
+            context.tBg(Color(0xFFF1F5F9)),
+            context.tBg(Color(0xFFB5E0F4)),
+            context.tBg(Color(0xFF79CBEF)),
+            context.tBg(Color(0xFF5AC1EC)),
+            context.tBg(Color(0xFF3CB6E9)),
+            context.tBg(Color(0xFF1EACE7)),
+            context.tBg(Color(0xFF0FA6E5)),
+            context.tBg(Color(0xFF00A1E4)),
+            context.tBg(Color(0xFF0FA6E5)),
+            context.tBg(Color(0xFF1EACE7)),
+            context.tBg(Color(0xFF3CB6E9)),
+            context.tBg(Color(0xFF5AC1EC)),
+            context.tBg(Color(0xFF79CBEF)),
+            context.tBg(Color(0xFFB5E0F4)),
+            context.tBg(Color(0xFFF1F5F9)),
           ],
         ),
       ),
@@ -699,7 +701,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   style: TextStyle(
                     fontSize: context.ffs(12),
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     fontFamily: 'Manrope',
                   ),
                 ),
@@ -708,11 +710,10 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           ),
           // Right: price breakdown
           Expanded(
-            child: Container(
-              margin: EdgeInsets.all(context.fx(4)),
+            child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), margin: EdgeInsets.all(context.fx(4)), child: Container(
               padding: EdgeInsets.all(context.fx(12)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.fx(12)),
               ),
               child: Column(
@@ -726,7 +727,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   SizedBox(height: context.fx(12)),
                   Container(
                     height: 0.5,
-                    color: _stroke,
+                    color: context.tBg(_stroke),
                   ),
                   SizedBox(height: context.fx(4)),
                   Row(
@@ -737,7 +738,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                         style: TextStyle(
                           fontSize: context.ffs(12),
                           fontWeight: FontWeight.w500,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                           fontFamily: 'Manrope',
                         ),
                       ),
@@ -746,7 +747,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                         style: TextStyle(
                           fontSize: context.ffs(16),
                           fontWeight: FontWeight.w700,
-                          color: _green,
+                          color: context.tFg(_green),
                           fontFamily: 'Manrope',
                         ),
                       ),
@@ -754,7 +755,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   ),
                 ],
               ),
-            ),
+            )),
           ),
         ],
       ),
@@ -767,7 +768,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       child: Column(
         children: [
@@ -779,7 +780,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                 style: TextStyle(
                   fontSize: context.ffs(12),
                   fontWeight: FontWeight.w600,
-                  color: _pri,
+                  color: context.tFg(_pri),
                   letterSpacing: 0.6,
                   fontFamily: 'Manrope',
                 ),
@@ -788,16 +789,16 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                 padding: EdgeInsets.symmetric(
                     horizontal: context.fx(8.5), vertical: context.fx(2.5)),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECFDF5).withValues(alpha: 0.54),
+                  color: context.tBg(const Color(0xFFECFDF5).withValues(alpha: 0.54)),
                   borderRadius: BorderRadius.circular(context.fx(24)),
-                  border: Border.all(color: _green, width: 0.5),
+                  border: Border.all(color: context.tLine(_green), width: 0.5),
                 ),
                 child: Text(
                   'Confirmed',
                   style: TextStyle(
                     fontSize: context.ffs(10),
                     fontWeight: FontWeight.w600,
-                    color: _green,
+                    color: context.tFg(_green),
                     fontFamily: 'Manrope',
                   ),
                 ),
@@ -809,7 +810,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
             padding: EdgeInsets.symmetric(
                 horizontal: context.fx(24), vertical: context.fx(12)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.tBg(const Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.circular(context.fx(8)),
             ),
             child: Row(
@@ -818,7 +819,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       border: Border(
-                        right: BorderSide(color: _stroke, width: 0.2),
+                        right: BorderSide(color: context.tLine(_stroke), width: 0.2),
                       ),
                     ),
                     padding: EdgeInsets.only(right: context.fx(4)),
@@ -831,7 +832,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           errorBuilder: (_, __, ___) => Icon(
                               Icons.account_balance_wallet_rounded,
                               size: context.fx(16),
-                              color: _pri),
+                              color: context.tFg(_pri)),
                         ),
                         SizedBox(width: context.fx(8)),
                         Column(
@@ -842,7 +843,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                               style: TextStyle(
                                 fontSize: context.ffs(10),
                                 fontWeight: FontWeight.w500,
-                                color: _muted,
+                                color: context.tFg(_muted),
                                 fontFamily: 'Manrope',
                               ),
                             ),
@@ -852,7 +853,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                               style: TextStyle(
                                 fontSize: context.ffs(14),
                                 fontWeight: FontWeight.w500,
-                                color: Colors.black,
+                                color: context.tFg(Colors.black),
                                 fontFamily: 'Manrope',
                               ),
                             ),
@@ -868,11 +869,11 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                       'assets/NewIcons/calender.png',
                       width: context.fx(14),
                       height: context.fx(14),
-                      color: AppColors.lightsubhead,
+                      color: context.tFg(AppColors.lightsubhead),
                       errorBuilder: (_, __, ___) => Icon(
                           Icons.calendar_today_rounded,
                           size: context.fx(16),
-                          color: _pri),
+                          color: context.tFg(_pri)),
                     ),
                     SizedBox(width: context.fx(8)),
                     Column(
@@ -883,7 +884,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           style: TextStyle(
                             fontSize: context.ffs(10),
                             fontWeight: FontWeight.w500,
-                            color: _muted,
+                            color: context.tFg(_muted),
                             fontFamily: 'Manrope',
                           ),
                         ),
@@ -893,7 +894,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           style: TextStyle(
                             fontSize: context.ffs(14),
                             fontWeight: FontWeight.w500,
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                             fontFamily: 'Manrope',
                           ),
                         ),
@@ -923,9 +924,9 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
 
   // ==================== BOTTOM BAR ====================
   Widget _bottomBar(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.fx(24))), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius:
             BorderRadius.vertical(bottom: Radius.circular(context.fx(24))),
         boxShadow: [
@@ -949,7 +950,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   child: OutlinedButton(
                     onPressed: _goHome,
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: _sec),
+                      side: BorderSide(color: context.tLine(_sec)),
                       shape: RoundedRectangleBorder(
                           borderRadius:
                               BorderRadius.circular(context.fx(12))),
@@ -958,7 +959,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                       child: Text(
                         'GO TO HOME',
                         style: TextStyle(
-                          color: _sec,
+                          color: context.tFg(_sec),
                           fontSize: context.ffs(14),
                           fontWeight: FontWeight.w600,
                         ),
@@ -974,7 +975,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                   child: ElevatedButton(
                     onPressed: _downloading ? null : _downloadInvoice,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _sec,
+                      backgroundColor: context.tBg(_sec),
                       disabledBackgroundColor: _sec.withValues(alpha: 0.6),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -988,19 +989,19 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
                           SizedBox(
                             width: context.fx(18),
                             height: context.fx(18),
-                            child: const CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: context.tFg(Colors.white)),
                           )
                         else
                           Icon(Icons.download_rounded,
-                              size: context.fx(18), color: Colors.white),
+                              size: context.fx(18), color: context.tFg(Colors.white)),
                         SizedBox(width: context.fx(8)),
                         Flexible(
                           child: FittedBox(
                             child: Text(
                               _downloading ? 'PREPARING…' : 'DOWNLOAD',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                                 fontSize: context.ffs(14),
                                 fontWeight: FontWeight.w600,
                               ),
@@ -1016,17 +1017,17 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   // ==================== HELPERS ====================
   Widget _sectionCard(BuildContext context, {required List<Widget> children}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(16)), child: Container(
       padding: EdgeInsets.all(context.fx(16.5)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(16)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -1039,7 +1040,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: children,
       ),
-    );
+    ));
   }
 
 
@@ -1052,7 +1053,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(14),
             fontWeight: FontWeight.w500,
-            color: _muted,
+            color: context.tFg(_muted),
             fontFamily: 'Manrope',
           ),
         ),
@@ -1061,7 +1062,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(14),
             fontWeight: FontWeight.w500,
-            color: const Color(0xFF1F2937),
+            color: context.tFg(const Color(0xFF1F2937)),
             fontFamily: 'Manrope',
           ),
         ),
@@ -1078,7 +1079,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(12.5),
             fontWeight: FontWeight.w500,
-            color: _muted,
+            color: context.tFg(_muted),
             fontFamily: 'Manrope',
           ),
         ),
@@ -1087,7 +1088,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(12.5),
             fontWeight: FontWeight.w500,
-            color: const Color(0xFF1F2937),
+            color: context.tFg(const Color(0xFF1F2937)),
             fontFamily: 'Manrope',
           ),
         ),
@@ -1104,7 +1105,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(11),
             fontWeight: FontWeight.w600,
-            color: _muted,
+            color: context.tFg(_muted),
             fontFamily: 'Manrope',
           ),
         ),
@@ -1113,7 +1114,7 @@ class _VisaPaymentSuccessScreenState extends State<VisaPaymentSuccessScreen> {
           style: TextStyle(
             fontSize: context.ffs(11),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             fontFamily: 'Manrope',
           ),
         ),
@@ -1255,11 +1256,10 @@ class _ViewStatusSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(12)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(20)), margin: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(12)), child: Container(
       padding: EdgeInsets.all(context.w(24)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(20)),
       ),
       child: Column(
@@ -1274,9 +1274,9 @@ class _ViewStatusSheet extends StatelessWidget {
                 height: context.w(28),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFF5F5F5),
+                  color: context.tBg(const Color(0xFFF5F5F5)),
                 ),
-                child: Icon(Icons.close, size: context.w(16), color: Colors.black54),
+                child: GlassClose(child: Icon(Icons.close, size: context.w(16), color: context.tFg(Colors.black54))),
               ),
             ),
           ),
@@ -1287,7 +1287,7 @@ class _ViewStatusSheet extends StatelessWidget {
               fontFamily: 'Manrope',
               fontSize: context.fs(20),
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF111527),
+              color: context.tFg(const Color(0xFF111527)),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -1297,7 +1297,7 @@ class _ViewStatusSheet extends StatelessWidget {
               fontFamily: 'Manrope',
               fontSize: context.fs(12),
               fontWeight: FontWeight.w400,
-              color: const Color(0xFF757575),
+              color: context.tFg(const Color(0xFF757575)),
             ),
           ),
           SizedBox(height: context.h(20)),
@@ -1306,13 +1306,13 @@ class _ViewStatusSheet extends StatelessWidget {
             height: context.w(56),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFFB3E5FC), Color(0xFF81D4FA)],
+                colors: [context.tBg(Color(0xFFB3E5FC)), context.tBg(Color(0xFF81D4FA))],
               ),
             ),
-            child: Icon(Icons.assignment_outlined, size: context.w(28), color: Colors.white),
+            child: Icon(Icons.assignment_outlined, size: context.w(28), color: context.tFg(Colors.white)),
           ),
           SizedBox(height: context.h(28)),
           Row(
@@ -1324,8 +1324,8 @@ class _ViewStatusSheet extends StatelessWidget {
                     onCancel();
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: _kOrange,
-                    side: const BorderSide(color: _kOrange),
+                    foregroundColor: context.tFg(_kOrange),
+                    side: BorderSide(color: context.tLine(_kOrange)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(10))),
                     minimumSize: Size.fromHeight(context.h(48)),
                   ),
@@ -1343,13 +1343,13 @@ class _ViewStatusSheet extends StatelessWidget {
                     onViewStatus();
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: _kOrange,
+                    backgroundColor: context.tBg(_kOrange),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(10))),
                     minimumSize: Size.fromHeight(context.h(48)),
                   ),
                   child: Text(
                     'VIEW STATUS',
-                    style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: Colors.white),
+                    style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
                   ),
                 ),
               ),
@@ -1357,6 +1357,6 @@ class _ViewStatusSheet extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

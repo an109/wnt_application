@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// White rounded card with a circular "×" button floating outside its
 /// top-right corner — the shared dialog treatment used by the transport
 /// booking card's Travellers / Time / Date pickers (Figma: floating close
@@ -37,7 +39,7 @@ class FloatingCloseDialogCard extends StatelessWidget {
                 borderRadius: radius,
                 child: Container(
                   width: double.infinity,
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   padding: padding,
                   child: child,
                 ),
@@ -53,7 +55,7 @@ class FloatingCloseDialogCard extends StatelessWidget {
                     height: context.w(27),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.tBg(Colors.white),
                       shape: BoxShape.circle,
                       // boxShadow: [
                       //   BoxShadow(
@@ -63,7 +65,7 @@ class FloatingCloseDialogCard extends StatelessWidget {
                       //   ),
                       // ],
                     ),
-                    child: Icon(Icons.close_rounded, size: context.w(18), color: Colors.black87),
+                    child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(18), color: context.tFg(Colors.black87))),
                   ),
                 ),
               ),

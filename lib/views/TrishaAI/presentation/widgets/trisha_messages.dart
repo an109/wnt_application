@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -136,8 +137,8 @@ class TrishaLabel extends StatelessWidget {
               children: [
                 Text('Thrisha',
                     style: TrishaStyle.display(context, 15, weight: FontWeight.w600)
-                        .copyWith(letterSpacing: 0.6, color: Colors.white)),
-                Icon(Icons.auto_awesome, size: context.fx(12), color: Colors.white),
+                        .copyWith(letterSpacing: 0.6, color: context.tFg(Colors.white))),
+                Icon(Icons.auto_awesome, size: context.fx(12), color: context.tFg(Colors.white)),
               ],
             ),
           ),
@@ -158,7 +159,7 @@ class _FeedbackIcon extends StatelessWidget {
         radius: size,
         child: Padding(
           padding: EdgeInsets.only(right: context.fx(14)),
-          child: Icon(icon, size: size, color: TrishaStyle.text),
+          child: Icon(icon, size: size, color: context.tFg(TrishaStyle.text)),
         ),
       );
 }
@@ -175,13 +176,13 @@ class TrishaQuickReplies extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(4)),
       decoration: BoxDecoration(
-        color: TrishaStyle.quickReplyBg,
+        color: context.tBg(TrishaStyle.quickReplyBg),
         borderRadius: BorderRadius.circular(context.fx(12)),
       ),
       child: Column(
         children: [
           for (var i = 0; i < options.length; i++) ...[
-            if (i > 0) const Divider(height: 1, color: TrishaStyle.quickReplyDivider),
+            if (i > 0) Divider(height: 1, color: context.tLine(TrishaStyle.quickReplyDivider)),
             InkWell(
               onTap: () => onTap(options[i]),
               child: Padding(
@@ -189,7 +190,7 @@ class TrishaQuickReplies extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Text(options[i], style: TrishaStyle.body(context, 13, height: 1.2))),
-                    Icon(Icons.subdirectory_arrow_right_rounded, size: context.fx(18), color: TrishaStyle.userBubble),
+                    Icon(Icons.subdirectory_arrow_right_rounded, size: context.fx(18), color: context.tFg(TrishaStyle.userBubble)),
                   ],
                 ),
               ),
@@ -260,12 +261,12 @@ class TrishaErrorRow extends StatelessWidget {
         margin: EdgeInsets.only(bottom: context.fx(16)),
         padding: EdgeInsets.fromLTRB(context.fx(12), context.fx(8), context.fx(4), context.fx(8)),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF4ED),
+          color: context.tBg(const Color(0xFFFFF4ED)),
           borderRadius: BorderRadius.circular(context.fx(12)),
         ),
         child: Row(
           children: [
-            Icon(Icons.wifi_off_rounded, size: context.fx(18), color: TrishaStyle.accent),
+            Icon(Icons.wifi_off_rounded, size: context.fx(18), color: context.tFg(TrishaStyle.accent)),
             SizedBox(width: context.fx(8)),
             Expanded(child: Text(message, style: TrishaStyle.body(context, 12, height: 1.35))),
             TextButton(

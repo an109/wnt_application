@@ -60,12 +60,12 @@ class AuthReturn {
     navigator.popUntil((r) => r == route);
     navigator.pop();
 
-    ScaffoldMessenger.maybeOf(navigator.context)?.showSnackBar(
-      const SnackBar(
-        content: Text('Logged in successfully'),
-        backgroundColor: Colors.green,
-      ),
-    );
+    // ScaffoldMessenger.maybeOf(navigator.context)?.showSnackBar(
+    //   const SnackBar(
+    //     content: Text('Logged in successfully'),
+    //     backgroundColor: Colors.green,
+    //   ),
+    // );
     if (pending != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => pending());
     }

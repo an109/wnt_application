@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../model/wallet_model.dart';
 
@@ -14,10 +16,10 @@ class NotificationSettingsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusLarge), child: Container(
       padding: context.responsivePadding,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusLarge),
         boxShadow: [
           BoxShadow(
@@ -48,7 +50,7 @@ class NotificationSettingsWidget extends StatelessWidget {
             },
           ),
 
-          Divider(height: context.hp(2), color: Colors.grey.shade200),
+          Divider(height: context.hp(2), color: context.tLine(Colors.grey.shade200)),
 
           _NotificationSwitch(
             title: 'Transaction alerts',
@@ -60,7 +62,7 @@ class NotificationSettingsWidget extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -85,7 +87,7 @@ class _NotificationSwitch extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: context.bodyMedium,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
             ),
           ),
         ),

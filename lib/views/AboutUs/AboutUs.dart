@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
@@ -16,11 +18,11 @@ class AboutUsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final body = TextStyle(fontSize: context.ffs(13.5), height: 1.55, color: _kBody);
+    final body = TextStyle(fontSize: context.ffs(13.5), height: 1.55, color: context.tFg(_kBody));
     final gap = SizedBox(height: context.fx(16));
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -44,30 +46,30 @@ class AboutUsScreen extends StatelessWidget {
                     const _Eyebrow(text: 'OUR GENESIS', dot: true),
                     SizedBox(height: context.fx(6)),
                     Text.rich(
-                      const TextSpan(
+                      TextSpan(
                         text: 'Bridging Borders,\n',
                         children: [
-                          TextSpan(text: 'Simplifying Journeys', style: TextStyle(color: AppColors.AppBlue)),
+                          TextSpan(text: 'Simplifying Journeys', style: TextStyle(color: context.tFg(AppColors.AppBlue))),
                         ],
                       ),
                       style: TextStyle(
                         fontSize: context.ffs(22),
                         fontWeight: FontWeight.w500,
                         height: 1.3,
-                        color: kAccountInk,
+                        color: context.tFg(kAccountInk),
                       ),
                     ),
                     SizedBox(height: context.fx(10)),
                     Text.rich(
-                      const TextSpan(
+                      TextSpan(
                         text: 'Nurtured from a powerful vision—to seamlessly bridge the gap between global '
                             'wanderlust and effortless execution—',
                         children: [
-                          TextSpan(text: 'Wander ', style: TextStyle(color: AppColors.AppBlue)),
-                          TextSpan(text: 'Nova ', style: TextStyle(color: kAccountOrange)),
+                          TextSpan(text: 'Wander ', style: TextStyle(color: context.tFg(AppColors.AppBlue))),
+                          TextSpan(text: 'Nova ', style: TextStyle(color: context.tFg(kAccountOrange))),
                           TextSpan(
                             text: 'Private Limited',
-                            style: TextStyle(fontWeight: FontWeight.w600, color: kAccountInk),
+                            style: TextStyle(fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
                           ),
                           TextSpan(
                             text: ' is an emerging trailblazer in India\'s dynamic travel and tourism '
@@ -86,13 +88,13 @@ class AboutUsScreen extends StatelessWidget {
                     const _PromiseQuote(),
                     gap,
                     Text.rich(
-                      const TextSpan(
+                      TextSpan(
                         text: 'Recognizing that modern travel requires a perfect blend of personalization and '
                             'technology, Wander Nova launched its operations with a strictly customer-first '
                             'philosophy. As the world became more connected and travellers demanded more than '
                             'just standard itineraries, we answered the call of the hour. By inviting the world to ',
                         children: [
-                          TextSpan(text: '"Travel with us,"', style: TextStyle(color: _kTeal)),
+                          TextSpan(text: '"Travel with us,"', style: TextStyle(color: context.tFg(_kTeal))),
                           TextSpan(
                             text: ' we transformed complex global planning into a seamless, few-clicks '
                                 'experience, catering to both domestic explorers and international tourists '
@@ -109,7 +111,7 @@ class AboutUsScreen extends StatelessWidget {
                     SizedBox(height: context.fx(4)),
                     Text(
                       'Our Comprehensive Ecosystem',
-                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: kAccountInk),
+                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
                     ),
                     SizedBox(height: context.fx(6)),
                     Text(
@@ -122,7 +124,7 @@ class AboutUsScreen extends StatelessWidget {
                     gap,
                     Text(
                       'Our core offerings include:',
-                      style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w500, color: kAccountOrange),
+                      style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w500, color: context.tFg(kAccountOrange)),
                     ),
                     SizedBox(height: context.fx(12)),
                     for (final o in _kOfferings)
@@ -158,10 +160,10 @@ class _Eyebrow extends StatelessWidget {
             padding: EdgeInsets.all(context.fx(2)),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.AppBlue, width: 1.5),
+              border: Border.all(color: context.tLine(AppColors.AppBlue), width: 1.5),
             ),
-            child: const DecoratedBox(
-              decoration: BoxDecoration(color: AppColors.AppBlue, shape: BoxShape.circle),
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: context.tBg(AppColors.AppBlue), shape: BoxShape.circle),
             ),
           ),
           SizedBox(width: context.fx(6)),
@@ -172,7 +174,7 @@ class _Eyebrow extends StatelessWidget {
             fontSize: context.ffs(11),
             fontWeight: FontWeight.w500,
             letterSpacing: 0.3,
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           ),
         ),
       ],
@@ -193,25 +195,25 @@ class _PromiseQuote extends StatelessWidget {
       height: 1.5,
       fontStyle: FontStyle.italic,
       fontWeight: FontWeight.w600,
-      color: kAccountInk,
+      color: context.tFg(kAccountInk),
     );
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFF7F8FA),
-        border: Border(left: BorderSide(color: kAccountOrange, width: 3)),
+      decoration: BoxDecoration(
+        color: context.tBg(Color(0xFFF7F8FA)),
+        border: Border(left: BorderSide(color: context.tLine(kAccountOrange), width: 3)),
       ),
       padding: EdgeInsets.fromLTRB(context.fx(12), context.fx(14), context.fx(14), context.fx(14)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.format_quote_rounded, size: context.fx(28), color: kAccountOrange),
+          Icon(Icons.format_quote_rounded, size: context.fx(28), color: context.tFg(kAccountOrange)),
           SizedBox(width: context.fx(8)),
           Expanded(
             child: Text.rich(
-              const TextSpan(
+              TextSpan(
                 text: '"Built on the simple yet profound promise to ',
                 children: [
-                  TextSpan(text: '"Travel with us,"', style: TextStyle(color: _kTeal)),
+                  TextSpan(text: '"Travel with us,"', style: TextStyle(color: context.tFg(_kTeal))),
                   TextSpan(
                     text: ' what began as a passionate endeavor to simplify journeys has rapidly evolved '
                         'into a trusted global gateway for explorers worldwide."',
@@ -240,19 +242,19 @@ class _StatsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget card((String, String, Color) s) => Expanded(
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.symmetric(vertical: context.fx(16), horizontal: context.fx(8)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.fx(12)),
-          border: Border.all(color: _kLine),
+          border: Border.all(color: context.tLine(_kLine)),
           boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2))],
         ),
         child: Column(
           children: [
             Text(
               s.$1,
-              style: TextStyle(fontSize: context.ffs(22), fontWeight: FontWeight.w700, color: s.$3),
+              style: TextStyle(fontSize: context.ffs(22), fontWeight: FontWeight.w700, color: context.tFg(s.$3)),
             ),
             SizedBox(height: context.fx(4)),
             Text(
@@ -260,11 +262,11 @@ class _StatsGrid extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: context.ffs(12), color: _kBody),
+              style: TextStyle(fontSize: context.ffs(12), color: context.tFg(_kBody)),
             ),
           ],
         ),
-      ),
+      )),
     );
 
     final space = SizedBox(width: context.fx(12));
@@ -321,12 +323,12 @@ class _OfferingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: _kLine),
+        border: Border.all(color: context.tLine(_kLine)),
         boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2))],
       ),
       child: Row(
@@ -336,10 +338,10 @@ class _OfferingCard extends StatelessWidget {
             width: context.fx(36),
             height: context.fx(36),
             decoration: BoxDecoration(
-              color: offering.color.withValues(alpha: 0.1),
+              color: context.tBg(offering.color.withValues(alpha: 0.1)),
               borderRadius: BorderRadius.circular(context.fx(8)),
             ),
-            child: Icon(offering.icon, size: context.fx(18), color: offering.color),
+            child: Icon(offering.icon, size: context.fx(18), color: context.tFg(offering.color)),
           ),
           SizedBox(width: context.fx(12)),
           Expanded(
@@ -348,18 +350,18 @@ class _OfferingCard extends StatelessWidget {
               children: [
                 Text(
                   offering.title,
-                  style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: kAccountInk),
+                  style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
                 ),
                 SizedBox(height: context.fx(3)),
                 Text(
                   offering.description,
-                  style: TextStyle(fontSize: context.ffs(12), height: 1.45, color: _kBody),
+                  style: TextStyle(fontSize: context.ffs(12), height: 1.45, color: context.tFg(_kBody)),
                 ),
               ],
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }

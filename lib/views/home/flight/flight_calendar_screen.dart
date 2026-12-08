@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 enum _PickTarget { departure, returnDate }
 
 class FlightCalendarScreen extends StatefulWidget {
@@ -80,7 +82,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -96,7 +98,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
                     icon: Image.asset(
-                      'assets/NewIcons/arrowBack.png',
+                      'assets/NewIcons/arrowBack.png', color: context.isDarkMode ? Colors.white : null,
                       width: context.w(17),
                       height: context.w(17),
                     ),
@@ -111,7 +113,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.black,
+                        color: context.tFg(AppColors.black),
                       ),
                     ),
                   ),
@@ -170,7 +172,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                 clipper: BottomShadowClipper(),
                 child: Container(
                   height: 1,
-                  color: AppColors.fieldBorder,
+                  color: context.tBg(AppColors.fieldBorder),
                 ),
               ),
             ),
@@ -222,9 +224,9 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                     })
                         : null,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.OrangeColor,
+                      backgroundColor: context.tBg(AppColors.OrangeColor),
                       disabledBackgroundColor: _orange.withValues(alpha: 0.3),
-                      foregroundColor: Colors.white,
+                      foregroundColor: context.tFg(Colors.white),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(12)),
@@ -261,7 +263,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
         height: context.h(50),
         decoration: BoxDecoration(
           border: Border.all(
-            color: isActive ? AppColors.AppBlue : const Color(0xFFE5E7EB),
+            color: context.tLine(isActive ? AppColors.AppBlue : const Color(0xFFE5E7EB)),
             width: 1,
           ),
           borderRadius: BorderRadius.circular(context.r(12)),
@@ -297,7 +299,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w600,
-                              color: AppColors.black,
+                              color: context.tFg(AppColors.black),
                             ),
                           ),
                           SizedBox(width: context.w(4)),
@@ -310,7 +312,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(8),
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.subhead,
+                                color: context.tFg(AppColors.subhead),
                               ),
                             ),
                           ),
@@ -325,7 +327,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w500,
-                          color: AppColors.grey,
+                          color: context.tFg(AppColors.grey),
                         ),
                       ),
                   ],
@@ -336,13 +338,13 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
             Positioned(
               left: context.w(10),
               top: -context.h(10),
-              child: Container(
+              child: GlassCard(borderRadius: BorderRadius.circular(context.r(4)), child: Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(6),
                   vertical: context.h(2),
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
                 child: Text(
@@ -350,10 +352,10 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                   style: TextStyle(
                     fontSize: context.fs(8),
                     fontWeight: FontWeight.w600,
-                    color: isActive ? AppColors.AppBlue : AppColors.grey,
+                    color: context.tFg(isActive ? AppColors.AppBlue : AppColors.grey),
                   ),
                 ),
-              ),
+              )),
             ),
           ],
         ),
@@ -371,7 +373,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
         height: context.h(50),
         decoration: BoxDecoration(
           border: Border.all(
-            color: const Color(0xFFE5E7EB),
+            color: context.tLine(Color(0xFFE5E7EB)),
             width: 1,
           ),
           borderRadius: BorderRadius.circular(context.r(12)),
@@ -392,7 +394,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                     Icon(
                       Icons.add,
                       size: context.w(12),
-                      color: AppColors.grey,
+                      color: context.tFg(AppColors.grey),
                     ),
                     SizedBox(width: context.w(8)),
                     Text(
@@ -400,7 +402,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.grey,
+                        color: context.tFg(AppColors.grey),
                       ),
                     ),
                   ],
@@ -410,13 +412,13 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
             Positioned(
               left: context.w(10),
               top: -context.h(10),
-              child: Container(
+              child: GlassCard(borderRadius: BorderRadius.circular(context.r(4)), child: Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(6),
                   vertical: context.h(2),
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
                 child: Text(
@@ -424,10 +426,10 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF6B7280),
+                    color: context.tFg(Color(0xFF6B7280)),
                   ),
                 ),
-              ),
+              )),
             ),
           ],
         ),
@@ -449,7 +451,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF9CA3AF),
+                  color: context.tFg(Color(0xFF9CA3AF)),
                 ),
               ),
             ),
@@ -487,7 +489,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.black,
+                  color: context.tFg(AppColors.black),
                 ),
               ),
               SizedBox(width: context.w(6)),
@@ -496,7 +498,7 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.grey,
+                  color: context.tFg(AppColors.grey),
                 ),
               ),
             ],
@@ -547,11 +549,11 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                 onTap: disabled ? null : () => _selectDay(date),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: isSelected
+                    color: context.tBg(isSelected
                         ? AppColors.OrangeColor
                         : isInRange
                         ? AppColors.OrangeColor.withValues(alpha: 0.12)
-                        : Colors.transparent,
+                        : Colors.transparent),
                     // borderRadius: BorderRadius.circular(context.r(4)),
                     borderRadius: isInRange
                         ? BorderRadius.zero  // No border radius for range
@@ -563,13 +565,13 @@ class _FlightCalendarScreenState extends State<FlightCalendarScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w500,
-                      color: disabled
+                      color: context.tFg(disabled
                           ? const Color(0xFFE5E7EB)
                           : isSelected
                           ? Colors.white
                           : isInRange
                           ? AppColors.OrangeColor
-                          : Color(0xFF9CA3AF),
+                          : Color(0xFF9CA3AF)),
                     ),
                   ),
                 ),

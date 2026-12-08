@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -87,15 +88,15 @@ class _AkCardPaymentScreenState extends State<AkCardPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        foregroundColor: Colors.black,
+        foregroundColor: context.tFg(Colors.black),
         title: Text(
           'Card Payment',
           style: TextStyle(
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
           ),
@@ -114,13 +115,13 @@ class _AkCardPaymentScreenState extends State<AkCardPaymentScreen> {
                   style: TextStyle(
                     fontSize: context.fs(22),
                     fontWeight: FontWeight.w800,
-                    color: _ink,
+                    color: context.tFg(_ink),
                   ),
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
                   widget.args.description,
-                  style: TextStyle(fontSize: context.fs(12.5), color: _muted),
+                  style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted)),
                 ),
                 SizedBox(height: context.h(24)),
                 if (_errorMessage != null) ...[
@@ -205,19 +206,19 @@ class _AkCardPaymentScreenState extends State<AkCardPaymentScreen> {
                   child: ElevatedButton(
                     onPressed: _processing ? null : _pay,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _pri,
+                      backgroundColor: context.tBg(_pri),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
                     ),
                     child: _processing
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 22,
                             height: 22,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.4),
+                            child: CircularProgressIndicator(color: context.tFg(Colors.white), strokeWidth: 2.4),
                           )
                         : Text(
                             'Pay ${_amountLabel()}',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                               fontSize: context.fs(15),
                               fontWeight: FontWeight.w700,
                             ),
@@ -238,7 +239,7 @@ class _AkCardPaymentScreenState extends State<AkCardPaymentScreen> {
         padding: EdgeInsets.only(bottom: context.h(6)),
         child: Text(
           text,
-          style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: _ink),
+          style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: context.tFg(_ink)),
         ),
       );
 
@@ -257,22 +258,22 @@ class _AkCardPaymentScreenState extends State<AkCardPaymentScreen> {
       inputFormatters: inputFormatters,
       obscureText: obscureText,
       validator: validator,
-      style: TextStyle(fontSize: context.fs(14), color: _ink),
+      style: TextStyle(fontSize: context.fs(14), color: context.tFg(_ink)),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(fontSize: context.fs(14), color: _muted),
+        hintStyle: TextStyle(fontSize: context.fs(14), color: context.tFg(_muted)),
         contentPadding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(context.r(10)),
-          borderSide: BorderSide(color: _stroke),
+          borderSide: BorderSide(color: context.tLine(_stroke)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(context.r(10)),
-          borderSide: BorderSide(color: _stroke),
+          borderSide: BorderSide(color: context.tLine(_stroke)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(context.r(10)),
-          borderSide: const BorderSide(color: _pri),
+          borderSide: BorderSide(color: context.tLine(_pri)),
         ),
       ),
     );
@@ -283,19 +284,19 @@ class _AkCardPaymentScreenState extends State<AkCardPaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: context.w(16), color: const Color(0xffB42318)),
+          Icon(Icons.error_outline_rounded, size: context.w(16), color: context.tFg(const Color(0xffB42318))),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: const Color(0xffB42318), fontSize: context.fs(12)),
+              style: TextStyle(color: context.tFg(const Color(0xffB42318)), fontSize: context.fs(12)),
             ),
           ),
         ],

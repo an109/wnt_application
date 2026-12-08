@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Bottom action row for modal sheets — two equal-width buttons
 /// (e.g. RESET and DONE), matching the Wander Nova Figma ("Flight Sort").
 ///
@@ -64,7 +65,7 @@ class SheetActionButtons extends StatelessWidget {
               label: primaryLabel,
               onTap: onPrimary,
               filled: true,
-              fillColor: primaryColor,
+              fillColor: context.tBg(primaryColor),
             ),
           ),
         ],
@@ -81,7 +82,7 @@ class SheetActionButtons extends StatelessWidget {
       }) {
     final radius = BorderRadius.circular(context.r(12));
     return Material(
-      color: filled ? fillColor : Colors.white,
+      color: filled ? fillColor : context.tBg(Colors.white),
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
@@ -93,7 +94,7 @@ class SheetActionButtons extends StatelessWidget {
             borderRadius: radius,
             border: filled
                 ? null
-                : Border.all(color: const Color(0xFFCCCCCC), width: 1),
+                : Border.all(color: context.tLine(Color(0xFFCCCCCC)), width: 1),
           ),
           child: Text(
             label,
@@ -101,7 +102,7 @@ class SheetActionButtons extends StatelessWidget {
               fontSize: context.fs(14),
               fontWeight: FontWeight.w700,
               letterSpacing: 0.4,
-              color: filled ? AppColors.white : AppColors.subhead,
+              color: context.tFg(filled ? AppColors.white : AppColors.subhead),
             ),
           ),
         ),

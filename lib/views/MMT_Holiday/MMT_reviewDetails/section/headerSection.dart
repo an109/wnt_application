@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 
@@ -48,8 +49,8 @@ class PackageHeaderSection extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.transparent,
-                      Colors.black.withOpacity(0.3),
+                      context.tBg(Colors.transparent),
+                      context.tBg(Colors.black.withOpacity(0.3)),
                     ],
                   ),
                 ),
@@ -68,9 +69,9 @@ class PackageHeaderSection extends StatelessWidget {
               margin: EdgeInsets.symmetric(horizontal: context.gapXXSmall),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: currentIndex == entry.key
+                color: context.tBg(currentIndex == entry.key
                     ? AppColors.primary
-                    : AppColors.divider,
+                    : AppColors.divider),
               ),
             );
           }).toList(),

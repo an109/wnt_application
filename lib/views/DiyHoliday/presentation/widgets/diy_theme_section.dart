@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -157,57 +160,70 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Same heading as the Hotel "Collections" section.
                   Text(
                     widget.title,
-                    style: TextStyle(
+                    style: GoogleFonts.courierPrime(
                       fontSize: context.fs(22),
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                      color: DiyTokens.navy,
+                      fontWeight: FontWeight.w400,
+                      color: context.tFg(Colors.black),
+                      height: 1.0,
+                      letterSpacing: 0.7,
                     ),
                   ),
-                  SizedBox(height: context.h(6)),
                   _starDivider(),
                 ],
               ),
             ),
-            SizedBox(height: context.h(14)),
+            SizedBox(height: context.h(2)),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: context.w(16)),
               child: _mosaic(themes),
             ),
-            SizedBox(height: context.h(14)),
-            Center(child: _starDivider()),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: context.w(16)),
+              child: _starDivider(),
+            ),
           ],
         );
       },
     );
   }
 
+  /// Tapered gold line with small–big–small stars — the Hotel
+  /// "Collections" divider.
   Widget _starDivider() {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: context.w(60),
-          height: 1,
-          color: const Color(0xFFF2C14E),
-        ),
-        for (var i = 0; i < 3; i++)
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.w(2)),
-            child: Icon(
-              Icons.star_rounded,
-              size: context.w(9),
-              color: const Color(0xFFF2C14E),
+    const gold = Color(0xFFF4B400);
+    return Container(
+      height: context.h(24),
+      margin: EdgeInsets.symmetric(vertical: context.h(12)),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CustomPaint(
+            size: Size(double.infinity, context.h(24)),
+            painter: _TaperedDividerPainter(
+              startColor: const Color(0xFFFDD835),
+              endColor: gold,
+              lineHeight: 3.0,
             ),
           ),
-        Container(
-          width: context.w(60),
-          height: 1,
-          color: const Color(0xFFF2C14E),
-        ),
-      ],
+          Positioned(
+            left: 0,
+            right: 0,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.star, size: context.w(10), color: context.tFg(gold)),
+                SizedBox(width: context.w(4)),
+                Icon(Icons.star, size: context.w(18), color: context.tFg(gold)),
+                SizedBox(width: context.w(4)),
+                Icon(Icons.star, size: context.w(10), color: context.tFg(gold)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -253,7 +269,8 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
     return GestureDetector(
       onTap: () => _open(theme),
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      // Dark: glass frame like the Travel Routes cards.
+      child: GlassFrame.dark(context, radius: 12, child: Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(12)),
@@ -270,7 +287,7 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
             // `image`; a failed load drops back to the gradient beneath.
             if (theme.hasImage)
               Image.network(
-                theme.image,
+                theme.image, cacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
                 fit: BoxFit.cover,
                 // Fade in over the gradient once the photo arrives.
                 frameBuilder: (_, child, frame, sync) => sync
@@ -290,8 +307,8 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.transparent,
-                      Colors.black.withOpacity(0.55),
+                      context.tBg(Colors.transparent),
+                      context.tBg(Colors.black.withOpacity(0.55)),
                     ],
                     stops: const [0.45, 1],
                   ),
@@ -306,7 +323,7 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
                 child: Icon(
                   icon,
                   size: context.w(84),
-                  color: Colors.white.withOpacity(0.16),
+                  color: context.tFg(Colors.white.withOpacity(0.16)),
                 ),
               ),
             Positioned(
@@ -318,7 +335,7 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (!theme.hasImage) ...[
-                    Icon(icon, size: context.w(20), color: Colors.white),
+                    Icon(icon, size: context.w(20), color: context.tFg(Colors.white)),
                     SizedBox(height: context.h(6)),
                   ],
                   Text(
@@ -328,7 +345,7 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
                     style: TextStyle(
                       fontSize: context.fs(15),
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                   Text(
@@ -337,7 +354,7 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: Colors.white.withOpacity(0.92),
+                      color: context.tFg(Colors.white.withOpacity(0.92)),
                     ),
                   ),
                 ],
@@ -345,7 +362,61 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
+}
+
+
+/// Two gold wedges that taper toward the stars in the middle (copied from
+/// the Hotel "Collections" divider so both sections match).
+class _TaperedDividerPainter extends CustomPainter {
+  final Color startColor;
+  final Color endColor;
+  final double lineHeight;
+
+  _TaperedDividerPainter({
+    required this.startColor,
+    required this.endColor,
+    this.lineHeight = 3.0,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..shader = LinearGradient(
+        colors: [startColor, endColor],
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
+      ..style = PaintingStyle.fill;
+
+    final centerY = size.height / 2;
+    final halfLineHeight = lineHeight / 2;
+
+    const gapWidth = 60.0;
+    final gapStart = (size.width / 2) - (gapWidth / 2);
+    final gapEnd = (size.width / 2) + (gapWidth / 2);
+
+    final leftPath = Path()
+      ..moveTo(0, centerY)
+      ..lineTo(gapStart, centerY - halfLineHeight)
+      ..lineTo(gapStart, centerY + halfLineHeight)
+      ..close();
+
+    final rightPath = Path()
+      ..moveTo(size.width, centerY)
+      ..lineTo(gapEnd, centerY - halfLineHeight)
+      ..lineTo(gapEnd, centerY + halfLineHeight)
+      ..close();
+
+    canvas.drawPath(leftPath, paint);
+    canvas.drawPath(rightPath, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _TaperedDividerPainter oldDelegate) =>
+      oldDelegate.startColor != startColor ||
+      oldDelegate.endColor != endColor ||
+      oldDelegate.lineHeight != lineHeight;
 }

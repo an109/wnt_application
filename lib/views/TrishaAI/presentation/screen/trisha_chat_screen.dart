@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
@@ -201,7 +202,7 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
           data: theme.copyWith(textTheme: TrishaStyle.textTheme(theme.textTheme)),
           child: Scaffold(
           // backgroundColor: Colors.white,
-          backgroundColor: const Color(0xFFFAFCFF), // faint cool tint
+          backgroundColor: context.tPage(const Color(0xFFFAFCFF)), // faint cool tint
           resizeToAvoidBottomInset: true,
           body: Stack(
             children: [
@@ -361,11 +362,11 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
                   width: context.fx(32),
                   height: context.fx(32),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     shape: BoxShape.circle,
                     boxShadow: TrishaStyle.softShadow,
                   ),
-                  child: Icon(Icons.more_vert_rounded, size: context.fx(16), color: TrishaStyle.text),
+                  child: Icon(Icons.more_vert_rounded, size: context.fx(16), color: context.tFg(TrishaStyle.text)),
                 ),
               ),
             ],

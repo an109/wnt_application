@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -153,16 +154,16 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -173,7 +174,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ),
@@ -192,7 +193,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
             style: TextStyle(
               fontSize: context.fs(17),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
               height: 1.3,
             ),
           ),
@@ -250,8 +251,8 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                 borderRadius: BorderRadius.circular(200),
                 gradient: RadialGradient(
                   colors: [
-                    Colors.black.withValues(alpha: 0.12),
-                    Colors.transparent,
+                    context.tBg(Colors.black.withValues(alpha: 0.12)),
+                    context.tBg(Colors.transparent),
                   ],
                 ),
               ),
@@ -285,7 +286,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Row(
         children: [
@@ -293,10 +294,10 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
             width: context.w(28),
             height: context.w(28),
             decoration: BoxDecoration(
-              color: tint.withValues(alpha: 0.12),
+              color: context.tBg(tint.withValues(alpha: 0.12)),
               borderRadius: BorderRadius.circular(context.r(6)),
             ),
-            child: Icon(icon, size: context.w(16), color: tint),
+            child: Icon(icon, size: context.w(16), color: context.tFg(tint)),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -308,7 +309,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                   style: TextStyle(
                     fontSize: context.fs(8),
                     fontWeight: FontWeight.w600,
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
                 Text(
@@ -317,7 +318,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ],
@@ -339,14 +340,14 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: context.w(18), color: iconColor),
+              Icon(icon, size: context.w(18), color: context.tFg(iconColor)),
               SizedBox(width: context.w(8)),
               Expanded(
                 child: Text(
@@ -354,7 +355,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
@@ -362,7 +363,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
             ],
           ),
           SizedBox(height: context.h(10)),
-          const Divider(height: 1, color: DiyTripStyle.divider),
+          Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
           SizedBox(height: context.h(10)),
           child,
         ],
@@ -374,7 +375,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
     final seats = _cab.seats > 0 ? ' (${_cab.seats} seats)' : '';
     return _card(
       icon: Icons.info_rounded,
-      iconColor: DiyTokens.blue,
+      iconColor: context.tFg(DiyTokens.blue),
       title: 'About Transfer',
       child: Text(
         '${widget.transfer.title}, in a private '
@@ -383,7 +384,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
         'transfer and sightseeing drive in your package.',
         style: TextStyle(
           fontSize: context.fs(12),
-          color: DiyTripStyle.grey,
+          color: context.tFg(DiyTripStyle.grey),
           height: 1.45,
         ),
       ),
@@ -406,7 +407,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
     ];
     return _card(
       icon: Icons.stars_rounded,
-      iconColor: DiyTripStyle.orange,
+      iconColor: context.tFg(DiyTripStyle.orange),
       title: 'Highlights',
       child: Column(
         children: [
@@ -421,12 +422,12 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                     height: context.w(18),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: DiyTokens.blue.withValues(alpha: 0.12),
+                      color: context.tBg(DiyTokens.blue.withValues(alpha: 0.12)),
                     ),
                     child: Icon(
                       Icons.check_rounded,
                       size: context.w(12),
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                     ),
                   ),
                   SizedBox(width: context.w(10)),
@@ -435,7 +436,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                       point,
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ),
@@ -457,7 +458,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
         children: [
           Text(
             _error!,
-            style: TextStyle(fontSize: context.fs(12), color: DiyTripStyle.red),
+            style: TextStyle(fontSize: context.fs(12), color: context.tFg(DiyTripStyle.red)),
           ),
           TextButton(onPressed: _load, child: const Text('Retry')),
         ],
@@ -480,7 +481,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
 
     return _card(
       icon: Icons.directions_car_filled_rounded,
-      iconColor: DiyTokens.blue,
+      iconColor: context.tFg(DiyTokens.blue),
       title: 'Transfer Options',
       trailing: _loading
           ? null
@@ -488,7 +489,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
               '${options.length} Available',
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
       child: body,
@@ -510,7 +511,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(10)),
             border: Border.all(
-              color: selected ? DiyTokens.blue : DiyTripStyle.divider,
+              color: context.tLine(selected ? DiyTokens.blue : DiyTripStyle.divider),
             ),
           ),
           child: Column(
@@ -521,7 +522,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w700,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               SizedBox(height: context.h(4)),
@@ -530,14 +531,14 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                   Icon(
                     Icons.event_seat_rounded,
                     size: context.w(12),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                   SizedBox(width: context.w(4)),
                   Text(
                     '${o.seats} seats • ${o.luggage} bags',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                   SizedBox(width: context.w(8)),
@@ -545,20 +546,20 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                     '• Private',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: DiyTripStyle.green,
+                      color: context.tFg(DiyTripStyle.green),
                     ),
                   ),
                 ],
               ),
               SizedBox(height: context.h(8)),
-              const Divider(height: 1, color: DiyTripStyle.divider),
+              Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
               SizedBox(height: context.h(8)),
               Row(
                 children: [
                   Icon(
                     Icons.local_taxi_rounded,
                     size: context.w(14),
-                    color: DiyTripStyle.orange,
+                    color: context.tFg(DiyTripStyle.orange),
                   ),
                   SizedBox(width: context.w(6)),
                   Expanded(
@@ -566,14 +567,14 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                       'Dedicated door-to-door private cab (No ride sharing)',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ),
                 ],
               ),
               SizedBox(height: context.h(8)),
-              const Divider(height: 1, color: DiyTripStyle.divider),
+              Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
               SizedBox(height: context.h(10)),
               Row(
                 children: [
@@ -598,7 +599,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(13),
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                               ),
                             ),
                           )
@@ -607,8 +608,8 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                                 ? null
                                 : () => setState(() => _chosen = o.code),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
-                                color: DiyTripStyle.orange,
+                              side: BorderSide(
+                                color: context.tLine(DiyTripStyle.orange),
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
@@ -621,7 +622,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(13),
                                 fontWeight: FontWeight.w600,
-                                color: DiyTripStyle.orange,
+                                color: context.tFg(DiyTripStyle.orange),
                               ),
                             ),
                           ),
@@ -641,7 +642,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                 vertical: context.h(2),
               ),
               decoration: BoxDecoration(
-                color: DiyTokens.blue,
+                color: context.tBg(DiyTokens.blue),
                 borderRadius: BorderRadius.circular(context.r(10)),
               ),
               child: Text(
@@ -649,7 +650,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                 style: TextStyle(
                   fontSize: context.fs(8),
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),
@@ -665,7 +666,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
         style: TextStyle(
           fontSize: context.fs(13),
           fontWeight: FontWeight.w700,
-          color: DiyTripStyle.grey,
+          color: context.tFg(DiyTripStyle.grey),
         ),
       );
     }
@@ -681,12 +682,12 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
           style: TextStyle(
             fontSize: context.fs(17),
             fontWeight: FontWeight.w800,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         Text(
           'Trip total ${diyMoney(o.total!, currency: _trip.currency)}',
-          style: TextStyle(fontSize: context.fs(10), color: DiyTripStyle.grey),
+          style: TextStyle(fontSize: context.fs(10), color: context.tFg(DiyTripStyle.grey)),
         ),
       ],
     );
@@ -707,7 +708,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -717,12 +718,12 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(10)),
           for (final (label, value) in rows) ...[
-            const Divider(height: 1, color: DiyTripStyle.divider),
+            Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
             Padding(
               padding: EdgeInsets.symmetric(vertical: context.h(10)),
               child: Row(
@@ -732,7 +733,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                       label,
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ),
@@ -741,7 +742,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                 ],
@@ -770,7 +771,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
         context.h(14) + MediaQuery.of(context).padding.bottom,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
@@ -799,14 +800,14 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                         style: TextStyle(
                           fontSize: context.fs(22),
                           fontWeight: FontWeight.w800,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       TextSpan(
                         text: '/person',
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ],
@@ -816,7 +817,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                   'Total Price ${diyMoney(total, currency: _trip.currency)}',
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -828,7 +829,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
             child: ElevatedButton(
               onPressed: _updating || !_changed ? null : _update,
               style: ElevatedButton.styleFrom(
-                backgroundColor: DiyTripStyle.orange,
+                backgroundColor: context.tBg(DiyTripStyle.orange),
                 disabledBackgroundColor: const Color(0xFFFFC299),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -839,9 +840,9 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                   ? SizedBox(
                       width: context.w(18),
                       height: context.w(18),
-                      child: const CircularProgressIndicator(
+                      child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     )
                   : Text(
@@ -849,7 +850,7 @@ class _DiyTransferScreenState extends State<DiyTransferScreen> {
                       style: TextStyle(
                         fontSize: context.fs(15),
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
             ),

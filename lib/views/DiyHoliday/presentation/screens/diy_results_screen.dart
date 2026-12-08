@@ -1,4 +1,7 @@
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -283,7 +286,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
 
   Widget _scaffold() {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       // Figma floats Sort/Filter over the list rather than putting filters in
       // the app bar.
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -294,7 +297,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
           if (_opening)
             Positioned.fill(
               child: ColoredBox(
-                color: Colors.white.withValues(alpha: 0.85),
+                color: context.tBg(Colors.white.withValues(alpha: 0.85)),
                 child: const DiyLoading(message: 'Preparing your package…'),
               ),
             ),
@@ -345,12 +348,12 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
                         colors: [
-                          Colors.white,
-                          Colors.white.withOpacity(0.92),
-                          Colors.white.withOpacity(0.72),
-                          Colors.white.withOpacity(0.38),
-                          Colors.white.withOpacity(0.10),
-                          Colors.white.withOpacity(0.05),
+                          context.tBg(Colors.white),
+                          context.tBg(Colors.white.withOpacity(0.92)),
+                          context.tBg(Colors.white.withOpacity(0.72)),
+                          context.tBg(Colors.white.withOpacity(0.38)),
+                          context.tBg(Colors.white.withOpacity(0.10)),
+                          context.tBg(Colors.white.withOpacity(0.05)),
                         ],
                         stops: const [0.0, 0.20, 0.40, 0.60, 0.80, 1.0],
                       ),
@@ -370,9 +373,9 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
                         colors: [
-                          Colors.white.withOpacity(0.3),
-                          Colors.white.withOpacity(0.10),
-                          Colors.transparent,
+                          context.tBg(Colors.white.withOpacity(0.3)),
+                          context.tBg(Colors.white.withOpacity(0.10)),
+                          context.tBg(Colors.transparent),
                         ],
                         stops: const [0.0, 0.5, 1.0],
                       ),
@@ -394,7 +397,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.black.withOpacity(0.45), Colors.transparent],
+                  colors: [context.tBg(Colors.black.withOpacity(0.45)), context.tBg(Colors.transparent)],
                 ),
               ),
             ),
@@ -406,7 +409,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
             child: IconButton(
               icon: Icon(
                 Icons.arrow_back,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 size: context.w(22),
               ),
               onPressed: () => Navigator.of(context).maybePop(),
@@ -465,7 +468,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
         vertical: context.h(5),
       ),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.45),
+        color: context.tBg(Colors.black.withOpacity(0.45)),
         borderRadius: BorderRadius.circular(context.r(20)),
       ),
       child: Row(
@@ -474,7 +477,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
           Icon(
             Icons.wb_sunny_rounded,
             size: context.w(13),
-            color: const Color(0xFFFFC53D),
+            color: context.tFg(const Color(0xFFFFC53D)),
           ),
           SizedBox(width: context.w(5)),
           Text(
@@ -482,7 +485,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
             style: TextStyle(
               fontSize: context.fs(11),
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
         ],
@@ -497,10 +500,13 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
         ? ''
         : ' (${_packages.first.nights}N/${_packages.first.days}D)';
 
-    return Material(
-      color: AppColors.white.withAlpha(80),
+    return _summaryGlass(Material(
+      // Dark mode: smoked glass so the light text reads over the hero photo.
+      color: context.isDarkMode
+          ? const Color(0x9E0E1016)
+          : AppColors.white.withAlpha(80),
       borderRadius: BorderRadius.circular(context.r(12)),
-      elevation: 3,
+      elevation: context.isDarkMode ? 0 : 3,
       shadowColor: Colors.black.withOpacity(0.12),
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -522,7 +528,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   SizedBox(height: context.h(4)),
@@ -531,7 +537,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                       Icon(
                         Icons.calendar_today_rounded,
                         size: context.w(11),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                       SizedBox(width: context.w(5)),
                       Flexible(
@@ -546,7 +552,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: DiyTokens.subGrey,
+                            color: context.tFg(DiyTokens.subGrey),
                           ),
                         ),
                       ),
@@ -564,11 +570,28 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                   'assets/NewIcons/edit.png',
                   width: context.w(16),
                   height: context.w(16),
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
             ),
           ],
+        ),
+      ),
+    ));
+  }
+
+  /// Light mode: the card as designed. Dark mode: blurred backdrop + glass
+  /// rim, so the route / dates stay legible over the destination photo.
+  Widget _summaryGlass(Widget card) {
+    if (!context.isDarkMode) return card;
+    final radius = BorderRadius.circular(context.r(12));
+    return GlassCard(
+      borderRadius: radius,
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: card,
         ),
       ),
     );
@@ -608,9 +631,9 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
               vertical: context.h(7),
             ),
             decoration: BoxDecoration(
-              color: selected ? DiyTokens.blue.withOpacity(0.08) : Colors.white,
+              color: context.tBg(selected ? DiyTokens.blue.withOpacity(0.08) : Colors.white),
               border: Border.all(
-                color: selected ? DiyTokens.blue : DiyTokens.line,
+                color: context.tLine(selected ? DiyTokens.blue : DiyTokens.line),
               ),
               borderRadius: BorderRadius.circular(context.r(20)),
             ),
@@ -619,7 +642,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
               style: TextStyle(
                 fontSize: context.fs(11.5),
                 fontWeight: FontWeight.w600,
-                color: selected ? DiyTokens.blue : DiyTokens.subGrey,
+                color: context.tFg(selected ? DiyTokens.blue : DiyTokens.subGrey),
               ),
             ),
           ),
@@ -677,14 +700,14 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: context.w(16), color: DiyTokens.navy),
+              Icon(icon, size: context.w(16), color: context.tFg(DiyTokens.navy)),
               SizedBox(width: context.w(6)),
               Text(
                 label,
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
               if (label == 'Filter' && _filters.isActive) ...[
@@ -692,8 +715,8 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                 Container(
                   width: context.w(6),
                   height: context.w(6),
-                  decoration: const BoxDecoration(
-                    color: DiyTokens.orange,
+                  decoration: BoxDecoration(
+                    color: context.tBg(DiyTokens.orange),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -704,19 +727,22 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
       );
     }
 
-    return Material(
-      color: Colors.white,
-      elevation: 6,
+    return GlassBar(
+      borderRadius: BorderRadius.circular(context.r(30)),
+      child: Material(
+      color: context.isDarkMode ? Colors.transparent : Colors.white,
+      elevation: context.isDarkMode ? 0 : 6,
       shadowColor: Colors.black.withOpacity(0.2),
       borderRadius: BorderRadius.circular(context.r(30)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           half(Icons.swap_vert_rounded, 'Sort', _openSort),
-          Container(width: 1, height: context.h(20), color: DiyTokens.line),
+          Container(width: 1, height: context.h(20), color: context.tBg(DiyTokens.line)),
           half(Icons.tune_rounded, 'Filter', _openFilters),
         ],
       ),
+    ),
     );
   }
 
@@ -795,7 +821,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
             child: IconButton(
               icon: Icon(
                 Icons.arrow_back,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
                 size: context.w(22),
               ),
               onPressed: () => Navigator.of(context).maybePop(),
@@ -819,7 +845,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
         Icon(
           Icons.luggage_outlined,
           size: context.w(44),
-          color: DiyTokens.labelGrey,
+          color: context.tFg(DiyTokens.labelGrey),
         ),
         SizedBox(height: context.h(12)),
         Text(
@@ -828,7 +854,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
           style: TextStyle(
             fontSize: context.fs(15),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
         SizedBox(height: context.h(6)),
@@ -842,7 +868,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
           style: TextStyle(
             fontSize: context.fs(12),
             height: 1.45,
-            color: DiyTokens.subGrey,
+            color: context.tFg(DiyTokens.subGrey),
           ),
         ),
         if (active.isNotEmpty) ...[
@@ -855,14 +881,14 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
               for (final (label, cleared) in active)
                 GestureDetector(
                   onTap: () => _applyFilters(cleared),
-                  child: Container(
+                  child: GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: context.w(12),
                       vertical: context.h(7),
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: DiyTokens.blue),
+                      color: context.tBg(Colors.white),
+                      border: Border.all(color: context.tLine(DiyTokens.blue)),
                       borderRadius: BorderRadius.circular(context.r(20)),
                     ),
                     child: Row(
@@ -873,18 +899,18 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(11.5),
                             fontWeight: FontWeight.w600,
-                            color: DiyTokens.blue,
+                            color: context.tFg(DiyTokens.blue),
                           ),
                         ),
                         SizedBox(width: context.w(5)),
                         Icon(
                           Icons.close_rounded,
                           size: context.w(13),
-                          color: DiyTokens.blue,
+                          color: context.tFg(DiyTokens.blue),
                         ),
                       ],
                     ),
-                  ),
+                  )),
                 ),
             ],
           ),
@@ -897,7 +923,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w700,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ),
@@ -908,8 +934,8 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
             child: OutlinedButton(
               onPressed: _openEditSearch,
               style: OutlinedButton.styleFrom(
-                foregroundColor: DiyTokens.blue,
-                side: const BorderSide(color: DiyTokens.blue),
+                foregroundColor: context.tFg(DiyTokens.blue),
+                side: BorderSide(color: context.tLine(DiyTokens.blue)),
               ),
               child: const Text('Edit your search'),
             ),
@@ -989,7 +1015,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
             );

@@ -1,6 +1,7 @@
 import 'dart:developer' as developer;
 
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:upgrader/upgrader.dart';
@@ -58,6 +59,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'core/constants/urls.dart';
+import 'core/resources/app_palette.dart';
+import 'core/services/theme_controller.dart';
 import 'core/services/app_update_service.dart';
 import 'core/services/exchange_rate_service.dart';
 import 'core/services/push_notification_service.dart';
@@ -74,6 +77,9 @@ final Upgrader _upgrader = Upgrader(
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Compile the liquid-glass shaders up front so the bottom nav is glass on
+  // its first frame instead of briefly frosted.
+  await LiquidGlassShaders.ensureLoaded();
   // Config comes from google-services.json / GoogleService-Info.plist.
   await Firebase.initializeApp();
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
@@ -85,6 +91,8 @@ void main() async {
       Urls.setCountry(savedCountry);
     }
   }
+
+  await ThemeController.load();
 
   await di.initializeDependencies();
 
@@ -160,7 +168,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => di.sl<AkflightsBloc>()),
       ],
 
-      child: MaterialApp(
+      child: ValueListenableBuilder<ThemeMode>(
+        valueListenable: ThemeController.mode,
+        builder: (context, themeMode, _) => MaterialApp(
         navigatorKey: PushNotificationService.navigatorKey,
         debugShowCheckedModeBanner: false,
         title: 'WanderNova',
@@ -187,11 +197,74 @@ class MyApp extends StatelessWidget {
           scaffoldBackgroundColor: const Color(0xFFFFFFFF),
           // 'Dirham' supplies the UAE Dirham sign (U+20C3) that system fonts lack.
           fontFamilyFallback: const ['Dirham'],
-          textTheme: GoogleFonts.manropeTextTheme(Theme.of(context).textTheme)
+          // Built from a plain ThemeData (not Theme.of(context)) so its
+          // TextStyles have inherit: true like the dark theme's — otherwise
+          // the light↔dark switch animation throws "Failed to interpolate
+          // TextStyles with different inherit values".
+          textTheme: GoogleFonts.manropeTextTheme(
+                  ThemeData(useMaterial3: true).textTheme)
               .apply(fontFamilyFallback: const ['Dirham']),
+          extensions: const [AppPalette.light],
         ),
+        darkTheme: _glassBlackTheme(),
+        themeMode: themeMode,
         home: const SplashScreen(),
+      ),
       ),
     );
   }
+}
+
+/// Dark theme ("glass black"). Only used when the user turns on dark mode;
+/// the light theme above is unchanged.
+ThemeData _glassBlackTheme() {
+  const p = AppPalette.dark;
+  final base = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF0066CB),
+      brightness: Brightness.dark,
+      primary: const Color(0xFF3D9BFF),
+      secondary: const Color(0xFFFF6600),
+      surface: p.surface,
+      onSurface: p.text,
+    ),
+    scaffoldBackgroundColor: p.background,
+    canvasColor: p.background,
+    dividerColor: p.divider,
+    fontFamilyFallback: const ['Dirham'],
+    extensions: const [AppPalette.dark],
+  );
+  return base.copyWith(
+    textTheme: GoogleFonts.manropeTextTheme(base.textTheme)
+        .apply(fontFamilyFallback: const ['Dirham']),
+    appBarTheme: AppBarTheme(
+      backgroundColor: p.background,
+      surfaceTintColor: Colors.transparent,
+      foregroundColor: p.text,
+      elevation: 0,
+    ),
+    cardTheme: CardThemeData(
+      color: p.surface,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: p.border),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: p.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    drawerTheme: DrawerThemeData(
+      backgroundColor: p.background,
+      surfaceTintColor: Colors.transparent,
+    ),
+    dividerTheme: DividerThemeData(color: p.divider),
+  );
 }

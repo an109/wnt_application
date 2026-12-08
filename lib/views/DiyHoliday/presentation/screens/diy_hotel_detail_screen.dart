@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -196,16 +198,16 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
         : widget.hotelName;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -221,14 +223,14 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             Text(
               _dateLine,
               style: TextStyle(
                 fontSize: context.fs(10),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],
@@ -242,7 +244,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ),
@@ -282,7 +284,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                 style: TextStyle(
                   fontSize: context.fs(19),
                   fontWeight: FontWeight.w700,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             ),
@@ -302,7 +304,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     if (hotel.reviewCount > 0)
@@ -310,7 +312,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                         text: '(${hotel.reviewCount})',
                         style: TextStyle(
                           fontSize: context.fs(8),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                   ],
@@ -328,13 +330,13 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                 width: context.w(24),
                 height: context.w(24),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF6EC),
+                  color: context.tBg(const Color(0xFFEAF6EC)),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
                 child: Icon(
                   Icons.location_on_rounded,
                   size: context.w(15),
-                  color: DiyTripStyle.orange,
+                  color: context.tFg(DiyTripStyle.orange),
                 ),
               ),
               SizedBox(width: context.w(10)),
@@ -343,7 +345,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                   hotel.location,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ),
@@ -367,7 +369,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
           Center(
             child: Text.rich(
               TextSpan(
-                style: TextStyle(fontSize: context.fs(8), color: Colors.black),
+                style: TextStyle(fontSize: context.fs(8), color: context.tFg(Colors.black)),
                 children: [
                   if (hotel.checkInTime.isNotEmpty) ...[
                     const TextSpan(text: 'Check in : '),
@@ -392,7 +394,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
           ),
         ],
         SizedBox(height: context.h(12)),
-        const Divider(height: 1, color: DiyTripStyle.divider),
+        Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
         if (hotel.facilities.isNotEmpty) ...[
           SizedBox(height: context.h(18)),
           _amenities(hotel.facilities),
@@ -403,7 +405,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         SizedBox(height: context.h(12)),
@@ -412,7 +414,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
             'No rooms are available for these dates.',
             style: TextStyle(
               fontSize: context.fs(12),
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
           ),
         for (final room in hotel.rooms)
@@ -469,7 +471,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: radius,
-                          color: Colors.black.withValues(alpha: 0.4),
+                          color: context.tBg(Colors.black.withValues(alpha: 0.4)),
                         ),
                         alignment: Alignment.center,
                         child: Column(
@@ -486,7 +488,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(11),
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                               ),
                             ),
                           ],
@@ -511,16 +513,16 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(4)),
-        border: Border.all(color: DiyTokens.blue),
+        border: Border.all(color: context.tLine(DiyTokens.blue)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: context.w(12), color: DiyTokens.blue),
+          Icon(icon, size: context.w(12), color: context.tFg(DiyTokens.blue)),
           SizedBox(width: context.w(5)),
           Text(
             text,
-            style: TextStyle(fontSize: context.fs(9), color: DiyTokens.blue),
+            style: TextStyle(fontSize: context.fs(9), color: context.tFg(DiyTokens.blue)),
           ),
         ],
       ),
@@ -537,7 +539,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         SizedBox(height: context.h(12)),
@@ -548,7 +550,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(8)),
-            border: Border.all(color: DiyTripStyle.border),
+            border: Border.all(color: context.tLine(DiyTripStyle.border)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -583,7 +585,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                 'See All Amenities  >',
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ),
@@ -595,7 +597,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
   void _allAmenities(List<String> facilities) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
@@ -651,7 +653,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
         border: Border.all(
-          color: room.isSelected ? DiyTokens.blue : DiyTripStyle.border,
+          color: context.tLine(room.isSelected ? DiyTokens.blue : DiyTripStyle.border),
         ),
       ),
       child: Column(
@@ -662,7 +664,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           Text(
@@ -671,7 +673,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: context.fs(11),
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
           ),
           SizedBox(height: context.h(10)),
@@ -690,13 +692,15 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                     Positioned(
                       left: 0,
                       bottom: 0,
-                      child: Container(
+                      child: GlassCard(borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(context.r(6)),
+                          ), child: Container(
                         padding: EdgeInsets.symmetric(
                           horizontal: context.w(5),
                           vertical: context.h(2),
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.tBg(Colors.white),
                           borderRadius: BorderRadius.only(
                             topRight: Radius.circular(context.r(6)),
                           ),
@@ -706,19 +710,19 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                             Icon(
                               Icons.photo_camera_outlined,
                               size: context.w(10),
-                              color: DiyTokens.blue,
+                              color: context.tFg(DiyTokens.blue),
                             ),
                             SizedBox(width: context.w(3)),
                             Text(
                               '${room.images.length}',
                               style: TextStyle(
                                 fontSize: context.fs(9),
-                                color: DiyTokens.blue,
+                                color: context.tFg(DiyTokens.blue),
                               ),
                             ),
                           ],
                         ),
-                      ),
+                      )),
                     ),
                 ],
               ),
@@ -738,7 +742,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                         'View Room Details  >',
                         style: TextStyle(
                           fontSize: context.fs(10),
-                          color: DiyTokens.blue,
+                          color: context.tFg(DiyTokens.blue),
                         ),
                       ),
                     ),
@@ -753,7 +757,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
             padding: EdgeInsets.all(context.w(10)),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.r(8)),
-              border: Border.all(color: DiyTripStyle.divider),
+              border: Border.all(color: context.tLine(DiyTripStyle.divider)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -763,7 +767,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                     Icon(
                       Icons.restaurant_rounded,
                       size: context.w(14),
-                      color: DiyTripStyle.green,
+                      color: context.tFg(DiyTripStyle.green),
                     ),
                     SizedBox(width: context.w(6)),
                     Expanded(
@@ -772,7 +776,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                     ),
@@ -783,14 +787,14 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                           vertical: context.h(1),
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE6F6EA),
+                          color: context.tBg(const Color(0xFFE6F6EA)),
                           borderRadius: BorderRadius.circular(context.r(8)),
                         ),
                         child: Text(
                           'Active',
                           style: TextStyle(
                             fontSize: context.fs(9),
-                            color: DiyTripStyle.green,
+                            color: context.tFg(DiyTripStyle.green),
                           ),
                         ),
                       ),
@@ -805,7 +809,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                         Icon(
                           Icons.check_rounded,
                           size: context.w(12),
-                          color: DiyTripStyle.green,
+                          color: context.tFg(DiyTripStyle.green),
                         ),
                         SizedBox(width: context.w(6)),
                         Expanded(
@@ -813,7 +817,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                             b,
                             style: TextStyle(
                               fontSize: context.fs(10.5),
-                              color: DiyTripStyle.green,
+                              color: context.tFg(DiyTripStyle.green),
                             ),
                           ),
                         ),
@@ -842,7 +846,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -867,14 +871,14 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                           style: TextStyle(
                             fontSize: context.fs(20),
                             fontWeight: FontWeight.w800,
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                           ),
                         ),
                         TextSpan(
                           text: '/adult',
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: DiyTripStyle.grey,
+                            color: context.tFg(DiyTripStyle.grey),
                           ),
                         ),
                       ],
@@ -887,7 +891,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                   child: OutlinedButton(
                     onPressed: _applyingRef != null ? null : () => _pick(room),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: DiyTripStyle.orange),
+                      side: BorderSide(color: context.tLine(DiyTripStyle.orange)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6)),
                       ),
@@ -896,9 +900,9 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                         ? SizedBox(
                             width: context.w(16),
                             height: context.w(16),
-                            child: const CircularProgressIndicator(
+                            child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: DiyTripStyle.orange,
+                              color: context.tFg(DiyTripStyle.orange),
                             ),
                           )
                         : Text(
@@ -906,7 +910,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
                             style: TextStyle(
                               fontSize: context.fs(13),
                               fontWeight: FontWeight.w600,
-                              color: DiyTripStyle.orange,
+                              color: context.tFg(DiyTripStyle.orange),
                             ),
                           ),
                   ),
@@ -923,7 +927,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
       padding: EdgeInsets.only(bottom: context.h(4)),
       child: Row(
         children: [
-          Icon(icon, size: context.w(14), color: DiyTripStyle.grey),
+          Icon(icon, size: context.w(14), color: context.tFg(DiyTripStyle.grey)),
           SizedBox(width: context.w(6)),
           Expanded(
             child: Text(
@@ -932,7 +936,7 @@ class _DiyHotelDetailScreenState extends State<DiyHotelDetailScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ),

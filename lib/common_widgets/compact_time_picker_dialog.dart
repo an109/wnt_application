@@ -5,6 +5,7 @@ import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Compact analog-clock time picker (drag or tap an hour on the dial),
 /// styled to match [CompactDatePickerDialog]'s card treatment. The Figma
 /// this matches only shows a 12-number dial with no AM/PM control, but a
@@ -85,7 +86,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
           style: TextStyle(
             fontSize: context.fs(12),
             fontWeight: FontWeight.w600,
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ),
         SizedBox(height: context.h(18)),
@@ -95,7 +96,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
         SizedBox(height: context.h(14)),
         Center(child: _amPmToggle(context)),
         SizedBox(height: context.h(18)),
-        Divider(height: 1, color: _stroke),
+        Divider(height: 1, color: context.tLine(_stroke)),
         SizedBox(height: context.h(14)),
         _footerButtons(context),
       ],
@@ -116,7 +117,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
         height: size,
         decoration:  BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.lightblue.withValues(alpha: 0.4),
+          color: context.tBg(AppColors.lightblue.withValues(alpha: 0.4)),
         ),
         child: Stack(
           alignment: Alignment.center,
@@ -127,7 +128,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
             Container(
               width: context.w(6),
               height: context.w(6),
-              decoration: BoxDecoration(color: _accent, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(_accent), shape: BoxShape.circle),
             ),
           ],
         ),
@@ -154,7 +155,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
           child: Text(
             '$hour',
             style: TextStyle(
-              color: selected ? Colors.transparent : AppColors.subhead,
+              color: context.tFg(selected ? Colors.transparent : AppColors.subhead),
               fontWeight: FontWeight.w400,
               fontSize: context.fs(13),
             ),
@@ -181,11 +182,11 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
               width: context.w(42),
               height: context.w(42),
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: _accent, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(_accent), shape: BoxShape.circle),
               child: Text(
                 '$_hour12',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontWeight: FontWeight.w700,
                   fontSize: context.fs(13),
                 ),
@@ -215,7 +216,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
             style: TextStyle(
               fontSize: context.fs(22),
               fontWeight: FontWeight.w700,
-              color: _ink,
+              color: context.tFg(_ink),
             ),
           ),
         ),
@@ -243,9 +244,9 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
       height: context.h(56),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: active
+        color: context.tBg(active
             ? _accent.withValues(alpha: 0.08)
-            : const Color(0xFFF3F4F6),
+            : const Color(0xFFF3F4F6)),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Text(
@@ -253,7 +254,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
         style: TextStyle(
           fontSize: context.fs(26),
           fontWeight: FontWeight.w700,
-          color: active ? _accent : const Color(0xff9CA3AF),
+          color: context.tFg(active ? _accent : const Color(0xff9CA3AF)),
         ),
       ),
     );
@@ -265,7 +266,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
     return Container(
       padding: EdgeInsets.all(context.w(3)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F4F6),
+        color: context.tBg(Color(0xFFF3F4F6)),
         borderRadius: BorderRadius.circular(context.r(4)),
       ),
       child: Row(
@@ -303,7 +304,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
           vertical: context.h(6),
         ),
         decoration: BoxDecoration(
-          color: selected ? _accent : Colors.transparent,
+          color: context.tBg(selected ? _accent : Colors.transparent),
           borderRadius: BorderRadius.circular(context.r(4)),
         ),
         child: Text(
@@ -311,7 +312,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
           style: TextStyle(
             fontSize: context.fs(11),
             fontWeight: FontWeight.w700,
-            color: selected ? Colors.white : _muted,
+            color: context.tFg(selected ? Colors.white : _muted),
           ),
         ),
       ),
@@ -327,7 +328,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
           child: OutlinedButton(
             onPressed: _reset,
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: _stroke),
+              side:  BorderSide(color: context.tLine(_stroke)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
               ),
@@ -335,7 +336,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
             child: Text(
               'RESET',
               style: TextStyle(
-                color: _ink,
+                color: context.tFg(_ink),
                 fontWeight: FontWeight.w700,
                 fontSize: context.fs(12),
               ),
@@ -347,7 +348,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
           child: ElevatedButton(
             onPressed: _done,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xffF97316),
+              backgroundColor: context.tBg(Color(0xffF97316)),
               padding: EdgeInsets.symmetric(vertical: context.h(12)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(12)),
@@ -356,7 +357,7 @@ class _CompactTimePickerDialogState extends State<CompactTimePickerDialog> {
             child: Text(
               'DONE',
               style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontWeight: FontWeight.w700,
                 fontSize: context.fs(12),
               ),

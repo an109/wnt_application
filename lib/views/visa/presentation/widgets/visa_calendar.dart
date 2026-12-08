@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../utils/visa_theme.dart';
@@ -110,7 +111,8 @@ class VisaMonthGrid extends StatelessWidget {
     if (circleSelection) {
       final isToday = d == today && inMonth;
       return GestureDetector(
-        onTap: disabled ? null : () => onTap(d),
+        behavior: HitTestBehavior.opaque,
+      onTap: disabled ? null : () => onTap(d),
         child: Center(
           child: Container(
             width: 34,
@@ -144,6 +146,7 @@ class VisaMonthGrid extends StatelessWidget {
         (isStart && e != null && e != s) ||
         (isEnd && s != null && e != s);
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: disabled ? null : () => onTap(d),
       child: SizedBox(
         height: 30,

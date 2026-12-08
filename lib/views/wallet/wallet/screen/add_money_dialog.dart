@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -84,7 +86,7 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
+                    icon: GlassClose(size: context.w(30), child: const Icon(Icons.close)),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                   ),
@@ -149,7 +151,7 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
                     },
                     selectedColor: Colors.red.shade50,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.red.shade700 : Colors.black87,
+                      color: context.tFg(isSelected ? Colors.red.shade700 : Colors.black87),
                       fontWeight: isSelected
                           ? FontWeight.w600
                           : FontWeight.normal,
@@ -179,7 +181,7 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
                 'Choose UPI, card, net banking or e-wallet on the next step.',
                 style: TextStyle(
                   fontSize: context.bodySmall,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
 
@@ -215,8 +217,8 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
                     child: ElevatedButton(
                       onPressed: amount > 0 ? () => _pay(amount) : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red.shade600,
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.tBg(Colors.red.shade600),
+                        foregroundColor: context.tFg(Colors.white),
                         padding: EdgeInsets.symmetric(
                           vertical: context.gapMedium,
                         ),
@@ -434,7 +436,7 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: color,
+        backgroundColor: context.tBg(color),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -468,24 +470,24 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
       key: const ValueKey('payment_method_card'), // Unique key for this card
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.red.shade200),
+        border: Border.all(color: context.tLine(Colors.red.shade200)),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
-        color: Colors.red.shade50,
+        color: context.tBg(Colors.red.shade50),
       ),
       child: Row(
         children: [
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusSmall), child: Container(
             padding: EdgeInsets.all(context.gapSmall),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.borderRadiusSmall),
             ),
             child: Icon(
               Icons.payment,
-              color: Colors.red.shade600,
+              color: context.tFg(Colors.red.shade600),
               size: context.iconMedium,
             ),
-          ),
+          )),
           SizedBox(width: context.gapMedium),
           Expanded(
             child: Column(
@@ -502,7 +504,7 @@ class _AddMoneyDialogState extends State<AddMoneyDialog> {
                   'UPI, Card, Net Banking, Wallets (INR)',
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
               ],

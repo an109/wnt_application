@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 
@@ -20,7 +21,7 @@ class PackageBottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: context.tBg(Colors.black),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.3),
@@ -46,7 +47,7 @@ class PackageBottomBar extends StatelessWidget {
                       '₹$originalPrice',
                       style: TextStyle(
                         fontSize: context.labelSmall,
-                        color: AppColors.textLight,
+                        color: context.tFg(AppColors.textLight),
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
@@ -59,7 +60,7 @@ class PackageBottomBar extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.headlineSmall,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.white,
+                            color: context.tFg(AppColors.white),
                           ),
                         ),
                         SizedBox(width: context.gapXXSmall),
@@ -67,7 +68,7 @@ class PackageBottomBar extends StatelessWidget {
                           'Per person',
                           style: TextStyle(
                             fontSize: context.labelSmall,
-                            color: AppColors.textLight,
+                            color: context.tFg(AppColors.textLight),
                           ),
                         ),
                       ],
@@ -83,7 +84,7 @@ class PackageBottomBar extends StatelessWidget {
                   vertical: context.hp(1),
                 ),
                 decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.white),
+                  border: Border.all(color: context.tLine(AppColors.white)),
                   borderRadius: BorderRadius.circular(context.borderRadiusSmall),
                 ),
                 child: Row(
@@ -93,11 +94,11 @@ class PackageBottomBar extends StatelessWidget {
                       '$offersCount Offers',
                       style: TextStyle(
                         fontSize: context.labelMedium,
-                        color: AppColors.white,
+                        color: context.tFg(AppColors.white),
                       ),
                     ),
                     SizedBox(width: context.gapXXSmall),
-                    Icon(Icons.keyboard_arrow_up, color: AppColors.white, size: context.iconXSmall),
+                    Icon(Icons.keyboard_arrow_up, color: context.tFg(AppColors.white), size: context.iconXSmall),
                   ],
                 ),
               ),
@@ -110,8 +111,8 @@ class PackageBottomBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Color(0xFF4FC3F7),
-                      AppColors.primary,
+                      context.tBg(Color(0xFF4FC3F7)),
+                      context.tBg(AppColors.primary),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(context.borderRadiusMedium),
@@ -123,7 +124,7 @@ class PackageBottomBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.titleSmall,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.white,
+                      color: context.tFg(AppColors.white),
                       letterSpacing: 1,
                     ),
                   ),

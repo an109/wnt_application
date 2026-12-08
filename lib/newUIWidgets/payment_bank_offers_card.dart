@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/services/bank_offer_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// "Bank offers" card for the flight payment page: a code box plus every
 /// card/bank offer with Apply / Remove, so the traveller can pick or change
 /// the offer right before paying.
@@ -108,13 +110,12 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
   Widget build(BuildContext context) {
     if (_offers.isEmpty) return const SizedBox.shrink();
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(top: context.h(widget.topSpace), bottom: context.h(16)), child: Container(
       width: double.infinity,
-      margin: EdgeInsets.only(top: context.h(widget.topSpace), bottom: context.h(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       padding: EdgeInsets.all(context.w(14)),
       child: ValueListenableBuilder<BankOffer?>(
@@ -127,14 +128,14 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
               Row(
                 children: [
                   Icon(Icons.local_offer_rounded,
-                      size: context.w(18), color: _green),
+                      size: context.w(18), color: context.tFg(_green)),
                   SizedBox(width: context.w(8)),
                   Text(
                     'Bank offers',
                     style: TextStyle(
                       fontSize: context.fs(15),
                       fontWeight: FontWeight.w700,
-                      color: _ink,
+                      color: context.tFg(_ink),
                     ),
                   ),
                 ],
@@ -161,7 +162,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                             vertical: context.h(11)),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(context.r(8)),
-                          borderSide: const BorderSide(color: _stroke),
+                          borderSide:  BorderSide(color: context.tLine(_stroke)),
                         ),
                       ),
                     ),
@@ -170,8 +171,8 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                   TextButton(
                     onPressed: _applyCode,
                     style: TextButton.styleFrom(
-                      backgroundColor: _blue,
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(_blue),
+                      foregroundColor: context.tFg(Colors.white),
                       padding: EdgeInsets.symmetric(
                           horizontal: context.w(18), vertical: context.h(11)),
                       shape: RoundedRectangleBorder(
@@ -191,7 +192,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                   child: Text(_codeError,
                       style: TextStyle(
                           fontSize: context.fs(12),
-                          color: const Color(0xFFDC2626))),
+                          color: context.tFg(Color(0xFFDC2626)))),
                 ),
               if (_codeNote.isNotEmpty && _codeError.isEmpty)
                 Padding(
@@ -200,7 +201,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                       style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
-                          color: _green)),
+                          color: context.tFg(_green))),
                 ),
               SizedBox(height: context.h(12)),
               for (final o in _offers) ...[
@@ -211,7 +212,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _offerRow(BuildContext context, BankOffer o, BankOffer? selected) {
@@ -222,10 +223,10 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: applied ? const Color(0xFFECFDF5) : Colors.white,
+        color: context.tBg(applied ? const Color(0xFFECFDF5) : Colors.white),
         borderRadius: BorderRadius.circular(context.r(10)),
         border: Border.all(
-          color: applied ? const Color(0xFF10B981) : _stroke,
+          color: context.tLine(applied ? const Color(0xFF10B981) : _stroke),
           width: applied ? 1.5 : 1,
         ),
       ),
@@ -241,12 +242,12 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
               style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w700,
-                  color: _ink),
+                  color: context.tFg(_ink)),
             ),
             SizedBox(height: context.h(2)),
             Text(o.displayText,
                 style: TextStyle(
-                    fontSize: context.fs(13), color: const Color(0xFF374151))),
+                    fontSize: context.fs(13), color: context.tFg(Color(0xFF374151)))),
             SizedBox(height: context.h(2)),
             Text(
               below
@@ -257,7 +258,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: below ? FontWeight.w600 : FontWeight.w400,
-                color: below ? const Color(0xFFB45309) : _muted,
+                color: context.tFg(below ? const Color(0xFFB45309) : _muted),
               ),
             ),
             SizedBox(height: context.h(6)),
@@ -280,7 +281,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: applied ? const Color(0xFFDC2626) : _blue,
+                        color: context.tFg(applied ? const Color(0xFFDC2626) : _blue),
                       ),
                     ),
                   ),
@@ -295,7 +296,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                       style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w700,
-                          color: _blue),
+                          color: context.tFg(_blue)),
                     ),
                   ),
               ],
@@ -307,7 +308,7 @@ class _PaymentBankOffersCardState extends State<PaymentBankOffersCard> {
                     style: TextStyle(
                         fontSize: context.fs(12),
                         height: 1.5,
-                        color: const Color(0xFF4B5563))),
+                        color: context.tFg(Color(0xFF4B5563)))),
               ),
           ],
         ),

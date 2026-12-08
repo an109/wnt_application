@@ -23,6 +23,7 @@ import '../../../ResetPassword/presentation/bloc/reset_password_bloc.dart';
 import '../../../ResetPassword/presentation/bloc/reset_password_event.dart';
 import '../../../ResetPassword/presentation/bloc/reset_password_state.dart';
 import 'package:wander_nova/views/home/presentation/festive/welcome_reward.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../main.dart'; // ← HomeScreen import (adjust path if needed)
 
 enum _ForgotStage { none, email, otp, newPassword }
@@ -94,14 +95,14 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(state.errorMessage),
-                    backgroundColor: Colors.red,
+                    backgroundColor: context.tBg(Colors.red),
                   ),
                 );
               } else if (state is LoginValidationError) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('${state.field}: ${state.message}'),
-                    backgroundColor: Colors.orange,
+                    backgroundColor: context.tBg(Colors.orange),
                   ),
                 );
               }
@@ -118,14 +119,14 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                           ? state.sendOtpEntity.message
                           : 'Verification code sent to your email',
                     ),
-                    backgroundColor: Colors.green,
+                    backgroundColor: context.tBg(Colors.green),
                   ),
                 );
               } else if (state is SendOtpFailed) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(_extractError(state.dataState, 'Failed to send verification code. Please try again.')),
-                    backgroundColor: Colors.red,
+                    backgroundColor: context.tBg(Colors.red),
                   ),
                 );
               }
@@ -139,7 +140,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(_extractError(state.dataState, 'Invalid verification code. Please try again.')),
-                    backgroundColor: Colors.red,
+                    backgroundColor: context.tBg(Colors.red),
                   ),
                 );
               }
@@ -155,7 +156,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                           ? state.resetPasswordEntity.message
                           : 'Password reset successful. Please login with your new password.',
                     ),
-                    backgroundColor: Colors.green,
+                    backgroundColor: context.tBg(Colors.green),
                   ),
                 );
                 _resetForgotFlow();
@@ -163,7 +164,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(_extractError(state.dataState, 'Failed to reset password. Please try again.')),
-                    backgroundColor: Colors.red,
+                    backgroundColor: context.tBg(Colors.red),
                   ),
                 );
               }
@@ -210,7 +211,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: context.fs(13.5),
-            color: AppColors.authSubtle,
+            color: context.tFg(AppColors.authSubtle),
             height: 1.4,
           ),
         ),
@@ -226,10 +227,10 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
       textStyle: TextStyle(
         fontSize: context.fs(20),
         fontWeight: FontWeight.w600,
-        color: AppColors.authInk,
+        color: context.tFg(AppColors.authInk),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.w(10)),
         border: Border.all(
           color: border ?? AppColors.authFieldBorder,
@@ -265,7 +266,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: AppColors.authSubtle,
+                color: context.tFg(AppColors.authSubtle),
                 height: 1.4,
               ),
             ),
@@ -278,7 +279,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
             style: TextStyle(
               fontSize: context.fs(14.5),
               fontWeight: FontWeight.w500,
-              color: AppColors.authInk,
+              color: context.tFg(AppColors.authInk),
             ),
             decoration: authFieldDecoration(
               context,
@@ -296,7 +297,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
                     size: context.w(20),
-                    color: AppColors.authSubtle,
+                    color: context.tFg(AppColors.authSubtle),
                   ),
                 ),
               ),
@@ -326,7 +327,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
             ),
@@ -373,7 +374,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
           style: TextStyle(
             fontSize: context.fs(14.5),
             fontWeight: FontWeight.w500,
-            color: AppColors.authInk,
+            color: context.tFg(AppColors.authInk),
           ),
           decoration: authFieldDecoration(
             context,
@@ -450,7 +451,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
               "Haven't got the email yet? ",
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: AppColors.authSubtle,
+                color: context.tFg(AppColors.authSubtle),
               ),
             ),
             GestureDetector(
@@ -462,7 +463,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                   fontWeight: FontWeight.w500,
                   decoration: TextDecoration.underline,
                   decorationColor: AppColors.AppBlue,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
             ),
@@ -537,7 +538,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
       style: TextStyle(
         fontSize: context.fs(14.5),
         fontWeight: FontWeight.w500,
-        color: AppColors.authInk,
+        color: context.tFg(AppColors.authInk),
       ),
       decoration: authFieldDecoration(
         context,
@@ -554,7 +555,7 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
                   ? Icons.visibility_off_outlined
                   : Icons.visibility_outlined,
               size: context.w(20),
-              color: AppColors.authSubtle,
+              color: context.tFg(AppColors.authSubtle),
             ),
           ),
         ),
@@ -598,9 +599,9 @@ class _LoginPasswordPopupState extends State<LoginPasswordPopup> {
   void _verifyForgotOtp() {
     if (_otpCode.length != 6) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+         SnackBar(
           content: Text('Please enter the complete verification code'),
-          backgroundColor: Colors.orange,
+          backgroundColor: context.tBg(Colors.orange),
         ),
       );
       return;
@@ -774,7 +775,7 @@ class _ForgotError extends StatelessWidget {
         Icon(
           Icons.error_outline,
           size: context.w(16),
-          color: AppColors.OrangeColor,
+          color: context.tFg(AppColors.OrangeColor),
         ),
         SizedBox(width: context.w(6)),
         Expanded(
@@ -782,7 +783,7 @@ class _ForgotError extends StatelessWidget {
             message,
             style: TextStyle(
               fontSize: context.fs(12.5),
-              color: AppColors.OrangeColor,
+              color: context.tFg(AppColors.OrangeColor),
               fontWeight: FontWeight.w500,
             ),
           ),

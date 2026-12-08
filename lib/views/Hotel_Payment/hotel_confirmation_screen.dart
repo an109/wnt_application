@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/injection_container.dart' as di;
 import 'package:wander_nova/views/home/presentation/screens/home_screen.dart';
@@ -180,10 +182,10 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
       canPop: false,
       onPopInvoked: (_) => _goHome(context),
       child: Scaffold(
-        backgroundColor: const Color(0xFFF5F7FA),
+        backgroundColor: context.tPage(const Color(0xFFF5F7FA)),
         appBar: AppBar(
           title: const WanderNovaLogo(scaleFactor: 0.6),
-          backgroundColor: Colors.white,
+          backgroundColor: context.tPage(Colors.white),
           elevation: 0,
           automaticallyImplyLeading: false,
           actions: [
@@ -236,17 +238,17 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.gapLarge),
       decoration: BoxDecoration(
-        color: widget.isPending ? Colors.orange.shade50 : Colors.green.shade50,
+        color: context.tBg(widget.isPending ? Colors.orange.shade50 : Colors.green.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
         border: Border.all(
-            color: widget.isPending ? Colors.orange.shade200 : Colors.green.shade200),
+            color: context.tLine(widget.isPending ? Colors.orange.shade200 : Colors.green.shade200)),
       ),
       child: Column(
         children: [
           Icon(
             widget.isPending ? Icons.access_time_rounded : Icons.check_circle_rounded,
             size: 64,
-            color: widget.isPending ? Colors.orange.shade600 : Colors.green.shade600,
+            color: context.tFg(widget.isPending ? Colors.orange.shade600 : Colors.green.shade600),
           ),
           SizedBox(height: context.gapMedium),
           Text(
@@ -254,7 +256,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
             style: TextStyle(
               fontSize: context.headlineMedium,
               fontWeight: FontWeight.bold,
-              color: widget.isPending ? Colors.orange.shade800 : Colors.green.shade800,
+              color: context.tFg(widget.isPending ? Colors.orange.shade800 : Colors.green.shade800),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -265,7 +267,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: widget.isPending ? Colors.orange.shade700 : Colors.green.shade700,
+              color: context.tFg(widget.isPending ? Colors.orange.shade700 : Colors.green.shade700),
             ),
           ),
         ],
@@ -303,7 +305,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.hotel, color: Colors.green.shade700, size: context.iconMedium),
+              Icon(Icons.hotel, color: context.tFg(Colors.green.shade700), size: context.iconMedium),
               SizedBox(width: context.gapSmall),
               Text(
                 'Hotel Confirmation Number',
@@ -324,9 +326,9 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: context.tBg(Colors.blue.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: context.tLine(Colors.blue.shade200)),
       ),
       child: Row(
         children: [
@@ -335,10 +337,10 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
               width: 18,
               height: 18,
               child: CircularProgressIndicator(
-                  strokeWidth: 2, color: Colors.blue.shade700),
+                  strokeWidth: 2, color: context.tFg(Colors.blue.shade700)),
             )
           else
-            Icon(Icons.info_outline, color: Colors.blue.shade700, size: 18),
+            Icon(Icons.info_outline, color: context.tFg(Colors.blue.shade700), size: 18),
           SizedBox(width: context.gapMedium),
           Expanded(
             child: Text(
@@ -348,7 +350,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
                       ? _hcnMessage
                       : 'Hotel confirmation number (HCN) will be provided per TBO SLA.',
               style: TextStyle(
-                  color: Colors.blue.shade800, fontSize: context.bodySmall),
+                  color: context.tFg(Colors.blue.shade800), fontSize: context.bodySmall),
             ),
           ),
         ],
@@ -360,21 +362,21 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.orange.shade50,
+        color: context.tBg(Colors.orange.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.orange.shade200),
+        border: Border.all(color: context.tLine(Colors.orange.shade200)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.warning_amber_rounded,
-              color: Colors.orange.shade700, size: context.iconMedium),
+              color: context.tFg(Colors.orange.shade700), size: context.iconMedium),
           SizedBox(width: context.gapMedium),
           Expanded(
             child: Text(
               _hcnMessage,
               style: TextStyle(
-                  color: Colors.orange.shade800, fontSize: context.bodySmall),
+                  color: context.tFg(Colors.orange.shade800), fontSize: context.bodySmall),
             ),
           ),
         ],
@@ -392,14 +394,14 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
               Text(label,
                   style: TextStyle(
                       fontSize: context.bodySmall,
-                      color: Colors.grey.shade600)),
+                      color: context.tFg(Colors.grey.shade600))),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: TextStyle(
                   fontSize: context.bodyLarge,
                   fontWeight: FontWeight.bold,
-                  color: Colors.indigo.shade700,
+                  color: context.tFg(Colors.indigo.shade700),
                   letterSpacing: 1,
                 ),
               ),
@@ -417,7 +419,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
             );
           },
           icon: const Icon(Icons.copy, size: 18),
-          color: Colors.grey.shade500,
+          color: context.tFg(Colors.grey.shade500),
           tooltip: 'Copy',
         ),
       ],
@@ -432,7 +434,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.hotel, color: Colors.indigo, size: context.iconMedium),
+              Icon(Icons.hotel, color: context.tFg(Colors.indigo), size: context.iconMedium),
               SizedBox(width: context.gapSmall),
               Text('Booking Details',
                   style: TextStyle(
@@ -467,7 +469,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
                 style: TextStyle(
                     fontSize: context.bodyLarge,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFFE71D36)),
+                    color: context.tFg(const Color(0xFFE71D36))),
               ),
             ],
           ),
@@ -480,7 +482,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 16, color: Colors.grey.shade500),
+        Icon(icon, size: 16, color: context.tFg(Colors.grey.shade500)),
         SizedBox(width: context.gapSmall),
         Expanded(
             child:
@@ -493,20 +495,20 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: context.tBg(Colors.blue.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: context.tLine(Colors.blue.shade200)),
       ),
       child: Row(
         children: [
           Icon(Icons.email_outlined,
-              color: Colors.blue.shade700, size: context.iconMedium),
+              color: context.tFg(Colors.blue.shade700), size: context.iconMedium),
           SizedBox(width: context.gapMedium),
           Expanded(
             child: Text(
               'Booking details and hotel voucher will be sent to ${widget.email}',
               style: TextStyle(
-                  fontSize: context.bodySmall, color: Colors.blue.shade800),
+                  fontSize: context.bodySmall, color: context.tFg(Colors.blue.shade800)),
             ),
           ),
         ],
@@ -521,7 +523,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
       child: ElevatedButton(
         onPressed: () => _goHome(context),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFE71D36),
+          backgroundColor: context.tBg(const Color(0xFFE71D36)),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(context.borderRadius)),
           elevation: 2,
@@ -529,7 +531,7 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
         child: Text(
           'Back to Home',
           style: TextStyle(
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               fontWeight: FontWeight.bold,
               fontSize: context.bodyLarge),
         ),
@@ -543,11 +545,11 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
   }
 
   Widget _card(BuildContext context, {required Widget child}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
         boxShadow: [
           BoxShadow(
@@ -557,6 +559,6 @@ class _HotelConfirmationScreenState extends State<HotelConfirmationScreen> {
         ],
       ),
       child: child,
-    );
+    ));
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../widgets/diy_common.dart';
@@ -90,14 +92,14 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
   Widget build(BuildContext context) {
     final hasRange = widget.priceMax > widget.priceMin;
     return Scaffold(
-      backgroundColor: DiyTokens.pageBg,
+      backgroundColor: context.tPage(DiyTokens.pageBg),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
-          icon: Icon(Icons.close, color: Colors.black, size: context.w(22)),
+          icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(Colors.black), size: context.w(22))),
           onPressed: () => Navigator.of(context).pop(),
         ),
         titleSpacing: 0,
@@ -106,7 +108,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         actions: [
@@ -114,7 +116,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
             onPressed: _reset,
             child: Text(
               'Reset',
-              style: TextStyle(fontSize: context.fs(13), color: DiyTokens.blue),
+              style: TextStyle(fontSize: context.fs(13), color: context.tFg(DiyTokens.blue)),
             ),
           ),
         ],
@@ -156,15 +158,15 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
                 children: [
                   Align(
                     alignment: Alignment.center,
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: context.w(10),
                         vertical: context.h(4),
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(context.r(6)),
-                        border: Border.all(color: DiyTripStyle.border),
+                        border: Border.all(color: context.tLine(DiyTripStyle.border)),
                       ),
                       child: Text(
                         '${diyDelta(_max)}/person',
@@ -173,7 +175,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ),
+                    )),
                   ),
                   Slider(
                     min: widget.priceMin,
@@ -215,7 +217,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
                     leading: Icon(
                       Icons.star_rounded,
                       size: context.w(14),
-                      color: const Color(0xFFF4B400),
+                      color: context.tFg(const Color(0xFFF4B400)),
                     ),
                   ),
               ],
@@ -248,13 +250,13 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
           context.w(16),
           context.h(12) + MediaQuery.of(context).padding.bottom,
         ),
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         child: SizedBox(
           height: context.h(46),
           child: ElevatedButton(
             onPressed: _apply,
             style: ElevatedButton.styleFrom(
-              backgroundColor: DiyTripStyle.orange,
+              backgroundColor: context.tBg(DiyTripStyle.orange),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
@@ -265,7 +267,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),
@@ -275,13 +277,12 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
   }
 
   Widget _section(String title, Widget child) {
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(14)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(14)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTokens.line),
+        border: Border.all(color: context.tLine(DiyTokens.line)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,14 +291,14 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
             title,
             style: TextStyle(
               fontSize: context.fs(14),
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
           ),
           SizedBox(height: context.h(12)),
           child,
         ],
       ),
-    );
+    ));
   }
 
   Widget _sortCard(
@@ -313,10 +314,10 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
         child: Container(
           padding: EdgeInsets.symmetric(vertical: context.h(10)),
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFFE8F4FC) : Colors.white,
+            color: context.tBg(selected ? const Color(0xFFE8F4FC) : Colors.white),
             borderRadius: BorderRadius.circular(context.r(8)),
             border: Border.all(
-              color: selected ? DiyTokens.blue : DiyTripStyle.border,
+              color: context.tLine(selected ? DiyTokens.blue : DiyTripStyle.border),
             ),
           ),
           child: Column(
@@ -324,21 +325,21 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
               Icon(
                 icon,
                 size: context.w(18),
-                color: selected ? DiyTokens.blue : Colors.black,
+                color: context.tFg(selected ? DiyTokens.blue : Colors.black),
               ),
               Text(
                 label,
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: selected ? DiyTokens.blue : Colors.black,
+                  color: context.tFg(selected ? DiyTokens.blue : Colors.black),
                 ),
               ),
               Text(
                 caption,
                 style: TextStyle(
                   fontSize: context.fs(9),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
               ),
             ],
@@ -387,7 +388,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
                   expanded ? 'Show less' : '${all.length - 4} More $noun',
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ),
               ),
@@ -411,10 +412,10 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
           vertical: context.h(7),
         ),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFE8F4FC) : Colors.white,
+          color: context.tBg(selected ? const Color(0xFFE8F4FC) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(4)),
           border: Border.all(
-            color: selected ? DiyTokens.blue : DiyTripStyle.border,
+            color: context.tLine(selected ? DiyTokens.blue : DiyTripStyle.border),
           ),
         ),
         child: Row(
@@ -426,7 +427,7 @@ class _DiyHotelFilterScreenState extends State<DiyHotelFilterScreen> {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w500,
-                color: selected ? DiyTokens.blue : Colors.black,
+                color: context.tFg(selected ? DiyTokens.blue : Colors.black),
               ),
             ),
           ],

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -400,15 +402,15 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       appBar: AppBar(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
         titleSpacing: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: _ink, size: context.w(22)),
+          icon: Icon(Icons.arrow_back_rounded, color: context.tFg(_ink), size: context.w(22)),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(
@@ -416,7 +418,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           style: TextStyle(
             fontSize: context.fs(20),
             fontWeight: FontWeight.w600,
-            color: _ink,
+            color: context.tFg(_ink),
           ),
         ),
       ),
@@ -451,7 +453,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
   Widget _buildRouteBanner(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: const Color(0xffE6F3FB),
+      color: context.tBg(const Color(0xffE6F3FB)),
       padding: EdgeInsets.symmetric(
           horizontal: context.w(16), vertical: context.h(12)),
       child: widget.isOneWay
@@ -470,7 +472,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           'assets/NewIcons/edit.png',
           width: context.w(16),
           height: context.w(16),
-          color: AppColors.AppBlue,
+          color: context.tFg(AppColors.AppBlue),
         ),
       ),
     );
@@ -480,14 +482,14 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
     final duration = _durationLabel;
     return Row(
       children: [
-        Icon(Icons.calendar_month_rounded, size: context.w(11), color: _muted),
+        Icon(Icons.calendar_month_rounded, size: context.w(11), color: context.tFg(_muted)),
         SizedBox(width: context.w(4)),
-        Text(_pickupLabel, style: TextStyle(fontSize: context.fs(9), color: _muted)),
+        Text(_pickupLabel, style: TextStyle(fontSize: context.fs(9), color: context.tFg(_muted))),
         if (withDuration && duration != null) ...[
           SizedBox(width: context.w(12)),
-          Icon(Icons.schedule_rounded, size: context.w(11), color: _muted),
+          Icon(Icons.schedule_rounded, size: context.w(11), color: context.tFg(_muted)),
           SizedBox(width: context.w(4)),
-          Text(duration, style: TextStyle(fontSize: context.fs(9), color: _muted)),
+          Text(duration, style: TextStyle(fontSize: context.fs(9), color: context.tFg(_muted))),
         ],
       ],
     );
@@ -508,7 +510,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w500,
-                  color: _ink,
+                  color: context.tFg(_ink),
                 ),
               ),
               SizedBox(height: context.h(6)),
@@ -541,7 +543,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: _ink,
+                        color: context.tFg(_ink),
                       ),
                     ),
             ),
@@ -555,7 +557,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                       ? Icons.keyboard_arrow_up_rounded
                       : Icons.keyboard_arrow_down_rounded,
                   size: context.w(18),
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
             ),
@@ -593,7 +595,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             Padding(
               padding: EdgeInsets.only(top: context.h(2)),
               child: Icon(Icons.circle_outlined,
-                  size: context.w(12), color: AppColors.AppBlue),
+                  size: context.w(12), color: context.tFg(AppColors.AppBlue)),
             ),
             SizedBox(width: context.w(8)),
             Expanded(
@@ -606,13 +608,13 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                       style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
-                          color: _ink)),
+                          color: context.tFg(_ink))),
                   if (startSub != null) ...[
                     SizedBox(height: context.h(2)),
                     Text(startSub,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: context.fs(9), color: _muted)),
+                        style: TextStyle(fontSize: context.fs(9), color: context.tFg(_muted))),
                   ],
                 ],
               ),
@@ -622,7 +624,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
         SizedBox(height: context.h(10)),
         Row(
           children: [
-            Icon(Icons.circle, size: context.w(10), color: AppColors.AppBlue),
+            Icon(Icons.circle, size: context.w(10), color: context.tFg(AppColors.AppBlue)),
             SizedBox(width: context.w(9)),
             Expanded(
               child: Text(endMain,
@@ -631,7 +633,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                   style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: _ink)),
+                      color: context.tFg(_ink))),
             ),
           ],
         ),
@@ -712,12 +714,12 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                       shape: BoxShape.rectangle,
                       borderRadius: BorderRadius.all(
                           Radius.elliptical(context.w(150), context.h(32))),
-                      gradient: const LinearGradient(
+                      gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0xffF4F5F7), Color(0xffFFFFFF)],
+                        colors: [context.tBg(Color(0xffF4F5F7)), context.tBg(Color(0xffFFFFFF))],
                       ),
-                      border: Border.all(color: const Color(0xffEDEEF0)),
+                      border: Border.all(color: context.tLine(const Color(0xffEDEEF0))),
                     ),
                   ),
                 ),
@@ -734,8 +736,8 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                           horizontal: context.w(14), vertical: context.h(3)),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(context.r(20)),
-                        gradient: const LinearGradient(
-                          colors: [Color(0xff7AD3F7), AppColors.AppBlue],
+                        gradient: LinearGradient(
+                          colors: [context.tBg(Color(0xff7AD3F7)), context.tBg(AppColors.AppBlue)],
                         ),
                       ),
                       child: Text(
@@ -743,7 +745,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                         style: TextStyle(
                           fontSize: context.fs(9),
                           fontWeight: FontWeight.w500,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ),
@@ -757,7 +759,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             style: TextStyle(
               fontSize: context.fs(18),
               fontWeight: FontWeight.w500,
-              color: _ink,
+              color: context.tFg(_ink),
             ),
           ),
         ],
@@ -767,14 +769,14 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
 
   Widget _vehicleImage(BuildContext context) {
     final fallback = Icon(Icons.directions_car,
-        size: context.w(64), color: Colors.grey.shade300);
+        size: context.w(64), color: context.tFg(Colors.grey.shade300));
     if (_r.vehicleImageUrl.isEmpty) return Center(child: fallback);
     return CachedNetworkImage(
       imageUrl: _r.vehicleImageUrl,
       fit: BoxFit.contain,
-      placeholder: (_, __) => const Center(
+      placeholder: (_, __) => Center(
           child: CircularProgressIndicator(
-              strokeWidth: 2, color: AppColors.AppBlue)),
+              strokeWidth: 2, color: context.tFg(AppColors.AppBlue))),
       errorWidget: (_, __, ___) => Center(child: fallback),
     );
   }
@@ -785,14 +787,14 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       if (_hasAirConditioning)
         _infoTile(context,
             icon: Icons.air_rounded,
-            iconColor: AppColors.AppBlue,
+            iconColor: context.tFg(AppColors.AppBlue),
             iconBg: _tileFill,
             label: 'AIR-CONDITIONING',
             value: 'AC'),
       if (_r.maxPassengers > 0)
         _infoTile(context,
             icon: Icons.groups_rounded,
-            iconColor: _successGreen,
+            iconColor: context.tFg(_successGreen),
             iconBg: const Color(0xffE3F6EA),
             label: 'TRAVELLERS',
             value: '${_r.maxPassengers} Seat${_r.maxPassengers == 1 ? '' : 's'}'),
@@ -821,7 +823,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           horizontal: context.w(12), vertical: context.h(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Row(
         children: [
@@ -829,10 +831,10 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             width: context.w(26),
             height: context.w(26),
             decoration: BoxDecoration(
-              color: iconBg,
+              color: context.tBg(iconBg),
               borderRadius: BorderRadius.circular(context.r(6)),
             ),
-            child: Icon(icon, size: context.w(15), color: iconColor),
+            child: Icon(icon, size: context.w(15), color: context.tFg(iconColor)),
           ),
           SizedBox(width: context.w(12)),
           Expanded(
@@ -843,13 +845,13 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                 Text(label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(8), color: _muted)),
+                    style: TextStyle(fontSize: context.fs(8), color: context.tFg(_muted))),
                 SizedBox(height: context.h(3)),
                 Text(value,
                     style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: _ink)),
+                        color: context.tFg(_ink))),
               ],
             ),
           ),
@@ -872,7 +874,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       key: key,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -882,7 +884,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                 horizontal: context.w(16), vertical: context.h(14)),
             child: Row(
               children: [
-                Icon(icon, size: context.w(16), color: iconColor),
+                Icon(icon, size: context.w(16), color: context.tFg(iconColor)),
                 SizedBox(width: context.w(10)),
                 Expanded(
                   child: Text(
@@ -890,7 +892,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
-                      color: _ink,
+                      color: context.tFg(_ink),
                     ),
                   ),
                 ),
@@ -898,7 +900,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
               ],
             ),
           ),
-          const Divider(height: 1, thickness: 1, color: Color(0xffECEEF1)),
+          Divider(height: 1, thickness: 1, color: context.tLine(Color(0xffECEEF1))),
           Padding(padding: EdgeInsets.all(context.w(16)), child: child),
         ],
       ),
@@ -920,7 +922,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       if (_r.maxBags > 0)
         _detailTile(context, 'MAX LUGGAGE', '${_r.maxBags} Bag${_r.maxBags == 1 ? '' : 's'}',
             leading: Icon(Icons.luggage_rounded,
-                size: context.w(13), color: const Color(0xffE5383B))),
+                size: context.w(13), color: context.tFg(const Color(0xffE5383B)))),
       if (wait != null)
         _detailTile(context, 'WAITING TIME', '$wait min included',
             sub: _waitingSubLabel, small: true),
@@ -930,7 +932,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
     return _section(
       context,
       icon: Icons.directions_car_rounded,
-      iconColor: const Color(0xffF97316),
+      iconColor: context.tFg(const Color(0xffF97316)),
       title: 'Vehicle Details',
       child: LayoutBuilder(builder: (context, c) {
         final gap = context.w(12);
@@ -951,12 +953,12 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           horizontal: context.w(12), vertical: context.h(10)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(6)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TextStyle(fontSize: context.fs(8), color: _muted)),
+          Text(label, style: TextStyle(fontSize: context.fs(8), color: context.tFg(_muted))),
           SizedBox(height: context.h(4)),
           Row(
             children: [
@@ -967,7 +969,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(small ? 11 : 13),
                     fontWeight: FontWeight.w500,
-                    color: _ink,
+                    color: context.tFg(_ink),
                   ),
                 ),
               ),
@@ -975,7 +977,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           ),
           if (sub != null) ...[
             SizedBox(height: context.h(3)),
-            Text(sub, style: TextStyle(fontSize: context.fs(9), color: _muted)),
+            Text(sub, style: TextStyle(fontSize: context.fs(9), color: context.tFg(_muted))),
           ],
         ],
       ),
@@ -993,7 +995,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       context,
       key: _travellerKey,
       icon: Icons.person_rounded,
-      iconColor: const Color(0xff7C5CE6),
+      iconColor: context.tFg(const Color(0xff7C5CE6)),
       title: 'Travellers',
       child: _editingTraveller
           ? _travellerForm(context)
@@ -1022,14 +1024,14 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                         style: TextStyle(
                             fontSize: context.fs(13),
                             fontWeight: FontWeight.w500,
-                            color: _ink)),
+                            color: context.tFg(_ink))),
                     SizedBox(height: context.h(4)),
                     Text(contact,
-                        style: TextStyle(fontSize: context.fs(11), color: _muted)),
+                        style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
                   ],
                 )
               : Text('Add traveller details',
-                  style: TextStyle(fontSize: context.fs(12), color: _errorRed)),
+                  style: TextStyle(fontSize: context.fs(12), color: context.tFg(_errorRed))),
         ),
         GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -1039,7 +1041,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             child: Image.asset('assets/NewIcons/edit.png',
                 width: context.w(18),
                 height: context.w(18),
-                color: AppColors.AppBlue),
+                color: context.tFg(AppColors.AppBlue)),
           ),
         ),
       ],
@@ -1051,7 +1053,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Gender',
-            style: TextStyle(fontSize: context.fs(12), color: _muted)),
+            style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted))),
         SizedBox(height: context.h(10)),
         Row(
           children: [
@@ -1122,7 +1124,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                   style: TextStyle(
                       fontSize: context.fs(16),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.AppBlue)),
+                      color: context.tFg(AppColors.AppBlue))),
             ),
           ),
         ),
@@ -1144,7 +1146,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                  color: selected ? AppColors.AppBlue : const Color(0xffB8BDC3),
+                  color: context.tLine(selected ? AppColors.AppBlue : const Color(0xffB8BDC3)),
                   width: selected ? 1.5 : 1),
             ),
             child: selected
@@ -1152,8 +1154,8 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                     child: Container(
                       width: context.w(10),
                       height: context.w(10),
-                      decoration: const BoxDecoration(
-                          color: AppColors.AppBlue, shape: BoxShape.circle),
+                      decoration: BoxDecoration(
+                          color: context.tBg(AppColors.AppBlue), shape: BoxShape.circle),
                     ),
                   )
                 : null,
@@ -1162,7 +1164,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           Text(g,
               style: TextStyle(
                   fontSize: context.fs(13),
-                  color: selected ? _ink : _muted)),
+                  color: context.tFg(selected ? _ink : _muted))),
         ],
       ),
     );
@@ -1183,7 +1185,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
         padding: EdgeInsets.symmetric(horizontal: context.w(10)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: _stroke),
+          border: Border.all(color: context.tLine(_stroke)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1191,9 +1193,9 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             Text(_dial.flag, style: TextStyle(fontSize: context.fs(18))),
             SizedBox(width: context.w(6)),
             Text(_dial.code,
-                style: TextStyle(fontSize: context.fs(13), color: _ink)),
+                style: TextStyle(fontSize: context.fs(13), color: context.tFg(_ink))),
             Icon(Icons.keyboard_arrow_down_rounded,
-                size: context.w(18), color: _muted),
+                size: context.w(18), color: context.tFg(_muted)),
           ],
         ),
       ),
@@ -1218,7 +1220,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
     final labelColor = hasError ? _errorRed : _muted;
     OutlineInputBorder outline(Color color, double width) => OutlineInputBorder(
           borderRadius: BorderRadius.circular(context.r(8)),
-          borderSide: BorderSide(color: color, width: width),
+          borderSide: BorderSide(color: context.tLine(color), width: width),
         );
     return TextField(
       controller: controller,
@@ -1227,16 +1229,16 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       inputFormatters: formatters,
       onChanged: (_) => onChanged(),
       style: TextStyle(
-          fontSize: context.fs(12), fontWeight: FontWeight.w600, color: _ink),
+          fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(_ink)),
       decoration: InputDecoration(
         isDense: true,
         labelText: label,
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        labelStyle: TextStyle(fontSize: context.fs(11), color: labelColor),
-        floatingLabelStyle: TextStyle(fontSize: context.fs(10), color: labelColor),
+        labelStyle: TextStyle(fontSize: context.fs(11), color: context.tFg(labelColor)),
+        floatingLabelStyle: TextStyle(fontSize: context.fs(10), color: context.tFg(labelColor)),
         prefixIcon: icon == null
             ? null
-            : Icon(icon, size: context.w(16), color: const Color(0xffB0B6BE)),
+            : Icon(icon, size: context.w(16), color: context.tFg(const Color(0xffB0B6BE))),
         prefixIconConstraints:
             BoxConstraints(minWidth: context.w(34), minHeight: 0),
         contentPadding: EdgeInsets.symmetric(
@@ -1274,7 +1276,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       context,
       key: _flightKey,
       icon: Icons.flight_takeoff_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       title: widget.isOutstation
           ? 'Flight Information (Optional)'
           : 'Flight Information',
@@ -1283,7 +1285,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
         children: [
           Text(
             'Share your flight details so the driver can track delays and arrival gates.',
-            style: TextStyle(fontSize: context.fs(10), color: _muted),
+            style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted)),
           ),
           SizedBox(height: context.h(12)),
           Row(
@@ -1311,14 +1313,14 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           ),
           if (!widget.isOneWay) ...[
             SizedBox(height: context.h(16)),
-            const Divider(height: 1, thickness: 1, color: Color(0xffECEEF1)),
+            Divider(height: 1, thickness: 1, color: context.tLine(Color(0xffECEEF1))),
             SizedBox(height: context.h(12)),
             Text(
               'Return Flight',
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
-                color: _ink,
+                color: context.tFg(_ink),
               ),
             ),
             SizedBox(height: context.h(10)),
@@ -1377,7 +1379,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
         return _section(
           context,
           icon: Icons.local_offer_rounded,
-          iconColor: AppColors.AppBlue,
+          iconColor: context.tFg(AppColors.AppBlue),
           title: 'Coupon & Offers',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1399,13 +1401,13 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                           style: TextStyle(
                               fontSize: context.fs(10),
                               fontWeight: FontWeight.w600,
-                              color: AppColors.AppBlue)),
+                              color: context.tFg(AppColors.AppBlue))),
                       Icon(
                         _showAllOffers
                             ? Icons.keyboard_arrow_up_rounded
                             : Icons.keyboard_arrow_down_rounded,
                         size: context.w(14),
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ],
                   ),
@@ -1424,7 +1426,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
       padding: EdgeInsets.symmetric(horizontal: context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Row(
         children: [
@@ -1432,13 +1434,13 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             child: TextField(
               controller: _promoCodeController,
               textCapitalization: TextCapitalization.characters,
-              style: TextStyle(fontSize: context.fs(12), color: _ink),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(_ink)),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
                 hintText: 'Have a Coupon Code?',
                 hintStyle:
-                    TextStyle(fontSize: context.fs(11), color: _muted),
+                    TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
               ),
             ),
           ),
@@ -1451,7 +1453,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                   style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.AppBlue)),
+                      color: context.tFg(AppColors.AppBlue))),
             ),
           ),
         ],
@@ -1481,14 +1483,14 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                 ? promo.description
                 : 'Apply this code to get $offLabel on your booking.'));
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: Border.all(
-            color: isApplied ? AppColors.AppBlue : _stroke,
+            color: context.tLine(isApplied ? AppColors.AppBlue : _stroke),
             width: isApplied ? 1.2 : 0.8),
       ),
       child: Column(
@@ -1498,7 +1500,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
             children: [
               if (isApplied)
                 Icon(Icons.verified_rounded,
-                    size: context.w(20), color: _successGreen)
+                    size: context.w(20), color: context.tFg(_successGreen))
               else
                 Image.asset('assets/NewIcons/coupon_offer.png',
                     width: context.w(18), height: context.w(18)),
@@ -1511,7 +1513,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w600,
-                    color: _ink,
+                    color: context.tFg(_ink),
                   ),
                 ),
               ),
@@ -1524,9 +1526,9 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.7,
-                    color: isApplied
+                    color: context.tFg(isApplied
                         ? const Color(0xffE5383B)
-                        : (eligible ? AppColors.AppBlue : _muted),
+                        : (eligible ? AppColors.AppBlue : _muted)),
                   ),
                 ),
               ),
@@ -1534,25 +1536,25 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           ),
           SizedBox(height: context.h(8)),
           Text(body,
-              style: TextStyle(fontSize: context.fs(11), color: _muted)),
+              style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
           if (!isApplied) ...[
             SizedBox(height: context.h(6)),
             Text(offLabel,
                 style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.AppBlue)),
+                    color: context.tFg(AppColors.AppBlue))),
           ],
         ],
       ),
-    );
+    ));
   }
 
   void _toast(String message, Color color) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: color,
+        backgroundColor: context.tBg(color),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -1622,10 +1624,10 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           elevation: 0,
           backgroundColor: Colors.transparent,
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(20), child: Container(
             padding: EdgeInsets.all(context.w(16)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Column(
@@ -1642,16 +1644,16 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                     style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w700,
-                        color: _ink)),
+                        color: context.tFg(_ink))),
                 SizedBox(height: context.h(8)),
                 Text('You saved ${_fmt(discountAmount)}',
                     style: TextStyle(
                         fontSize: context.fs(16),
                         fontWeight: FontWeight.w600,
-                        color: _successGreen)),
+                        color: context.tFg(_successGreen))),
                 SizedBox(height: context.h(4)),
                 Text('Code: $promoCode',
-                    style: TextStyle(fontSize: context.fs(13), color: _muted)),
+                    style: TextStyle(fontSize: context.fs(13), color: context.tFg(_muted))),
                 SizedBox(height: context.h(20)),
                 SizedBox(
                   width: double.infinity,
@@ -1659,8 +1661,8 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(dialogContext),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.AppBlue,
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(AppColors.AppBlue),
+                      foregroundColor: context.tFg(Colors.white),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
@@ -1673,7 +1675,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                 ),
               ],
             ),
-          ),
+          )),
         );
       },
     );
@@ -1716,7 +1718,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
     return _section(
       context,
       icon: Icons.emoji_people_rounded,
-      iconColor: _successGreen,
+      iconColor: context.tFg(_successGreen),
       title: 'Amenities',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1727,11 +1729,11 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
               child: Row(
                 children: [
                   Icon(_amenityIcon(a),
-                      size: context.w(14), color: _amenityColor(a)),
+                      size: context.w(14), color: context.tFg(_amenityColor(a))),
                   SizedBox(width: context.w(10)),
                   Expanded(
                     child: Text(a.name,
-                        style: TextStyle(fontSize: context.fs(13), color: _ink)),
+                        style: TextStyle(fontSize: context.fs(13), color: context.tFg(_ink))),
                   ),
                 ],
               ),
@@ -1754,10 +1756,10 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
         margin: EdgeInsets.only(bottom: context.h(10)),
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: const Color(0xffEAF3FB),
+          color: context.tBg(const Color(0xffEAF3FB)),
           borderRadius: BorderRadius.circular(context.r(8)),
           border: Border.all(
-              color: selected ? AppColors.AppBlue : Colors.transparent),
+              color: context.tLine(selected ? AppColors.AppBlue : Colors.transparent)),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1767,15 +1769,15 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
               height: context.w(18),
               margin: EdgeInsets.only(top: context.h(2)),
               decoration: BoxDecoration(
-                color: selected ? AppColors.AppBlue : Colors.white,
+                color: context.tBg(selected ? AppColors.AppBlue : Colors.white),
                 borderRadius: BorderRadius.circular(context.r(4)),
                 border: Border.all(
-                    color: selected
+                    color: context.tLine(selected
                         ? AppColors.AppBlue
-                        : const Color(0xffB8BDC3)),
+                        : const Color(0xffB8BDC3))),
               ),
               child: selected
-                  ? Icon(Icons.check, size: context.w(13), color: Colors.white)
+                  ? Icon(Icons.check, size: context.w(13), color: context.tFg(Colors.white))
                   : null,
             ),
             SizedBox(width: context.w(12)),
@@ -1788,13 +1790,13 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ),
                   if (a.description.isNotEmpty) ...[
                     SizedBox(height: context.h(3)),
                     Text(a.description,
-                        style: TextStyle(fontSize: context.fs(9), color: _muted)),
+                        style: TextStyle(fontSize: context.fs(9), color: context.tFg(_muted))),
                   ],
                 ],
               ),
@@ -1814,7 +1816,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
         padding: EdgeInsets.symmetric(
             horizontal: context.w(19), vertical: context.h(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.12),
@@ -1839,13 +1841,13 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                         style: TextStyle(
                           fontSize: context.fs(24),
                           fontWeight: FontWeight.w800,
-                          color: _ink,
+                          color: context.tFg(_ink),
                           letterSpacing: -0.6,
                         ),
                       ),
                     ),
                     SizedBox(width: context.w(6)),
-                    Icon(Icons.info, size: context.w(13), color: _muted),
+                    Icon(Icons.info, size: context.w(13), color: context.tFg(_muted)),
                   ],
                 ),
               ),
@@ -1857,7 +1859,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
               child: ElevatedButton(
                 onPressed: isUserLoggedIn() ? _validateAndProceed : _loginToBook,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.OrangeColor,
+                  backgroundColor: context.tBg(AppColors.OrangeColor),
                   elevation: 0,
                   padding: EdgeInsets.zero,
                   shape: RoundedRectangleBorder(
@@ -1867,7 +1869,7 @@ class _TPollBookingScreenState extends State<TPollBookingScreen> {
                     style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w500,
-                        color: Colors.white)),
+                        color: context.tFg(Colors.white))),
               ),
             ),
           ],

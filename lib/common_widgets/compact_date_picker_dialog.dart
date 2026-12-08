@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Compact, custom-styled date picker (same layout/size used across the app —
 /// flight, hotel, etc.). Pass [accentColor] to match the host screen's theme.
 class CompactDatePickerDialog extends StatefulWidget {
@@ -62,7 +64,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
     return Dialog(
       insetPadding: EdgeInsets.symmetric(horizontal: context.w(28)),
       backgroundColor: Colors.transparent,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(18)), child: Container(
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(
           context.w(18),
@@ -71,7 +73,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
           context.h(14),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(18)),
           boxShadow: [
             BoxShadow(
@@ -89,7 +91,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                 Text(
                   "Select date",
                   style: TextStyle(
-                    color: _ink,
+                    color: context.tFg(_ink),
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
                   ),
@@ -100,11 +102,11 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                   onTap: () => Navigator.pop(context),
                   child: Padding(
                     padding: EdgeInsets.all(context.w(4)),
-                    child: Icon(
+                    child: GlassClose(size: context.w(30), child: Icon(
                       Icons.close,
-                      color: const Color(0xff4B5563),
+                      color: context.tFg(Color(0xff4B5563)),
                       size: context.w(18),
-                    ),
+                    )),
                   ),
                 ),
               ],
@@ -114,7 +116,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
               children: [
                 Icon(
                   Icons.calendar_month_outlined,
-                  color: const Color(0xff9CA3AF),
+                  color: context.tFg(Color(0xff9CA3AF)),
                   size: context.w(20),
                 ),
                 SizedBox(width: context.w(10)),
@@ -122,17 +124,17 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                   child: Text(
                     DateFormat('EEE, MMM d, yyyy').format(_selectedDate),
                     style: TextStyle(
-                      color: _ink,
+                      color: context.tFg(_ink),
                       fontSize: context.fs(15),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-                Icon(Icons.edit_outlined, color: _ink, size: context.w(18)),
+                Icon(Icons.edit_outlined, color: context.tFg(_ink), size: context.w(18)),
               ],
             ),
             SizedBox(height: context.h(12)),
-            Divider(height: 1, color: const Color(0xffE5E7EB)),
+            Divider(height: 1, color: context.tLine(Color(0xffE5E7EB))),
             SizedBox(height: context.h(12)),
             Row(
               children: [
@@ -146,7 +148,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                     child: Text(
                       DateFormat('MMMM yyyy').format(_visibleMonth),
                       style: TextStyle(
-                        color: _ink,
+                        color: context.tFg(_ink),
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w700,
                       ),
@@ -192,16 +194,16 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: selected ? _accent : Colors.transparent,
+                      color: context.tBg(selected ? _accent : Colors.transparent),
                     ),
                     child: Text(
                       '${date.day}',
                       style: TextStyle(
-                        color: disabled
+                        color: context.tFg(disabled
                             ? const Color(0xffCBD5E1)
                             : selected
                             ? Colors.white
-                            : Colors.black,
+                            : Colors.black),
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
                       ),
@@ -219,7 +221,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                   child: Text(
                     "Cancel",
                     style: TextStyle(
-                      color: _accent,
+                      color: context.tFg(_accent),
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
                     ),
@@ -230,8 +232,8 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                   height: context.h(38),
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _accent,
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(_accent),
+                      foregroundColor: context.tFg(Colors.white),
                       elevation: 0,
                       padding: EdgeInsets.symmetric(horizontal: context.w(22)),
                       shape: RoundedRectangleBorder(
@@ -252,7 +254,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -268,7 +270,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
         padding: EdgeInsets.all(context.w(4)),
         child: Icon(
           icon,
-          color: enabled ? _ink : const Color(0xffCBD5E1),
+          color: context.tFg(enabled ? _ink : const Color(0xffCBD5E1)),
           size: context.w(22),
         ),
       ),
@@ -285,7 +287,7 @@ class _CompactDatePickerDialogState extends State<CompactDatePickerDialog> {
                 child: Text(
                   label,
                   style: TextStyle(
-                    color: const Color(0xff6B7280),
+                    color: context.tFg(Color(0xff6B7280)),
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w700,
                   ),

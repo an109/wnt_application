@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // Booking card from the Figma "Trip" frames (412px wide): header (logo,
 // title, subtitle, status chip), from → to row, dashed rule, footer facts
 // and "View details". Flights, hotels, transfers and visas all map onto it.
@@ -89,12 +91,12 @@ class TripCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(context.fx(16)),
         onTap: data.onDetails,
-        child: Container(
+        child: GlassCard(borderRadius: BorderRadius.circular(context.fx(16)), child: Container(
           padding: EdgeInsets.fromLTRB(context.fx(14), context.fx(14), context.fx(14), context.fx(12)),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.fx(16)),
-            border: Border.all(color: _kLine),
+            border: Border.all(color: context.tLine(_kLine)),
             boxShadow: const [BoxShadow(color: Color(0x0D000000), blurRadius: 10, offset: Offset(0, 3))],
           ),
           child: Column(
@@ -108,7 +110,7 @@ class TripCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.ffs(11),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                       letterSpacing: 0.3,
                     ),
                   ),
@@ -116,17 +118,17 @@ class TripCard extends StatelessWidget {
               _header(context),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-                child: const Divider(height: 1, color: Color(0xFFF0F1F4)),
+                child:  Divider(height: 1, color: context.tLine(Color(0xFFF0F1F4))),
               ),
               _route(context),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-                child: const TripDashedLine(color: Color(0xFFD5D9E0)),
+                child: TripDashedLine(color: context.tLine(Color(0xFFD5D9E0))),
               ),
               _footer(context),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
@@ -148,20 +150,20 @@ class TripCard extends StatelessWidget {
                     if (data.titleSuffix != null && data.titleSuffix!.isNotEmpty)
                       TextSpan(
                         text: '  ${data.titleSuffix}',
-                        style: const TextStyle(fontWeight: FontWeight.w400, color: _kMuted),
+                        style:  TextStyle(fontWeight: FontWeight.w400, color: context.tFg(_kMuted)),
                       ),
                   ],
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: _kInk),
+                style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
               ),
               if (data.subtitle.isNotEmpty)
                 Text(
                   data.subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(11), color: _kMuted),
+                  style: TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted)),
                 ),
             ],
           ),
@@ -170,25 +172,25 @@ class TripCard extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(4)),
           decoration: BoxDecoration(
-            color: status.background,
+            color: context.tBg(status.background),
             borderRadius: BorderRadius.circular(context.fx(20)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               switch (status.kind) {
-                TripStatusKind.completed => Icon(Icons.check_rounded, size: context.fx(14), color: status.color),
-                TripStatusKind.cancelled => Icon(Icons.cancel, size: context.fx(14), color: status.color),
+                TripStatusKind.completed => Icon(Icons.check_rounded, size: context.fx(14), color: context.tFg(status.color)),
+                TripStatusKind.cancelled => Icon(Icons.cancel, size: context.fx(14), color: context.tFg(status.color)),
                 _ => Container(
                   width: context.fx(6),
                   height: context.fx(6),
-                  decoration: BoxDecoration(color: status.color, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: context.tBg(status.color), shape: BoxShape.circle),
                 ),
               },
               SizedBox(width: context.fx(5)),
               Text(
                 status.label,
-                style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w500, color: status.color),
+                style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w500, color: context.tFg(status.color)),
               ),
             ],
           ),
@@ -214,21 +216,21 @@ class TripCard extends StatelessWidget {
           width: 1,
           height: context.fx(14),
           margin: EdgeInsets.symmetric(horizontal: context.fx(8)),
-          color: _kLine,
+          color: context.tBg(_kLine),
         ));
       }
       facts.add(Flexible(
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: context.fx(13), color: _kMuted),
+            Icon(icon, size: context.fx(13), color: context.tFg(_kMuted)),
             SizedBox(width: context.fx(4)),
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.ffs(11.5), color: const Color(0xFF4B5563)),
+                style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(Color(0xFF4B5563))),
               ),
             ),
           ],
@@ -252,10 +254,10 @@ class TripCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(11.5),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: context.fx(16), color: AppColors.AppBlue),
+                Icon(Icons.chevron_right_rounded, size: context.fx(16), color: context.tFg(AppColors.AppBlue)),
               ],
             ),
           ),
@@ -299,17 +301,17 @@ class TripRouteRow extends StatelessWidget {
                   middleTop,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(10.5), color: _kMuted),
+                  style: TextStyle(fontSize: context.ffs(10.5), color: context.tFg(_kMuted)),
                 ),
                 SizedBox(height: context.fx(4)),
                 Stack(
                   alignment: Alignment.center,
                   children: [
-                    const TripDashedLine(color: Color(0xFFB8C0CC)),
+                    TripDashedLine(color: context.tLine(Color(0xFFB8C0CC))),
                     Container(
-                      color: Colors.white,
+                      color: context.tBg(Colors.white),
                       padding: EdgeInsets.symmetric(horizontal: context.fx(3)),
-                      child: Icon(middleIcon, size: context.fx(14), color: AppColors.AppBlue),
+                      child: Icon(middleIcon, size: context.fx(14), color: context.tFg(AppColors.AppBlue)),
                     ),
                   ],
                 ),
@@ -322,7 +324,7 @@ class TripRouteRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.ffs(10.5),
                       fontWeight: FontWeight.w500,
-                      color: const Color(0xFFF07C35),
+                      color: context.tFg(Color(0xFFF07C35)),
                     ),
                   ),
                 ],
@@ -342,13 +344,13 @@ class TripRouteRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: align,
       children: [
-        line(e.code, TextStyle(fontSize: context.ffs(18), fontWeight: FontWeight.w600, color: _kInk)),
-        if (e.place.isNotEmpty) line(e.place, TextStyle(fontSize: context.ffs(11), color: _kMuted)),
+        line(e.code, TextStyle(fontSize: context.ffs(18), fontWeight: FontWeight.w600, color: context.tFg(_kInk))),
+        if (e.place.isNotEmpty) line(e.place, TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted))),
         if (e.time.isNotEmpty) ...[
           SizedBox(height: context.fx(2)),
-          line(e.time, TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: _kInk)),
+          line(e.time, TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: context.tFg(_kInk))),
         ],
-        if (e.date.isNotEmpty) line(e.date, TextStyle(fontSize: context.ffs(11), color: _kMuted)),
+        if (e.date.isNotEmpty) line(e.date, TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted))),
       ],
     );
   }
@@ -364,14 +366,14 @@ class TripIconTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient:  LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFF8C42), Color(0xFFFF6600)],
+          colors: [context.tBg(Color(0xFFFF8C42)), context.tBg(Color(0xFFFF6600))],
         ),
         borderRadius: BorderRadius.circular(context.fx(6)),
       ),
-      child: Icon(icon, size: context.fx(17), color: Colors.white),
+      child: Icon(icon, size: context.fx(17), color: context.tFg(Colors.white)),
     );
   }
 }

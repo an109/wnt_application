@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../UI_helper/currency_converter.dart';
 import '../../../../UI_helper/navigation_queue.dart';
@@ -155,7 +157,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
               style: TextStyle(
                 fontSize: context.labelMedium,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
               ),
             ),
             const Spacer(),
@@ -164,7 +166,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
               style: TextStyle(
                 fontSize: context.titleLarge,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xffFF6B00),
+                color: context.tFg(const Color(0xffFF6B00)),
               ),
             ),
           ],
@@ -178,7 +180,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
               '$_preferredSymbol${_convertedVisaPrice.toStringAsFixed(_convertedVisaPrice % 1 == 0 ? 0 : 2)} × $count traveller${count > 1 ? 's' : ''}',
               style: TextStyle(
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
               ),
             ),
           ),
@@ -269,7 +271,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
             AnimatedBuilder(
               animation: _fadeAnimation,
               builder: (_, child) => Container(
-                color: Colors.black.withOpacity(0.5 * _fadeAnimation.value),
+                color: context.tBg(Colors.black.withOpacity(0.5 * _fadeAnimation.value)),
               ),
             ),
 
@@ -294,14 +296,13 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
   }
 
   Widget _buildPopupContent() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusLarge), margin: EdgeInsets.all(context.isMobile ? context.wp(4) : context.wp(8)), child: Container(
       constraints: BoxConstraints(
         maxWidth: context.isDesktop ? context.wp(50) : context.wp(92),
         maxHeight: context.isMobile ? context.hp(85) : context.hp(90),
       ),
-      margin: EdgeInsets.all(context.isMobile ? context.wp(4) : context.wp(8)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusLarge),
         boxShadow: [
           BoxShadow(
@@ -322,7 +323,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
               width: context.wp(12),
               height: context.hp(0.6),
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: context.tBg(Colors.grey.shade300),
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
@@ -342,7 +343,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                         style: TextStyle(
                           fontSize: context.titleMedium,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xff0D1B3D),
+                          color: context.tFg(const Color(0xff0D1B3D)),
                         ),
                       ),
                       SizedBox(height: context.gapXXSmall),
@@ -350,7 +351,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                         'Choose your visa type and proceed',
                         style: TextStyle(
                           fontSize: context.labelMedium,
-                          color: Colors.grey.shade600,
+                          color: context.tFg(Colors.grey.shade600),
                         ),
                       ),
                     ],
@@ -362,21 +363,21 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                   child: Container(
                     padding: EdgeInsets.all(context.wp(2)),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
+                      color: context.tBg(Colors.grey.shade100),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: GlassClose(size: context.w(28), child: Icon(
                       Icons.close,
                       size: context.iconSmall,
-                      color: Colors.grey.shade600,
-                    ),
+                      color: context.tFg(Colors.grey.shade600),
+                    )),
                   ),
                 ),
               ],
             ),
           ),
 
-          Divider(height: context.hp(2), color: Colors.grey.shade200),
+          Divider(height: context.hp(2), color: context.tLine(Colors.grey.shade200)),
 
           /// FORM CONTENT
           Flexible(
@@ -409,7 +410,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
               context.isMobile ? context.hp(3) : context.hp(4),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.05),
@@ -425,7 +426,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                 child: ElevatedButton(
                   onPressed: _isSubmitting ? null : _submitForm,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff0D47A1),
+                    backgroundColor: context.tBg(const Color(0xff0D47A1)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.borderRadiusSmall),
                     ),
@@ -435,9 +436,9 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                       ? SizedBox(
                     height: context.iconMedium,
                     width: context.iconMedium,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   )
                       : Text(
@@ -445,7 +446,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                     style: TextStyle(
                       fontSize: context.labelLarge,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ),
@@ -454,29 +455,29 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildQuickInfoCard() {
     return Container(
       padding: EdgeInsets.all(context.wp(3)),
       decoration: BoxDecoration(
-        color: const Color(0xffE3F2FD),
+        color: context.tBg(const Color(0xffE3F2FD)),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
-        border: Border.all(color: const Color(0xff0D47A1).withOpacity(0.2)),
+        border: Border.all(color: context.tLine(const Color(0xff0D47A1).withOpacity(0.2))),
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(context.wp(2)),
-            decoration: const BoxDecoration(
-              color: Color(0xff0D47A1),
+            decoration: BoxDecoration(
+              color: context.tBg(Color(0xff0D47A1)),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.access_time,
               size: context.iconSmall,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
           SizedBox(width: context.gapSmall),
@@ -489,14 +490,14 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                   style: TextStyle(
                     fontSize: context.labelMedium,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xff0D47A1),
+                    color: context.tFg(const Color(0xff0D47A1)),
                   ),
                 ),
                 Text(
                   'Less than 2 minutes to complete',
                   style: TextStyle(
                     fontSize: context.labelSmall,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
               ],
@@ -509,7 +510,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
               icon: Icon(
                 Icons.keyboard_arrow_up,
                 size: context.iconMedium,
-                color: const Color(0xff0D47A1),
+                color: context.tFg(const Color(0xff0D47A1)),
               ),
               onPressed: () => setState(() => _isExpanded = !_isExpanded),
               padding: EdgeInsets.zero,
@@ -547,7 +548,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                   child: Text(
                     _emailError!,
                     style: TextStyle(
-                      color: Colors.red,
+                      color: context.tFg(Colors.red),
                       fontSize: context.labelSmall,
                       fontWeight: FontWeight.w500,
                     ),
@@ -578,9 +579,9 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
 
   /// New: Dynamic Visa Type Dropdown that shows visa details
   Widget _buildDynamicVisaTypeDropdown() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusSmall), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
         boxShadow: [
           BoxShadow(
@@ -594,29 +595,29 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
         value: _selectedVisaType,
         isExpanded: true,
         isDense: true,
-        dropdownColor: Colors.white,
+        dropdownColor: context.tBg(Colors.white),
         iconEnabledColor: const Color(0xff0D47A1),
         iconDisabledColor: Colors.grey.shade400,
         decoration: InputDecoration(
           labelText: 'Visa Type *',
           labelStyle: TextStyle(
             fontSize: context.labelMedium,
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: const BorderSide(color: Color(0xff0D47A1), width: 2),
+            borderSide: BorderSide(color: context.tLine(Color(0xff0D47A1)), width: 2),
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: context.tBg(Colors.white),
           contentPadding: EdgeInsets.symmetric(
             horizontal: context.wp(3),
             vertical: context.hp(1.2),
@@ -626,7 +627,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           'Select visa type',
           style: TextStyle(
             fontSize: context.labelMedium,
-            color: Colors.grey.shade400,
+            color: context.tFg(Colors.grey.shade400),
           ),
         ),
         items: widget.visaTypes.map((visa) {
@@ -642,7 +643,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                       style: TextStyle(
                         fontSize: context.bodyMedium,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xff0D1B3D),
+                        color: context.tFg(const Color(0xff0D1B3D)),
                       ),
                     ),
                   ),
@@ -650,14 +651,14 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xff0D47A1).withOpacity(0.1),
+                        color: context.tBg(const Color(0xff0D47A1).withOpacity(0.1)),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         'Popular',
                         style: TextStyle(
                           fontSize: context.labelSmall,
-                          color: const Color(0xff0D47A1),
+                          color: context.tFg(const Color(0xff0D47A1)),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -674,7 +675,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
         },
         validator: (value) => value == null ? 'Please select a visa type' : null,
       ),
-    );
+    ));
   }
 
   Widget _buildTextField({
@@ -683,9 +684,9 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
     required String hint,
     required IconData icon,
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusSmall), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
         boxShadow: [
           BoxShadow(
@@ -705,27 +706,27 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           hintText: hint,
           labelStyle: TextStyle(
             fontSize: context.labelMedium,
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
           hintStyle: TextStyle(
             fontSize: context.labelMedium,
-            color: Colors.grey.shade400,
+            color: context.tFg(Colors.grey.shade400),
           ),
-          prefixIcon: Icon(icon, size: context.iconMedium, color: Colors.grey.shade600),
+          prefixIcon: Icon(icon, size: context.iconMedium, color: context.tFg(Colors.grey.shade600)),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: const BorderSide(color: Color(0xff0D47A1), width: 2),
+            borderSide: BorderSide(color: context.tLine(Color(0xff0D47A1)), width: 2),
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: context.tBg(Colors.white),
           contentPadding: EdgeInsets.symmetric(
             horizontal: context.wp(3),
             vertical: context.hp(1.5),
@@ -740,13 +741,13 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           return null;
         },
       ),
-    );
+    ));
   }
 
   Widget _buildPhoneField() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusSmall), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
         boxShadow: [
           BoxShadow(
@@ -761,7 +762,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           Container(
             padding: EdgeInsets.symmetric(horizontal: context.wp(3)),
             decoration: BoxDecoration(
-              border: Border(right: BorderSide(color: Colors.grey.shade200)),
+              border: Border(right: BorderSide(color: context.tLine(Colors.grey.shade200))),
             ),
             child: DropdownButton<String>(
               value: _countryCode,
@@ -786,14 +787,14 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
                 counterText: '',
                 hintStyle: TextStyle(
                   fontSize: context.labelMedium,
-                  color: Colors.grey.shade400,
+                  color: context.tFg(Colors.grey.shade400),
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(context.borderRadiusSmall),
                   borderSide: BorderSide.none,
                 ),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: context.tBg(Colors.white),
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: context.wp(3),
                   vertical: context.hp(1.5),
@@ -810,7 +811,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildDropdownField({
@@ -820,9 +821,9 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
     required List<String> items,
     required ValueChanged<String?> onChanged,
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusSmall), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
         boxShadow: [
           BoxShadow(
@@ -836,29 +837,29 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
         value: value,
         isExpanded: true,
         isDense: true,
-        dropdownColor: Colors.white,
+        dropdownColor: context.tBg(Colors.white),
         iconEnabledColor: const Color(0xff0D47A1),
         iconDisabledColor: Colors.grey.shade400,
         decoration: InputDecoration(
           labelText: label,
           labelStyle: TextStyle(
             fontSize: context.labelMedium,
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-            borderSide: const BorderSide(color: Color(0xff0D47A1), width: 2),
+            borderSide: BorderSide(color: context.tLine(Color(0xff0D47A1)), width: 2),
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: context.tBg(Colors.white),
           contentPadding: EdgeInsets.symmetric(
             horizontal: context.wp(3),
             vertical: context.hp(1.2),
@@ -868,7 +869,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
           hint,
           style: TextStyle(
             fontSize: context.labelMedium,
-            color: Colors.grey.shade400,
+            color: context.tFg(Colors.grey.shade400),
           ),
         ),
         items: items.map((item) {
@@ -884,7 +885,7 @@ class _VisaApplyPopupState extends State<VisaApplyPopup>
         icon: Icon(Icons.arrow_drop_down, size: context.iconMedium),
         validator: (value) => value == null ? 'Please select an option' : null,
       ),
-    );
+    ));
   }
 
   void _closePopup() {

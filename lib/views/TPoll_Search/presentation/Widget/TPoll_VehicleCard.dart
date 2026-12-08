@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../UI_helper/currency_converter.dart';
@@ -107,9 +108,9 @@ class TpollVehicleCard extends StatelessWidget {
         child: Container(
           margin: EdgeInsets.only(bottom: context.h(20)),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: context.tBg(AppColors.white),
             borderRadius: radius,
-            border: Border.all(color: _border),
+            border: Border.all(color: context.tLine(_border)),
           ),
           child: ClipRRect(
             borderRadius: radius,
@@ -137,7 +138,7 @@ class TpollVehicleCard extends StatelessWidget {
 
     return Container(
       width: context.w(98),
-      color: _panelBg,
+      color: context.tBg(_panelBg),
       child: Stack(
         children: [
           Positioned.fill(
@@ -163,7 +164,7 @@ class TpollVehicleCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -178,7 +179,7 @@ class TpollVehicleCard extends StatelessWidget {
       child: Icon(
         Icons.directions_car,
         size: context.w(34),
-        color: Colors.grey.shade300,
+        color: context.tFg(Colors.grey.shade300),
       ),
     );
     if (result.vehicleImageUrl.isEmpty) return fallback;
@@ -190,9 +191,9 @@ class TpollVehicleCard extends StatelessWidget {
         child: SizedBox(
           width: context.w(16),
           height: context.w(16),
-          child: const CircularProgressIndicator(
+          child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           ),
         ),
       ),
@@ -224,7 +225,7 @@ class TpollVehicleCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.black,
+                    color: context.tFg(AppColors.black),
                   ),
                 ),
               ),
@@ -243,7 +244,7 @@ class TpollVehicleCard extends StatelessWidget {
           SizedBox(height: context.h(6)),
           CustomPaint(
             size: Size(double.infinity, 1),
-            painter: _DashedLinePainter(color: AppColors.lightsubhead),
+            painter: _DashedLinePainter(color: context.tLine(AppColors.lightsubhead)),
           ),
           SizedBox(height: context.h(6)),
           _buildBottomRow(context),
@@ -259,8 +260,8 @@ class TpollVehicleCard extends StatelessWidget {
         Container(
           width: context.w(4),
           height: context.w(4),
-          decoration: const BoxDecoration(
-            color: _bulletText,
+          decoration: BoxDecoration(
+            color: context.tBg(_bulletText),
             shape: BoxShape.circle,
           ),
         ),
@@ -270,7 +271,7 @@ class TpollVehicleCard extends StatelessWidget {
             text,
             style: TextStyle(
               fontSize: context.fs(8),
-              color: _bulletText,
+              color: context.tFg(_bulletText),
               height: 1.2,
             ),
           ),
@@ -292,14 +293,14 @@ class TpollVehicleCard extends StatelessWidget {
         children: [
           for (var i = 0; i < stars; i++)
             Icon(Icons.star_rounded,
-                size: context.w(9), color: const Color(0xffFFC107)),
+                size: context.w(9), color: context.tFg(const Color(0xffFFC107))),
           SizedBox(width: context.w(2)),
           Text(
             rating.toStringAsFixed(1),
             style: TextStyle(
               fontSize: context.fs(8),
               fontWeight: FontWeight.w700,
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
           if (count > 0)
@@ -307,7 +308,7 @@ class TpollVehicleCard extends StatelessWidget {
               '($count)',
               style: TextStyle(
                 fontSize: context.fs(6),
-                color: AppColors.grey,
+                color: context.tFg(AppColors.grey),
               ),
             ),
         ],
@@ -324,7 +325,7 @@ class TpollVehicleCard extends StatelessWidget {
           width: 1,
           height: context.h(12),
           margin: EdgeInsets.symmetric(horizontal: context.w(7)),
-          color: const Color(0xffD9D9D9),
+          color: context.tBg(const Color(0xffD9D9D9)),
         ));
       }
       features.add(w);
@@ -367,14 +368,14 @@ class TpollVehicleCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(17),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
               TextSpan(
                 text: ' /trip',
                 style: TextStyle(
                   fontSize: context.fs(9),
-                  color: AppColors.grey,
+                  color: context.tFg(AppColors.grey),
                 ),
               ),
             ],
@@ -390,11 +391,11 @@ class TpollVehicleCard extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.w(11), color: color),
+        Icon(icon, size: context.w(11), color: context.tFg(color)),
         SizedBox(width: context.w(3)),
         Text(
           label,
-          style: TextStyle(fontSize: context.fs(10), color: color),
+          style: TextStyle(fontSize: context.fs(10), color: context.tFg(color)),
         ),
       ],
     );

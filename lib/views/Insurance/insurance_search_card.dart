@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'insurance_quotesScreen.dart';
@@ -221,11 +223,11 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  Colors.white,
-                  Colors.white.withOpacity(0.90),
-                  Colors.white.withOpacity(0.60),
-                  Colors.white.withOpacity(0.35),
-                  Colors.transparent,
+                  context.tBg(Colors.white),
+                  context.tBg(Colors.white.withOpacity(0.90)),
+                  context.tBg(Colors.white.withOpacity(0.60)),
+                  context.tBg(Colors.white.withOpacity(0.35)),
+                  context.tBg(Colors.transparent),
                 ],
                 stops: const [0.0, 0.25, 0.50, 0.75, 1.0],
               ),
@@ -243,9 +245,9 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  _kPageBg.withOpacity(0.0),
-                  _kPageBg.withOpacity(0.45),
-                  _kPageBg,
+                  context.tBg(_kPageBg.withOpacity(0.0)),
+                  context.tBg(_kPageBg.withOpacity(0.45)),
+                  context.tBg(_kPageBg),
                 ],
                 stops: const [0.0, 0.55, 1.0],
               ),
@@ -367,12 +369,12 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  Colors.white,
-                  Colors.white.withOpacity(0.92),
-                  Colors.white.withOpacity(0.72),
-                  Colors.white.withOpacity(0.38),
-                  Colors.white.withOpacity(0.10),
-                  Colors.transparent,
+                  context.tBg(Colors.white),
+                  context.tBg(Colors.white.withOpacity(0.92)),
+                  context.tBg(Colors.white.withOpacity(0.72)),
+                  context.tBg(Colors.white.withOpacity(0.38)),
+                  context.tBg(Colors.white.withOpacity(0.10)),
+                  context.tBg(Colors.transparent),
                 ],
                 stops: const [0.0, 0.20, 0.40, 0.60, 0.80, 1.0],
               ),
@@ -387,8 +389,8 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Colors.black.withOpacity(0.22),
-                Colors.black.withOpacity(0.0),
+                context.tBg(Colors.black.withOpacity(0.22)),
+                context.tBg(Colors.black.withOpacity(0.0)),
               ],
               stops: const [0.0, 0.3],
             ),
@@ -414,7 +416,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
               'assets/NewIcons/arrowBack.png',
               width: context.w(17),
               height: context.w(17),
-              color: const Color(0xFFFFFFFF),
+              color: context.tFg(Color(0xFFFFFFFF)),
             ),
           ),
           SizedBox(width: context.w(14)),
@@ -423,7 +425,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               shadows: [
                 Shadow(
                   color: Colors.black.withOpacity(0.25),
@@ -495,7 +497,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
               vertical: context.h(10),
             ),
             decoration: BoxDecoration(
-              color: selected ? Colors.white : Colors.white.withOpacity(0.28),
+              color: context.tBg(selected ? Colors.white : Colors.white.withOpacity(0.28)),
               borderRadius: radius,
             ),
             child: Row(
@@ -517,7 +519,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                               style: TextStyle(
                                 fontSize: context.fs(12.5),
                                 fontWeight: FontWeight.w700,
-                                color: selected ? _brandBlue : Colors.white,
+                                color: context.tFg(selected ? _brandBlue : Colors.white),
                               ),
                             ),
                           ),
@@ -529,8 +531,8 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                                 vertical: context.h(1),
                               ),
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [Color(0xFF7B2FF7), Color(0xFFF107A3)],
+                                gradient: LinearGradient(
+                                  colors: [context.tBg(Color(0xFF7B2FF7)), context.tBg(Color(0xFFF107A3))],
                                 ),
                                 borderRadius:
                                     BorderRadius.circular(context.r(6)),
@@ -539,7 +541,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                                 'New',
                                 style: TextStyle(
                                   fontSize: context.fs(8),
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -554,9 +556,9 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.fs(10),
-                          color: selected
+                          color: context.tFg(selected
                               ? _kSubGrey
-                              : Colors.white.withOpacity(0.9),
+                              : Colors.white.withOpacity(0.9)),
                         ),
                       ),
                     ],
@@ -578,7 +580,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: selected ? _brandBlue : Colors.white,
+          color: context.tLine(selected ? _brandBlue : Colors.white),
           width: 2,
         ),
       ),
@@ -586,9 +588,9 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           ? Container(
               width: context.w(9),
               height: context.w(9),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: _brandBlue,
+                color: context.tBg(_brandBlue),
               ),
             )
           : null,
@@ -598,9 +600,9 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
   // ------------------------------------------------------ CARD BUILDING BLOCKS
 
   BoxDecoration get _cardDecoration => BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        boxShadow: [
+        boxShadow: context.isDarkMode ? null : [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
             blurRadius: context.w(14),
@@ -618,7 +620,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           style: TextStyle(
             fontSize: context.fs(8),
             fontWeight: FontWeight.bold,
-            color: _kLabelGrey,
+            color: context.tFg(_kLabelGrey),
             letterSpacing: 0.5,
           ),
         ),
@@ -627,7 +629,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           Icon(
             Icons.keyboard_arrow_down_rounded,
             size: context.w(12),
-            color: _kLabelGrey,
+            color: context.tFg(_kLabelGrey),
           ),
         ],
       ],
@@ -645,7 +647,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
     required ValueChanged<String> onChanged,
     IconData? leadingIcon,
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(12),
         vertical: context.h(10),
@@ -660,7 +662,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           Row(
             children: [
               if (leadingIcon != null) ...[
-                Icon(leadingIcon, size: context.w(20), color: _brandBlue),
+                Icon(leadingIcon, size: context.w(20), color: context.tFg(_brandBlue)),
                 SizedBox(width: context.w(6)),
               ],
               Expanded(
@@ -672,12 +674,12 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                     icon: Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: context.w(16),
-                      color: _kLabelGrey,
+                      color: context.tFg(_kLabelGrey),
                     ),
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.navy,
+                      color: context.tFg(AppColors.navy),
                     ),
                     decoration: const InputDecoration(
                       isDense: true,
@@ -701,14 +703,14 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ------------------------------------------------- NO. OF TRAVELLERS
 
   Widget _buildTravellersCard(BuildContext context) {
     final n = _travellerDobs.length;
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(14),
         vertical: context.h(12),
@@ -723,7 +725,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           Row(
             children: [
               Icon(Icons.person_outline_rounded,
-                  size: context.w(22), color: _brandBlue),
+                  size: context.w(22), color: context.tFg(_brandBlue)),
               SizedBox(width: context.w(8)),
               Expanded(
                 child: GestureDetector(
@@ -738,7 +740,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                         style: TextStyle(
                           fontSize: context.fs(13.5),
                           fontWeight: FontWeight.w700,
-                          color: AppColors.navy,
+                          color: context.tFg(AppColors.navy),
                         ),
                       ),
                       SizedBox(height: context.h(2)),
@@ -746,7 +748,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                         'Age: 6 month to 70 years',
                         style: TextStyle(
                           fontSize: context.fs(10.5),
-                          color: _kSubGrey,
+                          color: context.tFg(_kSubGrey),
                         ),
                       ),
                     ],
@@ -758,14 +760,14 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _miniStepper(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(context.w(3)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F5F9),
+        color: context.tBg(const Color(0xFFF3F5F9)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Row(
@@ -781,7 +783,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w700,
-                color: AppColors.navy,
+                color: context.tFg(AppColors.navy),
               ),
             ),
           ),
@@ -801,27 +803,27 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
     return GestureDetector(
       onTap: enabled ? onTap : null,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         width: context.w(28),
         height: context.w(28),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
         ),
         child: Icon(
           icon,
           size: context.w(15),
-          color: enabled ? _brandBlue : Colors.grey.shade300,
+          color: context.tFg(enabled ? _brandBlue : Colors.grey.shade300),
         ),
-      ),
+      )),
     );
   }
 
   // ------------------------------------------------------------ DATE CARDS
 
   Widget _buildCombinedDateCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(14),
         vertical: context.h(12),
@@ -846,7 +848,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildStudentDateRow(BuildContext context) {
@@ -857,14 +859,14 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           child: GestureDetector(
             onTap: () => _pickDate(context, true),
             behavior: HitTestBehavior.opaque,
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: context.w(14),
                 vertical: context.h(12),
               ),
               decoration: _cardDecoration,
               child: _dateColumn(context, 'START DATE', _startDate),
-            ),
+            )),
           ),
         ),
         SizedBox(width: context.w(10)),
@@ -902,13 +904,13 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w700,
-            color: date != null ? AppColors.navy : Colors.grey.shade400,
+            color: context.tFg(date != null ? AppColors.navy : Colors.grey.shade400),
           ),
         ),
         SizedBox(height: context.h(2)),
         Text(
           date != null ? DateFormat('EEEE').format(date) : '-',
-          style: TextStyle(fontSize: context.fs(10.5), color: _kSubGrey),
+          style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(_kSubGrey)),
         ),
       ],
     );
@@ -916,16 +918,15 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
 
   Widget _dayPill(BuildContext context) {
     final n = _noOfDays;
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: context.w(8)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(20)), margin: EdgeInsets.symmetric(horizontal: context.w(8)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(10),
         vertical: context.h(5),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(20)),
-        border: Border.all(color: AppColors.orange.withOpacity(0.6)),
+        border: Border.all(color: context.tLine(AppColors.orange.withOpacity(0.6))),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
@@ -939,10 +940,10 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
         style: TextStyle(
           fontSize: context.fs(11),
           fontWeight: FontWeight.w700,
-          color: AppColors.orange,
+          color: context.tFg(AppColors.orange),
         ),
       ),
-    );
+    ));
   }
 
   // ------------------------------------------------------- EXPLORE BUTTON
@@ -954,8 +955,8 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
         height: context.h(44),
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.orange,
-            foregroundColor: Colors.white,
+            backgroundColor: context.tBg(AppColors.orange),
+            foregroundColor: context.tFg(Colors.white),
             elevation: 6,
             shadowColor: AppColors.orange.withOpacity(0.45),
             shape: RoundedRectangleBorder(
@@ -982,7 +983,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
                   'assets/NewIcons/arrowForward.png',
                   width: context.w(9.54),
                   height: context.w(13),
-                  color: const Color(0xFFFFFFFF),
+                  color: context.tFg(Color(0xFFFFFFFF)),
                 ),
               ],
             ),
@@ -1208,7 +1209,7 @@ class _CountryDropdownFieldState extends State<_CountryDropdownField> {
                           padding: EdgeInsets.all(context.w(10)),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(context.r(12)),
-                            border: Border.all(color: Colors.grey.shade200),
+                            border: Border.all(color: context.tLine(Colors.grey.shade200)),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -1232,7 +1233,7 @@ class _CountryDropdownFieldState extends State<_CountryDropdownField> {
                                     borderRadius:
                                         BorderRadius.circular(context.r(10)),
                                     borderSide:
-                                        BorderSide(color: Colors.grey.shade300),
+                                        BorderSide(color: context.tLine(Colors.grey.shade300)),
                                   ),
                                 ),
                               ),
@@ -1269,14 +1270,14 @@ class _CountryDropdownFieldState extends State<_CountryDropdownField> {
                                 width: double.infinity,
                                 child: ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: _brandBlue,
+                                    backgroundColor: context.tBg(_brandBlue),
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(
                                             context.r(10))),
                                   ),
                                   onPressed: _apply,
-                                  child: const Text('DONE',
-                                      style: TextStyle(color: Colors.white)),
+                                  child: Text('DONE',
+                                      style: TextStyle(color: context.tFg(Colors.white))),
                                 ),
                               ),
                             ],
@@ -1293,11 +1294,11 @@ class _CountryDropdownFieldState extends State<_CountryDropdownField> {
         child: GestureDetector(
           key: _fieldKey,
           onTap: _open,
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
             padding: EdgeInsets.symmetric(
                 horizontal: context.w(12), vertical: context.h(10)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(12)),
               boxShadow: [
                 BoxShadow(
@@ -1318,16 +1319,16 @@ class _CountryDropdownFieldState extends State<_CountryDropdownField> {
                         style: TextStyle(
                             fontSize: context.fs(8),
                             fontWeight: FontWeight.bold,
-                            color: _kLabelGrey,
+                            color: context.tFg(_kLabelGrey),
                             letterSpacing: 0.5)),
                     SizedBox(width: context.w(3)),
                     Icon(Icons.keyboard_arrow_down_rounded,
-                        size: context.w(12), color: _kLabelGrey),
+                        size: context.w(12), color: context.tFg(_kLabelGrey)),
                   ],
                 ),
                 SizedBox(height: context.h(6)),
                 Row(children: [
-                  Icon(Icons.public, size: context.w(20), color: _brandBlue),
+                  Icon(Icons.public, size: context.w(20), color: context.tFg(_brandBlue)),
                   SizedBox(width: context.w(6)),
                   Expanded(
                     child: Text(
@@ -1337,16 +1338,16 @@ class _CountryDropdownFieldState extends State<_CountryDropdownField> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: widget.selected.isEmpty
+                        color: context.tFg(widget.selected.isEmpty
                             ? Colors.grey.shade400
-                            : AppColors.navy,
+                            : AppColors.navy),
                       ),
                     ),
                   ),
                 ]),
               ],
             ),
-          ),
+          )),
         ),
       ),
     );
@@ -1459,7 +1460,7 @@ class _TravellersDialogState extends State<_TravellersDialog> {
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF003B95),
+                  backgroundColor: context.tBg(const Color(0xFF003B95)),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(12))),
                 ),
@@ -1476,14 +1477,14 @@ class _TravellersDialogState extends State<_TravellersDialog> {
 
   Widget _step(IconData icon, VoidCallback onTap) {
     return Material(
-      color: Colors.white,
-      shape: CircleBorder(side: BorderSide(color: Colors.grey.shade300)),
+      color: context.tBg(Colors.white),
+      shape: CircleBorder(side: BorderSide(color: context.tLine(Colors.grey.shade300))),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
         child: Padding(
           padding: EdgeInsets.all(context.w(4)),
-          child: Icon(icon, size: context.iconXSmall + 2, color: const Color(0xFF003B95)),
+          child: Icon(icon, size: context.iconXSmall + 2, color: context.tFg(const Color(0xFF003B95))),
         ),
       ),
     );
@@ -1502,7 +1503,7 @@ class _TravellersDialogState extends State<_TravellersDialog> {
               style: TextStyle(
                   fontSize: context.labelLarge,
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700)),
+                  color: context.tFg(Colors.grey.shade700))),
         ),
         Expanded(
           child: GestureDetector(
@@ -1515,13 +1516,13 @@ class _TravellersDialogState extends State<_TravellersDialog> {
               );
               if (picked != null) setState(() => _dobs[i] = picked);
             },
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
               padding: EdgeInsets.symmetric(
                   horizontal: context.w(10), vertical: context.h(9)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(10)),
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: context.tLine(Colors.grey.shade300)),
               ),
               child: Row(children: [
                 Expanded(
@@ -1531,31 +1532,31 @@ class _TravellersDialogState extends State<_TravellersDialog> {
                         : DateFormat('dd-MM-yyyy').format(_dobs[i]!),
                     style: TextStyle(
                         fontSize: context.labelLarge,
-                        color: _dobs[i] == null
+                        color: context.tFg(_dobs[i] == null
                             ? Colors.grey.shade500
-                            : Colors.black87),
+                            : Colors.black87)),
                   ),
                 ),
                 Icon(Icons.calendar_month_outlined,
-                    size: context.iconSmall, color: Colors.grey.shade600),
+                    size: context.iconSmall, color: context.tFg(Colors.grey.shade600)),
               ]),
-            ),
+            )),
           ),
         ),
         if (i > 0) ...[
           SizedBox(width: context.w(8)),
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(10)),
-              border: Border.all(color: Colors.grey.shade300),
+              border: Border.all(color: context.tLine(Colors.grey.shade300)),
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
                 value: _relationAt(i),
                 isDense: true,
-                style: TextStyle(fontSize: context.labelLarge, color: Colors.black87),
+                style: TextStyle(fontSize: context.labelLarge, color: context.tFg(Colors.black87)),
                 items: _relationOptions
                     .map((r) => DropdownMenuItem(value: r, child: Text(r)))
                     .toList(),
@@ -1570,7 +1571,7 @@ class _TravellersDialogState extends State<_TravellersDialog> {
                 },
               ),
             ),
-          ),
+          )),
         ],
       ]),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -53,12 +54,12 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight + context.h(2)),
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: context.tBg(AppColors.white),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.08),
@@ -80,7 +81,7 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: InsTokens.blue,
+                    color: context.tFg(InsTokens.blue),
                   ),
                 ),
               ),
@@ -140,7 +141,7 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
@@ -195,7 +196,7 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
             'Sort By',
             style: TextStyle(
               fontSize: context.fs(16),
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(13)),
@@ -234,10 +235,10 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
           horizontal: context.w(12),
         ),
         decoration: BoxDecoration(
-          color: selected ? InsTokens.blue.withValues(alpha: 0.06) : Colors.white,
+          color: context.tBg(selected ? InsTokens.blue.withValues(alpha: 0.06) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
           border: Border.all(
-            color: selected ? InsTokens.blue : InsTokens.line,
+            color: context.tLine(selected ? InsTokens.blue : InsTokens.line),
           ),
         ),
         child: Column(
@@ -248,12 +249,12 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
               assetPath,
               width: context.w(22),
               height: context.h(22),
-              color: tint,          // 👈 tints PNG with the selected colour
+              color: context.tFg(tint),          // 👈 tints PNG with the selected colour
             )
                 : Icon(
               iconData,
               size: context.w(22),
-              color: tint,          // 👈 same tint for the material icon
+              color: context.tFg(tint),          // 👈 same tint for the material icon
             ),
             SizedBox(height: context.h(8)),
             Text(
@@ -261,7 +262,7 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(13.5),
-                color: tint,
+                color: context.tFg(tint),
               ),
             ),
           ],
@@ -285,11 +286,11 @@ class _InsFilterScreenState extends State<InsFilterScreen> {
             title,
             style: TextStyle(
               fontSize: context.fs(16),
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(12)),
-          const Divider(height: 1, color: InsTokens.line),
+          Divider(height: 1, color: context.tLine(InsTokens.line)),
           SizedBox(height: context.h(6)),
           for (final row in rows) row,
         ],
@@ -330,14 +331,14 @@ class _CheckRow extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w400,
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                   children: [
                     TextSpan(
                       text: ' ($count)',
                       style: TextStyle(
                         fontSize: context.fs(16),
-                        color: InsTokens.subGrey,
+                        color: context.tFg(InsTokens.subGrey),
                       ),
                     ),
                   ],

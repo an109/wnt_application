@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../core/constants/urls.dart';
@@ -378,7 +380,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: DiyTokens.pageBg,
+      backgroundColor: context.tPage(DiyTokens.pageBg),
       appBar: diyAppBar(context, title: 'Payment'),
       body: _busy
           ? DiyLoading(message: _status)
@@ -402,7 +404,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     height: 1.45,
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
@@ -412,11 +414,11 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
   }
 
   Widget _totalCard() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
@@ -434,7 +436,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
                       style: TextStyle(
                         fontSize: context.fs(19),
                         fontWeight: FontWeight.w800,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -443,7 +445,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
                       '${widget.destination.isEmpty ? 'Destination' : widget.destination}',
                       style: TextStyle(
                         fontSize: context.fs(11.5),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ],
@@ -458,25 +460,25 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
                     style: TextStyle(
                       fontSize: context.fs(21),
                       fontWeight: FontWeight.w800,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   if (widget.currency == 'INR' && context.moneyHint(widget.amount).isNotEmpty)
                     Text(context.moneyHint(widget.amount),
-                        style: TextStyle(fontSize: context.fs(11), color: DiyTokens.subGrey)),
+                        style: TextStyle(fontSize: context.fs(11), color: context.tFg(DiyTokens.subGrey))),
                 ],
               ),
             ],
           ),
           SizedBox(height: context.h(14)),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           SizedBox(height: context.h(12)),
           Text(
             widget.packageTitle,
             style: TextStyle(
               fontSize: context.fs(13.5),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(3)),
@@ -486,7 +488,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
             '${widget.travellers.length == 1 ? '' : 's'}',
             style: TextStyle(
               fontSize: context.fs(11),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           if (_leadName.isNotEmpty) ...[
@@ -496,13 +498,13 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(10),
                 letterSpacing: 0.3,
-                color: DiyTokens.labelGrey,
+                color: context.tFg(DiyTokens.labelGrey),
               ),
             ),
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _errorCard() {
@@ -510,7 +512,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFDECEC),
+        color: context.tBg(const Color(0xFFFDECEC)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Row(
@@ -519,7 +521,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
           Icon(
             Icons.error_outline_rounded,
             size: context.w(17),
-            color: const Color(0xFFD23B3B),
+            color: context.tFg(const Color(0xFFD23B3B)),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -528,7 +530,7 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(11.5),
                 height: 1.4,
-                color: const Color(0xFFB02A2A),
+                color: context.tFg(const Color(0xFFB02A2A)),
               ),
             ),
           ),
@@ -550,8 +552,8 @@ class _DiyPaymentScreenState extends State<DiyPaymentScreen> {
         child: ElevatedButton(
           onPressed: _pay,
           style: ElevatedButton.styleFrom(
-            backgroundColor: DiyTokens.orange,
-            foregroundColor: Colors.white,
+            backgroundColor: context.tBg(DiyTokens.orange),
+            foregroundColor: context.tFg(Colors.white),
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(context.r(10)),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -124,16 +125,16 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
     ].join(', ');
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -144,7 +145,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ),
@@ -186,7 +187,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
                             text: '  ${DateFormat('EEEE').format(d)}',
                             style: TextStyle(
                               fontSize: context.fs(12),
-                              color: DiyTripStyle.grey,
+                              color: context.tFg(DiyTripStyle.grey),
                             ),
                           ),
                       ],
@@ -212,7 +213,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
           context.h(14) + MediaQuery.of(context).padding.bottom,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.06),
@@ -226,7 +227,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
           child: ElevatedButton(
             onPressed: _pricing ? null : _apply,
             style: ElevatedButton.styleFrom(
-              backgroundColor: DiyTripStyle.orange,
+              backgroundColor: context.tBg(DiyTripStyle.orange),
               disabledBackgroundColor: const Color(0xFFFFC299),
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -238,7 +239,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),
@@ -250,7 +251,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
   TextStyle get _value => TextStyle(
     fontSize: context.fs(13),
     fontWeight: FontWeight.w600,
-    color: Colors.black,
+    color: context.tFg(Colors.black),
   );
 
   Widget _field(String label, Widget value, VoidCallback onChange) {
@@ -266,7 +267,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(8)),
-            border: Border.all(color: DiyTripStyle.border),
+            border: Border.all(color: context.tLine(DiyTripStyle.border)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +276,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
                 label,
                 style: TextStyle(
                   fontSize: context.fs(9),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
               ),
               SizedBox(height: context.h(4)),
@@ -286,7 +287,7 @@ class _DiyModifyBookingScreenState extends State<DiyModifyBookingScreen> {
                     'Change',
                     style: TextStyle(
                       fontSize: context.fs(13),
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                     ),
                   ),
                 ],

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import 'trisha_style.dart';
@@ -27,7 +29,7 @@ class TrishaWelcome extends StatelessWidget {
             shaderCallback: (r) => TrishaStyle.welcomeGradient.createShader(r),
             child: Text(
               'Hi, ${name.toUpperCase()}',
-              style: TrishaStyle.welcomeGreeting(context).copyWith(color: Colors.white),
+              style: TrishaStyle.welcomeGreeting(context).copyWith(color: context.tFg(Colors.white)),
             ),
           ),
           SizedBox(height: context.fx(6)),
@@ -41,7 +43,7 @@ class TrishaWelcome extends StatelessWidget {
                   TextSpan(
                     text: 'I’m Thrisha',
                     style: TrishaStyle.welcomeSub(context, weight: FontWeight.w600)
-                        .copyWith(color: TrishaStyle.accent),       // orange
+                        .copyWith(color: context.tFg(TrishaStyle.accent)),       // orange
                   ),
                   TextSpan(
                     text: ' - your personal travel assistant. Let’s plan your next trip together.',
@@ -99,11 +101,11 @@ class _StarterCard extends StatelessWidget {
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
+        child: GlassCard(borderRadius: BorderRadius.circular(context.fx(8)), child: Container(
           height: context.fx(88),
           padding: EdgeInsets.fromLTRB(context.fx(9.5), context.fx(12), context.fx(9.5), 0),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.isDarkMode ? const Color(0x14FFFFFF) : Colors.white, // dark: see-through glass
             borderRadius: BorderRadius.circular(context.fx(8)),
             boxShadow: TrishaStyle.softShadow,
           ),
@@ -119,7 +121,7 @@ class _StarterCard extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }

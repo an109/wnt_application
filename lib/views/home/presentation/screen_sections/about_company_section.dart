@@ -6,6 +6,7 @@ import '../../../MainApi/presentation/bloc/general_setting_bloc.dart';
 import '../../../MainApi/presentation/bloc/general_settings_event.dart';
 import '../../../MainApi/presentation/bloc/general_settings_state.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class AboutCompanySection extends StatefulWidget {
   const AboutCompanySection({super.key});
 
@@ -61,7 +62,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
             horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
             vertical: context.hp(4),
           ),
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           child: LayoutBuilder(
             builder: (context, constraints) {
               // Use grid layout for desktop, single column for mobile/tablet
@@ -120,10 +121,10 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
       return Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.grey.shade50,
+          color: context.tBg(Colors.grey.shade50),
           borderRadius: BorderRadius.circular(context.borderRadiusMedium),
           border: Border.all(
-            color: Colors.grey.shade200,
+            color: context.tLine(Colors.grey.shade200),
             width: 1,
           ),
         ),
@@ -140,7 +141,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                     width: 4,
                     height: context.titleSmall * 1.2,
                     decoration: BoxDecoration(
-                      color: const Color(0xff004b6b),
+                      color: context.tBg(Color(0xff004b6b)),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -151,7 +152,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                       style: TextStyle(
                         fontSize: context.titleMedium,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xff004b6b),
+                        color: context.tFg(Color(0xff004b6b)),
                       ),
                     ),
                   ),
@@ -166,7 +167,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                 section.content,
                 style: TextStyle(
                   fontSize: context.bodyMedium,
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                   height: 1.6,
                 ),
                 overflow: TextOverflow.ellipsis,
@@ -189,7 +190,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                     'Read More →',
                     style: TextStyle(
                       fontSize: context.bodySmall,
-                      color: const Color(0xff004b6b),
+                      color: context.tFg(Color(0xff004b6b)),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -215,7 +216,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                   style: TextStyle(
                     fontSize: context.titleLarge,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xff004b6b),
+                    color: context.tFg(Color(0xff004b6b)),
                   ),
                 ),
 
@@ -229,7 +230,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
             section.content,
             style: TextStyle(
               fontSize: context.bodyMedium,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
               height: 1.6,
             ),
           ),
@@ -240,7 +241,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
             Padding(
               padding: EdgeInsets.symmetric(vertical: context.gapLarge),
               child: Divider(
-                color: Colors.grey.shade200,
+                color: context.tLine(Colors.grey.shade200),
                 thickness: 1,
               ),
             ),
@@ -272,7 +273,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xff004b6b),
+                  color: context.tFg(Color(0xff004b6b)),
                 ),
               ),
               SizedBox(height: context.gapMedium),
@@ -282,7 +283,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                     section.content,
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.6,
                     ),
                   ),
@@ -297,7 +298,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                     'Close',
                     style: TextStyle(
                       fontSize: context.bodyLarge,
-                      color: const Color(0xff004b6b),
+                      color: context.tFg(Color(0xff004b6b)),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -318,7 +319,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
         horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
         vertical: context.hp(4),
       ),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: context.isDesktop
           ? GridView.builder(
         shrinkWrap: true,
@@ -345,7 +346,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
+        color: context.tBg(Colors.grey.shade50),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
       ),
       child: Column(
@@ -354,7 +355,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
           Container(
             width: double.infinity,
             height: context.titleSmall * 1.5,
-            color: Colors.grey.shade300,
+            color: context.tBg(Colors.grey.shade300),
           ),
           SizedBox(height: context.gapSmall),
           Expanded(
@@ -365,7 +366,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                   padding: EdgeInsets.only(bottom: context.gapXSmall),
                   child: Container(
                     height: context.bodyMedium,
-                    color: Colors.grey.shade300,
+                    color: context.tBg(Colors.grey.shade300),
                   ),
                 ),
               ),
@@ -385,18 +386,18 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
           Container(
             width: context.wp(25),
             height: context.titleLarge,
-            color: Colors.grey.shade300,
+            color: context.tBg(Colors.grey.shade300),
           ),
           SizedBox(height: context.gapSmall),
           Container(
             width: context.wp(15),
             height: 3,
-            color: Colors.grey.shade300,
+            color: context.tBg(Colors.grey.shade300),
           ),
           SizedBox(height: context.gapMedium),
           Container(
             height: context.hp(10),
-            color: Colors.grey.shade300,
+            color: context.tBg(Colors.grey.shade300),
           ),
         ],
       ),
@@ -410,7 +411,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
         horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
         vertical: context.hp(4),
       ),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -418,7 +419,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
             Icon(
               Icons.error_outline,
               size: context.iconLarge,
-              color: Colors.red.shade400,
+              color: context.tFg(Colors.red.shade400),
             ),
             SizedBox(height: context.gapMedium),
             Text(
@@ -426,7 +427,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
               style: TextStyle(
                 fontSize: context.titleMedium,
                 fontWeight: FontWeight.w600,
-                color: Colors.red.shade700,
+                color: context.tFg(Colors.red.shade700),
               ),
             ),
             SizedBox(height: context.gapXSmall),
@@ -434,7 +435,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
               message,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),
@@ -445,8 +446,8 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
                     .add(const LoadGeneralSettings(domain: 'thewandernova.com'));
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff004b6b),
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(Color(0xff004b6b)),
+                foregroundColor: context.tFg(Colors.white),
               ),
               child: const Text('Retry'),
             ),
@@ -463,7 +464,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
         horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
         vertical: context.hp(4),
       ),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -471,14 +472,14 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
             Icon(
               Icons.info_outline,
               size: context.iconLarge,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             SizedBox(height: context.gapMedium),
             Text(
               'No information available at the moment.',
               style: TextStyle(
                 fontSize: context.bodyLarge,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
           ],

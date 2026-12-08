@@ -1,5 +1,9 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -92,7 +96,7 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: BlocListener<VisaPopularDestinationBloc, VisaPopularDestinationState>(
         listener: (context, state) {
           if (state is VisaDestinationLoaded) {
@@ -232,6 +236,16 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
     );
   }
 
+  /// Dark: frosts the hero photo behind the search bar so it reads as
+  /// transparent glass. Light: unchanged.
+  Widget _searchGlass(Widget bar) {
+    if (!context.isDarkMode) return bar;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12), child: bar),
+    );
+  }
+
   Widget _hero(List<VisaPopularDestinationEntity> all) {
     final top = MediaQuery.of(context).padding.top;
     final height = top + 230.0;
@@ -255,13 +269,17 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
             left: 0,
             right: 0,
             bottom: 0,
-            height: 50,
+            height: context.isDarkMode ? 120 : 50,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.white.withOpacity(0), Colors.white],
+                  // Dark: melt the hero into the page colour so the chips
+                  // sit on black, like the dark visa design.
+                  colors: context.isDarkMode
+                      ? [context.tPage(Colors.white).withValues(alpha: 0), context.tPage(Colors.white)]
+                      : [Colors.white.withOpacity(0), Colors.white],
                 ),
               ),
             ),
@@ -281,7 +299,7 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
                     children: [
                       RotatedBox(
                         quarterTurns: 3,
-                        child: SvgPicture.asset('assets/visa/ic_back.svg', width: 24, height: 24),
+                        child: SvgPicture.asset('assets/visa/ic_back.svg', colorFilter: context.isDarkMode ? const ColorFilter.mode(Colors.white, BlendMode.srcIn) : null, width: 24, height: 24),
                       ),
                       const SizedBox(width: 12),
                       Text('Visa', style: visaText(20, weight: FontWeight.w600, color: Colors.white)),
@@ -291,12 +309,13 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
                 const SizedBox(height: 28),
                 GestureDetector(
                   onTap: () => _openSearch(all),
-                  child: Container(
+                  child: _searchGlass(GlassCard(borderRadius: BorderRadius.circular(24), child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      // Dark: barely-tinted glass over a frosted hero.
+                      color: context.isDarkMode ? const Color(0x14FFFFFF) : Colors.white,
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: VisaColors.stroke),
+                      border: Border.all(color: context.isDarkMode ? const Color(0x4DFFFFFF) : VisaColors.stroke),
                     ),
                     child: Row(
                       children: [
@@ -304,15 +323,25 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text('Search places',
-                              style: visaText(10, weight: FontWeight.w500, color: VisaColors.text)),
+                              style: context.isDarkMode
+                                  ? visaText(10, weight: FontWeight.w500, color: Colors.white).copyWith(color: Colors.white60)
+                                  : visaText(10, weight: FontWeight.w500, color: VisaColors.text)),
                         ),
+                        if (context.isDarkMode)
+                          GestureDetector(
+                            onTap: () => _openSearch(all, voice: true),
+                            child: SvgPicture.asset('assets/visa/ic_mic.svg',
+                                width: 18,
+                                height: 18,
+                                colorFilter: const ColorFilter.mode(VisaColors.primary, BlendMode.srcIn)),
+                          ),
                         // GestureDetector(
                         //   onTap: () => _openSearch(all, voice: true),
                         //   child: SvgPicture.asset('assets/visa/ic_mic.svg', width: 18, height: 18),
                         // ),
                       ],
                     ),
-                  ),
+                  ))),
                 ),
               ],
             ),
@@ -480,7 +509,7 @@ class _ShimmerCardState extends State<_ShimmerCard>
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.grey.shade300.withValues(alpha: _anim.value),
+                color: context.tBg(Colors.grey.shade300.withValues(alpha: _anim.value)),
                 borderRadius: BorderRadius.circular(16),
               ),
             ),
@@ -490,7 +519,7 @@ class _ShimmerCardState extends State<_ShimmerCard>
             height: 12,
             width: 80,
             decoration: BoxDecoration(
-              color: Colors.grey.shade300.withValues(alpha: _anim.value),
+              color: context.tBg(Colors.grey.shade300.withValues(alpha: _anim.value)),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -499,7 +528,7 @@ class _ShimmerCardState extends State<_ShimmerCard>
             height: 10,
             width: 50,
             decoration: BoxDecoration(
-              color: Colors.grey.shade200.withValues(alpha: _anim.value),
+              color: context.tBg(Colors.grey.shade200.withValues(alpha: _anim.value)),
               borderRadius: BorderRadius.circular(4),
             ),
           ),

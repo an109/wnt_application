@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -310,7 +312,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -354,8 +356,8 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
               child: Container(
                 width: context.w(74),
                 height: context.w(74),
-                decoration: const BoxDecoration(color: Color(0xFFEAFBF1), shape: BoxShape.circle),
-                child: Icon(Icons.check_circle_rounded, color: _green, size: context.w(44)),
+                decoration: BoxDecoration(color: context.tBg(Color(0xFFEAFBF1)), shape: BoxShape.circle),
+                child: Icon(Icons.check_circle_rounded, color: context.tFg(_green), size: context.w(44)),
               ),
             ),
           ),
@@ -371,7 +373,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
             style: GoogleFonts.pottaOne(
               fontSize: context.fs(24),
               fontWeight: FontWeight.w400,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               letterSpacing: -0.6,
             ),
           ),
@@ -380,7 +382,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
         Text(
           'Your booking is confirmed.',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w500, color: _muted),
+          style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w500, color: context.tFg(_muted)),
         ),
       ],
     );
@@ -395,7 +397,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(10)),
           decoration: BoxDecoration(
-            color: const Color(0xFF56B0FF).withValues(alpha: 0.08),
+            color: context.tBg(const Color(0xFF56B0FF).withValues(alpha: 0.08)),
             borderRadius: BorderRadius.circular(context.r(24)),
           ),
           child: Row(
@@ -405,16 +407,16 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                 TextSpan(children: [
                   TextSpan(
                     text: 'Booking ID: ',
-                    style: TextStyle(fontSize: context.fs(12.5), color: _muted, fontWeight: FontWeight.w500),
+                    style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted), fontWeight: FontWeight.w500),
                   ),
                   TextSpan(
                     text: _bookingId,
-                    style: TextStyle(fontSize: context.fs(12.5), color: _pri, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_pri), fontWeight: FontWeight.w800),
                   ),
                 ]),
               ),
               SizedBox(width: context.w(8)),
-              Image.asset('assets/HbookImage/copy.png', width: context.w(15), height: context.w(15)),
+              Image.asset('assets/HbookImage/copy.png', width: context.w(15), height: context.w(15), color: context.isDarkMode ? Colors.white70 : null),
             ],
           ),
         ),
@@ -424,11 +426,11 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
 
   // ==================== CONFIRMATION HOLDER CARD ====================
   Widget _confirmationCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -452,14 +454,14 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   children: [
                     Text(
                       'CONFIRMATION HOLDER',
-                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85), letterSpacing: 0.5),
+                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: context.tFg(Colors.white.withValues(alpha: 0.85)), letterSpacing: 0.5),
                     ),
                     SizedBox(height: context.h(4)),
                     Text(
                       _confirmationCode,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w800, color: Colors.white),
+                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w800, color: context.tFg(Colors.white)),
                     ),
                   ],
                 ),
@@ -470,11 +472,11 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
             width: double.infinity,
             padding: EdgeInsets.all(context.w(16)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               border: Border(
-                left: BorderSide(color: _stroke, width: 0.5),
-                right: BorderSide(color: _stroke, width: 0.5),
-                bottom: BorderSide(color: _stroke, width: 0.5),
+                left: BorderSide(color: context.tLine(_stroke), width: 0.5),
+                right: BorderSide(color: context.tLine(_stroke), width: 0.5),
+                bottom: BorderSide(color: context.tLine(_stroke), width: 0.5),
               ),
             ),
             child: Row(
@@ -486,14 +488,14 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                     children: [
                       Text(
                         'GUEST CONTACT',
-                        style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: _muted, letterSpacing: 0.5),
+                        style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: context.tFg(_muted), letterSpacing: 0.5),
                       ),
                       SizedBox(height: context.h(6)),
                       Text(
                         widget.leadGuestName.isEmpty ? 'Guest' : widget.leadGuestName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: context.fs(13.5), fontWeight: FontWeight.w700, color: _ink),
+                        style: TextStyle(fontSize: context.fs(13.5), fontWeight: FontWeight.w700, color: context.tFg(_ink)),
                       ),
                       if (widget.leadGuestEmail.isNotEmpty) ...[
                         SizedBox(height: context.h(6)),
@@ -512,17 +514,17 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _contactLine(BuildContext context, IconData icon, String text) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: context.w(12), color: _muted),
+        Icon(icon, size: context.w(12), color: context.tFg(_muted)),
         SizedBox(width: context.w(6)),
         Expanded(
-          child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: context.fs(11.5), color: _muted)),
+          child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(_muted))),
         ),
       ],
     );
@@ -532,12 +534,12 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
   /// Row(details column, 142×159 hero image with the rating badged over its
   /// top-left corner), then two stat rows — matches the reference layout.
   Widget _hotelDetailsCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -551,24 +553,24 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   children: [
                     Text(
                       'HOTEL DETAILS',
-                      style: TextStyle(fontSize: context.fs(9.5), fontWeight: FontWeight.w700, color: _muted, letterSpacing: 0.5),
+                      style: TextStyle(fontSize: context.fs(9.5), fontWeight: FontWeight.w700, color: context.tFg(_muted), letterSpacing: 0.5),
                     ),
                     SizedBox(height: context.h(5)),
                     Text(
                       _hotelName.isEmpty ? 'Hotel' : _hotelName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: _ink),
+                      style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: context.tFg(_ink)),
                     ),
                     if (_addressLine.isNotEmpty) ...[
                       SizedBox(height: context.h(5)),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.location_on_outlined, size: context.w(12), color: _muted),
+                          Icon(Icons.location_on_outlined, size: context.w(12), color: context.tFg(_muted)),
                           SizedBox(width: context.w(3)),
                           Expanded(
-                            child: Text(_addressLine, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: context.fs(11), color: _muted)),
+                            child: Text(_addressLine, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
                           ),
                         ],
                       ),
@@ -601,7 +603,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           ),
         ],
       ),
-    );
+    ));
   }
 
   /// Hero photo — fixed 142×159 per the reference layout — with the guest
@@ -618,8 +620,8 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
               ? Container(
                   width: context.w(width),
                   height: context.h(height),
-                  color: const Color(0xFFF1F5F9),
-                  child: Icon(Icons.apartment_rounded, size: context.w(32), color: _muted),
+                  color: context.tBg(const Color(0xFFF1F5F9)),
+                  child: Icon(Icons.apartment_rounded, size: context.w(32), color: context.tFg(_muted)),
                 )
               : CachedNetworkImage(
                   imageUrl: widget.hotelImage,
@@ -628,12 +630,12 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   height: context.h(height),
                   fit: BoxFit.cover,
                   memCacheWidth: 340,
-                  placeholder: (_, __) => Container(width: context.w(width), height: context.h(height), color: const Color(0xFFF1F5F9)),
+                  placeholder: (_, __) => Container(width: context.w(width), height: context.h(height), color: context.tBg(const Color(0xFFF1F5F9))),
                   errorWidget: (_, __, ___) => Container(
                     width: context.w(width),
                     height: context.h(height),
-                    color: const Color(0xFFF1F5F9),
-                    child: Icon(Icons.apartment_rounded, size: context.w(32), color: _muted),
+                    color: context.tBg(const Color(0xFFF1F5F9)),
+                    child: Icon(Icons.apartment_rounded, size: context.w(32), color: context.tFg(_muted)),
                   ),
                 ),
         ),
@@ -641,25 +643,25 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           Positioned(
             left: context.w(6),
             top: context.h(6),
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
               padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(2)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(6)),
                 boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 4)],
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.star_rounded, color: Color(0xFFFFB020), size: 12),
+                  Icon(Icons.star_rounded, color: context.tFg(Color(0xFFFFB020)), size: 12),
                   SizedBox(width: context.w(2)),
                   Text(
                     widget.reviewRating.toStringAsFixed(1),
-                    style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w800, color: _ink),
+                    style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w800, color: context.tFg(_ink)),
                   ),
                 ],
               ),
-            ),
+            )),
           ),
       ],
     );
@@ -690,15 +692,15 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
         Row(
           children: [
             iconAsset != null
-                ? Image.asset(iconAsset, width: context.w(12), height: context.w(12), color: _pri)
-                : Icon(icon, size: context.w(12), color: _pri),
+                ? Image.asset(iconAsset, width: context.w(12), height: context.w(12), color: context.tFg(_pri))
+                : Icon(icon, size: context.w(12), color: context.tFg(_pri)),
             SizedBox(width: context.w(4)),
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w700, color: _muted, letterSpacing: 0.3),
+                style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w700, color: context.tFg(_muted), letterSpacing: 0.3),
               ),
             ),
           ],
@@ -708,11 +710,11 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           value,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w800, color: valueColor ?? _ink),
+          style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w800, color: context.tFg(valueColor ?? _ink)),
         ),
         if (sub != null && sub.isNotEmpty) ...[
           SizedBox(height: context.h(2)),
-          Text(sub, style: TextStyle(fontSize: context.fs(9.5), color: _muted)),
+          Text(sub, style: TextStyle(fontSize: context.fs(9.5), color: context.tFg(_muted))),
         ],
       ],
     );
@@ -728,7 +730,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
             width: context.w(84),
             padding: EdgeInsets.symmetric(vertical: context.h(14)),
             decoration: BoxDecoration(
-              color: _pri,
+              color: context.tBg(_pri),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(context.r(12)),
                 bottomLeft: Radius.circular(context.r(12)),
@@ -744,22 +746,25 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   child: Text(
                     'Amount Paid',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: Colors.white),
+                    style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: context.tFg(Colors.white)),
                   ),
                 ),
               ],
             ),
           ),
           Expanded(
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(context.r(12)),
+                  bottomRight: Radius.circular(context.r(12)),
+                ), child: Container(
               padding: EdgeInsets.all(context.w(14)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.only(
                   topRight: Radius.circular(context.r(12)),
                   bottomRight: Radius.circular(context.r(12)),
                 ),
-                border: Border.all(color: _stroke, width: 0.5),
+                border: Border.all(color: context.tLine(_stroke), width: 0.5),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -769,12 +774,12 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   _fareRow(context, 'Taxes & Fees', _money(_taxesAndFees)),
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: context.h(8)),
-                    child: Divider(height: 1, color: _stroke.withValues(alpha: 0.7)),
+                    child: Divider(height: 1, color: context.tLine(_stroke.withValues(alpha: 0.7))),
                   ),
                   _fareRow(context, 'Total Paid', _money(_totalPaid), big: true),
                 ],
               ),
-            ),
+            )),
           ),
         ],
       ),
@@ -785,10 +790,10 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: TextStyle(fontSize: context.fs(big ? 13 : 12), fontWeight: big ? FontWeight.w700 : FontWeight.w500, color: big ? _ink : _muted)),
+        Text(label, style: TextStyle(fontSize: context.fs(big ? 13 : 12), fontWeight: big ? FontWeight.w700 : FontWeight.w500, color: context.tFg(big ? _ink : _muted))),
         Text(
           value,
-          style: TextStyle(fontSize: context.fs(big ? 15 : 12.5), fontWeight: FontWeight.w800, color: big ? _green : _ink),
+          style: TextStyle(fontSize: context.fs(big ? 15 : 12.5), fontWeight: FontWeight.w800, color: context.tFg(big ? _green : _ink)),
         ),
       ],
     );
@@ -796,12 +801,12 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
 
   // ==================== BOOKING SUMMARY CARD ====================
   Widget _bookingSummaryCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -809,17 +814,17 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('BOOKING SUMMARY', style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w800, color: _pri, letterSpacing: 0.4)),
+              Text('BOOKING SUMMARY', style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w800, color: context.tFg(_pri), letterSpacing: 0.4)),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(4)),
                 decoration: BoxDecoration(
-                  color: _statusColor.withValues(alpha: 0.08),
+                  color: context.tBg(_statusColor.withValues(alpha: 0.08)),
                   borderRadius: BorderRadius.circular(context.r(20)),
-                  border: Border.all(color: _statusColor.withValues(alpha: 0.4)),
+                  border: Border.all(color: context.tLine(_statusColor.withValues(alpha: 0.4))),
                 ),
                 child: Text(
                   _statusLabel,
-                  style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: _statusColor),
+                  style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: context.tFg(_statusColor)),
                 ),
               ),
             ],
@@ -841,7 +846,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ==================== FOOTER ====================
@@ -862,19 +867,19 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           children: [
             Text(
               'Thank you for choosing',
-              style: TextStyle(fontSize: context.fs(10.5), color: _ink, fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(_ink), fontWeight: FontWeight.w600),
             ),
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text.rich(
                   TextSpan(children: [
-                    TextSpan(text: 'WANDER ', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: const Color(0xFF0054A0))),
-                    TextSpan(text: 'NOVA', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: const Color(0xFFFF7200))),
+                    TextSpan(text: 'WANDER ', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: context.tFg(const Color(0xFF0054A0)))),
+                    TextSpan(text: 'NOVA', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: context.tFg(const Color(0xFFFF7200)))),
                   ]),
                 ),
                 SizedBox(width: context.w(6)),
-                Text('Have a great trip!', style: TextStyle(fontSize: context.fs(10.5), color: _green, fontWeight: FontWeight.w600)),
+                Text('Have a great trip!', style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(_green), fontWeight: FontWeight.w600)),
                 SizedBox(width: context.w(4)),
                 Transform.rotate(
                   angle: -0.35,
@@ -890,9 +895,9 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
 
   // ==================== BOTTOM BAR ====================
   Widget _bottomBar(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, -4)),
@@ -910,11 +915,11 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   child: OutlinedButton(
                     onPressed: _goHome,
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: _sec),
+                      side: BorderSide(color: context.tLine(_sec)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
                     ),
                     child: FittedBox(
-                      child: Text('GO TO HOME', style: TextStyle(color: _sec, fontSize: context.fs(14), fontWeight: FontWeight.w600)),
+                      child: Text('GO TO HOME', style: TextStyle(color: context.tFg(_sec), fontSize: context.fs(14), fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ),
@@ -926,7 +931,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   child: ElevatedButton(
                     onPressed: _downloading ? null : _downloadVoucher,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _sec,
+                      backgroundColor: context.tBg(_sec),
                       disabledBackgroundColor: _sec.withValues(alpha: 0.6),
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
@@ -938,16 +943,16 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                           SizedBox(
                             width: context.w(16),
                             height: context.w(16),
-                            child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
                           )
                         else
-                          Icon(Icons.download_rounded, size: context.w(18), color: Colors.white),
+                          Icon(Icons.download_rounded, size: context.w(18), color: context.tFg(Colors.white)),
                         SizedBox(width: context.w(8)),
                         Flexible(
                           child: FittedBox(
                             child: Text(
                               _downloading ? 'PREPARING…' : 'DOWNLOAD',
-                              style: TextStyle(color: Colors.white, fontSize: context.fs(14), fontWeight: FontWeight.w600),
+                              style: TextStyle(color: context.tFg(Colors.white), fontSize: context.fs(14), fontWeight: FontWeight.w600),
                             ),
                           ),
                         ),
@@ -960,6 +965,6 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
           ),
         ),
       ),
-    );
+    ));
   }
 }

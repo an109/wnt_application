@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -265,7 +267,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
       ),
       appBar: AppBar(
         title: const WanderNovaLogo(scaleFactor: 0.6),
-        backgroundColor: _pageBg,
+        backgroundColor: context.tPage(_pageBg),
         elevation: 0,
         actions: [
           Padding(
@@ -279,7 +281,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
           ),
         ],
       ),
-      backgroundColor: _pageBg,
+      backgroundColor: context.tPage(_pageBg),
       body: BlocListener<HotelBloc, HotelState>(
         listener: (context, state) {
           if (state is HotelError) {
@@ -287,7 +289,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(state.message),
-                  backgroundColor: Colors.red,
+                  backgroundColor: context.tBg(Colors.red),
                   behavior: SnackBarBehavior.floating,
                   duration: const Duration(seconds: 3),
                 ),
@@ -393,7 +395,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
             Icon(
               Icons.hotel_outlined,
               size: context.iconLarge * 2,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             SizedBox(height: context.gapLarge),
             Text(
@@ -401,7 +403,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
               style: TextStyle(
                 fontSize: context.titleLarge,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade800,
+                color: context.tFg(Colors.grey.shade800),
               ),
             ),
             SizedBox(height: context.gapSmall),
@@ -410,7 +412,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
             SizedBox(height: context.gapLarge),
@@ -429,7 +431,7 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
                   style: TextStyle(
                     fontSize: context.bodyLarge,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -445,20 +447,19 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
 
     return FloatingActionButton.small(
       onPressed: _clearFilters,
-      backgroundColor: _blue,
+      backgroundColor: context.tBg(_blue),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.filter_alt, size: context.iconSmall, color: Colors.white),
+          Icon(Icons.filter_alt, size: context.iconSmall, color: context.tFg(Colors.white)),
           if (_isFilterApplied)
-            Container(
-              margin: EdgeInsets.only(top: context.gapSmall / 4),
+            GlassCard(borderRadius: BorderRadius.circular(8), margin: EdgeInsets.only(top: context.gapSmall / 4), child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: context.gapSmall / 2,
                 vertical: context.gapSmall / 4,
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -466,10 +467,10 @@ class _HotelListingScreenState extends State<HotelListingScreen> {
                 style: TextStyle(
                   fontSize: context.labelSmall,
                   fontWeight: FontWeight.bold,
-                  color: _blue,
+                  color: context.tFg(_blue),
                 ),
               ),
-            ),
+            )),
         ],
       ),
     );
@@ -488,12 +489,11 @@ class HotelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: context.gapMedium),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(10)), margin: EdgeInsets.only(bottom: context.gapMedium), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
         boxShadow: [
           BoxShadow(
             color: _navy.withValues(alpha: 0.07),
@@ -525,12 +525,12 @@ class HotelCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(context.r(10)),
-                          color: const Color(0xFFFF4D4F),
+                          color: context.tBg(const Color(0xFFFF4D4F)),
                         ),
                         child: Text(
                           'Non-refundable',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             fontSize: context.fs(11),
                             fontWeight: FontWeight.w800,
                           ),
@@ -562,7 +562,7 @@ class HotelCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w800,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -590,13 +590,13 @@ class HotelCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(context.r(12)),
-                      color: const Color(0xFFEFFAF2),
-                      border: Border.all(color: const Color(0xFFD7F3DE)),
+                      color: context.tBg(const Color(0xFFEFFAF2)),
+                      border: Border.all(color: context.tLine(const Color(0xFFD7F3DE))),
                     ),
                     child: Text(
                       hotel.mealType.replaceAll('_', ' '),
                       style: TextStyle(
-                        color: Colors.green.shade700,
+                        color: context.tFg(Colors.green.shade700),
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w800,
                       ),
@@ -605,7 +605,7 @@ class HotelCard extends StatelessWidget {
                 ],
 
                 SizedBox(height: context.h(14)),
-                Container(height: 1, color: _border),
+                Container(height: 1, color: context.tBg(_border)),
                 SizedBox(height: context.h(12)),
 
                 context.isTablet || context.isDesktop
@@ -638,7 +638,7 @@ class HotelCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -662,8 +662,8 @@ class _HotelCardImage extends StatelessWidget {
 
   Widget _fallback(BuildContext context) {
     return Container(
-      color: Colors.grey.shade200,
-      child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+      color: context.tBg(Colors.grey.shade200),
+      child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
     );
   }
 
@@ -683,7 +683,7 @@ class _HotelCardImage extends StatelessWidget {
       placeholder: (context, url) => Shimmer.fromColors(
         baseColor: Colors.grey.shade200,
         highlightColor: Colors.grey.shade100,
-        child: Container(color: Colors.white),
+        child: Container(color: context.tBg(Colors.white)),
       ),
       errorWidget: (context, url, error) => _fallback(context),
     );
@@ -700,7 +700,7 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: context.w(16), color: HotelCard._muted),
+        Icon(icon, size: context.w(16), color: context.tFg(HotelCard._muted)),
         SizedBox(width: context.gapSmall),
         Expanded(
           child: Text(
@@ -709,7 +709,7 @@ class _InfoRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: context.fs(13),
-              color: HotelCard._muted,
+              color: context.tFg(HotelCard._muted),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -732,7 +732,7 @@ class _RatingPill extends StatelessWidget {
         vertical: context.h(6),
       ),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.94),
+        color: context.tBg(Colors.white.withValues(alpha: 0.94)),
         borderRadius: BorderRadius.circular(context.r(14)),
         boxShadow: [
           BoxShadow(
@@ -748,7 +748,7 @@ class _RatingPill extends StatelessWidget {
           5,
           (index) => Icon(
             index < rating ? Icons.star_rounded : Icons.star_border_rounded,
-            color: Colors.amber,
+            color: context.tFg(Colors.amber),
             size: context.w(14),
           ),
         ),
@@ -770,7 +770,7 @@ class _ButtonsSection extends StatelessWidget {
       height: context.h(48),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: context.tBg(AppColors.primary),
           elevation: 0,
           padding: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
@@ -786,14 +786,14 @@ class _ButtonsSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.arrow_forward_rounded,
-                color: Colors.white, size: context.w(16)),
+                color: context.tFg(Colors.white), size: context.w(16)),
             SizedBox(width: context.w(8)),
             Text(
               'Book Now',
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w800,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ],
@@ -822,7 +822,7 @@ class _PriceSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w900,
-                color: HotelCard._navy,
+                color: context.tFg(HotelCard._navy),
               ),
             ),
             // SizedBox(width: context.gapSmall),
@@ -844,7 +844,7 @@ class _PriceSection extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: context.fs(11),
-            color: HotelCard._muted,
+            color: context.tFg(HotelCard._muted),
           ),
         ),
       ],

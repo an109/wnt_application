@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -50,7 +51,7 @@ class BookNowPayLaterSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               SizedBox(height: context.gapXXSmall),
@@ -58,7 +59,7 @@ class BookNowPayLaterSection extends StatelessWidget {
                 'Lock package price now to avoid price surge!',
                 style: TextStyle(
                   fontSize: context.bodySmall,
-                  color: AppColors.textSecondary,
+                  color: context.tFg(AppColors.textSecondary),
                 ),
               ),
             ],
@@ -111,17 +112,17 @@ class BookNowPayLaterSection extends StatelessWidget {
                     dest['image']!,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(
-                      color: AppColors.lightBg,
+                      color: context.tBg(AppColors.lightBg),
                       child: Icon(
                         Icons.beach_access,
-                        color: AppColors.textLight,
+                        color: context.tFg(AppColors.textLight),
                         size: context.iconLarge,
                       ),
                     ),
                     loadingBuilder: (context, child, loadingProgress) {
                       if (loadingProgress == null) return child;
                       return Container(
-                        color: AppColors.lightBg,
+                        color: context.tBg(AppColors.lightBg),
                         child: Center(
                           child: CircularProgressIndicator(
                             value: loadingProgress.expectedTotalBytes != null
@@ -144,8 +145,8 @@ class BookNowPayLaterSection extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.3),
+                          context.tBg(Colors.transparent),
+                          context.tBg(Colors.black.withOpacity(0.3)),
                         ],
                       ),
                     ),
@@ -163,7 +164,7 @@ class BookNowPayLaterSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.bodyMedium,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

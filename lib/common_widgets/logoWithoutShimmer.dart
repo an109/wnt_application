@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 // import 'package:flutter_animate/flutter_animate.dart'; // Import package - REMOVED
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// A custom widget that replicates the Wander Nova logo style with a shiny glow effect using flutter_animate.
 class Logo extends StatelessWidget {
   /// You can change the scale of the logo by adjusting this multiplier.
@@ -38,7 +39,7 @@ class Logo extends StatelessWidget {
               TextSpan(
                 text: "WANDER ",
                 style: TextStyle(
-                  color: _kBlueColor,
+                  color: context.tFg(_kBlueColor),
                   fontSize: context.fs(29) * scaleFactor,
                   fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
@@ -48,7 +49,7 @@ class Logo extends StatelessWidget {
               TextSpan(
                 text: "NOVA",
                 style: TextStyle(
-                  color: _kOrangeColor,
+                  color: context.tFg(_kOrangeColor),
                   fontSize: context.fs(29) * scaleFactor,
                   fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
@@ -66,7 +67,7 @@ class Logo extends StatelessWidget {
           "TRAVEL WITH US",
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: _kTealColor,
+            color: context.tFg(_kTealColor),
             fontSize: context.fs(12.8) * scaleFactor,
             letterSpacing: 3.5,
             fontWeight: FontWeight.normal,

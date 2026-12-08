@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -52,16 +53,16 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
     final noun = _a.isTransfer ? 'Transfer' : 'Activity';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -73,7 +74,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
           style: TextStyle(
             fontSize: context.fs(15),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ),
@@ -92,7 +93,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(17),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(14)),
@@ -128,7 +129,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                 _a.shortDescription,
                 style: TextStyle(
                   fontSize: context.fs(12),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                   height: 1.45,
                 ),
               ),
@@ -153,12 +154,12 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                             height: context.w(18),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: DiyTokens.blue.withValues(alpha: 0.12),
+                              color: context.tBg(DiyTokens.blue.withValues(alpha: 0.12)),
                             ),
                             child: Icon(
                               Icons.check_rounded,
                               size: context.w(12),
-                              color: DiyTokens.blue,
+                              color: context.tFg(DiyTokens.blue),
                             ),
                           ),
                           SizedBox(width: context.w(10)),
@@ -167,7 +168,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                               h,
                               style: TextStyle(
                                 fontSize: context.fs(12),
-                                color: DiyTripStyle.grey,
+                                color: context.tFg(DiyTripStyle.grey),
                               ),
                             ),
                           ),
@@ -190,7 +191,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
               '1 Available',
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ),
@@ -246,7 +247,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                       margin: EdgeInsets.symmetric(horizontal: context.w(2)),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: i == _page ? DiyTokens.blue : Colors.white,
+                        color: context.tBg(i == _page ? DiyTokens.blue : Colors.white),
                       ),
                     ),
                 ],
@@ -262,7 +263,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Row(
         children: [
@@ -270,10 +271,10 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
             width: context.w(28),
             height: context.w(28),
             decoration: BoxDecoration(
-              color: tint.withValues(alpha: 0.12),
+              color: context.tBg(tint.withValues(alpha: 0.12)),
               borderRadius: BorderRadius.circular(context.r(6)),
             ),
-            child: Icon(icon, size: context.w(16), color: tint),
+            child: Icon(icon, size: context.w(16), color: context.tFg(tint)),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -285,7 +286,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(8),
                     fontWeight: FontWeight.w600,
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
                 Text(
@@ -294,7 +295,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ],
@@ -316,14 +317,14 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: context.w(18), color: color),
+              Icon(icon, size: context.w(18), color: context.tFg(color)),
               SizedBox(width: context.w(8)),
               Expanded(
                 child: Text(
@@ -331,7 +332,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
@@ -339,7 +340,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
             ],
           ),
           SizedBox(height: context.h(10)),
-          const Divider(height: 1, color: DiyTripStyle.divider),
+          Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
           SizedBox(height: context.h(10)),
           child,
         ],
@@ -354,7 +355,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
         border: Border.all(
-          color: _picked ? DiyTokens.blue : DiyTripStyle.divider,
+          color: context.tLine(_picked ? DiyTokens.blue : DiyTripStyle.divider),
         ),
       ),
       child: Column(
@@ -365,7 +366,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           if (_a.durationMinutes > 0) ...[
@@ -375,14 +376,14 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                 Icon(
                   Icons.access_time_filled_rounded,
                   size: context.w(12),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
                 SizedBox(width: context.w(4)),
                 Text(
                   'Duration ${diyDuration(_a.durationMinutes)}',
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -395,7 +396,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                 Icon(
                   Icons.local_taxi_rounded,
                   size: context.w(14),
-                  color: DiyTripStyle.orange,
+                  color: context.tFg(DiyTripStyle.orange),
                 ),
                 SizedBox(width: context.w(6)),
                 Expanded(
@@ -403,7 +404,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                     'Pick up & Drop is included',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                 ),
@@ -411,7 +412,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
             ),
           ],
           SizedBox(height: context.h(10)),
-          const Divider(height: 1, color: DiyTripStyle.divider),
+          Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
           SizedBox(height: context.h(10)),
           Row(
             children: [
@@ -424,14 +425,14 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                       style: TextStyle(
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w800,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     Text(
                       'price/person (Total ${diyMoney(total, currency: _a.currency)})',
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -446,7 +447,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                             ? null
                             : () => setState(() => _picked = false),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: DiyTripStyle.orange,
+                          backgroundColor: context.tBg(DiyTripStyle.orange),
                           disabledBackgroundColor: DiyTripStyle.orange,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -458,14 +459,14 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                           style: TextStyle(
                             fontSize: context.fs(13),
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       )
                     : OutlinedButton(
                         onPressed: () => setState(() => _picked = true),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: DiyTripStyle.orange),
+                          side: BorderSide(color: context.tLine(DiyTripStyle.orange)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(context.r(8)),
                           ),
@@ -475,7 +476,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                           style: TextStyle(
                             fontSize: context.fs(13),
                             fontWeight: FontWeight.w600,
-                            color: DiyTripStyle.orange,
+                            color: context.tFg(DiyTripStyle.orange),
                           ),
                         ),
                       ),
@@ -503,7 +504,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -513,12 +514,12 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(10)),
           for (final (k, v) in rows) ...[
-            const Divider(height: 1, color: DiyTripStyle.divider),
+            Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
             Padding(
               padding: EdgeInsets.symmetric(vertical: context.h(10)),
               child: Row(
@@ -530,7 +531,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                       k,
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ),
@@ -541,7 +542,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ),
@@ -566,7 +567,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
         context.h(14) + MediaQuery.of(context).padding.bottom,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
@@ -595,14 +596,14 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                         style: TextStyle(
                           fontSize: context.fs(20),
                           fontWeight: FontWeight.w800,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       TextSpan(
                         text: '/person',
                         style: TextStyle(
                           fontSize: context.fs(11),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ],
@@ -612,7 +613,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                   'Total Price ${diyMoney(widget.trip.grandTotal + (_picked ? add : 0), currency: widget.trip.currency)}',
                   style: TextStyle(
                     fontSize: context.fs(9),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -626,7 +627,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                   ? () => Navigator.of(context).pop(true)
                   : null,
               style: ElevatedButton.styleFrom(
-                backgroundColor: DiyTripStyle.orange,
+                backgroundColor: context.tBg(DiyTripStyle.orange),
                 disabledBackgroundColor: const Color(0xFFFFC299),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -638,7 +639,7 @@ class _DiyAddonDetailScreenState extends State<DiyAddonDetailScreen> {
                 style: TextStyle(
                   fontSize: context.fs(15),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),

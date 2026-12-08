@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
@@ -112,7 +113,7 @@ class _VisaSearchScreenState extends State<VisaSearchScreen> {
     }
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,9 +123,9 @@ class _VisaSearchScreenState extends State<VisaSearchScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: const Color(0xD6FFFFFF),
+                  color: context.tBg(const Color(0xD6FFFFFF)),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: VisaColors.primary),
+                  border: Border.all(color: context.tLine(VisaColors.primary)),
                 ),
                 child: Row(
                   children: [
@@ -161,7 +162,7 @@ class _VisaSearchScreenState extends State<VisaSearchScreen> {
                       child: Icon(
                         _listening ? Icons.mic : Icons.mic_none,
                         size: 20,
-                        color: _listening ? VisaColors.red : VisaColors.primary,
+                        color: context.tFg(_listening ? VisaColors.red : VisaColors.primary),
                       ),
                     ),
                   ],
@@ -213,7 +214,7 @@ class _VisaSearchScreenState extends State<VisaSearchScreen> {
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         padding: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
-          border: last ? null : const Border(bottom: BorderSide(color: VisaColors.stroke, width: 0.2)),
+          border: last ? null : Border(bottom: BorderSide(color: context.tLine(VisaColors.stroke), width: 0.2)),
         ),
         child: Row(
           children: [
@@ -222,7 +223,7 @@ class _VisaSearchScreenState extends State<VisaSearchScreen> {
                 width: 28,
                 height: 28,
                 child: d.cardImage.isEmpty
-                    ? Container(color: const Color(0xFFCBD5E1))
+                    ? Container(color: context.tBg(const Color(0xFFCBD5E1)))
                     : CachedNetworkImage(imageUrl: d.cardImage, fit: BoxFit.cover),
               ),
             ),

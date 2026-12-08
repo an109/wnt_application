@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class PoliciesScreen extends StatelessWidget {
@@ -12,9 +14,11 @@ class PoliciesScreen extends StatelessWidget {
       maxChildSize: 0.95,
       expand: false,
       builder: (context, scrollController) {
-        return Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
+        return GlassCard(borderRadius: BorderRadius.vertical(
+              top: Radius.circular(24),
+            ), child: Container(
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(24),
             ),
@@ -28,7 +32,7 @@ class PoliciesScreen extends StatelessWidget {
                 width: 42,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                   borderRadius: BorderRadius.circular(20),
                 ),
               ),
@@ -61,7 +65,7 @@ class PoliciesScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.titleLarge,
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ],
@@ -70,7 +74,7 @@ class PoliciesScreen extends StatelessWidget {
 
               Divider(
                 height: 1,
-                color: Colors.grey.shade300,
+                color: context.tLine(Colors.grey.shade300),
               ),
 
               Expanded(
@@ -90,7 +94,7 @@ class PoliciesScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.titleLarge,
                           fontWeight: FontWeight.w700,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
 
@@ -101,7 +105,7 @@ class PoliciesScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.titleMedium,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF00897B),
+                          color: context.tFg(const Color(0xFF00897B)),
                         ),
                       ),
 
@@ -111,7 +115,7 @@ class PoliciesScreen extends StatelessWidget {
                         text: TextSpan(
                           style: TextStyle(
                             fontSize: context.bodyLarge,
-                            color: Colors.black87,
+                            color: context.tFg(Colors.black87),
                             height: 1.4,
                           ),
                           children: const [
@@ -135,7 +139,7 @@ class PoliciesScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.bodyLarge,
                           fontWeight: FontWeight.w700,
-                          color: Colors.grey,
+                          color: context.tFg(Colors.grey),
                         ),
                       ),
 
@@ -156,13 +160,13 @@ class PoliciesScreen extends StatelessWidget {
                                 child: Container(
                                   width: 28,
                                   height: 28,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF7CB342),
+                                  decoration: BoxDecoration(
+                                    color: context.tBg(Color(0xFF7CB342)),
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.check,
-                                    color: Colors.white,
+                                    color: context.tFg(Colors.white),
                                     size: 18,
                                   ),
                                 ),
@@ -174,8 +178,8 @@ class PoliciesScreen extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
                                     colors: [
-                                      Color(0xFF7CB342),
-                                      Color(0xFFFFA726),
+                                      context.tBg(Color(0xFF7CB342)),
+                                      context.tBg(Color(0xFFFFA726)),
                                     ],
                                   ),
                                 ),
@@ -184,13 +188,13 @@ class PoliciesScreen extends StatelessWidget {
                               Container(
                                 width: 28,
                                 height: 28,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFFFFA726),
+                                decoration: BoxDecoration(
+                                  color: context.tBg(Color(0xFFFFA726)),
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.close,
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                   size: 18,
                                 ),
                               ),
@@ -211,7 +215,7 @@ class PoliciesScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: context.titleMedium,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF00796B),
+                                    color: context.tFg(const Color(0xFF00796B)),
                                   ),
                                 ),
 
@@ -221,7 +225,7 @@ class PoliciesScreen extends StatelessWidget {
                                   text: TextSpan(
                                     style: TextStyle(
                                       fontSize: context.bodyLarge,
-                                      color: Colors.black,
+                                      color: context.tFg(Colors.black),
                                       height: 1.4,
                                     ),
                                     children: const [
@@ -246,17 +250,17 @@ class PoliciesScreen extends StatelessWidget {
                                       fontSize: context.titleMedium,
                                       fontWeight: FontWeight.w700,
                                     ),
-                                    children: const [
+                                    children: [
                                       TextSpan(
                                         text: 'After ',
                                         style: TextStyle(
-                                          color: Color(0xFFE67E22),
+                                          color: context.tFg(Color(0xFFE67E22)),
                                         ),
                                       ),
                                       TextSpan(
                                         text: '14 Jun 26',
                                         style: TextStyle(
-                                          color: Color(0xFFD84315),
+                                          color: context.tFg(Color(0xFFD84315)),
                                         ),
                                       ),
                                     ],
@@ -269,7 +273,7 @@ class PoliciesScreen extends StatelessWidget {
                                   'Non-Refundable.\nCancellation will not be allowed.',
                                   style: TextStyle(
                                     fontSize: context.bodyLarge,
-                                    color: Colors.black87,
+                                    color: context.tFg(Colors.black87),
                                     height: 1.4,
                                   ),
                                 ),
@@ -288,7 +292,7 @@ class PoliciesScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
-                            color: Colors.grey.shade300,
+                            color: context.tLine(Colors.grey.shade300),
                           ),
                         ),
                         child: Column(
@@ -334,7 +338,7 @@ class PoliciesScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.titleMedium,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF00897B),
+                          color: context.tFg(const Color(0xFF00897B)),
                         ),
                       ),
 
@@ -344,7 +348,7 @@ class PoliciesScreen extends StatelessWidget {
                         'After that Package date cannot be changed.',
                         style: TextStyle(
                           fontSize: context.bodyLarge,
-                          color: Colors.black87,
+                          color: context.tFg(Colors.black87),
                         ),
                       ),
 
@@ -355,7 +359,7 @@ class PoliciesScreen extends StatelessWidget {
               ),
             ],
           ),
-        );
+        ));
       },
     );
   }
@@ -374,8 +378,8 @@ class PoliciesScreen extends StatelessWidget {
             child: Container(
               width: 8,
               height: 8,
-              decoration: const BoxDecoration(
-                color: Colors.grey,
+              decoration: BoxDecoration(
+                color: context.tBg(Colors.grey),
                 shape: BoxShape.circle,
               ),
             ),
@@ -388,7 +392,7 @@ class PoliciesScreen extends StatelessWidget {
               text,
               style: TextStyle(
                 fontSize: context.bodyLarge,
-                color: Colors.black87,
+                color: context.tFg(Colors.black87),
                 height: 1.5,
               ),
             ),

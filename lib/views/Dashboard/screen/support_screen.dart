@@ -4,6 +4,7 @@ import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
 import '../Section/customer_support.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Palette lifted from the Customer Support design.
 const _kInk = Color(0xFF0F1010);
 const _kSubtle = Color(0xFF6E6E73);
@@ -125,9 +126,9 @@ class _SupportScreenState extends State<SupportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       appBar: AppBar(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         surfaceTintColor: Colors.white,
         elevation: 0,
         centerTitle: false,
@@ -139,14 +140,14 @@ class _SupportScreenState extends State<SupportScreen> {
             'assets/NewIcons/arrowBack.png',
             width: context.w(18),
             height: context.h(18),
-            color: AppColors.black,
+            color: context.tFg(AppColors.black),
           ),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Customer Support',
           style: TextStyle(
-            color: _kInk,
+            color: context.tFg(_kInk),
             fontSize: context.fs(19),
             fontWeight: FontWeight.w600,
           ),
@@ -194,7 +195,7 @@ class _SupportScreenState extends State<SupportScreen> {
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w600,
-            color: _kInk,
+            color: context.tFg(_kInk),
           ),
         ),
         SizedBox(height: context.w(14)),
@@ -247,9 +248,9 @@ class _SupportScreenState extends State<SupportScreen> {
           vertical: context.w(4),
         ),
         decoration: BoxDecoration(
-          color: isSelected ? _kBlue : _kCardBg,
+          color: context.tBg(isSelected ? _kBlue : _kCardBg),
           borderRadius: BorderRadius.circular(context.w(4)),
-          border: Border.all(color: isSelected ? _kBlue : _kCardStroke),
+          border: Border.all(color: context.tLine(isSelected ? _kBlue : _kCardStroke)),
         ),
         child: Center(
           widthFactor: 1,
@@ -258,7 +259,7 @@ class _SupportScreenState extends State<SupportScreen> {
             style: TextStyle(
               fontSize: context.fs(11),
               fontWeight: FontWeight.w500,
-              color: isSelected ? Colors.white : _kSubtle,
+              color: context.tFg(isSelected ? Colors.white : _kSubtle),
             ),
           ),
         ),
@@ -272,7 +273,7 @@ class _SupportScreenState extends State<SupportScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: context.w(12)),
       decoration: BoxDecoration(
-        color: Color(0xFFE5E7EB).withAlpha(24),
+        color: context.tBg(Color(0xFFE5E7EB).withAlpha(24)),
         borderRadius: BorderRadius.circular(context.w(12)),
         boxShadow: [
           BoxShadow(
@@ -301,7 +302,7 @@ class _SupportScreenState extends State<SupportScreen> {
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
                           height: 1.3,
-                          color: _kInk,
+                          color: context.tFg(_kInk),
                         ),
                       ),
                     ),
@@ -313,7 +314,7 @@ class _SupportScreenState extends State<SupportScreen> {
                       child: Icon(
                         Icons.keyboard_arrow_up_rounded,
                         size: context.w(18),
-                        color: _kInk,
+                        color: context.tFg(_kInk),
                       ),
                     ),
                   ],
@@ -335,7 +336,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w400,
-                  color: _kSubtle,
+                  color: context.tFg(_kSubtle),
                   height: 1.25,
                 ),
               ),

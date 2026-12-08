@@ -1,4 +1,5 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import '../../../../UI_helper/responsive_layout.dart';
 // import '../../../MainApi/domain/entities/general_setting_entity.dart';
@@ -292,6 +293,7 @@ import '../../../MainApi/presentation/bloc/general_setting_bloc.dart';
 import '../../../MainApi/presentation/bloc/general_settings_event.dart';
 import '../../../MainApi/presentation/bloc/general_settings_state.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ServicesInfoSection extends StatefulWidget {
   const ServicesInfoSection({super.key});
 
@@ -348,7 +350,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
             horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
             vertical: context.hp(4),
           ),
-          color: const Color(0xfff7f7f7),
+          color: context.tBg(Color(0xfff7f7f7)),
           child: LayoutBuilder(
             builder: (context, constraints) {
               // Use grid layout for desktop, single column for mobile/tablet
@@ -412,10 +414,10 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
     MoreLinkEntity service,
     int index,
   ) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), child: Container(
       padding: EdgeInsets.all(context.gapLarge),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
         boxShadow: [
           BoxShadow(
@@ -437,7 +439,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                   style: TextStyle(
                     fontSize: context.titleMedium,
                     fontWeight: FontWeight.w700,
-                    color: Colors.black87,
+                    color: context.tFg(Colors.black87),
                     height: 1.3,
                   ),
                 ),
@@ -452,7 +454,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
               service.text,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
                 height: 1.6,
               ),
               overflow: TextOverflow.ellipsis,
@@ -478,7 +480,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                       'Read More',
                       style: TextStyle(
                         fontSize: context.bodySmall,
-                        color: const Color(0xff004b6b),
+                        color: context.tFg(Color(0xff004b6b)),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -486,7 +488,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                     Icon(
                       Icons.arrow_forward,
                       size: context.iconXSmall,
-                      color: const Color(0xff004b6b),
+                      color: context.tFg(Color(0xff004b6b)),
                     ),
                   ],
                 ),
@@ -494,7 +496,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
             ),
         ],
       ),
-    );
+    ));
   }
 
   /// Service list item for mobile/tablet
@@ -517,7 +519,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                   style: TextStyle(
                     fontSize: context.titleLarge,
                     fontWeight: FontWeight.w700,
-                    color: Colors.black87,
+                    color: context.tFg(Colors.black87),
                   ),
                 ),
               ),
@@ -530,7 +532,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
             service.text,
             style: TextStyle(
               fontSize: context.bodyMedium,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
               height: 1.6,
             ),
           ),
@@ -550,7 +552,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                   'Read More →',
                   style: TextStyle(
                     fontSize: context.bodyMedium,
-                    color: const Color(0xff004b6b),
+                    color: context.tFg(Color(0xff004b6b)),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -568,7 +570,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
             Padding(
               padding: EdgeInsets.only(top: context.gapXLarge),
               child: Divider(
-                color: Colors.grey.shade300,
+                color: context.tLine(Colors.grey.shade300),
                 thickness: 1,
                 height: 1,
               ),
@@ -602,7 +604,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                       style: TextStyle(
                         fontSize: context.titleLarge,
                         fontWeight: FontWeight.w700,
-                        color: Colors.black87,
+                        color: context.tFg(Colors.black87),
                       ),
                     ),
                   ),
@@ -615,7 +617,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                     service.text,
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.6,
                     ),
                   ),
@@ -630,7 +632,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                     'Close',
                     style: TextStyle(
                       fontSize: context.bodyLarge,
-                      color: const Color(0xff004b6b),
+                      color: context.tFg(Color(0xff004b6b)),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -651,7 +653,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
         horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
         vertical: context.hp(4),
       ),
-      color: const Color(0xfff7f7f7),
+      color: context.tBg(Color(0xfff7f7f7)),
       child: context.isDesktop
           ? GridView.builder(
               shrinkWrap: true,
@@ -675,10 +677,10 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
   }
 
   Widget _buildLoadingCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), child: Container(
       padding: EdgeInsets.all(context.gapLarge),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
       ),
       child: Column(
@@ -690,7 +692,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                 width: context.iconMedium,
                 height: context.iconMedium,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                   borderRadius: BorderRadius.circular(
                     context.borderRadiusSmall,
                   ),
@@ -700,7 +702,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
               Expanded(
                 child: Container(
                   height: context.titleMedium,
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                 ),
               ),
             ],
@@ -714,7 +716,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                   padding: EdgeInsets.only(bottom: context.gapXSmall),
                   child: Container(
                     height: context.bodyMedium,
-                    color: Colors.grey.shade300,
+                    color: context.tBg(Colors.grey.shade300),
                   ),
                 ),
               ),
@@ -722,7 +724,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildLoadingListItem(BuildContext context) {
@@ -737,7 +739,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                 width: context.iconSmall,
                 height: context.iconSmall,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                   borderRadius: BorderRadius.circular(
                     context.borderRadiusSmall,
                   ),
@@ -747,13 +749,13 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
               Expanded(
                 child: Container(
                   height: context.titleLarge,
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                 ),
               ),
             ],
           ),
           SizedBox(height: context.gapMedium),
-          Container(height: context.hp(10), color: Colors.grey.shade300),
+          Container(height: context.hp(10), color: context.tBg(Colors.grey.shade300)),
         ],
       ),
     );
@@ -766,7 +768,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
         horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
         vertical: context.hp(4),
       ),
-      color: const Color(0xfff7f7f7),
+      color: context.tBg(Color(0xfff7f7f7)),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -774,7 +776,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
             Icon(
               Icons.error_outline,
               size: context.iconLarge,
-              color: Colors.red.shade400,
+              color: context.tFg(Colors.red.shade400),
             ),
             SizedBox(height: context.gapMedium),
             Text(
@@ -782,7 +784,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
               style: TextStyle(
                 fontSize: context.titleMedium,
                 fontWeight: FontWeight.w600,
-                color: Colors.red.shade700,
+                color: context.tFg(Colors.red.shade700),
               ),
             ),
             SizedBox(height: context.gapXSmall),
@@ -790,7 +792,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
               message,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),
@@ -802,8 +804,8 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff004b6b),
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(Color(0xff004b6b)),
+                foregroundColor: context.tFg(Colors.white),
               ),
               child: const Text('Retry'),
             ),
@@ -820,7 +822,7 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
         horizontal: context.isDesktop ? context.wp(8) : context.wp(4),
         vertical: context.hp(4),
       ),
-      color: const Color(0xfff7f7f7),
+      color: context.tBg(Color(0xfff7f7f7)),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -828,14 +830,14 @@ class _ServicesInfoSectionState extends State<ServicesInfoSection> {
             Icon(
               Icons.info_outline,
               size: context.iconLarge,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             SizedBox(height: context.gapMedium),
             Text(
               'No services information available at the moment.',
               style: TextStyle(
                 fontSize: context.bodyLarge,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),

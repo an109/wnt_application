@@ -4,6 +4,7 @@ import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'santa_mascot.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// One stop of Santa's tour: the widget to spotlight and what Santa says.
 class SantaTourStep {
   final GlobalKey targetKey;
@@ -166,7 +167,7 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(color: Colors.black26, blurRadius: 20, offset: Offset(0, 8)),
@@ -181,7 +182,7 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
             style: TextStyle(
               fontSize: context.fx(16),
               fontWeight: FontWeight.w800,
-              color: const Color(0xFFB71C1C),
+              color: context.tFg(Color(0xFFB71C1C)),
             ),
           ),
           const SizedBox(height: 4),
@@ -190,7 +191,7 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
             style: TextStyle(
               fontSize: context.fx(13),
               height: 1.4,
-              color: const Color(0xFF37474F),
+              color: context.tFg(Color(0xFF37474F)),
             ),
           ),
           const SizedBox(height: 8),
@@ -212,14 +213,14 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
               if (!_isLast)
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  style: TextButton.styleFrom(foregroundColor: Colors.grey.shade600),
+                  style: TextButton.styleFrom(foregroundColor: context.tFg(Colors.grey.shade600)),
                   child: const Text('Skip'),
                 ),
               const SizedBox(width: 4),
               FilledButton(
                 onPressed: _next,
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFB71C1C),
+                  backgroundColor: context.tBg(Color(0xFFB71C1C)),
                   padding: const EdgeInsets.symmetric(horizontal: 18),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                 ),

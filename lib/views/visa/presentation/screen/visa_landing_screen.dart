@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -97,17 +98,17 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
     final top = MediaQuery.of(context).padding.top;
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: context.tPage(Colors.black),
       body: Stack(
         fit: StackFit.expand,
         children: [
           _background(),
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment(-0.35, -1),
                 end: Alignment(0.35, 1),
-                colors: [Color(0x3D000000), Color(0x3D000000), Color(0x3DFFFFFF)],
+                colors: [context.tBg(Color(0x3D000000)), context.tBg(Color(0x3D000000)), context.tBg(Color(0x3DFFFFFF))],
                 stops: [0, 0.55, 1],
               ),
             ),
@@ -123,12 +124,12 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.15),
-                  border: Border.all(color: Colors.white.withOpacity(0.7), width: 0.8),
+                  color: context.tBg(Colors.white.withOpacity(0.15)),
+                  border: Border.all(color: context.tLine(Colors.white.withOpacity(0.7)), width: 0.8),
                 ),
                 child: RotatedBox(
                   quarterTurns: 3,
-                  child: SvgPicture.asset('assets/visa/ic_back.svg', width: 22, height: 22),
+                  child: SvgPicture.asset('assets/visa/ic_back.svg', colorFilter: context.isDarkMode ? const ColorFilter.mode(Colors.white, BlendMode.srcIn) : null, width: 22, height: 22),
                 ),
               ),
             ),
@@ -144,13 +145,13 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
                 Text(
                   '${_d.shortName} Visa',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.goblinOne(fontSize: 24, color: VisaColors.red, letterSpacing: 1),
+                  style: GoogleFonts.goblinOne(fontSize: 24, color: context.tFg(VisaColors.red), letterSpacing: 1),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   processing == null ? 'made simple' : 'expected in ${processing.humanized}',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.goblinOne(fontSize: 20, color: Colors.white, letterSpacing: 1),
+                  style: GoogleFonts.goblinOne(fontSize: 20, color: context.tFg(Colors.white), letterSpacing: 1),
                 ),
               ],
             ),
@@ -172,16 +173,16 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
                   width: 149,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: context.tBg(Colors.white.withOpacity(0.2)),
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: Colors.white.withOpacity(0.6), width: 0.6),
+                    border: Border.all(color: context.tLine(Colors.white.withOpacity(0.6)), width: 0.6),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text('VIEW MORE INFO', style: visaText(12, weight: FontWeight.w600, color: Colors.white)),
                       const SizedBox(width: 4),
-                      const Icon(Icons.chevron_right, size: 16, color: Colors.white),
+                      Icon(Icons.chevron_right, size: 16, color: context.tFg(Colors.white)),
                     ],
                   ),
                 ),
@@ -241,8 +242,8 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
-              gradient: const LinearGradient(
-                colors: [Color(0x8A80DAFF), Color(0x8AFFFFFF)],
+              gradient: LinearGradient(
+                colors: [context.tBg(Color(0x8A80DAFF)), context.tBg(Color(0x8AFFFFFF))],
               ),
             ),
             child: Text('RESUME APPLICATION', style: visaText(12, weight: FontWeight.w800, color: Colors.white)),
@@ -255,7 +256,7 @@ class _VisaLandingScreenState extends State<VisaLandingScreen> {
             children: [
               Text('START NEW', style: visaText(12, weight: FontWeight.w800, color: Colors.white)),
               const SizedBox(height: 2),
-              Container(width: 74, height: 1, color: Colors.white),
+              Container(width: 74, height: 1, color: context.tBg(Colors.white)),
             ],
           ),
         ),

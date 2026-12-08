@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class SummaryTimelineSection extends StatelessWidget {
@@ -7,7 +9,7 @@ class SummaryTimelineSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -22,13 +24,12 @@ class SummaryTimelineSection extends StatelessWidget {
           SizedBox(height: context.hp(1.2)),
 
           /// MAIN CARD
-          Container(
-            margin: EdgeInsets.symmetric(horizontal: context.wp(4)),
+          GlassCard(borderRadius: BorderRadius.circular(22), margin: EdgeInsets.symmetric(horizontal: context.wp(4)), child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: const Color(0xFFE0E0E0),
+                color: context.tLine(const Color(0xFFE0E0E0)),
               ),
             ),
             child: Column(
@@ -41,8 +42,8 @@ class SummaryTimelineSection extends StatelessWidget {
                     horizontal: context.wp(4),
                     vertical: context.hp(1.7),
                   ),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFF4E7C9),
+                  decoration: BoxDecoration(
+                    color: context.tBg(Color(0xFFF4E7C9)),
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(22),
                       topRight: Radius.circular(22),
@@ -54,7 +55,7 @@ class SummaryTimelineSection extends StatelessWidget {
                         TextSpan(
                           text: 'Goa ',
                           style: TextStyle(
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                             fontSize: context.titleMedium,
                             fontWeight: FontWeight.w700,
                           ),
@@ -62,7 +63,7 @@ class SummaryTimelineSection extends StatelessWidget {
                         TextSpan(
                           text: '(4 Nights Stay)',
                           style: TextStyle(
-                            color: Colors.black54,
+                            color: context.tFg(Colors.black54),
                             fontSize: context.bodyMedium,
                             fontWeight: FontWeight.w500,
                           ),
@@ -120,10 +121,10 @@ class SummaryTimelineSection extends StatelessWidget {
                 ),
 
                 Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     border: Border(
                       top: BorderSide(
-                        color: Color(0xFFE6E6E6),
+                        color: context.tLine(Color(0xFFE6E6E6)),
                       ),
                     ),
                   ),
@@ -137,7 +138,7 @@ class SummaryTimelineSection extends StatelessWidget {
                         padding: EdgeInsets.symmetric(
                           vertical: context.hp(2),
                         ),
-                        color: const Color(0xFFF7F7F7),
+                        color: context.tBg(const Color(0xFFF7F7F7)),
                       ),
 
                       /// RIGHT CONTENT
@@ -160,7 +161,7 @@ class SummaryTimelineSection extends StatelessWidget {
                                   'Checkout from Hotel in Goa',
                                   style: TextStyle(
                                     fontSize: context.bodyMedium,
-                                    color: Colors.black87,
+                                    color: context.tFg(Colors.black87),
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
@@ -174,7 +175,7 @@ class SummaryTimelineSection extends StatelessWidget {
                 ),
               ],
             ),
-          ),
+          )),
 
           SizedBox(height: context.hp(1.2)),
 
@@ -208,12 +209,12 @@ class SummaryTimelineSection extends StatelessWidget {
               Container(
                 width: 2,
                 height: 14,
-                color: Colors.grey.shade400,
+                color: context.tBg(Colors.grey.shade400),
               ),
               Container(
                 padding: const EdgeInsets.all(4),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -224,7 +225,7 @@ class SummaryTimelineSection extends StatelessWidget {
               Container(
                 width: 2,
                 height: 14,
-                color: Colors.grey.shade400,
+                color: context.tBg(Colors.grey.shade400),
               ),
             ],
           ),
@@ -239,7 +240,7 @@ class SummaryTimelineSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.bodyMedium,
                   fontWeight: FontWeight.w500,
-                  color: Colors.black87,
+                  color: context.tFg(Colors.black87),
                 ),
               ),
             ),
@@ -260,13 +261,13 @@ class SummaryTimelineSection extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border(
-          top: const BorderSide(
-            color: Color(0xFFE6E6E6),
+          top: BorderSide(
+            color: context.tLine(Color(0xFFE6E6E6)),
           ),
           bottom: isLast
               ? BorderSide.none
-              : const BorderSide(
-            color: Color(0xFFE6E6E6),
+              : BorderSide(
+            color: context.tLine(Color(0xFFE6E6E6)),
           ),
         ),
       ),
@@ -278,7 +279,7 @@ class SummaryTimelineSection extends StatelessWidget {
             Container(
               width: context.wp(23),
               padding: EdgeInsets.all(context.wp(3)),
-              color: const Color(0xFFF7F7F7),
+              color: context.tBg(const Color(0xFFF7F7F7)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -296,7 +297,7 @@ class SummaryTimelineSection extends StatelessWidget {
                     date,
                     style: TextStyle(
                       fontSize: context.bodySmall,
-                      color: Colors.black54,
+                      color: context.tFg(Colors.black54),
                     ),
                   ),
                 ],
@@ -323,7 +324,7 @@ class SummaryTimelineSection extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.bodyMedium,
                           height: 1.45,
-                          color: Colors.black87,
+                          color: context.tFg(Colors.black87),
                           fontWeight: FontWeight.w500,
                         ),
                       ),

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -240,7 +242,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
   Widget build(BuildContext context) {
     if (_creatingTrip) {
       return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         appBar: diyAppBar(context, title: 'Pricing your trip'),
         body: DiyLoading(
           message: _withFlight
@@ -252,7 +254,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
     }
 
     return Scaffold(
-      backgroundColor: DiyTokens.pageBg,
+      backgroundColor: context.tPage(DiyTokens.pageBg),
       body: _loading
           ? const DiyLoading(message: 'Loading package…')
           : _error != null
@@ -270,9 +272,9 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
         SliverAppBar(
           expandedHeight: context.h(210),
           pinned: true,
-          backgroundColor: Colors.white,
+          backgroundColor: context.tPage(Colors.white),
           surfaceTintColor: Colors.white,
-          iconTheme: const IconThemeData(color: Colors.white),
+          iconTheme: IconThemeData(color: context.tFg(Colors.white)),
           flexibleSpace: FlexibleSpaceBar(
             background: Stack(
               fit: StackFit.expand,
@@ -284,8 +286,8 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                       begin: Alignment.bottomCenter,
                       end: Alignment.topCenter,
                       colors: [
-                        Colors.black.withOpacity(0.55),
-                        Colors.transparent,
+                        context.tBg(Colors.black.withOpacity(0.55)),
+                        context.tBg(Colors.transparent),
                       ],
                     ),
                   ),
@@ -303,7 +305,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                         style: TextStyle(
                           fontSize: context.fs(19),
                           fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                       SizedBox(height: context.h(3)),
@@ -313,7 +315,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                         '${package.nights == 1 ? '' : 's'}',
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: Colors.white.withOpacity(0.9),
+                          color: context.tFg(Colors.white.withOpacity(0.9)),
                         ),
                       ),
                     ],
@@ -349,7 +351,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w800,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 DiyItinerary(days: package.days),
@@ -360,7 +362,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                     'Your own dates are priced live in the next step.',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
                 ],
@@ -383,7 +385,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
         vertical: context.h(10),
       ),
       decoration: BoxDecoration(
-        color: live ? const Color(0xFFE8F4FC) : const Color(0xFFF1F8EE),
+        color: context.tBg(live ? const Color(0xFFE8F4FC) : const Color(0xFFF1F8EE)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Row(
@@ -391,7 +393,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
           Icon(
             live ? Icons.flight_takeoff : Icons.landscape_rounded,
             size: context.w(18),
-            color: live ? DiyTokens.blue : const Color(0xFF3B8B3A),
+            color: context.tFg(live ? DiyTokens.blue : const Color(0xFF3B8B3A)),
           ),
           SizedBox(width: context.w(10)),
           Expanded(
@@ -404,7 +406,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                         'activities at a fixed price.'
                   : 'Land package — hotels, transfers, sightseeing and '
                         'activities at a fixed price.',
-              style: TextStyle(fontSize: context.fs(12), color: DiyTokens.navy),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(DiyTokens.navy)),
             ),
           ),
         ],
@@ -423,12 +425,12 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
       [Icons.restaurant_rounded, '${counts.meals}', 'Meals'],
     ];
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.symmetric(vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTokens.line),
+        border: Border.all(color: context.tLine(DiyTokens.line)),
       ),
       child: Wrap(
         alignment: WrapAlignment.spaceEvenly,
@@ -442,7 +444,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                   Icon(
                     item[0] as IconData,
                     size: context.w(18),
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                   SizedBox(height: context.h(4)),
                   Text(
@@ -450,14 +452,14 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   Text(
                     item[2] as String,
                     style: TextStyle(
                       fontSize: context.fs(10),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
                 ],
@@ -465,23 +467,23 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
             ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _cabStrip(DiyCab cab) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTokens.line),
+        border: Border.all(color: context.tLine(DiyTokens.line)),
       ),
       child: Row(
         children: [
           Icon(
             Icons.local_taxi_rounded,
             size: context.w(20),
-            color: DiyTokens.blue,
+            color: context.tFg(DiyTokens.blue),
           ),
           SizedBox(width: context.w(10)),
           Expanded(
@@ -493,14 +495,14 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 Text(
                   '${cab.label} · ${cab.seats} seats · ${cab.luggage} bags',
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
@@ -508,26 +510,26 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _addonsStrip(DiyPackageDetail package) {
     return GestureDetector(
       onTap: _addons.isEmpty ? null : _openAddons,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: DiyTokens.line),
+          border: Border.all(color: context.tLine(DiyTokens.line)),
         ),
         child: Row(
           children: [
             Icon(
               Icons.add_circle_outline_rounded,
               size: context.w(20),
-              color: DiyTokens.orange,
+              color: context.tFg(DiyTokens.orange),
             ),
             SizedBox(width: context.w(10)),
             Expanded(
@@ -539,7 +541,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w700,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   Text(
@@ -548,7 +550,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                         : '${_selectedAddons.length} selected',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
                 ],
@@ -563,12 +565,12 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
             else
               Icon(
                 Icons.chevron_right_rounded,
-                color: DiyTokens.labelGrey,
+                color: context.tFg(DiyTokens.labelGrey),
                 size: context.w(20),
               ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -581,9 +583,9 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
         context.w(14),
         context.h(10) + MediaQuery.of(context).padding.bottom,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: DiyTokens.line)),
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
+        border: Border(top: BorderSide(color: context.tLine(DiyTokens.line))),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -603,7 +605,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                           : 'Fixed price',
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTokens.labelGrey,
+                        color: context.tFg(DiyTokens.labelGrey),
                       ),
                     ),
                     RichText(
@@ -622,7 +624,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                             style: TextStyle(
                               fontSize: context.fs(20),
                               fontWeight: FontWeight.w800,
-                              color: DiyTokens.navy,
+                              color: context.tFg(DiyTokens.navy),
                             ),
                           ),
                           TextSpan(
@@ -630,7 +632,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                             style: TextStyle(
                               fontSize: context.fs(10),
                               fontWeight: FontWeight.w600,
-                              color: DiyTokens.subGrey,
+                              color: context.tFg(DiyTokens.subGrey),
                             ),
                           ),
                         ],
@@ -640,7 +642,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                       'Total ${diyMoney(_currentTotal, currency: package.currency)}',
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ],
@@ -665,7 +667,7 @@ class _DiyPackageDetailScreenState extends State<DiyPackageDetailScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12.5),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ),

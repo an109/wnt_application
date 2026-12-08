@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
 import '../screen/destination_package_screen.dart';
@@ -49,7 +50,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               SizedBox(height: context.gapXXSmall),
@@ -57,7 +58,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                 'Where Wanderlust Meets Wonder!',
                 style: TextStyle(
                   fontSize: context.bodySmall,
-                  color: AppColors.textSecondary,
+                  color: context.tFg(AppColors.textSecondary),
                 ),
               ),
             ],
@@ -125,7 +126,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                     height: context.hp(3),
 
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.08),
+                      color: context.tBg(Colors.black.withOpacity(0.08)),
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
@@ -142,7 +143,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                     height: context.hp(2.4),
 
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.12),
+                      color: context.tBg(Colors.black.withOpacity(0.12)),
                       borderRadius: BorderRadius.circular(22),
                     ),
                   ),
@@ -181,11 +182,11 @@ class InternationalDestinationsSection extends StatelessWidget {
                           errorBuilder:
                               (context, error, stackTrace) {
                             return Container(
-                              color: Colors.grey.shade300,
+                              color: context.tBg(Colors.grey.shade300),
                               child: Icon(
                                 Icons.image,
                                 size: context.iconLarge,
-                                color: Colors.grey,
+                                color: context.tFg(Colors.grey),
                               ),
                             );
                           },
@@ -198,8 +199,8 @@ class InternationalDestinationsSection extends StatelessWidget {
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               colors: [
-                                Colors.transparent,
-                                Colors.black.withOpacity(0.12),
+                                context.tBg(Colors.transparent),
+                                context.tBg(Colors.black.withOpacity(0.12)),
                               ],
                             ),
                           ),
@@ -217,7 +218,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                             ),
 
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFBEFD9),
+                              color: context.tBg(const Color(0xFFFBEFD9)),
                               borderRadius:
                               BorderRadius.circular(4),
                             ),
@@ -227,7 +228,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: context.bodySmall,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.black,
+                                color: context.tFg(Colors.black),
                               ),
                             ),
                           ),
@@ -244,7 +245,7 @@ class InternationalDestinationsSection extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: context.overline,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.red,
+                                color: context.tFg(Colors.red),
                               ),
                             ),
                           ),
@@ -262,7 +263,7 @@ class InternationalDestinationsSection extends StatelessWidget {
               'Starting at',
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey[600],
+                color: context.tFg(Colors.grey[600]!),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -275,7 +276,7 @@ class InternationalDestinationsSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.titleMedium,
                 fontWeight: FontWeight.w800,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ],

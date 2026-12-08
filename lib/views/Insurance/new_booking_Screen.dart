@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:intl/intl.dart';
 import 'policy_detail_Screen.dart';
@@ -146,22 +148,22 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
+      backgroundColor: context.tPage(const Color(0xFFF5F6FA)),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        leading: BackButton(color: _brandBlue),
+        leading: BackButton(color: context.tFg(_brandBlue)),
         title: Text(
           'Review Your Policy',
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w700,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.download_rounded, color: _brandBlue, size: context.iconMedium),
+            icon: Icon(Icons.download_rounded, color: context.tFg(_brandBlue), size: context.iconMedium),
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Policy PDF will be available after purchase'))
             ),
@@ -205,10 +207,10 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
           Container(
             padding: EdgeInsets.all(context.w(6)),
             decoration: BoxDecoration(
-              color: _brandBlue.withOpacity(0.1),
+              color: context.tBg(_brandBlue.withOpacity(0.1)),
               borderRadius: BorderRadius.circular(context.r(8)),
             ),
-            child: Icon(icon, size: context.iconSmall, color: _brandBlue),
+            child: Icon(icon, size: context.iconSmall, color: context.tFg(_brandBlue)),
           ),
           SizedBox(width: context.w(8)),
           Text(
@@ -216,7 +218,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w700,
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
               letterSpacing: 0.3,
             ),
           ),
@@ -237,10 +239,10 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Colors.white, _brandBlue.withOpacity(0.03)],
+          colors: [context.tBg(Colors.white), context.tBg(_brandBlue.withOpacity(0.03))],
         ),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -265,7 +267,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w700,
-                        color: Colors.black87,
+                        color: context.tFg(Colors.black87),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -273,13 +275,13 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     SizedBox(height: context.h(4)),
                     Row(
                       children: [
-                        Icon(Icons.calendar_today, size: context.iconXSmall, color: Colors.grey.shade600),
+                        Icon(Icons.calendar_today, size: context.iconXSmall, color: context.tFg(Colors.grey.shade600)),
                         SizedBox(width: context.w(4)),
                         Text(
                           '${df.format(r.startDate)} - ${df.format(r.endDate)}',
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: Colors.grey.shade700,
+                            color: context.tFg(Colors.grey.shade700),
                           ),
                         ),
                       ],
@@ -287,22 +289,22 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     SizedBox(height: context.h(2)),
                     Row(
                       children: [
-                        Icon(Icons.location_on, size: context.iconXSmall, color: Colors.grey.shade600),
+                        Icon(Icons.location_on, size: context.iconXSmall, color: context.tFg(Colors.grey.shade600)),
                         SizedBox(width: context.w(4)),
                         Text(
                           r.destination,
                           style: TextStyle(
                             fontSize: context.fs(11),
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: context.tFg(Colors.black87),
                           ),
                         ),
                         SizedBox(width: context.w(8)),
                         Container(
                           width: 3,
                           height: 3,
-                          decoration: const BoxDecoration(
-                            color: Colors.grey,
+                          decoration: BoxDecoration(
+                            color: context.tBg(Colors.grey),
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -311,7 +313,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                           '${r.noOfDays} days',
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: Colors.grey.shade700,
+                            color: context.tFg(Colors.grey.shade700),
                           ),
                         ),
                       ],
@@ -321,7 +323,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
               ),
             ],
           ),
-          Divider(height: context.h(16), color: Colors.grey.shade200),
+          Divider(height: context.h(16), color: context.tLine(Colors.grey.shade200)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -341,21 +343,21 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
             child: Container(
               padding: EdgeInsets.symmetric(vertical: context.h(6)),
               decoration: BoxDecoration(
-                color: _brandBlue.withOpacity(0.05),
+                color: context.tBg(_brandBlue.withOpacity(0.05)),
                 borderRadius: BorderRadius.circular(context.r(8)),
-                border: Border.all(color: _brandBlue.withOpacity(0.1)),
+                border: Border.all(color: context.tLine(_brandBlue.withOpacity(0.1))),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.info_outline, size: context.iconXSmall, color: _brandBlue),
+                  Icon(Icons.info_outline, size: context.iconXSmall, color: context.tFg(_brandBlue)),
                   SizedBox(width: context.w(4)),
                   Text(
                     'View Full Policy Details',
                     style: TextStyle(
                       fontSize: context.fs(11),
                       fontWeight: FontWeight.w600,
-                      color: _brandBlue,
+                      color: context.tFg(_brandBlue),
                     ),
                   ),
                 ],
@@ -375,7 +377,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
           style: TextStyle(
             fontSize: context.fs(9),
             fontWeight: FontWeight.w600,
-            color: Colors.grey.shade500,
+            color: context.tFg(Colors.grey.shade500),
           ),
         ),
         SizedBox(height: context.h(2)),
@@ -384,7 +386,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
           style: TextStyle(
             fontSize: context.fs(12),
             fontWeight: FontWeight.w700,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
         ),
       ],
@@ -402,10 +404,10 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
       width: context.w(44),
       height: context.w(44),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF1A4FA0), _brandBlue],
+          colors: [context.tBg(Color(0xFF1A4FA0)), context.tBg(_brandBlue)],
         ),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
@@ -413,7 +415,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
         child: Text(
           initials,
           style: TextStyle(
-            color: Colors.white,
+            color: context.tFg(Colors.white),
             fontWeight: FontWeight.w800,
             fontSize: context.fs(14),
           ),
@@ -516,10 +518,10 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
               style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w700,
-                  color: Colors.black87)),
+                  color: context.tFg(Colors.black87))),
           SizedBox(height: context.h(2)),
           Text('Only required by some providers before booking — optional otherwise.',
-              style: TextStyle(fontSize: context.fs(11), color: Colors.grey.shade600)),
+              style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.grey.shade600))),
           SizedBox(height: context.h(10)),
           _buildDropdownField(
             context,
@@ -557,10 +559,10 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: i % 2 == 0 ? Colors.white : const Color(0xFFFAFBFF),
+        color: context.tBg(i % 2 == 0 ? Colors.white : const Color(0xFFFAFBFF)),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: Border.all(
-          color: i % 2 == 0 ? Colors.grey.shade200 : _brandBlue.withOpacity(0.1),
+          color: context.tLine(i % 2 == 0 ? Colors.grey.shade200 : _brandBlue.withOpacity(0.1)),
         ),
         boxShadow: [
           BoxShadow(
@@ -578,7 +580,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(2)),
                 decoration: BoxDecoration(
-                  color: _brandBlue.withOpacity(0.1),
+                  color: context.tBg(_brandBlue.withOpacity(0.1)),
                   borderRadius: BorderRadius.circular(context.r(12)),
                 ),
                 child: Text(
@@ -586,14 +588,14 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w700,
-                    color: _brandBlue,
+                    color: context.tFg(_brandBlue),
                   ),
                 ),
               ),
               const Spacer(),
               if (i > 0)
                 IconButton(
-                  icon: Icon(Icons.close, size: context.iconSmall, color: Colors.grey.shade400),
+                  icon: Icon(Icons.close, size: context.iconSmall, color: context.tFg(Colors.grey.shade400)),
                   onPressed: () {
                     setState(() {
                       t.dispose();
@@ -757,9 +759,9 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
       child: Column(
         children: [
           _fareRow(context, 'Base Fare', numberFormat.format(_baseFare)),
-          Divider(height: context.h(8), color: Colors.grey.shade200),
+          Divider(height: context.h(8), color: context.tLine(Colors.grey.shade200)),
           _fareRow(context, 'Taxes', numberFormat.format(_taxes)),
-          Divider(height: context.h(8), color: Colors.grey.shade300),
+          Divider(height: context.h(8), color: context.tLine(Colors.grey.shade300)),
           _fareRow(
             context,
             'Total Premium',
@@ -782,7 +784,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
             style: TextStyle(
               fontSize: context.fs(bold ? 13 : 12),
               fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              color: bold ? Colors.black87 : Colors.grey.shade700,
+              color: context.tFg(bold ? Colors.black87 : Colors.grey.shade700),
             ),
           ),
           const Spacer(),
@@ -791,7 +793,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
             style: TextStyle(
               fontSize: context.fs(bold ? 15 : 13),
               fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
-              color: accent ? _accentOrange : Colors.black87,
+              color: context.tFg(accent ? _accentOrange : Colors.black87),
             ),
           ),
         ],
@@ -801,12 +803,12 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
 
   // ── Terms & Conditions ──────────────────────────────────────────────────
   Widget _buildTermsAndConditions(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -833,7 +835,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     text: 'I agree to the ',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.5,
                     ),
                   ),
@@ -841,7 +843,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     text: 'Terms & Conditions',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: _brandBlue,
+                      color: context.tFg(_brandBlue),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -849,7 +851,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     text: ' and confirm that I have no pre-existing medical conditions.',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.5,
                     ),
                   ),
@@ -859,7 +861,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ── Payment Bar ──────────────────────────────────────────────────────
@@ -868,7 +870,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(10)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
@@ -891,7 +893,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     'Total Premium',
                     style: TextStyle(
                       fontSize: context.fs(10),
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -900,7 +902,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w800,
-                      color: _accentOrange,
+                      color: context.tFg(_accentOrange),
                     ),
                   ),
                 ],
@@ -918,8 +920,8 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                             if (mounted) setState(() {});
                           },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _accentOrange,
-                  foregroundColor: Colors.white,
+                  backgroundColor: context.tBg(_accentOrange),
+                  foregroundColor: context.tFg(Colors.white),
                   padding: EdgeInsets.symmetric(vertical: context.h(14)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(context.r(12)),
@@ -954,9 +956,9 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
   // ── Form Field Helpers ──────────────────────────────────────────────────
   BoxDecoration _cardDecoration(BuildContext context) {
     return BoxDecoration(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(12)),
-      border: Border.all(color: Colors.grey.shade200),
+      border: Border.all(color: context.tLine(Colors.grey.shade200)),
       boxShadow: [
         BoxShadow(
           color: Colors.black.withOpacity(0.03),
@@ -989,14 +991,14 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                 ),
               ),
               if (required)
                 TextSpan(
                   text: ' *',
                   style: TextStyle(
-                    color: _accentOrange,
+                    color: context.tFg(_accentOrange),
                     fontSize: context.fs(12),
                   ),
                 ),
@@ -1011,17 +1013,17 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
           onTap: onTap,
           style: TextStyle(
             fontSize: context.fs(14),
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
               fontSize: context.fs(12),
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             isDense: true,
             filled: true,
-            fillColor: const Color(0xFFFFFFFF),
+            fillColor: context.tBg(const Color(0xFFFFFFFF)),
             contentPadding: EdgeInsets.symmetric(
               horizontal: context.w(12),
               vertical: context.h(12),
@@ -1032,23 +1034,23 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(context.r(10)),
-              borderSide: BorderSide(color: Colors.grey.shade300),
+              borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(context.r(10)),
-              borderSide: const BorderSide(color: _brandBlue, width: 2),
+              borderSide: BorderSide(color: context.tLine(_brandBlue), width: 2),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(context.r(10)),
-              borderSide: BorderSide(color: _accentOrange.withOpacity(0.5)),
+              borderSide: BorderSide(color: context.tLine(_accentOrange.withOpacity(0.5))),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(context.r(10)),
-              borderSide: const BorderSide(color: _accentOrange),
+              borderSide: BorderSide(color: context.tLine(_accentOrange)),
             ),
             errorStyle: TextStyle(
               fontSize: context.fs(10),
-              color: _accentOrange,
+              color: context.tFg(_accentOrange),
             ),
           ),
           validator: validator,
@@ -1078,14 +1080,14 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                 ),
               ),
               if (required)
                 TextSpan(
                   text: ' *',
                   style: TextStyle(
-                    color: _accentOrange,
+                    color: context.tFg(_accentOrange),
                     fontSize: context.fs(12),
                   ),
                 ),
@@ -1093,11 +1095,11 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
           ),
         ),
         SizedBox(height: context.h(6)),
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFFFF),
+            color: context.tBg(const Color(0xFFFFFFFF)),
             borderRadius: BorderRadius.circular(context.r(10)),
-            border: Border.all(color: Colors.grey.shade300),
+            border: Border.all(color: context.tLine(Colors.grey.shade300)),
           ),
           child: DropdownButtonFormField<String>(
             value: value.isEmpty ? null : value,
@@ -1108,18 +1110,18 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
               hint,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
               ),
             )
                 : null,
             style: TextStyle(
               fontSize: context.fs(14),
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
             ),
             icon: Icon(
               Icons.keyboard_arrow_down_rounded,
               size: context.iconMedium,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
             ),
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(
@@ -1141,7 +1143,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
             },
             validator: validator,
           ),
-        ),
+        )),
       ],
     );
   }
@@ -1165,14 +1167,14 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                 ),
               ),
               if (required)
                 TextSpan(
                   text: ' *',
                   style: TextStyle(
-                    color: _accentOrange,
+                    color: context.tFg(_accentOrange),
                     fontSize: context.fs(12),
                   ),
                 ),
@@ -1187,22 +1189,22 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
               controller: controller,
               style: TextStyle(
                 fontSize: context.fs(14),
-                color: Colors.black87,
+                color: context.tFg(Colors.black87),
               ),
               decoration: InputDecoration(
                 hintText: 'DD-MM-YYYY',
                 hintStyle: TextStyle(
                   fontSize: context.fs(12),
-                  color: Colors.grey.shade400,
+                  color: context.tFg(Colors.grey.shade400),
                 ),
                 suffixIcon: Icon(
                   Icons.calendar_today,
                   size: context.iconSmall,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
                 isDense: true,
                 filled: true,
-                fillColor: const Color(0xFFFFFFFF),
+                fillColor: context.tBg(const Color(0xFFFFFFFF)),
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: context.w(12),
                   vertical: context.h(12),
@@ -1213,23 +1215,23 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(context.r(10)),
-                  borderSide: BorderSide(color: Colors.grey.shade300),
+                  borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(context.r(10)),
-                  borderSide: const BorderSide(color: _brandBlue, width: 2),
+                  borderSide: BorderSide(color: context.tLine(_brandBlue), width: 2),
                 ),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(context.r(10)),
-                  borderSide: BorderSide(color: _accentOrange.withOpacity(0.5)),
+                  borderSide: BorderSide(color: context.tLine(_accentOrange.withOpacity(0.5))),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(context.r(10)),
-                  borderSide: const BorderSide(color: _accentOrange),
+                  borderSide: BorderSide(color: context.tLine(_accentOrange)),
                 ),
                 errorStyle: TextStyle(
                   fontSize: context.fs(10),
-                  color: _accentOrange,
+                  color: context.tFg(_accentOrange),
                 ),
               ),
               validator: validator,
@@ -1244,18 +1246,18 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
   Future<void> _onProceed() async {
     if (!(_formKey.currentState?.validate() ?? false)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please fill all required fields'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
     }
     if (!_termsAccepted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please accept the Terms & Conditions'),
-          backgroundColor: Colors.orange,
+          backgroundColor: context.tBg(Colors.orange),
         ),
       );
       return;
@@ -1366,7 +1368,7 @@ class _InsuranceBookingScreenState extends State<InsuranceBookingScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red,
+        backgroundColor: context.tBg(Colors.red),
         behavior: SnackBarBehavior.floating,
       ),
     );

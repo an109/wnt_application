@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../utils/visa_countries.dart';
 
@@ -17,8 +18,8 @@ class VisaFlag extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
-      child: Icon(Icons.public, size: size * 0.6, color: Colors.white),
+      decoration: BoxDecoration(color: context.tBg(Colors.white24), shape: BoxShape.circle),
+      child: Icon(Icons.public, size: size * 0.6, color: context.tFg(Colors.white)),
     );
     if (code == null) return fallback;
     return ClipOval(

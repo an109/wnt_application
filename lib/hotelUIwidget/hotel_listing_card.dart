@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../core/resources/app_colours.dart';
@@ -26,10 +28,10 @@ class HotelListingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: width ?? context.w(200),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
           boxShadow: [
             BoxShadow(
@@ -49,16 +51,16 @@ class HotelListingCard extends StatelessWidget {
                   borderRadius:
                       BorderRadius.vertical(top: Radius.circular(context.r(14))),
                   child: Image.network(
-                    hotel['image'] as String,
+                    hotel['image'] as String, cacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
                     width: double.infinity,
                     height: context.h(120),
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => Container(
                       width: double.infinity,
                       height: context.h(120),
-                      color: Colors.grey.shade300,
+                      color: context.tBg(Colors.grey.shade300),
                       child: Icon(Icons.hotel,
-                          size: context.iconLarge, color: Colors.grey.shade500),
+                          size: context.iconLarge, color: context.tFg(Colors.grey.shade500)),
                     ),
                   ),
                 ),
@@ -70,7 +72,7 @@ class HotelListingCard extends StatelessWidget {
                     height: context.h(22),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.tBg(Colors.white),
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -102,7 +104,7 @@ class HotelListingCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                   SizedBox(height: context.h(4)),
@@ -121,7 +123,7 @@ class HotelListingCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: AppColors.subhead,
+                            color: context.tFg(AppColors.subhead),
                           ),
                         ),
                       ),
@@ -135,14 +137,14 @@ class HotelListingCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w700,
-                          color: AppColors.black,
+                          color: context.tFg(AppColors.black),
                         ),
                       ),
                       Text(
                         ' /Night',
                         style: TextStyle(
                           fontSize: context.fs(11),
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                         ),
                       ),
                     ],
@@ -172,7 +174,7 @@ class HotelListingCard extends StatelessWidget {
                           vertical: context.h(6),
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.OrangeColor,
+                          color: context.tBg(AppColors.OrangeColor),
                           borderRadius: BorderRadius.circular(context.r(8)),
                         ),
                         child: Text(
@@ -180,7 +182,7 @@ class HotelListingCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.fs(10.5),
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       ),
@@ -191,7 +193,7 @@ class HotelListingCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

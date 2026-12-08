@@ -8,6 +8,7 @@ import '../../../core/constants/urls.dart';
 import '../../../core/utils/storage/shared_preference.dart';
 import '../widgets/wander_logo.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// A country the splash screen offers. The currency is what the rest of the
 /// app actually consumes, through [PreferencesManager.savePreferredCurrency].
 class SplashCountry {
@@ -104,7 +105,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
       constraints: BoxConstraints(minWidth: anchor.size.width),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(context.w(14)),
-        side: const BorderSide(color: Color(0xFFEDEDF0)),
+        side:  BorderSide(color: context.tLine(Color(0xFFEDEDF0))),
       ),
       // Hangs off the bottom edge of the row, like a dropdown should.
       position: RelativeRect.fromLTRB(
@@ -193,7 +194,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
                 fontSize: context.fs(8.5),
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.3,
-                color: AppColors.OrangeColor,
+                color: context.tFg(AppColors.OrangeColor),
               ),
             ),
           )
@@ -201,7 +202,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
           Icon(
             Icons.check_rounded,
             size: context.w(15),
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           ),
       ],
     );
@@ -275,7 +276,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Stack(
         children: [
           // Plane and arc sit flush with the bottom edge.
@@ -321,7 +322,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
       height: context.w(58),
       padding: EdgeInsets.only(left: context.w(12), right: context.w(4)),
       decoration: BoxDecoration(
-        color: const Color(0xFFE1F6FF),
+        color: context.tBg(Color(0xFFE1F6FF)),
         borderRadius: BorderRadius.circular(context.w(14)),
       ),
       child: Row(
@@ -345,7 +346,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w500,
                 letterSpacing: 0.5,
-                color: AppColors.authInk,
+                color: context.tFg(AppColors.authInk),
               ),
             ),
           ),
@@ -359,7 +360,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
                 padding: EdgeInsets.symmetric(horizontal: context.w(10)),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.AppBlue,
+                  color: context.tBg(AppColors.AppBlue),
                   borderRadius: BorderRadius.horizontal(
                     left: Radius.circular(context.w(10)),
                   ),
@@ -382,7 +383,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
                           style: TextStyle(
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w500,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       ),
@@ -395,7 +396,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
               height: context.w(46),
               width: context.w(40),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.horizontal(
                   right: Radius.circular(context.w(10)),
                 ),
@@ -403,7 +404,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
               child: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: context.w(26),
-                color: AppColors.OrangeColor,
+                color: context.tFg(AppColors.OrangeColor),
               ),
             ),
           ),

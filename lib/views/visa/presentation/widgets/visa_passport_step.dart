@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -468,7 +470,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
             child: ClipRRect(
               borderRadius: BorderRadius.circular(18),
               child: Container(
-                color: const Color(0xFF0B1220),
+                color: context.tBg(const Color(0xFF0B1220)),
                 child: LayoutBuilder(builder: (context, box) {
                   final size = Size(box.maxWidth, box.maxHeight);
                   return Stack(
@@ -494,7 +496,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(Icons.no_photography_outlined, color: Colors.white54, size: 36),
+                                      Icon(Icons.no_photography_outlined, color: context.tFg(Colors.white54), size: 36),
                                       const SizedBox(height: 10),
                                       Text(_cameraError!,
                                           textAlign: TextAlign.center,
@@ -502,7 +504,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                                     ],
                                   ),
                                 )
-                              : const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                              : CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
                         ),
                       IgnorePointer(
                           child: CustomPaint(painter: _FramePainter(aspect: _frameAspect, mrzHint: !widget.back))),
@@ -545,11 +547,11 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
   Widget _pill(IconData icon, String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: context.tBg(Colors.black.withValues(alpha: 0.55)), borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: Colors.white),
+          Icon(icon, size: 13, color: context.tFg(Colors.white)),
           const SizedBox(width: 6),
           Text(text, style: visaText(10, weight: FontWeight.w600, color: Colors.white)),
         ],
@@ -561,7 +563,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
     Widget tip(IconData icon, String text) => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 13, color: VisaColors.primary),
+            Icon(icon, size: 13, color: context.tFg(VisaColors.primary)),
             const SizedBox(width: 4),
             Text(text, style: visaText(9.5, weight: FontWeight.w500, color: VisaColors.text)),
           ],
@@ -587,14 +589,14 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
         padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: enabled ? VisaColors.primary : VisaColors.stroke, width: 3),
+          border: Border.all(color: context.tLine(enabled ? VisaColors.primary : VisaColors.stroke), width: 3),
         ),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: enabled ? VisaColors.primary : VisaColors.stroke,
+            color: context.tBg(enabled ? VisaColors.primary : VisaColors.stroke),
           ),
-          child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 26),
+          child: Icon(Icons.camera_alt_rounded, color: context.tFg(Colors.white), size: 26),
         ),
       ),
     );
@@ -612,9 +614,9 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
             height: 44,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: active ? VisaColors.primarySoft : VisaColors.surface,
+              color: context.tBg(active ? VisaColors.primarySoft : VisaColors.surface),
             ),
-            child: Icon(icon, size: 20, color: active ? VisaColors.primary : VisaColors.stroke),
+            child: Icon(icon, size: 20, color: context.tFg(active ? VisaColors.primary : VisaColors.stroke)),
           ),
           const SizedBox(height: 4),
           Text(label, style: visaText(9, weight: FontWeight.w500, color: VisaColors.text)),
@@ -630,9 +632,9 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
       child: Container(
         height: height,
         width: double.infinity,
-        color: const Color(0xFF0B1220),
+        color: context.tBg(const Color(0xFF0B1220)),
         child: path == null
-            ? const Icon(Icons.badge_outlined, color: Colors.white38, size: 40)
+            ? Icon(Icons.badge_outlined, color: context.tFg(Colors.white38), size: 40)
             : Image.file(File(path), fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
       ),
     );
@@ -651,10 +653,10 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
             ],
           ),
           const SizedBox(height: 28),
-          const SizedBox(
+          SizedBox(
             width: 26,
             height: 26,
-            child: CircularProgressIndicator(strokeWidth: 2.5, color: VisaColors.primary),
+            child: CircularProgressIndicator(strokeWidth: 2.5, color: context.tFg(VisaColors.primary)),
           ),
           const SizedBox(height: 14),
           _heading('Reading your passport', 'Extracting and verifying your details on this phone…'),
@@ -685,13 +687,13 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
+                  color: context.tBg(const Color(0xFFFFF7ED)),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFFDBA74)),
+                  border: Border.all(color: context.tLine(const Color(0xFFFDBA74))),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.fact_check_outlined, size: 18, color: Color(0xFFC2410C)),
+                    Icon(Icons.fact_check_outlined, size: 18, color: context.tFg(Color(0xFFC2410C))),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -703,11 +705,11 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                 ),
               ),
               const SizedBox(height: 14),
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(12), child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE5E7EB)),
+                  border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
                 ),
                 child: Column(
                   children: [
@@ -717,7 +719,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                         decoration: BoxDecoration(
                           border: i == rows.length - 1
                               ? null
-                              : const Border(bottom: BorderSide(color: Color(0xFFF1F2F4))),
+                              : Border(bottom: BorderSide(color: context.tLine(Color(0xFFF1F2F4)))),
                         ),
                         child: Row(
                           children: [
@@ -735,7 +737,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                       ),
                   ],
                 ),
-              ),
+              )),
               const SizedBox(height: 10),
               Text(
                 'You can correct any of these on the next screen.',
@@ -794,16 +796,16 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                 return Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
-                    color: allGood ? VisaColors.greenSoft : const Color(0xFFFFF7ED),
+                    color: context.tBg(allGood ? VisaColors.greenSoft : const Color(0xFFFFF7ED)),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: allGood ? VisaColors.green.withValues(alpha: 0.3) : const Color(0xFFFDBA74),
+                      color: context.tLine(allGood ? VisaColors.green.withValues(alpha: 0.3) : const Color(0xFFFDBA74)),
                     ),
                   ),
                   child: Row(
                     children: [
                       Icon(allGood ? Icons.verified_user : Icons.fact_check_outlined,
-                          size: 18, color: allGood ? VisaColors.green : const Color(0xFFC2410C)),
+                          size: 18, color: context.tFg(allGood ? VisaColors.green : const Color(0xFFC2410C))),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -822,11 +824,11 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                 );
               }),
               const SizedBox(height: 14),
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(12), child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE5E7EB)),
+                  border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
                 ),
                 child: Column(
                   children: [
@@ -836,7 +838,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                         decoration: BoxDecoration(
                           border: i == rows.length - 1
                               ? null
-                              : const Border(bottom: BorderSide(color: Color(0xFFF1F2F4))),
+                              : Border(bottom: BorderSide(color: context.tLine(Color(0xFFF1F2F4)))),
                         ),
                         child: Row(
                           children: [
@@ -860,7 +862,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                                   Icon(
                                     verified.contains(rows[i].$1) ? Icons.check_circle : Icons.edit_note,
                                     size: 14,
-                                    color: verified.contains(rows[i].$1) ? VisaColors.green : VisaColors.stroke,
+                                    color: context.tFg(verified.contains(rows[i].$1) ? VisaColors.green : VisaColors.stroke),
                                   ),
                                 ],
                               ),
@@ -870,7 +872,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                       ),
                   ],
                 ),
-              ),
+              )),
               const SizedBox(height: 10),
               Text(
                 'Ticked fields are locked to your passport. You can still check the others on the next screen.',
@@ -901,14 +903,14 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFEF2F2),
+                  color: context.tBg(const Color(0xFFFEF2F2)),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFFCA5A5)),
+                  border: Border.all(color: context.tLine(const Color(0xFFFCA5A5))),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.error_outline, size: 20, color: Color(0xFFB42318)),
+                    Icon(Icons.error_outline, size: 20, color: context.tFg(Color(0xFFB42318))),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(_failure, style: visaText(11, color: const Color(0xFFB42318), height: 1.4)),
@@ -939,8 +941,8 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
                       Container(
                         width: 28,
                         height: 28,
-                        decoration: BoxDecoration(color: VisaColors.primarySoft, borderRadius: BorderRadius.circular(7)),
-                        child: Icon(icon, size: 15, color: VisaColors.primary),
+                        decoration: BoxDecoration(color: context.tBg(VisaColors.primarySoft), borderRadius: BorderRadius.circular(7)),
+                        child: Icon(icon, size: 15, color: context.tFg(VisaColors.primary)),
                       ),
                       const SizedBox(width: 10),
                       Expanded(child: Text(text, style: visaText(10.5, color: VisaColors.title))),
@@ -970,8 +972,8 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
       top: false,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, -2))],
         ),
         child: Column(
@@ -985,7 +987,7 @@ class _VisaPassportStepState extends State<VisaPassportStep> with WidgetsBinding
               child: OutlinedButton(
                 onPressed: onSecondary,
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: VisaColors.cta),
+                  side: BorderSide(color: context.tLine(VisaColors.cta)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 ),
                 child: Text(secondary.toUpperCase(),
@@ -1094,7 +1096,7 @@ class _ScanSweepState extends State<_ScanSweep> with SingleTickerProviderStateMi
         child: Container(
           height: 3,
           decoration: BoxDecoration(
-            color: VisaColors.primaryLight,
+            color: context.tBg(VisaColors.primaryLight),
             boxShadow: [BoxShadow(color: VisaColors.primaryLight.withValues(alpha: 0.8), blurRadius: 14, spreadRadius: 2)],
           ),
         ),

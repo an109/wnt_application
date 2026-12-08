@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -32,16 +33,16 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -52,7 +53,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ),
@@ -113,7 +114,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
     _heading('Package Cancellation Policy'),
     Text(
       'What you get back depends on how long before departure you cancel.',
-      style: TextStyle(fontSize: context.fs(11), color: DiyTripStyle.grey),
+      style: TextStyle(fontSize: context.fs(11), color: context.tFg(DiyTripStyle.grey)),
     ),
     SizedBox(height: context.h(14)),
     _timeline(p.cancellation),
@@ -128,9 +129,9 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
       Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF4E5),
+          color: context.tBg(const Color(0xFFFFF4E5)),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: const Color(0xFFFFD9A8)),
+          border: Border.all(color: context.tLine(const Color(0xFFFFD9A8))),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +139,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
             Icon(
               Icons.info_outline_rounded,
               size: context.w(16),
-              color: DiyTripStyle.orange,
+              color: context.tFg(DiyTripStyle.orange),
             ),
             SizedBox(width: context.w(8)),
             Expanded(
@@ -147,7 +148,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
                 'shared with you in writing before you book.',
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ),
@@ -185,14 +186,14 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
                         margin: EdgeInsets.only(top: context.h(2)),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: colorOf(bands[i]),
+                          color: context.tBg(colorOf(bands[i])),
                         ),
                       ),
                       if (i < bands.length - 1)
                         Expanded(
                           child: Container(
                             width: 2,
-                            color: DiyTripStyle.divider,
+                            color: context.tBg(DiyTripStyle.divider),
                           ),
                         ),
                     ],
@@ -210,7 +211,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w600,
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                           ),
                         ),
                         SizedBox(height: context.h(2)),
@@ -221,7 +222,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
                                     '${bands[i].note.isEmpty ? '' : ' — ${bands[i].note}'}',
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: colorOf(bands[i]),
+                            color: context.tFg(colorOf(bands[i])),
                           ),
                         ),
                       ],
@@ -244,7 +245,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
       style: TextStyle(
         fontSize: context.fs(15),
         fontWeight: FontWeight.w700,
-        color: Colors.black,
+        color: context.tFg(Colors.black),
       ),
     ),
   );
@@ -263,8 +264,8 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
                 child: Container(
                   width: context.w(4),
                   height: context.w(4),
-                  decoration: const BoxDecoration(
-                    color: DiyTripStyle.grey,
+                  decoration: BoxDecoration(
+                    color: context.tBg(DiyTripStyle.grey),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -275,7 +276,7 @@ class _DiyPoliciesScreenState extends State<DiyPoliciesScreen> {
                   item,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: DiyTripStyle.slate,
+                    color: context.tFg(DiyTripStyle.slate),
                     height: 1.45,
                   ),
                 ),

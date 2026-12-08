@@ -1,6 +1,8 @@
 import 'dart:ui';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
@@ -310,7 +312,7 @@ class _SearchCardState extends State<SearchCard> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message, style: TextStyle(fontSize: context.bodyMedium)),
-        backgroundColor: Colors.red,
+        backgroundColor: context.tBg(Colors.red),
       ),
     );
   }
@@ -764,7 +766,7 @@ class _SearchCardState extends State<SearchCard> {
                             date: departureDate,
                             placeholder: "Select date",
                             subPlaceholder: "-",
-                            iconColor: AppColors.AppBlue,
+                            iconColor: context.tFg(AppColors.AppBlue),
                             onTap: () => _pickDate(isReturn: false),
                           ),
                         ),
@@ -831,7 +833,7 @@ class _SearchCardState extends State<SearchCard> {
                 child: Icon(
                   Icons.arrow_back,
                   size: context.fx(24),
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             ),
@@ -842,16 +844,23 @@ class _SearchCardState extends State<SearchCard> {
             style: TextStyle(
               fontSize: context.ffs(20),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           const Spacer(),
           const CurrencyChip(),
           SizedBox(width: context.fx(16)),
-          SvgPicture.asset(
+          context.isDarkMode
+                // Dark: dedicated dark-mode bell (orange dot built in).
+                ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(24), height: context.fx(24))
+                : SvgPicture.asset(
             'assets/home/notification.svg',
             width: context.fx(24),
             height: context.fx(24),
+            // Dark mode: black bell → white, orange dot kept.
+            colorMapper: context.isDarkMode
+                ? const _InkColorMapper(Colors.white)
+                : null,
           ),
         ],
       ),
@@ -861,10 +870,10 @@ class _SearchCardState extends State<SearchCard> {
   // ------------------------------------------------------- TRIP TYPE PILLS
 
   Widget _buildTripTypeSelector() {
-    return Container(
+    return GlassTrack(borderRadius: BorderRadius.circular(context.fx(26)), child: Container(
       padding: EdgeInsets.all(context.fx(8)),
       decoration: BoxDecoration(
-        color: _kTripBarBg,
+        color: context.isDarkMode ? Colors.transparent : _kTripBarBg,
         borderRadius: BorderRadius.circular(context.fx(26)),
       ),
       child: Row(
@@ -911,7 +920,7 @@ class _SearchCardState extends State<SearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _tripTypeButton({
@@ -927,14 +936,14 @@ class _SearchCardState extends State<SearchCard> {
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
+        child: GlassPill(selected: isSelected, borderRadius: BorderRadius.circular(context.fx(17)), child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           height: context.fx(34),
           padding: EdgeInsets.symmetric(horizontal: context.fx(6)),
           decoration: BoxDecoration(
-            color: isSelected ? Colors.white : Colors.transparent,
+            color: context.isDarkMode ? Colors.transparent : (isSelected ? Colors.white : Colors.transparent),
             borderRadius: BorderRadius.circular(context.fx(17)),
-            boxShadow: isSelected
+            boxShadow: isSelected && !context.isDarkMode
                 ? const [
                     BoxShadow(
                       color: Color(0x14000000),
@@ -954,7 +963,7 @@ class _SearchCardState extends State<SearchCard> {
                   width: context.fx(16),
                   height: context.fx(16),
                   fit: BoxFit.contain,
-                  color: color,
+                  color: context.tFg(color),
                 ),
                 SizedBox(width: context.fx(6)),
                 Text(
@@ -963,13 +972,13 @@ class _SearchCardState extends State<SearchCard> {
                   style: TextStyle(
                     fontSize: context.ffs(14),
                     fontWeight: FontWeight.w500,
-                    color: color,
+                    color: context.tFg(color),
                   ),
                 ),
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }
@@ -978,9 +987,10 @@ class _SearchCardState extends State<SearchCard> {
 
   // Figma drop shadow (see kRaisedCardShadow) — the cards' raised look.
   BoxDecoration get _cardDecoration => BoxDecoration(
-    color: Colors.white,
+    color: context.tBg(Colors.white),
     borderRadius: BorderRadius.circular(context.fx(12)),
-    boxShadow: kRaisedCardShadow,
+    // Dark mode: glass rim (GlassCard) instead of the drop shadow.
+        boxShadow: context.isDarkMode ? kRaisedCardShadowDark : kRaisedCardShadow,
   );
 
   /// Small grey caps heading, with an optional chevron (dropdown-style
@@ -995,7 +1005,7 @@ class _SearchCardState extends State<SearchCard> {
           style: TextStyle(
             fontSize: context.ffs(9),
             fontWeight: FontWeight.w600,
-            color: _kMutedText,
+            color: context.tFg(_kMutedText),
             letterSpacing: 0.6,
           ),
         ),
@@ -1004,7 +1014,7 @@ class _SearchCardState extends State<SearchCard> {
           Icon(
             Icons.keyboard_arrow_down_rounded,
             size: context.fx(14),
-            color: _kMutedText,
+            color: context.tFg(_kMutedText),
           ),
         ],
       ],
@@ -1013,7 +1023,7 @@ class _SearchCardState extends State<SearchCard> {
 
   /// FROM and TO live in ONE card, side by side, with the swap button between.
   Widget _buildFromToCard() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       decoration: _cardDecoration,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1037,7 +1047,7 @@ class _SearchCardState extends State<SearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _swapButton({VoidCallback? onTap}) {
@@ -1050,8 +1060,8 @@ class _SearchCardState extends State<SearchCard> {
         child: Container(
           width: context.fx(32),
           height: context.fx(32),
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
@@ -1065,7 +1075,7 @@ class _SearchCardState extends State<SearchCard> {
           child: Image.asset(
             'assets/NewIcons/flip.png',
             fit: BoxFit.contain,
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           ),
         ),
       ),
@@ -1102,7 +1112,7 @@ class _SearchCardState extends State<SearchCard> {
                   width: context.fx(26),
                   height: context.fx(26),
                   fit: BoxFit.contain,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
                 SizedBox(width: context.fx(8)),
                 Expanded(
@@ -1118,9 +1128,9 @@ class _SearchCardState extends State<SearchCard> {
                               style: TextStyle(
                                 fontSize: context.ffs(12),
                                 fontWeight: FontWeight.w600,
-                                color: airport != null
+                                color: context.tFg(airport != null
                                     ? Colors.black
-                                    : Colors.grey.shade400,
+                                    : Colors.grey.shade400),
                               ),
                             ),
                             if (airport != null)
@@ -1129,7 +1139,7 @@ class _SearchCardState extends State<SearchCard> {
                                 style: TextStyle(
                                   fontSize: context.ffs(8),
                                   fontWeight: FontWeight.w500,
-                                  color: _kMutedText,
+                                  color: context.tFg(_kMutedText),
                                 ),
                               ),
                           ],
@@ -1144,9 +1154,9 @@ class _SearchCardState extends State<SearchCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.ffs(10),
-                          color: airport != null
+                          color: context.tFg(airport != null
                               ? _kMutedText
-                              : Colors.grey.shade400,
+                              : Colors.grey.shade400),
                         ),
                       ),
                     ],
@@ -1172,7 +1182,7 @@ class _SearchCardState extends State<SearchCard> {
           vertical: context.fx(8),
         ),
         decoration: BoxDecoration(
-          color: _kTripBarBg,
+          color: context.tBg(_kTripBarBg),
           borderRadius: BorderRadius.circular(context.fx(10)),
         ),
         child: Row(
@@ -1196,7 +1206,7 @@ class _SearchCardState extends State<SearchCard> {
                 style: TextStyle(
                   fontSize: context.ffs(11),
                   fontWeight: FontWeight.w500,
-                  color: Colors.black87,
+                  color: context.tFg(Colors.black87),
                 ),
               ),
             ),
@@ -1236,7 +1246,7 @@ class _SearchCardState extends State<SearchCard> {
 
   Widget _multiCityLegFromToCard(int index) {
     final leg = multiCityLegs[index];
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       decoration: _cardDecoration,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1262,7 +1272,7 @@ class _SearchCardState extends State<SearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _multiCityDateCard(int index) {
@@ -1270,7 +1280,7 @@ class _SearchCardState extends State<SearchCard> {
     return _buildDateCard(
       label: "FLIGHT ${index + 1} DATE",
       iconAsset: _icDepartureCalendar,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       date: leg.date,
       placeholder: "Select date",
       subPlaceholder: "-",
@@ -1301,15 +1311,15 @@ class _SearchCardState extends State<SearchCard> {
           horizontal: context.fx(12),
         ),
         decoration: BoxDecoration(
-          color: canAdd ? const Color(0xFFEFF8FD) : Colors.grey.shade100,
+          color: context.tBg(canAdd ? const Color(0xFFEFF8FD) : Colors.grey.shade100),
           borderRadius: BorderRadius.circular(context.fx(12)),
-          border: Border.all(color: color),
+          border: Border.all(color: context.tLine(color)),
         ),
         alignment: Alignment.center,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add, size: context.fx(16), color: color),
+            Icon(Icons.add, size: context.fx(16), color: context.tFg(color)),
             SizedBox(width: context.fx(4)),
             Text(
               "ADD CITY",
@@ -1317,7 +1327,7 @@ class _SearchCardState extends State<SearchCard> {
                 fontSize: context.ffs(12),
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,
-                color: color,
+                color: context.tFg(color),
               ),
             ),
           ],
@@ -1330,17 +1340,17 @@ class _SearchCardState extends State<SearchCard> {
     return GestureDetector(
       onTap: () => setState(() => multiCityLegs.removeAt(index)),
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.fx(12)),
-          border: Border.all(color: Colors.red.shade200, width: 1.2),
+          border: Border.all(color: context.tLine(Colors.red.shade200), width: 1.2),
         ),
         alignment: Alignment.center,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.close, size: context.fx(16), color: Colors.red.shade400),
+            Icon(Icons.close, size: context.fx(16), color: context.tFg(Colors.red.shade400)),
             SizedBox(width: context.fx(4)),
             Text(
               "REMOVE",
@@ -1348,12 +1358,12 @@ class _SearchCardState extends State<SearchCard> {
                 fontSize: context.ffs(12),
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,
-                color: Colors.red.shade400,
+                color: context.tFg(Colors.red.shade400),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -1371,7 +1381,7 @@ class _SearchCardState extends State<SearchCard> {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _cardDecoration,
         child: Column(
@@ -1405,9 +1415,9 @@ class _SearchCardState extends State<SearchCard> {
                         style: TextStyle(
                           fontSize: context.ffs(12),
                           fontWeight: FontWeight.w600,
-                          color: date != null || placeholder == "Own Way"
+                          color: context.tFg(date != null || placeholder == "Own Way"
                               ? Colors.black
-                              : Colors.grey.shade400,
+                              : Colors.grey.shade400),
                         ),
                       ),
                       SizedBox(height: context.fx(2)),
@@ -1419,7 +1429,7 @@ class _SearchCardState extends State<SearchCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.ffs(10),
-                          color: _kMutedText,
+                          color: context.tFg(_kMutedText),
                         ),
                       ),
                     ],
@@ -1429,7 +1439,7 @@ class _SearchCardState extends State<SearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -1438,7 +1448,7 @@ class _SearchCardState extends State<SearchCard> {
       width: 0.5,
       height: context.fx(20),
       margin: EdgeInsets.symmetric(horizontal: context.fx(9)),
-      color: const Color(0xFFCCCCCC),
+      color: context.tBg(const Color(0xFFCCCCCC)),
     );
   }
 
@@ -1448,7 +1458,7 @@ class _SearchCardState extends State<SearchCard> {
     return GestureDetector(
       onTap: _openTravellersDrawer,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _cardDecoration,
         child: Column(
@@ -1473,7 +1483,7 @@ class _SearchCardState extends State<SearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -1486,7 +1496,7 @@ class _SearchCardState extends State<SearchCard> {
           width: context.fx(16),
           height: context.fx(16),
           fit: BoxFit.contain,
-          color: AppColors.AppBlue,
+          color: context.tFg(AppColors.AppBlue),
         ),
         SizedBox(width: context.fx(8)),
         Text(
@@ -1494,7 +1504,7 @@ class _SearchCardState extends State<SearchCard> {
           style: TextStyle(
             fontSize: context.ffs(12),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ],
@@ -1505,7 +1515,7 @@ class _SearchCardState extends State<SearchCard> {
     return GestureDetector(
       onTap: _openCabinClassDrawer,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _cardDecoration,
         child: Column(
@@ -1525,14 +1535,14 @@ class _SearchCardState extends State<SearchCard> {
                   style: TextStyle(
                     fontSize: context.ffs(12),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -1555,8 +1565,8 @@ class _SearchCardState extends State<SearchCard> {
           height: context.fx(42) - (shineWidth * 2),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.orange,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(AppColors.orange),
+              foregroundColor: context.tFg(Colors.white),
               disabledBackgroundColor: AppColors.orange.withValues(alpha: 0.85),
               elevation: 6,
               shadowColor: AppColors.orange.withValues(alpha: 0.45),
@@ -1585,14 +1595,14 @@ class _SearchCardState extends State<SearchCard> {
                           style: TextStyle(
                             fontSize: context.ffs(14),
                             fontWeight: FontWeight.w500,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                         SizedBox(width: context.fx(10)),
                         Icon(
                           Icons.arrow_forward,
                           size: context.fx(18),
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ],
                     ),
@@ -1632,9 +1642,11 @@ class _SearchCardState extends State<SearchCard> {
                     child: _sheetCloseButton(sheetContext),
                   ),
                 ),
-                Container(
+                GlassCard(borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(context.r(24)),
+                    ), child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(context.r(24)),
                     ),
@@ -1658,7 +1670,7 @@ class _SearchCardState extends State<SearchCard> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF111827),
+                            color: context.tFg(Color(0xFF111827)),
                           ),
                         ),
                         SizedBox(height: context.h(14)),
@@ -1668,7 +1680,7 @@ class _SearchCardState extends State<SearchCard> {
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w500,
                             letterSpacing: 0.6,
-                            color: AppColors.subhead,
+                            color: context.tFg(AppColors.subhead),
                           ),
                         ),
                         SizedBox(height: context.h(14)),
@@ -1715,7 +1727,7 @@ class _SearchCardState extends State<SearchCard> {
                       ],
                     ),
                   ),
-                ),
+                )),
               ],
             );
           },
@@ -1733,7 +1745,7 @@ class _SearchCardState extends State<SearchCard> {
         height: context.w(34),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -1743,11 +1755,11 @@ class _SearchCardState extends State<SearchCard> {
             ),
           ],
         ),
-        child: Icon(
+        child: GlassClose(child: Icon(
           Icons.close_rounded,
           size: context.w(19),
-          color: AppColors.black,
-        ),
+          color: context.tFg(AppColors.black),
+        )),
       ),
     );
   }
@@ -1757,7 +1769,7 @@ class _SearchCardState extends State<SearchCard> {
       width: context.w(103),
       height: context.h(8),
       decoration: BoxDecoration(
-        color: Colors.grey.shade300,
+        color: context.tBg(Colors.grey.shade300),
         borderRadius: BorderRadius.circular(context.r(24)),
       ),
     );
@@ -1770,8 +1782,8 @@ class _SearchCardState extends State<SearchCard> {
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.OrangeColor,
-          foregroundColor: Colors.white,
+          backgroundColor: context.tBg(AppColors.OrangeColor),
+          foregroundColor: context.tFg(Colors.white),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.r(12)),
@@ -1803,7 +1815,7 @@ class _SearchCardState extends State<SearchCard> {
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Color(0xFFF1F5F9), width: 1),
+        border: Border.all(color: context.tLine(Color(0xFFF1F5F9)), width: 1),
       ),
       child: Row(
         children: [
@@ -1819,7 +1831,7 @@ class _SearchCardState extends State<SearchCard> {
                       style: TextStyle(
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w700,
-                        color: AppColors.black,
+                        color: context.tFg(AppColors.black),
                       ),
                     ),
                     SizedBox(width: context.w(8)),
@@ -1827,14 +1839,14 @@ class _SearchCardState extends State<SearchCard> {
                       padding: EdgeInsets.fromLTRB(8, 2, 8, 2),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        color: Color(0xFFF1F5F9),
+                        color: context.tBg(Color(0xFFF1F5F9)),
                       ),
                       child: Text(
                         badge,
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w600,
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                         ),
                       ),
                     ),
@@ -1845,7 +1857,7 @@ class _SearchCardState extends State<SearchCard> {
                   "On the day of travel",
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: AppColors.subhead,
+                    color: context.tFg(AppColors.subhead),
                   ),
                 ),
               ],
@@ -1855,7 +1867,7 @@ class _SearchCardState extends State<SearchCard> {
             padding: EdgeInsets.all(4),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              color: Color(0xFFF8FAFC),
+              color: context.tBg(Color(0xFFF8FAFC)),
             ),
             child: Row(
               children: [
@@ -1872,7 +1884,7 @@ class _SearchCardState extends State<SearchCard> {
                     style: TextStyle(
                       fontSize: context.fs(20),
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
+                      color: context.tFg(Color(0xFF0F172A)),
                     ),
                   ),
                 ),
@@ -1897,20 +1909,20 @@ class _SearchCardState extends State<SearchCard> {
     return GestureDetector(
       onTap: enabled ? onTap : null,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(8), child: Container(
         width: context.w(40),
         height: context.w(40),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.tBg(AppColors.white),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(
           icon,
           size: context.w(14),
-          color: enabled ? AppColors.AppBlue : Colors.grey.shade300,
+          color: context.tFg(enabled ? AppColors.AppBlue : Colors.grey.shade300),
         ),
-      ),
+      )),
     );
   }
 
@@ -1922,7 +1934,7 @@ class _SearchCardState extends State<SearchCard> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(24)),
@@ -1953,7 +1965,7 @@ class _SearchCardState extends State<SearchCard> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.subhead,
+                        color: context.tFg(AppColors.subhead),
                       ),
                     ),
                     SizedBox(height: context.h(20)),
@@ -2080,10 +2092,10 @@ class _SearchCardState extends State<SearchCard> {
           vertical: context.h(20),
         ),
         decoration: BoxDecoration(
-          color: selected ? AppColors.AppBlue.withOpacity(0.06) : Colors.white,
+          color: context.tBg(selected ? AppColors.AppBlue.withOpacity(0.06) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(20)),
           border: Border.all(
-            color: selected ? AppColors.AppBlue : Colors.grey.shade200,
+            color: context.tLine(selected ? AppColors.AppBlue : Colors.grey.shade200),
             width: selected ? 1.2 : 1,
           ),
         ),
@@ -2101,7 +2113,7 @@ class _SearchCardState extends State<SearchCard> {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                   if (features.isNotEmpty) ...[
@@ -2126,7 +2138,7 @@ class _SearchCardState extends State<SearchCard> {
                                   feature['text'], // Access the text
                                   style: TextStyle(
                                     fontSize: context.fs(10.5),
-                                    color: _kSubGrey,
+                                    color: context.tFg(_kSubGrey),
                                   ),
                                 ),
                               ],
@@ -2159,7 +2171,7 @@ class _SearchCardState extends State<SearchCard> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: selected ? AppColors.AppBlue : Colors.grey.shade400,
+          color: context.tLine(selected ? AppColors.AppBlue : Colors.grey.shade400),
           width: 2,
         ),
       ),
@@ -2167,9 +2179,9 @@ class _SearchCardState extends State<SearchCard> {
           ? Container(
               width: context.w(10),
               height: context.w(10),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.AppBlue,
+                color: context.tBg(AppColors.AppBlue),
               ),
             )
           : null,
@@ -2199,5 +2211,24 @@ class _SearchCardState extends State<SearchCard> {
       returnDate = result['return'] as DateTime?;
       isRoundTrip = result['isRoundTrip'] as bool? ?? isRoundTrip;
     });
+  }
+}
+
+
+/// Recolours the black parts of an SVG (keeps accent colours).
+class _InkColorMapper extends ColorMapper {
+  const _InkColorMapper(this.ink);
+
+  final Color ink;
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final isBlack = color.r < 0.1 && color.g < 0.1 && color.b < 0.1;
+    return isBlack ? ink.withValues(alpha: color.a) : color;
   }
 }

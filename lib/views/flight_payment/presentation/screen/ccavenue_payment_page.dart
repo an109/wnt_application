@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
@@ -177,10 +178,10 @@ class _CCAvenuePaymentPageState extends State<CCAvenuePaymentPage> {
         }
       },
       child: Scaffold(
-        backgroundColor: _pageBg,
+        backgroundColor: context.tPage(_pageBg),
         appBar: AppBar(
           title: const WanderNovaLogo(scaleFactor: 0.6),
-          backgroundColor: _pageBg,
+          backgroundColor: context.tPage(_pageBg),
           elevation: 0,
           actions: [
             Padding(
@@ -220,17 +221,17 @@ class _CCAvenuePaymentPageState extends State<CCAvenuePaymentPage> {
         horizontal: context.w(16),
         vertical: context.h(10),
       ),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Row(
         children: [
-          Icon(Icons.lock_outline, color: _blue, size: context.iconMedium),
+          Icon(Icons.lock_outline, color: context.tFg(_blue), size: context.iconMedium),
           SizedBox(width: context.gapSmall),
           Expanded(
             child: Text(
               'Secure payment powered by CCAvenue',
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -242,20 +243,20 @@ class _CCAvenuePaymentPageState extends State<CCAvenuePaymentPage> {
 
   Widget _errorView(BuildContext context) {
     return Container(
-      color: _pageBg,
+      color: context.tBg(_pageBg),
       padding: EdgeInsets.all(context.w(24)),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.cloud_off, color: Colors.red.shade400, size: context.w(48)),
+            Icon(Icons.cloud_off, color: context.tFg(Colors.red.shade400), size: context.w(48)),
             SizedBox(height: context.gapLarge),
             Text(
               _loadError ?? 'Could not load the payment page.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.grey.shade800,
+                color: context.tFg(Colors.grey.shade800),
               ),
             ),
             SizedBox(height: context.gapLarge),
@@ -267,10 +268,10 @@ class _CCAvenuePaymentPageState extends State<CCAvenuePaymentPage> {
                 });
                 _controller.loadRequest(Uri.parse(widget.session.checkoutUrl));
               },
-              style: ElevatedButton.styleFrom(backgroundColor: _blue),
-              child: const Text(
+              style: ElevatedButton.styleFrom(backgroundColor: context.tBg(_blue)),
+              child: Text(
                 'Retry',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: context.tFg(Colors.white)),
               ),
             ),
           ],
@@ -281,7 +282,7 @@ class _CCAvenuePaymentPageState extends State<CCAvenuePaymentPage> {
 
   Widget _overlay(BuildContext context) {
     return Container(
-      color: _pageBg,
+      color: context.tBg(_pageBg),
       child: Center(
         child: AppLoadingView(message: _confirming ? 'Confirming your payment…' : 'Loading payment…'),
       ),

@@ -1,4 +1,6 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import '../../../../../UI_helper/responsive_layout.dart';
 //
@@ -631,7 +633,7 @@ class _MealScreenState extends State<MealScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.message),
-              backgroundColor: Colors.red.shade400,
+              backgroundColor: context.tBg(Colors.red.shade400),
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -669,13 +671,13 @@ class _MealScreenState extends State<MealScreen> {
           Container(
             padding: EdgeInsets.all(context.gapLarge / 2),
             decoration: BoxDecoration(
-              color: Colors.red.shade50,
+              color: context.tBg(Colors.red.shade50),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.restaurant_outlined,
               size: context.iconLarge,
-              color: Colors.red.shade400,
+              color: context.tFg(Colors.red.shade400),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -694,7 +696,7 @@ class _MealScreenState extends State<MealScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
           ),
@@ -711,8 +713,8 @@ class _MealScreenState extends State<MealScreen> {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.orange,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(Colors.orange),
+              foregroundColor: context.tFg(Colors.white),
               padding: EdgeInsets.symmetric(
                 horizontal: context.buttonWidth * 0.3,
                 vertical: context.gapMedium / 2,
@@ -739,13 +741,13 @@ class _MealScreenState extends State<MealScreen> {
           Container(
             padding: EdgeInsets.all(context.gapLarge / 2),
             decoration: BoxDecoration(
-              color: Colors.grey.shade100,
+              color: context.tBg(Colors.grey.shade100),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.restaurant_outlined,
               size: context.iconLarge,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -754,7 +756,7 @@ class _MealScreenState extends State<MealScreen> {
             style: TextStyle(
               fontSize: context.titleMedium,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -763,7 +765,7 @@ class _MealScreenState extends State<MealScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
             ),
           ),
         ],
@@ -804,7 +806,7 @@ class _MealScreenState extends State<MealScreen> {
         : availableMeals.where((m) => m.isVegetarian == _vegOnly).toList();
 
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         children: [
           // Segment selector (if multiple segments)
@@ -853,7 +855,7 @@ class _MealScreenState extends State<MealScreen> {
           margin: EdgeInsets.only(right: context.w(12)),
           padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(4)),
           decoration: BoxDecoration(
-            border: Border.all(color: selected ? dot : const Color(0xFFCCCCCC)),
+            border: Border.all(color: context.tLine(selected ? dot : const Color(0xFFCCCCCC))),
             borderRadius: BorderRadius.circular(context.r(4)),
           ),
           child: Row(
@@ -862,10 +864,10 @@ class _MealScreenState extends State<MealScreen> {
               Container(
                 width: context.w(8),
                 height: context.w(8),
-                decoration: BoxDecoration(color: dot, shape: BoxShape.circle, border: Border.all(color: dot)),
+                decoration: BoxDecoration(color: context.tBg(dot), shape: BoxShape.circle, border: Border.all(color: context.tLine(dot))),
               ),
               SizedBox(width: context.w(4)),
-              Text(label, style: TextStyle(color: AppColors.subhead, fontSize: context.fs(12))),
+              Text(label, style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(12))),
             ],
           ),
         ),
@@ -887,15 +889,15 @@ class _MealScreenState extends State<MealScreen> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(6)),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: Color(0xFFCCCCCC), width: 0.5)),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.tLine(Color(0xFFCCCCCC)), width: 0.5)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             selected ? '1 meal(s) Selected' : 'No meal selected',
-            style: TextStyle(color: const Color(0xFF111527), fontSize: context.fs(12), fontWeight: FontWeight.w500),
+            style: TextStyle(color: context.tFg(const Color(0xFF111527)), fontSize: context.fs(12), fontWeight: FontWeight.w500),
           ),
           if (selected)
             Text(
@@ -903,7 +905,7 @@ class _MealScreenState extends State<MealScreen> {
                 availableMealByCode(_selectedMealCode)?.price ?? 0,
                 availableMealByCode(_selectedMealCode)?.currency ?? '',
               ),
-              style: TextStyle(color: const Color(0xFF111527), fontSize: context.fs(12), fontWeight: FontWeight.w700),
+              style: TextStyle(color: context.tFg(const Color(0xFF111527)), fontSize: context.fs(12), fontWeight: FontWeight.w700),
             ),
         ],
       ),
@@ -953,10 +955,10 @@ class _MealScreenState extends State<MealScreen> {
                   vertical: context.gapSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.orange : Colors.white,
+                  color: context.tBg(isSelected ? Colors.orange : Colors.white),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: isSelected ? Colors.orange : Colors.grey.shade300,
+                    color: context.tLine(isSelected ? Colors.orange : Colors.grey.shade300),
                     width: isSelected ? 0 : 1,
                   ),
                   boxShadow: isSelected
@@ -975,7 +977,7 @@ class _MealScreenState extends State<MealScreen> {
                     style: TextStyle(
                       fontSize: context.labelMedium,
                       fontWeight: FontWeight.w600,
-                      color: isSelected ? Colors.white : Colors.grey.shade700,
+                      color: context.tFg(isSelected ? Colors.white : Colors.grey.shade700),
                     ),
                   ),
                 ),
@@ -998,11 +1000,11 @@ class _MealScreenState extends State<MealScreen> {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xFFCCCCCC), width: 0.5),
+        border: Border.all(color: context.tLine(const Color(0xFFCCCCCC)), width: 0.5),
       ),
       padding: EdgeInsets.all(context.w(12.5)),
       child: Row(
@@ -1017,13 +1019,13 @@ class _MealScreenState extends State<MealScreen> {
                 _getMealImageUrl(option.code),
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => Container(
-                  color: _getMealColor(option.code),
-                  child: Icon(option.mealIcon, size: context.iconLarge, color: Colors.white),
+                  color: context.tBg(_getMealColor(option.code)),
+                  child: Icon(option.mealIcon, size: context.iconLarge, color: context.tFg(Colors.white)),
                 ),
                 loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) return child;
                   return Container(
-                    color: _getMealColor(option.code).withValues(alpha: 0.2),
+                    color: context.tBg(_getMealColor(option.code).withValues(alpha: 0.2)),
                     child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
                   );
                 },
@@ -1045,17 +1047,17 @@ class _MealScreenState extends State<MealScreen> {
                       padding: EdgeInsets.all(context.w(3)),
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: option.isNoMeal
+                          color: context.tLine(option.isNoMeal
                               ? AppColors.subhead
-                              : (option.isVegetarian ? const Color(0xFF16A34A) : const Color(0xFFFF383C)),
+                              : (option.isVegetarian ? const Color(0xFF16A34A) : const Color(0xFFFF383C))),
                         ),
                       ),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: option.isNoMeal
+                          color: context.tBg(option.isNoMeal
                               ? AppColors.subhead
-                              : (option.isVegetarian ? const Color(0xFF16A34A) : const Color(0xFFFF383C)),
+                              : (option.isVegetarian ? const Color(0xFF16A34A) : const Color(0xFFFF383C))),
                         ),
                       ),
                     ),
@@ -1063,7 +1065,7 @@ class _MealScreenState extends State<MealScreen> {
                     Expanded(
                       child: Text(
                         option.displaySubtitle.isNotEmpty ? option.displaySubtitle : option.displayTitle,
-                        style: TextStyle(color: AppColors.subhead, fontSize: context.fs(12)),
+                        style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(12)),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -1081,7 +1083,7 @@ class _MealScreenState extends State<MealScreen> {
                           TextSpan(
                             text: SsrPriceFormatter.format(option.price, option.currency),
                             style: TextStyle(
-                              color: const Color(0xFF111527),
+                              color: context.tFg(const Color(0xFF111527)),
                               fontWeight: FontWeight.w700,
                               fontSize: context.fs(14),
                             ),
@@ -1089,7 +1091,7 @@ class _MealScreenState extends State<MealScreen> {
                           if (!option.isFree)
                             TextSpan(
                               text: '/person',
-                              style: TextStyle(color: AppColors.subhead, fontSize: context.fs(10)),
+                              style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(10)),
                             ),
                         ],
                       ),
@@ -1102,7 +1104,7 @@ class _MealScreenState extends State<MealScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _mealStepper(BuildContext context, {required bool isSelected, required VoidCallback onTap}) {
@@ -1111,13 +1113,13 @@ class _MealScreenState extends State<MealScreen> {
           onTap: onPressed,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(8)),
-            child: Icon(icon, size: context.w(14), color: onPressed == null ? const Color(0xFFCCCCCC) : AppColors.AppBlue),
+            child: Icon(icon, size: context.w(14), color: context.tFg(onPressed == null ? const Color(0xFFCCCCCC) : AppColors.AppBlue)),
           ),
         );
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.tLine(const Color(0xFFE2E8F0))),
         borderRadius: BorderRadius.circular(context.r(8)),
       ),
       child: Row(
@@ -1129,7 +1131,7 @@ class _MealScreenState extends State<MealScreen> {
             child: Text(
               isSelected ? '1' : '0',
               textAlign: TextAlign.center,
-              style: TextStyle(color: const Color(0xFF111527), fontSize: context.fs(14), fontWeight: FontWeight.w600),
+              style: TextStyle(color: context.tFg(const Color(0xFF111527)), fontSize: context.fs(14), fontWeight: FontWeight.w600),
             ),
           ),
           stepperButton(Icons.add, isSelected ? null : onTap),

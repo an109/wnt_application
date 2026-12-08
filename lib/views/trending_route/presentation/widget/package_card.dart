@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 
@@ -29,8 +30,8 @@ class RouteCard extends StatelessWidget {
         padding: EdgeInsets.all(context.wp(2.5)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.borderRadius),
-          border: Border.all(color: Colors.blue.shade200),
-          color: Colors.white,
+          border: Border.all(color: context.tLine(Colors.blue.shade200)),
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
@@ -45,7 +46,7 @@ class RouteCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(context.borderRadius - 4),
               child: Image.network(
-                route['image'] ?? '',
+                route['image'] ?? '', cacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
                 height: context.hp(6.5),
                 width: context.wp(12),
                 fit: BoxFit.cover,
@@ -54,11 +55,11 @@ class RouteCard extends StatelessWidget {
                   return Container(
                     height: context.hp(6.5),
                     width: context.wp(12),
-                    color: Colors.grey[200],
+                    color: context.tBg(Colors.grey[200]!),
                     child: Icon(
                       Icons.flight_takeoff,
                       size: context.iconMedium,
-                      color: Colors.grey[400],
+                      color: context.tFg(Colors.grey[400]!),
                     ),
                   );
                 },
@@ -67,7 +68,7 @@ class RouteCard extends StatelessWidget {
                   return Container(
                     height: context.hp(6.5),
                     width: context.wp(12),
-                    color: Colors.grey[100],
+                    color: context.tBg(Colors.grey[100]!),
                     child: Center(
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
@@ -104,7 +105,7 @@ class RouteCard extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: context.wp(1)),
-                      Icon(Icons.flight, size: context.iconSmall, color: Colors.blue),
+                      Icon(Icons.flight, size: context.iconSmall, color: context.tFg(Colors.blue)),
                       SizedBox(width: context.wp(1)),
                       Flexible(
                         child: Text(
@@ -126,7 +127,7 @@ class RouteCard extends StatelessWidget {
                     "${route['fromCode'] ?? ''} > ${route['toCode'] ?? ''}",
                     style: TextStyle(
                         fontSize: context.labelSmall,
-                        color: Colors.grey[600]
+                        color: context.tFg(Colors.grey[600]!)
                     ),
                   ),
 
@@ -136,7 +137,7 @@ class RouteCard extends StatelessWidget {
                     route['date'] ?? '',
                     style: TextStyle(
                         fontSize: context.labelSmall - 1,
-                        color: Colors.grey[500]
+                        color: context.tFg(Colors.grey[500]!)
                     ),
                   ),
                 ],
@@ -149,7 +150,7 @@ class RouteCard extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: context.titleSmall,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ],
@@ -168,8 +169,8 @@ class RouteDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),
@@ -184,7 +185,7 @@ class RouteDetailSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.grey[300],
+              color: context.tBg(Colors.grey[300]!),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -210,18 +211,18 @@ class RouteDetailSheet extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: route['bgColor'],
+                        color: context.tBg(route['bgColor']),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
                         children: [
-                          Icon(route['icon'], size: 14, color: route['color']),
+                          Icon(route['icon'], size: 14, color: context.tFg(route['color'])),
                           const SizedBox(width: 4),
                           Text(
                             route['type'],
                             style: TextStyle(
                               fontSize: context.labelMedium,
-                              color: route['color'],
+                              color: context.tFg(route['color']),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -233,13 +234,13 @@ class RouteDetailSheet extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(context.w(12)),
                   decoration: BoxDecoration(
-                    color: route['bgColor'],
+                    color: context.tBg(route['bgColor']),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.trending_up,
                     size: context.iconLarge,
-                    color: route['color'],
+                    color: context.tFg(route['color']),
                   ),
                 ),
               ],
@@ -254,27 +255,27 @@ class RouteDetailSheet extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(context.gapLarge),
               decoration: BoxDecoration(
-                color: Colors.grey[50],
+                color: context.tBg(Colors.grey[50]!),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.grey[200]!),
+                border: Border.all(color: context.tLine(Colors.grey[200]!)!),
               ),
               child: Column(
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
+                      Text(
                         'Departure',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Colors.grey,
+                          color: context.tFg(Colors.grey),
                         ),
                       ),
                        Text(
                         'Arrival',
                         style: TextStyle(
                           fontSize: context.labelMedium,
-                          color: Colors.grey,
+                          color: context.tFg(Colors.grey),
                         ),
                       ),
                     ],
@@ -290,7 +291,7 @@ class RouteDetailSheet extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const Icon(Icons.arrow_forward, size: 20, color: Colors.grey),
+                      Icon(Icons.arrow_forward, size: 20, color: context.tFg(Colors.grey)),
                       Text(
                         route['time'].split(' - ')[1],
                         style:  TextStyle(
@@ -317,7 +318,7 @@ class RouteDetailSheet extends StatelessWidget {
                             route['from'],
                             style: TextStyle(
                               fontSize: context.labelSmall,
-                              color: Colors.grey[600],
+                              color: context.tFg(Colors.grey[600]!),
                             ),
                           ),
                         ],
@@ -335,7 +336,7 @@ class RouteDetailSheet extends StatelessWidget {
                             route['stops'],
                             style: TextStyle(
                               fontSize: context.labelSmall,
-                              color: Colors.grey[600],
+                              color: context.tFg(Colors.grey[600]!),
                             ),
                           ),
                         ],
@@ -353,7 +354,7 @@ class RouteDetailSheet extends StatelessWidget {
                             route['to'],
                             style: TextStyle(
                               fontSize: context.labelSmall,
-                              color: Colors.grey[600],
+                              color: context.tFg(Colors.grey[600]!),
                             ),
                           ),
                         ],
@@ -373,12 +374,12 @@ class RouteDetailSheet extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: Colors.blue.shade50,
+                color: context.tBg(Colors.blue.shade50),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.business, size: 20, color: route['color']),
+                  Icon(Icons.business, size: 20, color: context.tFg(route['color'])),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -399,7 +400,7 @@ class RouteDetailSheet extends StatelessWidget {
                           'Operator • ${route['type']}',
                           style: TextStyle(
                             fontSize: context.labelMedium,
-                            color: Colors.grey[600],
+                            color: context.tFg(Colors.grey[600]!),
                           ),
                         ),
                       ],
@@ -407,7 +408,7 @@ class RouteDetailSheet extends StatelessWidget {
                   ),
                   Row(
                     children: [
-                       Icon(Icons.star, size: context.iconSmall, color: Colors.amber),
+                       Icon(Icons.star, size: context.iconSmall, color: context.tFg(Colors.amber)),
                       const SizedBox(width: 4),
                       Text(
                         '${route['rating']}',
@@ -435,7 +436,7 @@ class RouteDetailSheet extends StatelessWidget {
                   children: [
                      Text(
                       'Total Price',
-                      style: TextStyle(fontSize: context.labelMedium, color: Colors.grey),
+                      style: TextStyle(fontSize: context.labelMedium, color: context.tFg(Colors.grey)),
                     ),
                     Row(
                       children: [
@@ -444,7 +445,7 @@ class RouteDetailSheet extends StatelessWidget {
                           style:  TextStyle(
                             fontSize: context.bodyLarge,
                             decoration: TextDecoration.lineThrough,
-                            color: Colors.grey,
+                            color: context.tFg(Colors.grey),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -453,7 +454,7 @@ class RouteDetailSheet extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.titleLarge,
                             fontWeight: FontWeight.bold,
-                            color: route['color'],
+                            color: context.tFg(route['color']),
                           ),
                         ),
                       ],
@@ -462,7 +463,7 @@ class RouteDetailSheet extends StatelessWidget {
                       'Save ${route['discount']}',
                       style:  TextStyle(
                         fontSize: context.labelMedium,
-                        color: Colors.green,
+                        color: context.tFg(Colors.green),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -474,14 +475,14 @@ class RouteDetailSheet extends StatelessWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('Booking ${route['from']} to ${route['to']} trip!'),
-                        backgroundColor: route['color'],
+                        backgroundColor: context.tBg(route['color']),
                         duration: const Duration(seconds: 2),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: route['color'],
+                    backgroundColor: context.tBg(route['color']),
                     padding: EdgeInsets.symmetric(
                       horizontal: context.wp(8),
                       vertical: context.hp(2),

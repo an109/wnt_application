@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:shimmer/shimmer.dart';
 import '../UI_helper/responsive_layout.dart';
 import '../common_widgets/fast_network_image_cache_manager.dart';
@@ -71,12 +73,12 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
 
     return GestureDetector(
       onTap: widget.onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: width,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
-          border: Border.all(color: _border, width: 0.5),
+          border: Border.all(color: context.tLine(_border), width: 0.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +100,7 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                       widget.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w600, color: _navy),
+                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
                     ),
                     // SizedBox(height: context.h(4)),
                     // Row(
@@ -127,7 +129,7 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                               mainAxisSize: MainAxisSize.min,
                               children: List.generate(
                                 widget.starRating!.clamp(0, 5),
-                                (_) => Icon(Icons.star_rounded, size: context.w(11), color: Colors.amber),
+                                (_) => Icon(Icons.star_rounded, size: context.w(11), color: context.tFg(Colors.amber)),
                               ),
                             ),
                           if ((widget.reviewCount ?? 0) > 0) ...[
@@ -138,11 +140,11 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                                   children: [
                                     TextSpan(
                                       text: (widget.reviewRating ?? 0).toStringAsFixed(1),
-                                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w800, color: _navy),
+                                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                                     ),
                                     TextSpan(
                                       text: ' (${widget.reviewCount})',
-                                      style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w500, color: _muted),
+                                      style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w500, color: context.tFg(_muted)),
                                     ),
                                   ],
                                 ),
@@ -165,12 +167,12 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                               widget.priceLabel!,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w900, color: AppColors.AppBlue),
+                              style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w900, color: context.tFg(AppColors.AppBlue)),
                             ),
                           ),
                           Text(
                             widget.priceSuffix,
-                            style: TextStyle(fontSize: context.fs(6), color: _muted, fontWeight: FontWeight.w600),
+                            style: TextStyle(fontSize: context.fs(6), color: context.tFg(_muted), fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -180,7 +182,7 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -208,14 +210,14 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(2)),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: context.tBg(Colors.white.withValues(alpha: 0.9)),
                     borderRadius: BorderRadius.circular(context.r(6)),
                   ),
                   child: Text(
                     widget.badgeText!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(9.5), fontWeight: FontWeight.w800, color: AppColors.AppBlue),
+                    style: TextStyle(fontSize: context.fs(9.5), fontWeight: FontWeight.w800, color: context.tFg(AppColors.AppBlue)),
                   ),
                 ),
               ),
@@ -233,7 +235,7 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
                       width: context.w(i == _page ? 12 : 5),
                       height: context.h(5),
                       decoration: BoxDecoration(
-                        color: i == _page ? Colors.white : Colors.white.withValues(alpha: 0.6),
+                        color: context.tBg(i == _page ? Colors.white : Colors.white.withValues(alpha: 0.6)),
                         borderRadius: BorderRadius.circular(context.r(4)),
                       ),
                     ),
@@ -248,8 +250,8 @@ class _HotelHomeCardState extends State<HotelHomeCard> {
 
   Widget _fallbackImage(BuildContext context) {
     return Container(
-      color: Colors.grey.shade200,
-      child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+      color: context.tBg(Colors.grey.shade200),
+      child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
     );
   }
 }
@@ -262,8 +264,8 @@ class _NetworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     if (url.isEmpty) {
       return Container(
-        color: Colors.grey.shade200,
-        child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+        color: context.tBg(Colors.grey.shade200),
+        child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
       );
     }
     return CachedNetworkImage(
@@ -275,11 +277,11 @@ class _NetworkImage extends StatelessWidget {
       placeholder: (context, url) => Shimmer.fromColors(
         baseColor: Colors.grey.shade200,
         highlightColor: Colors.grey.shade100,
-        child: Container(color: Colors.white),
+        child: Container(color: context.tBg(Colors.white)),
       ),
       errorWidget: (context, url, error) => Container(
-        color: Colors.grey.shade200,
-        child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+        color: context.tBg(Colors.grey.shade200),
+        child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
       ),
     );
   }
@@ -297,12 +299,12 @@ class HotelHomeCardSkeleton extends StatelessWidget {
     return Shimmer.fromColors(
       baseColor: Colors.grey.shade200,
       highlightColor: Colors.grey.shade100,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: context.w(width),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
-          border: Border.all(color: const Color(0xFFE2E7F0)),
+          border: Border.all(color: context.tLine(const Color(0xFFE2E7F0))),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,7 +315,7 @@ class HotelHomeCardSkeleton extends StatelessWidget {
                 aspectRatio: 1.6,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: context.tBg(Colors.grey.shade300),
                     borderRadius: BorderRadius.circular(context.r(10)),
                   ),
                 ),
@@ -325,18 +327,18 @@ class HotelHomeCardSkeleton extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(height: context.h(11), width: double.infinity, color: Colors.grey.shade300),
+                    Container(height: context.h(11), width: double.infinity, color: context.tBg(Colors.grey.shade300)),
                     SizedBox(height: context.h(6)),
-                    Container(height: context.h(11), width: context.w(90), color: Colors.grey.shade300),
+                    Container(height: context.h(11), width: context.w(90), color: context.tBg(Colors.grey.shade300)),
                     const Spacer(),
-                    Container(height: context.h(14), width: context.w(55), color: Colors.grey.shade300),
+                    Container(height: context.h(14), width: context.w(55), color: context.tBg(Colors.grey.shade300)),
                   ],
                 ),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

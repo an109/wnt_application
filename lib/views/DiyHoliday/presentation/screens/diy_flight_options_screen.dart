@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/airline_logo.dart';
@@ -179,16 +181,16 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
     ].join(', ');
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -202,7 +204,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
               style: TextStyle(
                 fontSize: context.fs(18),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             Text(
@@ -212,7 +214,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
               ].join(', '),
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],
@@ -265,7 +267,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w500,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 Row(
@@ -273,14 +275,14 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                     Icon(
                       Icons.access_time_filled_rounded,
                       size: context.w(9),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                     SizedBox(width: context.w(3)),
                     Text(
                       times(o),
                       style: TextStyle(
                         fontSize: context.fs(9),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -299,8 +301,8 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
           padding: EdgeInsets.all(context.w(16)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(12)),
-            gradient: const LinearGradient(
-              colors: [Color(0xFFBFE6F8), Color(0xFFEFF9FE)],
+            gradient: LinearGradient(
+              colors: [context.tBg(Color(0xFFBFE6F8)), context.tBg(Color(0xFFEFF9FE))],
             ),
             boxShadow: [
               BoxShadow(
@@ -332,14 +334,14 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(19),
                             fontWeight: FontWeight.w700,
-                            color: DiyTokens.blue,
+                            color: context.tFg(DiyTokens.blue),
                           ),
                         ),
                         TextSpan(
                           text: '/person',
                           style: TextStyle(
                             fontSize: context.fs(12),
-                            color: DiyTripStyle.grey,
+                            color: context.tFg(DiyTripStyle.grey),
                           ),
                         ),
                       ],
@@ -352,7 +354,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                     child: ElevatedButton(
                       onPressed: _updating ? null : _update,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DiyTripStyle.orange,
+                        backgroundColor: context.tBg(DiyTripStyle.orange),
                         disabledBackgroundColor: const Color(0xFFFFC299),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -363,9 +365,9 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           ? SizedBox(
                               width: context.w(18),
                               height: context.w(18),
-                              child: const CircularProgressIndicator(
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                               ),
                             )
                           : Text(
@@ -373,7 +375,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(15),
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                               ),
                             ),
                     ),
@@ -394,7 +396,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                 vertical: context.h(4),
               ),
               decoration: BoxDecoration(
-                color: DiyTokens.blue,
+                color: context.tBg(DiyTokens.blue),
                 borderRadius: BorderRadius.circular(context.r(20)),
               ),
               child: Row(
@@ -403,7 +405,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                   Icon(
                     Icons.check_rounded,
                     size: context.w(12),
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                   SizedBox(width: context.w(4)),
                   Text(
@@ -411,7 +413,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ],
@@ -441,8 +443,8 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
         0,
       ),
       child: Container(
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: DiyTripStyle.divider)),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: context.tLine(DiyTripStyle.divider))),
         ),
         child: Row(
           children: [
@@ -461,9 +463,9 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: leg == _tab
+                          color: context.tLine(leg == _tab
                               ? DiyTokens.blue
-                              : Colors.transparent,
+                              : Colors.transparent),
                           width: 2,
                         ),
                       ),
@@ -476,9 +478,9 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(15),
                             fontWeight: FontWeight.w500,
-                            color: leg == _tab
+                            color: context.tFg(leg == _tab
                                 ? DiyTokens.blue
-                                : DiyTripStyle.grey,
+                                : DiyTripStyle.grey),
                           ),
                         ),
                         Text(
@@ -488,9 +490,9 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(15),
                             fontWeight: FontWeight.w500,
-                            color: leg == _tab
+                            color: context.tFg(leg == _tab
                                 ? DiyTokens.blue
-                                : DiyTripStyle.grey,
+                                : DiyTripStyle.grey),
                           ),
                         ),
                       ],
@@ -551,7 +553,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
               style: TextStyle(
                 fontSize: context.fs(22),
                 fontWeight: FontWeight.w800,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             SizedBox(height: context.h(4)),
@@ -559,7 +561,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
               date,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
             Text(
@@ -568,7 +570,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],
@@ -576,12 +578,12 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
       );
     }
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTripStyle.border),
+        border: Border.all(color: context.tLine(DiyTripStyle.border)),
       ),
       child: Column(
         children: [
@@ -603,14 +605,14 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w500,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     Text(
                       o.flightNumber,
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -624,13 +626,13 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(15),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ],
           ),
           SizedBox(height: context.h(8)),
-          const Divider(height: 1, color: DiyTripStyle.border),
+          Divider(height: 1, color: context.tLine(DiyTripStyle.border)),
           SizedBox(height: context.h(12)),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -650,7 +652,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                       style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w600,
-                        color: DiyTripStyle.slate,
+                        color: context.tFg(DiyTripStyle.slate),
                       ),
                     ),
                     Text(
@@ -659,7 +661,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           : '${o.stops} stop${o.stops == 1 ? '' : 's'}',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -683,7 +685,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                 child: Icon(
                   Icons.work_rounded,
                   size: context.w(24),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
               ),
               SizedBox(width: context.w(14)),
@@ -694,7 +696,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                 child: Icon(
                   Icons.luggage_rounded,
                   size: context.w(24),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
               ),
               if (o.baggageChecked.isNotEmpty) ...[
@@ -703,7 +705,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                   o.baggageChecked,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -726,7 +728,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(15),
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       )
@@ -734,7 +736,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                         onPressed: () =>
                             setState(() => leg.chosenRef = o.offerRef),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: DiyTripStyle.orange),
+                          side: BorderSide(color: context.tLine(DiyTripStyle.orange)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(context.r(8)),
                           ),
@@ -744,7 +746,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(15),
                             fontWeight: FontWeight.w600,
-                            color: DiyTripStyle.orange,
+                            color: context.tFg(DiyTripStyle.orange),
                           ),
                         ),
                       ),
@@ -753,7 +755,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ----------------------------------------------------------- sort/filter
@@ -771,14 +773,14 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: context.w(18), color: Colors.black),
+              Icon(icon, size: context.w(18), color: context.tFg(Colors.black)),
               SizedBox(width: context.w(10)),
               Text(
                 label,
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w500,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               if (dot) ...[
@@ -786,8 +788,8 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
                 Container(
                   width: context.w(6),
                   height: context.w(6),
-                  decoration: const BoxDecoration(
-                    color: DiyTripStyle.orange,
+                  decoration: BoxDecoration(
+                    color: context.tBg(DiyTripStyle.orange),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -798,9 +800,11 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
       );
     }
 
-    return Material(
-      color: Colors.white,
-      elevation: 6,
+    return GlassBar(
+      borderRadius: BorderRadius.circular(context.r(30)),
+      child: Material(
+      color: context.isDarkMode ? Colors.transparent : Colors.white,
+      elevation: context.isDarkMode ? 0 : 6,
       shadowColor: Colors.black.withValues(alpha: 0.2),
       borderRadius: BorderRadius.circular(context.r(30)),
       child: Row(
@@ -810,7 +814,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
           Container(
             width: 1,
             height: context.h(24),
-            color: DiyTripStyle.divider,
+            color: context.tBg(DiyTripStyle.divider),
           ),
           half(
             Icons.tune_rounded,
@@ -820,13 +824,14 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 
   void _openSort() {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(18)),
@@ -844,7 +849,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
               ListTile(
                 title: Text(label),
                 trailing: _sort == sort
-                    ? const Icon(Icons.check_rounded, color: DiyTokens.blue)
+                    ? Icon(Icons.check_rounded, color: context.tFg(DiyTokens.blue))
                     : null,
                 onTap: () {
                   setState(() => _sort = sort);
@@ -860,7 +865,7 @@ class _DiyFlightOptionsScreenState extends State<DiyFlightOptionsScreen> {
   void _openFilter() {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(18)),

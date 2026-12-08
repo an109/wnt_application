@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -104,7 +106,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: insAppBar(context, title: _query.policyType.label),
       body: BlocBuilder<AkInsuranceBloc, AkInsuranceState>(
         builder: (context, state) {
@@ -217,7 +219,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12.5),
                         fontWeight: FontWeight.w500,
-                        color: InsTokens.navy,
+                        color: context.tFg(InsTokens.navy),
                       ),
                     ),
                     SizedBox(height: context.h(5)),
@@ -228,7 +230,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w400,
-                        color: InsTokens.subGrey,
+                        color: context.tFg(InsTokens.subGrey),
                       ),
                     ),
                   ],
@@ -239,7 +241,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
                 'assets/NewIcons/edit.png',
                 width: context.w(16),
                 height: context.w(16),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
             ],
           ),
@@ -254,18 +256,21 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
     BuildContext context,
     List<AkInsurancePlanEntity> plans,
   ) {
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(6)),
+    // Dark mode: liquid-glass lens (floats over the list as a FAB).
+    final dark = context.isDarkMode;
+    return Padding(padding: EdgeInsets.only(bottom: context.h(6)), child: GlassBar(borderRadius: BorderRadius.circular(context.r(30)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: dark ? Colors.transparent : Colors.white,
         borderRadius: BorderRadius.circular(context.r(30)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.13),
-            blurRadius: context.w(18),
-            offset: Offset(0, context.h(5)),
-          ),
-        ],
+        boxShadow: dark
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.13),
+                  blurRadius: context.w(18),
+                  offset: Offset(0, context.h(5)),
+                ),
+              ],
       ),
       child: IntrinsicHeight(
         child: Row(
@@ -278,11 +283,11 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
               active: _filter.sortBy != InsSortBy.popularity,
               onTap: _openSort,
             ),
-            const VerticalDivider(
+            VerticalDivider(
               width: 1,
               indent: 12,
               endIndent: 12,
-              color: InsTokens.line,
+              color: dark ? const Color(0x33FFFFFF) : InsTokens.line,
             ),
             _barButton(
               context,
@@ -295,7 +300,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
           ],
         ),
       ),
-    );
+    )));
   }
 
   Widget _barButton(
@@ -320,7 +325,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
             Icon(
               icon,
               size: context.w(18),
-              color: active ? InsTokens.blue : InsTokens.navy,
+              color: context.tFg(active ? InsTokens.blue : InsTokens.navy),
             ),
             SizedBox(width: context.w(10)),
             Text(
@@ -328,7 +333,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                color: active ? InsTokens.blue : InsTokens.navy,
+                color: context.tFg(active ? InsTokens.blue : InsTokens.navy),
               ),
             ),
             if (badge > 0) ...[
@@ -339,7 +344,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
                   vertical: context.h(1),
                 ),
                 decoration: BoxDecoration(
-                  color: InsTokens.blue,
+                  color: context.tBg(InsTokens.blue),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: Text(
@@ -347,7 +352,7 @@ class _InsQuotesScreenState extends State<InsQuotesScreen> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),

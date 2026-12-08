@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
 import '../MMT_reviewDetails/screen/paackage_details_screen.dart';
@@ -102,7 +104,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightBg,
+      backgroundColor: context.tPage(AppColors.lightBg),
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [
@@ -206,10 +208,10 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.transparent,
-                  Colors.black.withOpacity(
+                  context.tBg(Colors.transparent),
+                  context.tBg(Colors.black.withOpacity(
                       _headerHeight > 150 ? 0.7 : 0.9
-                  ),
+                  )),
                 ],
               ),
             ),
@@ -226,7 +228,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                     duration: Duration(milliseconds: 200),
                     style: TextStyle(
                       fontSize: _headerHeight > 150 ? context.sp(14) : context.sp(12),
-                      color: Colors.white.withOpacity(0.9),
+                      color: context.tFg(Colors.white.withOpacity(0.9)),
                       fontWeight: FontWeight.w500,
                     ),
                     // child: Text('New Delhi to'),
@@ -237,7 +239,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                     duration: Duration(milliseconds: 200),
                     style: TextStyle(
                       fontSize: _headerHeight > 150 ? context.sp(32) : context.sp(24),
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       fontWeight: FontWeight.bold,
                     ),
                     child: Text(widget.destination),
@@ -256,10 +258,10 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
               child: Container(
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.5),
+                  color: context.tBg(Colors.black.withOpacity(0.5)),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.arrow_back, color: Colors.white),
+                child: Icon(Icons.arrow_back, color: context.tFg(Colors.white)),
               ),
             ),
           ),
@@ -281,8 +283,8 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Color(0xFF9C27B0),
-                    Color(0xFF673AB7),
+                    context.tBg(Color(0xFF9C27B0)),
+                    context.tBg(Color(0xFF673AB7)),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(30),
@@ -312,12 +314,12 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                         Container(
                           padding: EdgeInsets.all(context.gapSmall),
                           decoration: BoxDecoration(
-                            color: AppColors.white.withOpacity(0.3),
+                            color: context.tBg(AppColors.white.withOpacity(0.3)),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
                             Icons.chat_bubble_outline,
-                            color: AppColors.white,
+                            color: context.tFg(AppColors.white),
                             size: context.iconSmall,
                           ),
                         ),
@@ -325,7 +327,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                         Text(
                           'Customise my trip',
                           style: TextStyle(
-                            color: AppColors.white,
+                            color: context.tFg(AppColors.white),
                             fontSize: context.bodyMedium,
                             fontWeight: FontWeight.w600,
                           ),
@@ -344,7 +346,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
 
   Widget _buildTravelDetails(BuildContext context) {
     return Container(
-      color: AppColors.white,
+      color: context.tBg(AppColors.white),
       padding: EdgeInsets.all(context.wp(4)),
       child: Row(
         children: [
@@ -356,7 +358,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   'Add Travel Date',
                   style: TextStyle(
                     fontSize: context.bodyMedium,
-                    color: AppColors.textSecondary,
+                    color: context.tFg(AppColors.textSecondary),
                   ),
                 ),
                 SizedBox(height: context.gapXXSmall),
@@ -365,7 +367,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.tFg(AppColors.textPrimary),
                   ),
                 ),
               ],
@@ -389,13 +391,13 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                       height: context.wp(10),
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [AppColors.primary, AppColors.accent],
+                          colors: [context.tBg(AppColors.primary), context.tBg(AppColors.accent)],
                         ),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.edit,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         size: context.sp(16),
                       ),
                     ),
@@ -418,7 +420,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
 
   Widget _buildFilterChips(BuildContext context) {
     return Container(
-      color: AppColors.lightBg,
+      color: context.tBg(AppColors.lightBg),
       padding: EdgeInsets.symmetric(vertical: context.gapMedium),
       child: SizedBox(
           height: context.h(65),
@@ -487,10 +489,10 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                 vertical: context.gapSmall,
               ),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary.withOpacity(0.1) : AppColors.white,
+                color: context.tBg(isSelected ? AppColors.primary.withOpacity(0.1) : AppColors.white),
                 borderRadius: BorderRadius.circular(context.borderRadiusMedium),
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : AppColors.divider,
+                  color: context.tLine(isSelected ? AppColors.primary : AppColors.divider),
                   width: isSelected ? 2 : 1,
                 ),
               ),
@@ -503,14 +505,14 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                     style: TextStyle(
                       fontSize: context.bodyMedium,
                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                      color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                      color: context.tFg(isSelected ? AppColors.primary : AppColors.textPrimary),
                     ),
                   ),
                   Text(
                     subtitle,
                     style: TextStyle(
                       fontSize: context.bodySmall,
-                      color: AppColors.textSecondary,
+                      color: context.tFg(AppColors.textSecondary),
                     ),
                   ),
                 ],
@@ -536,9 +538,9 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
           offset: Offset(0, 50 * (1 - value)),
           child: Opacity(
             opacity: value,
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusLarge), child: Container(
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: context.tBg(AppColors.white),
                 borderRadius: BorderRadius.circular(context.borderRadiusLarge),
                 boxShadow: [
                   BoxShadow(
@@ -597,15 +599,15 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                                       vertical: context.gapXXSmall,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.blue.shade50,
+                                      color: context.tBg(Colors.blue.shade50),
                                       borderRadius: BorderRadius.circular(context.borderRadiusSmall),
-                                      border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+                                      border: Border.all(color: context.tLine(AppColors.primary.withOpacity(0.3))),
                                     ),
                                     child: Text(
                                       '1 More Option',
                                       style: TextStyle(
                                         fontSize: context.bodySmall,
-                                        color: AppColors.primary,
+                                        color: context.tFg(AppColors.primary),
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -623,7 +625,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   _buildAnimatedCardContent(context),
                 ],
               ),
-            ),
+            )),
           ),
         );
       },
@@ -644,9 +646,11 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
           maxChildSize: 0.45,
           expand: false,
           builder: (context, scrollController) {
-            return Container(
+            return GlassCard(borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(context.borderRadiusLarge),
+                ), child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(context.borderRadiusLarge),
                 ),
@@ -672,7 +676,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                               style: TextStyle(
                                 fontSize: context.headlineSmall,
                                 fontWeight: FontWeight.w900,
-                                color: Colors.black,
+                                color: context.tFg(Colors.black),
                               ),
                             ),
                           ),
@@ -682,13 +686,13 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                             child: Container(
                               padding: EdgeInsets.all(context.gapSmall),
                               decoration: BoxDecoration(
-                                color: Colors.grey.shade400,
+                                color: context.tBg(Colors.grey.shade400),
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(
+                              child: GlassClose(size: context.w(34), child: Icon(
                                 Icons.close,
                                 size: context.iconSmall,
-                              ),
+                              )),
                             ),
                           ),
                         ],
@@ -700,7 +704,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                         'Please select an option',
                         style: TextStyle(
                           fontSize: context.bodyLarge,
-                          color: Colors.grey.shade700,
+                          color: context.tFg(Colors.grey.shade700),
                         ),
                       ),
 
@@ -731,7 +735,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   ),
                 ),
               ),
-            );
+            ));
           },
         );
       },
@@ -771,9 +775,9 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
             context.borderRadiusMedium,
           ),
           border: Border.all(
-            color: Colors.grey.shade300,
+            color: context.tLine(Colors.grey.shade300),
           ),
-          color: Colors.white,
+          color: context.tBg(Colors.white),
         ),
         child: Row(
           children: [
@@ -788,7 +792,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                     'Starting from - $startFrom',
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                     ),
                   ),
 
@@ -799,7 +803,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                     style: TextStyle(
                       fontSize: context.titleLarge,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                 ],
@@ -815,7 +819,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   oldPrice,
                   style: TextStyle(
                     fontSize: context.bodyMedium,
-                    color: Colors.red.shade300,
+                    color: context.tFg(Colors.red.shade300),
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
@@ -827,7 +831,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   style: TextStyle(
                     fontSize: context.headlineSmall,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
 
@@ -835,7 +839,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   'per person',
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.grey,
+                    color: context.tFg(Colors.grey),
                   ),
                 ),
               ],
@@ -846,7 +850,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
             Icon(
               Icons.arrow_forward_ios,
               size: context.iconSmall,
-              color: Colors.blue,
+              color: context.tFg(Colors.blue),
             ),
           ],
         ),
@@ -869,7 +873,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                   style: TextStyle(
                     fontSize: context.titleMedium,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.tFg(AppColors.textPrimary),
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -887,14 +891,14 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                         vertical: context.gapXXSmall,
                       ),
                       decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.primary),
+                        border: Border.all(color: context.tLine(AppColors.primary)),
                         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
                       ),
                       child: Text(
                         '6N/7D',
                         style: TextStyle(
                           fontSize: context.bodySmall,
-                          color: AppColors.primary,
+                          color: context.tFg(AppColors.primary),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -965,7 +969,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                     children: [
                       Icon(
                         Icons.check_circle,
-                        color: Colors.green,
+                        color: context.tFg(Colors.green),
                         size: context.sp(16),
                       ),
                       SizedBox(width: context.gapSmall),
@@ -974,7 +978,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                           entry.value,
                           style: TextStyle(
                             fontSize: context.bodyMedium,
-                            color: AppColors.primary,
+                            color: context.tFg(AppColors.primary),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -1001,7 +1005,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
             padding: EdgeInsets.all(context.wp(4)),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [AppColors.lightBg, Colors.white],
+                colors: [context.tBg(AppColors.lightBg), context.tBg(Colors.white)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -1017,7 +1021,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                         'Book this now by paying',
                         style: TextStyle(
                           fontSize: context.bodyMedium,
-                          color: AppColors.textPrimary,
+                          color: context.tFg(AppColors.textPrimary),
                         ),
                       ),
                       TweenAnimationBuilder(
@@ -1030,7 +1034,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                             style: TextStyle(
                               fontSize: context.titleMedium,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.textPrimary,
+                              color: context.tFg(AppColors.textPrimary),
                             ),
                           );
                         },
@@ -1055,7 +1059,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                               style: TextStyle(
                                 fontSize: context.titleLarge,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary,
+                                color: context.tFg(AppColors.textPrimary),
                               ),
                             );
                           },
@@ -1065,7 +1069,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                           '/Person',
                           style: TextStyle(
                             fontSize: context.bodySmall,
-                            color: AppColors.textSecondary,
+                            color: context.tFg(AppColors.textSecondary),
                           ),
                         ),
                       ],
@@ -1074,7 +1078,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                       'Total Price ₹76,462',
                       style: TextStyle(
                         fontSize: context.bodySmall,
-                        color: AppColors.textSecondary,
+                        color: context.tFg(AppColors.textSecondary),
                       ),
                     ),
                   ],
@@ -1112,7 +1116,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
               width: 6,
               height: 6,
               decoration: BoxDecoration(
-                color: AppColors.textSecondary,
+                color: context.tBg(AppColors.textSecondary),
                 shape: BoxShape.circle,
               ),
             ),
@@ -1121,7 +1125,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
               item,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
             ),
           ],
@@ -1157,7 +1161,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                           width: 6,
                           height: 6,
                           decoration: BoxDecoration(
-                            color: AppColors.textSecondary,
+                            color: context.tBg(AppColors.textSecondary),
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -1167,7 +1171,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                             item,
                             style: TextStyle(
                               fontSize: context.bodyMedium,
-                              color: AppColors.textPrimary,
+                              color: context.tFg(AppColors.textPrimary),
                             ),
                           ),
                         ),
@@ -1190,7 +1194,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                           width: 6,
                           height: 6,
                           decoration: BoxDecoration(
-                            color: AppColors.textSecondary,
+                            color: context.tBg(AppColors.textSecondary),
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -1200,7 +1204,7 @@ class _DestinationPackagesScreenState extends State<DestinationPackagesScreen>
                             item,
                             style: TextStyle(
                               fontSize: context.bodyMedium,
-                              color: AppColors.textPrimary,
+                              color: context.tFg(AppColors.textPrimary),
                             ),
                           ),
                         ),

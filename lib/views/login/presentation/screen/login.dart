@@ -17,6 +17,7 @@ import '../../../splash/widgets/social_auth.dart';
 import '../../../splash/widgets/wander_logo.dart';
 import '_loginPassword_popup.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Login / signup, as one screen with one action.
 ///
 /// The button sends an OTP; if the API comes back saying the account already
@@ -239,7 +240,7 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w400,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ),
@@ -252,7 +253,7 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
                 style: TextStyle(
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.authInk,
+                  color: context.tFg(AppColors.authInk),
                 ),
                 decoration: authFieldDecoration(
                   context,
@@ -272,7 +273,7 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
                       fontSize: context.fs(11),
                       fontWeight: FontWeight.w600,
                       letterSpacing: 1,
-                      color: AppColors.authHint,
+                      color: context.tFg(AppColors.authHint),
                     ),
                   ),
                 ),
@@ -327,7 +328,7 @@ class _LoginSignupScreenState extends State<LoginSignupScreen> {
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ),
@@ -372,7 +373,7 @@ class _InlineError extends StatelessWidget {
         Icon(
           Icons.error_outline,
           size: context.w(16),
-          color: AppColors.OrangeColor,
+          color: context.tFg(AppColors.OrangeColor),
         ),
         SizedBox(width: context.w(6)),
         Expanded(
@@ -380,7 +381,7 @@ class _InlineError extends StatelessWidget {
             message,
             style: TextStyle(
               fontSize: context.fs(12.5),
-              color: AppColors.OrangeColor,
+              color: context.tFg(AppColors.OrangeColor),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -395,11 +396,11 @@ class _TermsLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final link = TextStyle(color: AppColors.AppBlue, fontSize: context.fs(11));
+    final link = TextStyle(color: context.tFg(AppColors.AppBlue), fontSize: context.fs(11));
 
     return Text.rich(
       TextSpan(
-        style: TextStyle(fontSize: context.fs(9), color: AppColors.authSubtle),
+        style: TextStyle(fontSize: context.fs(9), color: context.tFg(AppColors.authSubtle)),
         children: [
           const TextSpan(text: 'By proceeding, you agree with our '),
           TextSpan(text: 'Terms of service', style: link),

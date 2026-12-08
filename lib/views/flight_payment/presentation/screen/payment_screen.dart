@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:wander_nova/injection_container.dart' as di;
@@ -1057,10 +1058,10 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: context.tPage(_pageBg),
       appBar: AppBar(
         title: const WanderNovaLogo(scaleFactor: 0.6),
-        backgroundColor: _pageBg,
+        backgroundColor: context.tPage(_pageBg),
         elevation: 0,
         actions: [
           Padding(
@@ -1112,7 +1113,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
   Widget _buildSessionTimerBanner(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: _sessionTimerBg,
+      color: context.tBg(_sessionTimerBg),
       padding: EdgeInsets.symmetric(
         horizontal: context.w(16),
         vertical: context.h(8),
@@ -1121,7 +1122,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
         children: [
           Icon(
             _sessionExpired ? Icons.timer_off_outlined : Icons.timer_outlined,
-            color: _sessionTimerColor,
+            color: context.tFg(_sessionTimerColor),
             size: 18,
           ),
           SizedBox(width: context.gapSmall),
@@ -1132,7 +1133,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                   : 'Booking session: $_sessionTimerLabel',
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: _sessionTimerColor,
+                color: context.tFg(_sessionTimerColor),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1182,13 +1183,13 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                   Text(
                     widget.route.departureTime,
                     style: TextStyle(
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                       fontSize: context.bodySmall,
                     ),
                   ),
                 ],
               ),
-              Icon(Icons.arrow_forward, color: Colors.grey),
+              Icon(Icons.arrow_forward, color: context.tFg(Colors.grey)),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -1202,7 +1203,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                   Text(
                     widget.route.arrivalTime,
                     style: TextStyle(
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                       fontSize: context.bodySmall,
                     ),
                   ),
@@ -1214,7 +1215,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
           Text(
             '${widget.route.airline} · ${widget.route.flightNo}',
             style: TextStyle(
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
               fontSize: context.bodySmall,
             ),
           ),
@@ -1318,7 +1319,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                 isDiscount: true,
               ),
             ],
-            Divider(height: context.gapLarge, color: Colors.grey.shade200),
+            Divider(height: context.gapLarge, color: context.tLine(Colors.grey.shade200)),
             _fareRow(
               context,
               'Total Amount',
@@ -1356,7 +1357,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
             style: TextStyle(
               fontSize: isTotal ? context.bodyLarge : context.bodyMedium,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
-              color: isDiscount ? Colors.green.shade700 : (isTotal ? _navy : Colors.grey.shade700),
+              color: context.tFg(isDiscount ? Colors.green.shade700 : (isTotal ? _navy : Colors.grey.shade700)),
             ),
           ),
         ),
@@ -1365,7 +1366,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
           style: TextStyle(
             fontSize: isTotal ? context.bodyLarge : context.bodyMedium,
             fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
-            color: color,
+            color: context.tFg(color),
           ),
         ),
       ],
@@ -1378,8 +1379,8 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
       child: Row(
         children: [
           CircleAvatar(
-            backgroundColor: _blue.withValues(alpha: 0.09),
-            child: const Icon(Icons.person, color: _blue),
+            backgroundColor: context.tBg(_blue.withValues(alpha: 0.09)),
+            child: Icon(Icons.person, color: context.tFg(_blue)),
           ),
           SizedBox(width: context.gapMedium),
           Expanded(
@@ -1397,7 +1398,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                 Text(
                   widget.passengerData['email'] ?? '',
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                     fontSize: context.bodySmall,
                   ),
                 ),
@@ -1413,15 +1414,15 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.red.shade50,
+        color: context.tBg(Colors.red.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.red.shade200),
+        border: Border.all(color: context.tLine(Colors.red.shade200)),
       ),
       child: Row(
         children: [
           Icon(
             Icons.error_outline,
-            color: Colors.red.shade700,
+            color: context.tFg(Colors.red.shade700),
             size: context.iconMedium,
           ),
           SizedBox(width: context.gapMedium),
@@ -1429,7 +1430,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
             child: Text(
               _error!,
               style: TextStyle(
-                color: Colors.red.shade800,
+                color: context.tFg(Colors.red.shade800),
                 fontSize: context.bodySmall,
               ),
             ),
@@ -1447,9 +1448,9 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: context.tBg(Colors.blue.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: context.tLine(Colors.blue.shade200)),
       ),
       child: Row(
         children: [
@@ -1458,14 +1459,14 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
             height: 20,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: Colors.blue.shade700,
+              color: context.tFg(Colors.blue.shade700),
             ),
           ),
           SizedBox(width: context.gapMedium),
           Text(
             _processingMessage,
             style: TextStyle(
-              color: Colors.blue.shade800,
+              color: context.tFg(Colors.blue.shade800),
               fontSize: context.bodySmall,
             ),
           ),
@@ -1485,7 +1486,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.lock_outline, color: _blue, size: context.iconMedium),
+              Icon(Icons.lock_outline, color: context.tFg(_blue), size: context.iconMedium),
               SizedBox(width: context.gapSmall),
               Expanded(
                 child: Text(
@@ -1496,13 +1497,13 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                   ),
                 ),
               ),
-              Icon(Icons.verified_user, color: _successGreen, size: 16),
+              Icon(Icons.verified_user, color: context.tFg(_successGreen), size: 16),
               const SizedBox(width: 4),
               Text(
                 'SSL Secured',
                 style: TextStyle(
                   fontSize: context.labelSmall,
-                  color: _successGreen,
+                  color: context.tFg(_successGreen),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1512,7 +1513,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
           Text(
             '100% secure & encrypted payments',
             style: TextStyle(
-              color: Colors.grey.shade600,
+              color: context.tFg(Colors.grey.shade600),
               fontSize: context.bodySmall,
             ),
           ),
@@ -1555,14 +1556,14 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
             margin: const EdgeInsets.only(bottom: 8),
             padding: EdgeInsets.all(context.wp(3)),
             decoration: BoxDecoration(
-              color: isSelected
+              color: context.tBg(isSelected
                   ? (isWallet ? _lightGreen : _blue.withValues(alpha: 0.05))
-                  : Colors.grey.shade50,
+                  : Colors.grey.shade50),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: isSelected
+                color: context.tLine(isSelected
                     ? (isWallet ? _successGreen : _blue)
-                    : Colors.grey.shade200,
+                    : Colors.grey.shade200),
                 width: isSelected ? 2 : 1,
               ),
             ),
@@ -1571,9 +1572,9 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                 Icon(
                   method['icon'] as IconData,
                   size: context.iconMedium,
-                  color: isSelected
+                  color: context.tFg(isSelected
                       ? (isWallet ? _successGreen : _blue)
-                      : Colors.grey.shade600,
+                      : Colors.grey.shade600),
                 ),
                 SizedBox(width: context.wp(3)),
                 Expanded(
@@ -1587,14 +1588,14 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                             style: TextStyle(
                               fontSize: context.bodyMedium,
                               fontWeight: FontWeight.w600,
-                              color: _navy,
+                              color: context.tFg(_navy),
                             ),
                           ),
                           if (isSelected) ...[
                             const Spacer(),
                             Icon(
                               Icons.check_circle,
-                              color: isWallet ? _successGreen : _blue,
+                              color: context.tFg(isWallet ? _successGreen : _blue),
                               size: 20,
                             ),
                           ],
@@ -1604,7 +1605,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                         method['subtitle'] as String,
                         style: TextStyle(
                           fontSize: context.labelSmall,
-                          color: Colors.grey.shade600,
+                          color: context.tFg(Colors.grey.shade600),
                         ),
                       ),
                     ],
@@ -1830,7 +1831,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
       child: ElevatedButton(
         onPressed: isEnabled ? _processPayment : null,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isEnabled ? _blue : Colors.grey.shade300,
+          backgroundColor: context.tBg(isEnabled ? _blue : Colors.grey.shade300),
           disabledBackgroundColor: Colors.grey.shade300,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -1851,7 +1852,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
                     ? 'Select a payment method'
                     : 'Pay $_displayTotal',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontWeight: FontWeight.bold,
                   fontSize: context.bodyLarge,
                 ),
@@ -1865,7 +1866,7 @@ class _FlightPaymentScreenState extends State<FlightPaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         // borderRadius: BorderRadius.circular(24),
         // border: Border.all(color: _border),
         boxShadow: [

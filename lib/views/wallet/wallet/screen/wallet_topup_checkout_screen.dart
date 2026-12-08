@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/constants/urls.dart';
@@ -219,7 +221,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
     final details = await showModalBottomSheet<(String, String)>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(20)),
@@ -476,7 +478,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
     return PopScope(
       canPop: !_processing,
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         body: SafeArea(
           child: Stack(
             children: [
@@ -690,19 +692,19 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
     width: context.w(34),
     height: context.w(34),
     decoration: BoxDecoration(
-      color: const Color(0xFFFFF4E5),
+      color: context.tBg(const Color(0xFFFFF4E5)),
       borderRadius: BorderRadius.circular(context.r(8)),
     ),
     child: Icon(
       Icons.calendar_month_rounded,
       size: context.w(20),
-      color: const Color(0xFFF59E0B),
+      color: context.tFg(const Color(0xFFF59E0B)),
     ),
   );
 
   Widget _googlePayTile(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
@@ -714,7 +716,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: CheckoutColors.stroke),
+            border: Border.all(color: context.tLine(CheckoutColors.stroke)),
           ),
           child: Row(
             children: [
@@ -730,7 +732,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: CheckoutColors.ink,
+                        color: context.tFg(CheckoutColors.ink),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -740,7 +742,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: CheckoutColors.muted,
+                        color: context.tFg(CheckoutColors.muted),
                       ),
                     ),
                   ],
@@ -756,7 +758,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
 
   Widget _header(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(
         horizontal: context.w(14),
         vertical: context.h(10),
@@ -772,7 +774,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                 'assets/NewIcons/arrowBack.png',
                 width: context.w(15),
                 height: context.w(15),
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -785,7 +787,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
               style: TextStyle(
                 fontSize: context.fs(19),
                 fontWeight: FontWeight.w600,
-                color: AppColors.black,
+                color: context.tFg(AppColors.black),
               ),
             ),
           ),
@@ -806,7 +808,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
             style: TextStyle(
               fontSize: context.fs(11),
               fontWeight: FontWeight.w400,
-              color: CheckoutColors.muted,
+              color: context.tFg(CheckoutColors.muted),
             ),
           ),
         ),
@@ -819,7 +821,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
             Icon(
               Icons.security,
               size: context.w(15),
-              color: CheckoutColors.offer,
+              color: context.tFg(CheckoutColors.offer),
             ),
             SizedBox(width: context.w(6)),
             Flexible(
@@ -830,7 +832,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w400,
-                  color: CheckoutColors.muted,
+                  color: context.tFg(CheckoutColors.muted),
                 ),
               ),
             ),
@@ -855,7 +857,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
               style: TextStyle(
                 fontSize: context.fs(22),
                 fontWeight: FontWeight.w700,
-                color: CheckoutColors.ink,
+                color: context.tFg(CheckoutColors.ink),
               ),
             ),
             SizedBox(width: context.w(10)),
@@ -876,24 +878,24 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                 style: TextStyle(
                   fontSize: context.fs(24),
                   fontWeight: FontWeight.w700,
-                  color: CheckoutColors.ink,
+                  color: context.tFg(CheckoutColors.ink),
                 ),
                 decoration: InputDecoration(
                   hintText: '0',
                   hintStyle: TextStyle(
                     fontSize: context.fs(24),
                     fontWeight: FontWeight.w700,
-                    color: CheckoutColors.muted.withValues(alpha: 0.5),
+                    color: context.tFg(CheckoutColors.muted.withValues(alpha: 0.5)),
                   ),
                   isDense: true,
                   contentPadding: EdgeInsets.symmetric(
                     vertical: context.h(6),
                   ),
-                  enabledBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: CheckoutColors.stroke),
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: context.tLine(CheckoutColors.stroke)),
                   ),
-                  focusedBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: CheckoutColors.primary),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: context.tLine(CheckoutColors.primary)),
                   ),
                 ),
               ),
@@ -939,7 +941,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
           Icon(
             Icons.verified_user_rounded,
             size: context.w(16),
-            color: CheckoutColors.muted,
+            color: context.tFg(CheckoutColors.muted),
           ),
           SizedBox(width: context.w(6)),
           Flexible(
@@ -949,7 +951,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(11.5),
-                color: CheckoutColors.muted,
+                color: context.tFg(CheckoutColors.muted),
               ),
             ),
           ),
@@ -973,7 +975,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
         context.h(0),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         // boxShadow: [
         //   BoxShadow(
         //     color: Colors.black.withValues(alpha: 0.06),
@@ -992,8 +994,8 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
                   ? null
                   : _submit.submit,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
+                foregroundColor: context.tFg(Colors.white),
                 disabledBackgroundColor: const Color(0xFFE6E8EC),
                 disabledForegroundColor: CheckoutColors.muted,
                 elevation: 0,
@@ -1028,20 +1030,19 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
   Widget _processingOverlay(BuildContext context) {
     return Positioned.fill(
       child: ColoredBox(
-        color: Colors.black.withValues(alpha: 0.35),
+        color: context.tBg(Colors.black.withValues(alpha: 0.35)),
         child: Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(horizontal: context.w(20)),
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(16)), margin: EdgeInsets.symmetric(horizontal: context.w(20)), child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: context.w(24),
               vertical: context.h(24),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(16)),
             ),
             child: AppLoadingView(message: _statusMessage, hint: 'Please do not close the app or press back'),
-          ),
+          )),
         ),
       ),
     );
@@ -1052,9 +1053,9 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1062,14 +1063,14 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
           Icon(
             Icons.error_outline_rounded,
             size: context.w(16),
-            color: CheckoutColors.error,
+            color: context.tFg(CheckoutColors.error),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
               message,
               style: TextStyle(
-                color: CheckoutColors.error,
+                color: context.tFg(CheckoutColors.error),
                 fontSize: context.fs(12),
               ),
             ),
@@ -1079,7 +1080,7 @@ class _WalletTopUpCheckoutScreenState extends State<WalletTopUpCheckoutScreen> {
             child: Icon(
               Icons.close_rounded,
               size: context.w(16),
-              color: CheckoutColors.error,
+              color: context.tFg(CheckoutColors.error),
             ),
           ),
         ],
@@ -1160,7 +1161,7 @@ class _ContactDetailsSheetState extends State<_ContactDetailsSheet> {
                 style: TextStyle(
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF0F172A),
+                  color: context.tFg(const Color(0xFF0F172A)),
                 ),
               ),
               SizedBox(height: context.h(4)),
@@ -1168,7 +1169,7 @@ class _ContactDetailsSheetState extends State<_ContactDetailsSheet> {
                 'Required by the payment gateway to send payment updates.',
                 style: TextStyle(
                   fontSize: context.fs(12.5),
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                 ),
               ),
               SizedBox(height: context.h(18)),
@@ -1221,8 +1222,8 @@ class _ContactDetailsSheetState extends State<_ContactDetailsSheet> {
                 child: ElevatedButton(
                   onPressed: _submit,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.AppBlue,
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.tBg(AppColors.AppBlue),
+                    foregroundColor: context.tFg(Colors.white),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(10)),
@@ -1259,7 +1260,7 @@ class _QuickAmountChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.AppBlue : Colors.white,
+      color: context.tBg(selected ? AppColors.AppBlue : Colors.white),
       borderRadius: BorderRadius.circular(context.r(8)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1271,14 +1272,14 @@ class _QuickAmountChip extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(8)),
-            border: Border.all(color: CheckoutColors.stroke, width: 0.5),
+            border: Border.all(color: context.tLine(CheckoutColors.stroke), width: 0.5),
           ),
           child: Text(
             label,
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w400,
-              color: selected ? Colors.white : CheckoutColors.ink,
+              color: context.tFg(selected ? Colors.white : CheckoutColors.ink),
             ),
           ),
         ),
@@ -1315,7 +1316,7 @@ class _BrandCluster extends StatelessWidget {
               vertical: context.h(3),
             ),
             decoration: BoxDecoration(
-              color: b.bg,
+              color: context.tBg(b.bg),
               borderRadius: BorderRadius.circular(context.r(4)),
             ),
             child: Text(
@@ -1323,7 +1324,7 @@ class _BrandCluster extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(8),
                 fontWeight: FontWeight.w800,
-                color: b.fg,
+                color: context.tFg(b.fg),
               ),
             ),
           ),
@@ -1363,15 +1364,14 @@ class _MethodRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final body = child;
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(12)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         // Only the open row is boxed, as in the design — the collapsed ones
         // are plain rows separated by their own spacing.
         border: selected
-            ? Border.all(color: CheckoutColors.stroke, width: 0.5)
+            ? Border.all(color: context.tLine(CheckoutColors.stroke), width: 0.5)
             : Border.all(color: Colors.transparent, width: 0.5),
       ),
       padding: EdgeInsets.symmetric(
@@ -1391,9 +1391,9 @@ class _MethodRow extends StatelessWidget {
                       ? Icons.radio_button_checked_rounded
                       : Icons.radio_button_off_rounded,
                   size: context.w(20),
-                  color: selected
+                  color: context.tFg(selected
                       ? CheckoutColors.primary
-                      : const Color(0xFFC6CDD6),
+                      : const Color(0xFFC6CDD6)),
                 ),
                 SizedBox(width: context.w(10)),
                 leading,
@@ -1410,7 +1410,7 @@ class _MethodRow extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w700,
-                          color: CheckoutColors.ink,
+                          color: context.tFg(CheckoutColors.ink),
                         ),
                       ),
                       if (subtitle != null) ...[
@@ -1421,7 +1421,7 @@ class _MethodRow extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: context.fs(10),
-                            color: CheckoutColors.muted,
+                            color: context.tFg(CheckoutColors.muted),
                           ),
                         ),
                       ],
@@ -1449,16 +1449,16 @@ class _MethodRow extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: const Color(0xFFFBFCFD),
+                color: context.tBg(const Color(0xFFFBFCFD)),
                 borderRadius: BorderRadius.circular(context.r(12)),
-                border: Border.all(color: CheckoutColors.stroke),
+                border: Border.all(color: context.tLine(CheckoutColors.stroke)),
               ),
               child: body,
             ),
           ],
         ],
       ),
-    );
+    ));
   }
 }
 

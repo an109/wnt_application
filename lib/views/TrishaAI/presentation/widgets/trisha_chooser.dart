@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -48,7 +50,7 @@ class TrishaChooser extends StatelessWidget {
             shaderCallback: (r) => TrishaStyle.welcomeGradient.createShader(r),
             child: Text(
               'Hi, ${name.toUpperCase()}',
-              style: TrishaStyle.welcomeGreeting(context).copyWith(color: Colors.white),
+              style: TrishaStyle.welcomeGreeting(context).copyWith(color: context.tFg(Colors.white)),
             ),
           ),
           SizedBox(height: context.fx(8)),
@@ -65,10 +67,10 @@ class TrishaChooser extends StatelessWidget {
                 width: context.fx(32),
                 height: context.fx(32),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: context.tBg(const Color(0xFFEFF6FF)),
                   borderRadius: BorderRadius.circular(context.fx(8)),
                 ),
-                child: Icon(Icons.auto_awesome, size: context.fx(16), color: TrishaStyle.brandBlue),
+                child: Icon(Icons.auto_awesome, size: context.fx(16), color: context.tFg(TrishaStyle.brandBlue)),
               ),
               SizedBox(width: context.fx(8)),
               Text(
@@ -84,10 +86,10 @@ class TrishaChooser extends StatelessWidget {
             _ChooserCard(
               icon: Icons.headset_mic_rounded,
               iconBg: const Color(0xFFEFF6FF),
-              iconColor: TrishaStyle.brandBlue,
+              iconColor: context.tFg(TrishaStyle.brandBlue),
               title: 'Continue previous conversation',
               subtitle: 'Your chat with our expert is still open · ${previousExpertChat!.ticketNumber}',
-              borderColor: TrishaStyle.brandBlue.withValues(alpha: 0.3),
+              borderColor: context.tLine(TrishaStyle.brandBlue.withValues(alpha: 0.3)),
               bgColor: const Color(0xFFF0F7FF),
               loading: busyCard == TrishaChooserAction.continuePrevious,
               disabled: _anyBusy && busyCard != TrishaChooserAction.continuePrevious,
@@ -100,7 +102,7 @@ class TrishaChooser extends StatelessWidget {
           _ChooserCard(
             icon: Icons.chat_bubble_outline_rounded,
             iconBg: const Color(0xFFEFF6FF),
-            iconColor: TrishaStyle.brandBlue,
+            iconColor: context.tFg(TrishaStyle.brandBlue),
             title: _hasPrevious ? 'Start a new chat' : 'Chat with Thrisha',
             subtitle: _hasPrevious
                 ? 'This will close your previous conversation'
@@ -121,7 +123,7 @@ class TrishaChooser extends StatelessWidget {
             _ChooserCard(
               icon: Icons.headset_mic_rounded,
               iconBg: const Color(0xFFEFF6FF),
-              iconColor: TrishaStyle.brandBlue,
+              iconColor: context.tFg(TrishaStyle.brandBlue),
               title: 'Chat with an Expert',
               subtitle: 'Get instant assistance from our travel team',
               loading: busyCard == TrishaChooserAction.expert,
@@ -148,6 +150,19 @@ class TrishaChooser extends StatelessWidget {
 }
 
 class _ChooserCard extends StatelessWidget {
+  /// Dark: real liquid-glass lens (the chooser doesn't scroll, so the
+  /// refracting lens is safe here). Light: unchanged.
+  static Widget _glass(BuildContext context, Widget card) {
+    if (!context.isDarkMode) return card;
+    return LiquidGlass(
+      refract: true,
+      frost: 6,
+      borderRadius: BorderRadius.circular(context.fx(16)),
+      color: const Color(0x261C1C1F),
+      child: card,
+    );
+  }
+
   final IconData icon;
   final Color iconBg;
   final Color iconColor;
@@ -181,21 +196,38 @@ class _ChooserCard extends StatelessWidget {
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 200),
         opacity: disabled ? 0.45 : 1.0,
-        child: Container(
+        child: _glass(context, Container(
           padding: EdgeInsets.all(context.fx(14)),
-          decoration: BoxDecoration(
-            color: bgColor ?? Colors.white,
-            borderRadius: BorderRadius.circular(context.fx(16)),
-            border: Border.all(color: borderColor ?? const Color(0xFFE2E8F0)),
-            boxShadow: TrishaStyle.softShadow,
-          ),
+          decoration: context.isDarkMode
+              // Dark: clear glass button, the lens below does the rest.
+              ? BoxDecoration(borderRadius: BorderRadius.circular(context.fx(16)))
+              : BoxDecoration(
+                  color: bgColor ?? Colors.white,
+                  borderRadius: BorderRadius.circular(context.fx(16)),
+                  border: Border.all(color: borderColor ?? const Color(0xFFE2E8F0)),
+                  boxShadow: TrishaStyle.softShadow,
+                ),
           child: Row(
             children: [
-              Container(
+              SizedBox(
                 width: context.fx(44),
                 height: context.fx(44),
-                decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
-                child: Icon(icon, size: context.fx(22), color: iconColor),
+                child: context.isDarkMode
+                    // Dark: blue-tinted glass bubble behind the icon.
+                    ? LiquidGlass(
+                        borderRadius: BorderRadius.circular(context.fx(22)),
+                        color: const Color(0x00000000),
+                        tint: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0x803D8BE8), Color(0x331E4F80)],
+                        ),
+                        child: Center(child: Icon(icon, size: context.fx(22), color: const Color(0xFFBFDFFF))),
+                      )
+                    : Container(
+                        decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
+                        child: Icon(icon, size: context.fx(22), color: iconColor),
+                      ),
               ),
               SizedBox(width: context.fx(12)),
               Expanded(
@@ -210,7 +242,7 @@ class _ChooserCard extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
@@ -226,19 +258,19 @@ class _ShimmerCard extends StatelessWidget {
     return Shimmer.fromColors(
       baseColor: const Color(0xFFE8EDF4),
       highlightColor: const Color(0xFFF5F8FC),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(16)), child: Container(
         padding: EdgeInsets.all(context.fx(14)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.fx(16)),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: context.tLine(const Color(0xFFE2E8F0))),
         ),
         child: Row(
           children: [
             Container(
               width: context.fx(44),
               height: context.fx(44),
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
             ),
             SizedBox(width: context.fx(12)),
             Expanded(
@@ -248,20 +280,20 @@ class _ShimmerCard extends StatelessWidget {
                   Container(
                     width: context.fx(140),
                     height: context.fx(14),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(context.fx(4))),
+                    decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(context.fx(4))),
                   ),
                   SizedBox(height: context.fx(6)),
                   Container(
                     width: context.fx(200),
                     height: context.fx(10),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(context.fx(4))),
+                    decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(context.fx(4))),
                   ),
                 ],
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

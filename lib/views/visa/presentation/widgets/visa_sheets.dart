@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../utils/visa_countries.dart';
@@ -59,7 +60,7 @@ class _VisaHolidaySheetState extends State<VisaHolidaySheet> {
             firstDate: DateTime.now(),
             onTap: _tap,
           ),
-          const Divider(height: 24, color: VisaColors.divider),
+          Divider(height: 24, color: context.tLine(VisaColors.divider)),
           Row(
             children: [
               Expanded(
@@ -68,7 +69,7 @@ class _VisaHolidaySheetState extends State<VisaHolidaySheet> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.check_circle, size: 14, color: VisaColors.green),
+                        Icon(Icons.check_circle, size: 14, color: context.tFg(VisaColors.green)),
                         const SizedBox(width: 4),
                         Text('Expected visas before', style: visaText(10, color: VisaColors.text)),
                       ],
@@ -92,7 +93,7 @@ class _VisaHolidaySheetState extends State<VisaHolidaySheet> {
                             DateTimeRange(start: _start!, end: _end ?? _start!),
                           ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VisaColors.cta,
+                    backgroundColor: context.tBg(VisaColors.cta),
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                   ),
@@ -166,7 +167,7 @@ class _VisaDatePickerSheetState extends State<VisaDatePickerSheet> {
             DateFormat('EEE, MMM d').format(_selected),
             style: visaText(24, weight: FontWeight.w500, color: VisaColors.title),
           ),
-          const Divider(height: 24, color: VisaColors.divider),
+          Divider(height: 24, color: context.tLine(VisaColors.divider)),
           Row(
             children: [
               InkWell(
@@ -175,7 +176,7 @@ class _VisaDatePickerSheetState extends State<VisaDatePickerSheet> {
                   children: [
                     Text(DateFormat('MMMM yyyy').format(_month),
                         style: visaText(12, weight: FontWeight.w600, color: VisaColors.text)),
-                    const Icon(Icons.arrow_drop_down, color: VisaColors.text),
+                    Icon(Icons.arrow_drop_down, color: context.tFg(VisaColors.text)),
                   ],
                 ),
               ),
@@ -250,7 +251,7 @@ class VisaOptionList<T> extends StatelessWidget {
                         color: isSelected ? VisaColors.primary : VisaColors.title),
                   ),
                 ),
-                if (isSelected) const Icon(Icons.check, size: 18, color: VisaColors.primary),
+                if (isSelected) Icon(Icons.check, size: 18, color: context.tFg(VisaColors.primary)),
               ],
             ),
           ),
@@ -308,16 +309,16 @@ class _VisaSearchListState extends State<VisaSearchList> {
                 isDense: true,
                 hintText: 'Search',
                 hintStyle: visaText(11, color: VisaColors.text),
-                prefixIcon: const Icon(Icons.search, size: 18, color: VisaColors.text),
+                prefixIcon: Icon(Icons.search, size: 18, color: context.tFg(VisaColors.text)),
                 prefixIconConstraints: const BoxConstraints(minWidth: 36),
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(6),
-                  borderSide: const BorderSide(color: VisaColors.stroke),
+                  borderSide: BorderSide(color: context.tLine(VisaColors.stroke)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(6),
-                  borderSide: const BorderSide(color: VisaColors.primary),
+                  borderSide: BorderSide(color: context.tLine(VisaColors.primary)),
                 ),
               ),
             ),
@@ -360,7 +361,7 @@ class _VisaSearchListState extends State<VisaSearchList> {
               child: Text('$prefix$value$suffix',
                   style: visaText(12, color: selected ? VisaColors.primary : VisaColors.title)),
             ),
-            if (selected) const Icon(Icons.check, size: 18, color: VisaColors.primary),
+            if (selected) Icon(Icons.check, size: 18, color: context.tFg(VisaColors.primary)),
           ],
         ),
       ),

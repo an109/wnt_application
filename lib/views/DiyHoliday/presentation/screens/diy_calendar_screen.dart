@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -59,14 +61,14 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: diyAppBar(context, title: 'Select Date'),
       body: Column(
         children: [
           _summaryField(),
           SizedBox(height: context.h(10)),
           _weekdayHeader(),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           Expanded(
             child: ListView.builder(
               padding: EdgeInsets.only(bottom: context.h(20)),
@@ -83,15 +85,15 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
   Widget _summaryField() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: context.w(16)),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: context.w(14),
           vertical: context.h(10),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: DiyTokens.line),
+          border: Border.all(color: context.tLine(DiyTokens.line)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +104,7 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w600,
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
             ),
             SizedBox(height: context.h(4)),
@@ -119,7 +121,7 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
                   style: TextStyle(
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 SizedBox(width: context.w(6)),
@@ -127,14 +129,14 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
                   DateFormat('EEE, yyyy').format(_selected),
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -154,7 +156,7 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
               ),
@@ -190,7 +192,7 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
                   style: TextStyle(
                     fontSize: context.fs(18),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 TextSpan(
@@ -198,7 +200,7 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
                   style: TextStyle(
                     fontSize: context.fs(18),
                     fontWeight: FontWeight.w400,
-                    color: DiyTokens.labelGrey,
+                    color: context.tFg(DiyTokens.labelGrey),
                   ),
                 ),
               ],
@@ -249,7 +251,7 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
             height: context.w(32),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: isSelected ? DiyTokens.blue : Colors.transparent,
+              color: context.tBg(isSelected ? DiyTokens.blue : Colors.transparent),
               borderRadius: BorderRadius.circular(context.r(6)),
             ),
             child: Text(
@@ -257,11 +259,11 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
-                color: isSelected
+                color: context.tFg(isSelected
                     ? Colors.white
                     : isPast
                     ? const Color(0xFFD8DDE5)
-                    : DiyTokens.subGrey,
+                    : DiyTokens.subGrey),
               ),
             ),
           ),
@@ -278,9 +280,9 @@ class _DiyCalendarScreenState extends State<DiyCalendarScreen> {
         context.w(16),
         context.h(12) + MediaQuery.of(context).padding.bottom,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: DiyTokens.line)),
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
+        border: Border(top: BorderSide(color: context.tLine(DiyTokens.line))),
       ),
       child: DiyPrimaryButton(
         label: 'DONE',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/views/Hotel_Details/presentation/screens/widgets/room_card.dart';
@@ -133,7 +134,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
     );
 
     return Container(
-      color: const Color(0xFFF3F6FC),
+      color: context.tBg(const Color(0xFFF3F6FC)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -160,7 +161,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w800,
-              color: _navy,
+              color: context.tFg(_navy),
               height: 1.1,
             ),
           ),
@@ -169,7 +170,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
             'Choose from ${widget.rooms.length} available room options',
             style: TextStyle(
               fontSize: context.fs(12),
-              color: _muted,
+              color: context.tFg(_muted),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -186,7 +187,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
           'No rooms match your filters',
           style: TextStyle(
             fontSize: context.fs(12),
-            color: Colors.grey[600],
+            color: context.tFg(Colors.grey[600]!),
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -218,7 +219,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w800,
-                color: _muted,
+                color: context.tFg(_muted),
               ),
             ),
             SizedBox(width: context.w(12)),
@@ -236,15 +237,15 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
                     });
                     _applyFilters();
                   },
-                  backgroundColor: Colors.white,
+                  backgroundColor: context.tBg(Colors.white),
                   selectedColor: const Color(0xFFEAF2FF),
                   checkmarkColor: _blue,
-                  side: BorderSide(color: isSelected ? _blue : _border),
+                  side: BorderSide(color: context.tLine(isSelected ? _blue : _border)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(context.r(10)),
                   ),
                   labelStyle: TextStyle(
-                    color: isSelected ? _blue : _navy,
+                    color: context.tFg(isSelected ? _blue : _navy),
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w800,
                   ),
@@ -389,7 +390,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
           Icon(
             Icons.hotel_outlined,
             size: context.iconLarge * 2,
-            color: Colors.grey[400],
+            color: context.tFg(Colors.grey[400]!),
           ),
           SizedBox(height: context.gapMedium),
           Text(
@@ -397,7 +398,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
             style: TextStyle(
               fontSize: context.titleLarge,
               fontWeight: FontWeight.w600,
-              color: Colors.grey[700],
+              color: context.tFg(Colors.grey[700]!),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -406,7 +407,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.bodyMedium,
-              color: Colors.grey[500],
+              color: context.tFg(Colors.grey[500]!),
             ),
           ),
           if (_selectedFilter != 'All' || _searchController.text.isNotEmpty)
@@ -424,7 +425,7 @@ class _RoomsRatesSectionState extends State<RoomsRatesSection> {
                 child: Text(
                   'Clear all filters',
                   style: TextStyle(
-                    color: Colors.blue,
+                    color: context.tFg(Colors.blue),
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
                   ),

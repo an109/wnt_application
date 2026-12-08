@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -178,7 +180,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
         height: context.r(32),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -188,17 +190,17 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
             ),
           ],
         ),
-        child: Icon(Icons.close_rounded,
-            size: context.r(19), color: InsTokens.navy),
+        child: GlassClose(child: Icon(Icons.close_rounded,
+            size: context.r(19), color: context.tFg(InsTokens.navy))),
       ),
     );
   }
 
   Widget _box(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(18)), child: Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(18)),
       ),
       child: Column(
@@ -240,7 +242,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _headerRow(BuildContext context) {
@@ -252,7 +254,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w600,
-              color: InsTokens.navy,
+              color: context.tFg(InsTokens.navy),
             ),
           ),
         ),
@@ -264,21 +266,21 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
           ),
           // color: AppColors.AppBlue.withAlpha(2),
           decoration: BoxDecoration(
-            border: Border.all(color: InsTokens.blue, width: 0.2),
+            border: Border.all(color: context.tLine(InsTokens.blue), width: 0.2),
             borderRadius: BorderRadius.circular(context.r(0)),
-            color: AppColors.AppBlue.withAlpha(2),
+            color: context.tBg(AppColors.AppBlue.withAlpha(2)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.info_rounded,
-                  size: context.w(12), color: InsTokens.blue),
+                  size: context.w(12), color: context.tFg(InsTokens.blue)),
               SizedBox(width: context.w(6)),
               Text(
                 _type.travellerLimitLabel,
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: InsTokens.blue,
+                  color: context.tFg(InsTokens.blue),
                 ),
               ),
             ],
@@ -297,7 +299,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w700,
-              color: InsTokens.navy,
+              color: context.tFg(InsTokens.navy),
             ),
           ),
         ),
@@ -324,7 +326,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w400,
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                 ),
               ),
@@ -340,7 +342,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(context.r(10)),
-                      border: Border.all(color: InsTokens.line),
+                      border: Border.all(color: context.tLine(InsTokens.line)),
                     ),
                     child: Row(
                       children: [
@@ -353,9 +355,9 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w500,
-                              color: _travellers[i].dob == null
+                              color: context.tFg(_travellers[i].dob == null
                                   ? InsTokens.labelGrey
-                                  : InsTokens.navy,
+                                  : InsTokens.navy),
                             ),
                           ),
                         ),
@@ -363,7 +365,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                           'assets/NewIcons/calender.png',
                           width: context.w(14),
                           height: context.w(14),
-                          color: InsTokens.subGrey,
+                          color: context.tFg(InsTokens.subGrey),
                         ),
                       ],
                     ),
@@ -386,7 +388,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                     'Relation',
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: InsTokens.navy,
+                      color: context.tFg(InsTokens.navy),
                     ),
                   ),
                 ),
@@ -396,7 +398,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                     padding: EdgeInsets.symmetric(horizontal: context.w(14)),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(context.r(10)),
-                      border: Border.all(color: InsTokens.line),
+                      border: Border.all(color: context.tLine(InsTokens.line)),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
@@ -407,7 +409,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
                         isExpanded: true,
                         style: TextStyle(
                           fontSize: context.fs(14),
-                          color: InsTokens.navy,
+                          color: context.tFg(InsTokens.navy),
                         ),
                         items: [
                           for (final r in _relationOptions)
@@ -439,7 +441,7 @@ class _InsTravellerSheetState extends State<InsTravellerSheet> {
             style: TextStyle(
               fontSize: context.fs(19),
               fontWeight: FontWeight.w700,
-              color: InsTokens.navy,
+              color: context.tFg(InsTokens.navy),
             ),
           ),
         ),

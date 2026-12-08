@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../common_widgets/fast_network_image_cache_manager.dart';
@@ -32,12 +34,12 @@ class DestinationCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(18)), child: Container(
         width: cardWidth,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(18)),
-          border: Border.all(color: const Color(0xFFE6EAF2)),
+          border: Border.all(color: context.tLine(const Color(0xFFE6EAF2))),
           boxShadow: [
             BoxShadow(
               color: const Color(0xFF071638).withValues(alpha: 0.08),
@@ -68,11 +70,11 @@ class DestinationCard extends StatelessWidget {
                       return Container(
                         height: imageHeight,
                         width: double.infinity,
-                        color: Colors.grey.shade200,
+                        color: context.tBg(Colors.grey.shade200),
                         child: Icon(
                           Icons.image_not_supported_rounded,
                           size: context.iconLarge,
-                          color: Colors.grey.shade400,
+                          color: context.tFg(Colors.grey.shade400),
                         ),
                       );
                     },
@@ -80,10 +82,10 @@ class DestinationCard extends StatelessWidget {
                       return Container(
                         height: imageHeight,
                         width: double.infinity,
-                        color: Colors.grey.shade100,
+                        color: context.tBg(Colors.grey.shade100),
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: primaryBlue,
+                            color: context.tFg(primaryBlue),
                             strokeWidth: 2,
                           ),
                         ),
@@ -105,7 +107,7 @@ class DestinationCard extends StatelessWidget {
                       vertical: context.h(8),
                     ),
                     decoration: BoxDecoration(
-                      color: primaryBlue,
+                      color: context.tBg(primaryBlue),
                       borderRadius: BorderRadius.circular(context.r(16)),
                       boxShadow: [
                         BoxShadow(
@@ -123,7 +125,7 @@ class DestinationCard extends StatelessWidget {
                           "Starting from",
                           textAlign: TextAlign.right,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w600,
                           ),
@@ -135,7 +137,7 @@ class DestinationCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.right,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             fontWeight: FontWeight.w800,
                             fontSize: context.fs(18),
                           ),
@@ -168,7 +170,7 @@ class DestinationCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(16),
                       fontWeight: FontWeight.w800,
-                      color: textDark,
+                      color: context.tFg(textDark),
                       height: 1.2,
                     ),
                   ),
@@ -180,7 +182,7 @@ class DestinationCard extends StatelessWidget {
                     textAlign: TextAlign.left,
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: mutedText,
+                      color: context.tFg(mutedText),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -191,7 +193,7 @@ class DestinationCard extends StatelessWidget {
                       vertical: context.h(6),
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: context.tBg(const Color(0xFFEFF6FF)),
                       borderRadius: BorderRadius.circular(context.r(999)),
                     ),
                     child: Row(
@@ -200,7 +202,7 @@ class DestinationCard extends StatelessWidget {
                         Icon(
                           Icons.schedule_rounded,
                           size: context.w(13),
-                          color: primaryBlue,
+                          color: context.tFg(primaryBlue),
                         ),
                         SizedBox(width: context.w(5)),
                         Flexible(
@@ -210,7 +212,7 @@ class DestinationCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: context.fs(11),
-                              color: primaryBlue,
+                              color: context.tFg(primaryBlue),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -223,7 +225,7 @@ class DestinationCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

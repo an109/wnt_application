@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class WhyChooseUs extends StatelessWidget {
   const WhyChooseUs({super.key});
 
@@ -27,7 +28,7 @@ class WhyChooseUs extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.grey[600],
+                color: context.tFg(Colors.grey[600]!),
               ),
             ),
           ),
@@ -97,7 +98,7 @@ class _Item extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.w(16)), // 16px on design
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
         boxShadow: [
           BoxShadow(
@@ -113,12 +114,12 @@ class _Item extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(context.w(14)), // 14px on design
             decoration: BoxDecoration(
-              color: Colors.red.withOpacity(0.1),
+              color: context.tBg(Colors.red.withOpacity(0.1)),
               shape: BoxShape.circle,
             ),
             child: Icon(
               icon,
-              color: Colors.red,
+              color: context.tFg(Colors.red),
               size: context.iconMedium,
             ),
           ),
@@ -147,7 +148,7 @@ class _Item extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey[600],
+                color: context.tFg(Colors.grey[600]!),
                 height: context.isMobile ? 1.4 : (context.isTablet ? 1.5 : 1.6),
               ),
             ),

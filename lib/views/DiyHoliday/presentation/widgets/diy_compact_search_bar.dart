@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -49,7 +50,7 @@ class DiyCompactSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       elevation: 4,
       shadowColor: Colors.black.withValues(alpha: 0.2),
       child: SafeArea(
@@ -85,7 +86,7 @@ class DiyCompactSearchBar extends StatelessWidget {
                   child: Icon(
                     Icons.arrow_back,
                     size: context.w(20),
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
@@ -94,7 +95,7 @@ class DiyCompactSearchBar extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ],
@@ -111,14 +112,14 @@ class DiyCompactSearchBar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               Text(
                 _details,
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
               ),
             ],
@@ -131,7 +132,7 @@ class DiyCompactSearchBar extends StatelessWidget {
           child: ElevatedButton(
             onPressed: onSearch,
             style: ElevatedButton.styleFrom(
-              backgroundColor: DiyTripStyle.orange,
+              backgroundColor: context.tBg(DiyTripStyle.orange),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
@@ -142,7 +143,7 @@ class DiyCompactSearchBar extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),
@@ -160,7 +161,7 @@ class DiyCompactSearchBar extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: DiyTokens.blue),
+        border: Border.all(color: context.tLine(DiyTokens.blue)),
       ),
       child: Row(
         children: [
@@ -172,7 +173,7 @@ class DiyCompactSearchBar extends StatelessWidget {
                 child: Icon(
                   Icons.arrow_back,
                   size: context.w(20),
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             ),
@@ -190,7 +191,7 @@ class DiyCompactSearchBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                   Text(
@@ -199,7 +200,7 @@ class DiyCompactSearchBar extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: context.fs(9),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                 ],
@@ -211,7 +212,7 @@ class DiyCompactSearchBar extends StatelessWidget {
             child: Icon(
               Icons.edit_rounded,
               size: context.w(18),
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
           ),
         ],

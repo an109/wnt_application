@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 import '../model/wallet_model.dart';
@@ -100,7 +102,7 @@ class _TypeChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: isSelected ? AppColors.AppBlue : Colors.white,
+      color: context.tBg(isSelected ? AppColors.AppBlue : Colors.white),
       borderRadius: BorderRadius.circular(context.r(20)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -113,7 +115,7 @@ class _TypeChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(12)),
             border: Border.all(
-              color: isSelected ? AppColors.AppBlue : _T.stroke,
+              color: context.tLine(isSelected ? AppColors.AppBlue : _T.stroke),
             ),
           ),
           child: Text(
@@ -121,7 +123,7 @@ class _TypeChip extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w600,
-              color: isSelected ? Colors.white : _T.ink,
+              color: context.tFg(isSelected ? Colors.white : _T.ink),
             ),
           ),
         ),
@@ -166,7 +168,7 @@ class FilterButton extends StatelessWidget {
 
     final picked = await showMenu<TimeFilter>(
       context: context,
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       elevation: 8,
       surfaceTintColor: Colors.white,
       shadowColor: const Color(0x33000000),
@@ -195,7 +197,7 @@ class FilterButton extends StatelessWidget {
                 fontWeight: entry.key == selectedTime
                     ? FontWeight.w700
                     : FontWeight.w400,
-                color: entry.key == selectedTime ? AppColors.AppBlue : _T.ink,
+                color: context.tFg(entry.key == selectedTime ? AppColors.AppBlue : _T.ink),
               ),
             ),
           ),
@@ -208,7 +210,7 @@ class FilterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.OrangeColor,
+      color: context.tBg(AppColors.OrangeColor),
       borderRadius: BorderRadius.circular(context.r(4)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -226,14 +228,14 @@ class FilterButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.white,
+                  color: context.tFg(AppColors.white),
                 ),
               ),
               SizedBox(width: context.w(6)),
               Icon(
                 Icons.tune_rounded,
                 size: context.w(14),
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
               // A dot rather than a count: there is only ever one period in
               // force, so a number would say nothing.
@@ -242,8 +244,8 @@ class FilterButton extends StatelessWidget {
                 Container(
                   width: context.w(6),
                   height: context.w(6),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: context.tBg(Colors.white),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -284,7 +286,7 @@ class TransactionList extends StatelessWidget {
             Icon(
               Icons.receipt_long_outlined,
               size: context.iconXLarge,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             SizedBox(height: context.gapMedium),
             Text(
@@ -292,7 +294,7 @@ class TransactionList extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.bodyLarge,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
               ),
             ),
             SizedBox(height: context.gapSmall),
@@ -300,7 +302,7 @@ class TransactionList extends StatelessWidget {
               'Your wallet transactions will appear here.',
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
               ),
             ),
           ],
@@ -355,12 +357,12 @@ class _TransactionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       key: ValueKey('transaction_${transaction.id}'),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _T.stroke),
+        border: Border.all(color: context.tLine(_T.stroke)),
       ),
       padding: EdgeInsets.fromLTRB(
         context.w(14),
@@ -388,7 +390,7 @@ class _TransactionCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w600,
-                        color: _T.ink,
+                        color: context.tFg(_T.ink),
                       ),
                     ),
                     SizedBox(height: context.h(4)),
@@ -396,7 +398,7 @@ class _TransactionCard extends StatelessWidget {
                       transaction.formattedDateTime,
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: _T.muted,
+                        color: context.tFg(_T.muted),
                       ),
                     ),
                   ],
@@ -413,7 +415,7 @@ class _TransactionCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: _accent,
+                      color: context.tFg(_accent),
                     ),
                   ),
                   SizedBox(height: context.h(6)),
@@ -423,7 +425,7 @@ class _TransactionCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: context.h(12)),
-          _DashedRule(color: _T.stroke),
+          _DashedRule(color: context.tLine(_T.stroke)),
           SizedBox(height: context.h(10)),
           Row(
             children: [
@@ -436,7 +438,7 @@ class _TransactionCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: _T.muted,
+                    color: context.tFg(_T.muted),
                   ),
                 ),
               ),
@@ -446,14 +448,14 @@ class _TransactionCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: _accent,
+                  color: context.tFg(_accent),
                 ),
               ),
             ],
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _icon(BuildContext context) {
@@ -464,7 +466,7 @@ class _TransactionCard extends StatelessWidget {
       width: context.w(38),
       height: context.w(38),
       decoration: BoxDecoration(
-        color: tint,
+        color: context.tBg(tint),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Icon(
@@ -472,7 +474,7 @@ class _TransactionCard extends StatelessWidget {
             ? Icons.add_card_rounded
             : Icons.flight_takeoff_rounded,
         size: context.w(19),
-        color: transaction.isCredit ? _T.credit : AppColors.AppBlue,
+        color: context.tFg(transaction.isCredit ? _T.credit : AppColors.AppBlue),
       ),
     );
   }
@@ -487,7 +489,7 @@ class _TransactionCard extends StatelessWidget {
         vertical: context.h(3),
       ),
       decoration: BoxDecoration(
-        color: bg,
+        color: context.tBg(bg),
         borderRadius: BorderRadius.circular(context.r(6)),
       ),
       child: Text(
@@ -496,7 +498,7 @@ class _TransactionCard extends StatelessWidget {
           fontSize: context.fs(9),
           fontWeight: FontWeight.w700,
           letterSpacing: 0.4,
-          color: fg,
+          color: context.tFg(fg),
         ),
       ),
     );
@@ -522,7 +524,7 @@ class _DashedRule extends StatelessWidget {
             (_) => SizedBox(
               width: dash,
               height: 1,
-              child: ColoredBox(color: color),
+              child: ColoredBox(color: context.tBg(color)),
             ),
           ),
         );

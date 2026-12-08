@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -56,7 +58,7 @@ class InsField extends StatelessWidget {
         ...formatters,
       ],
       onChanged: onChanged,
-      style: TextStyle(fontSize: context.fs(12), color: InsTokens.navy),
+      style: TextStyle(fontSize: context.fs(12), color: context.tFg(InsTokens.navy)),
       decoration: InputDecoration(
         label: showLabel
             ? InsFieldLabel(label: label, required: required)
@@ -64,7 +66,7 @@ class InsField extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.always,
         hintText: hint,
         hintStyle:
-            TextStyle(fontSize: context.fs(13), color: InsTokens.labelGrey),
+            TextStyle(fontSize: context.fs(13), color: context.tFg(InsTokens.labelGrey)),
         prefixIcon: prefix,
         prefixIconConstraints: BoxConstraints(minWidth: context.w(40)),
         isDense: true,
@@ -83,7 +85,7 @@ class InsField extends StatelessWidget {
   OutlineInputBorder _border(BuildContext context, Color colour) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.r(8)),
-      borderSide: BorderSide(color: colour),
+      borderSide: BorderSide(color: context.tLine(colour)),
     );
   }
 }
@@ -132,11 +134,11 @@ class InsDropdown extends StatelessWidget {
           hint: Text(
             'Select',
             style:
-                TextStyle(fontSize: context.fs(15), color: InsTokens.labelGrey),
+                TextStyle(fontSize: context.fs(15), color: context.tFg(InsTokens.labelGrey)),
           ),
           icon: Icon(Icons.keyboard_arrow_down_rounded,
-              size: context.w(22), color: InsTokens.blue),
-          style: TextStyle(fontSize: context.fs(15), color: InsTokens.navy),
+              size: context.w(22), color: context.tFg(InsTokens.blue)),
+          style: TextStyle(fontSize: context.fs(15), color: context.tFg(InsTokens.navy)),
           items: [
             for (final o in options)
               DropdownMenuItem(
@@ -155,7 +157,7 @@ class InsDropdown extends StatelessWidget {
   OutlineInputBorder _border(BuildContext context, Color colour) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.r(10)),
-      borderSide: BorderSide(color: colour),
+      borderSide: BorderSide(color: context.tLine(colour)),
     );
   }
 }
@@ -195,11 +197,11 @@ class InsPickerField extends StatelessWidget {
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.r(10)),
-            borderSide: const BorderSide(color: InsTokens.line),
+            borderSide: BorderSide(color: context.tLine(InsTokens.line)),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.r(10)),
-            borderSide: const BorderSide(color: InsTokens.line),
+            borderSide: BorderSide(color: context.tLine(InsTokens.line)),
           ),
         ),
         child: Row(
@@ -209,11 +211,11 @@ class InsPickerField extends StatelessWidget {
                 value ?? hint,
                 style: TextStyle(
                   fontSize: context.fs(15),
-                  color: value == null ? InsTokens.labelGrey : InsTokens.navy,
+                  color: context.tFg(value == null ? InsTokens.labelGrey : InsTokens.navy),
                 ),
               ),
             ),
-            Icon(icon, size: context.w(19), color: InsTokens.subGrey),
+            Icon(icon, size: context.w(19), color: context.tFg(InsTokens.subGrey)),
           ],
         ),
       ),
@@ -245,13 +247,13 @@ class InsFieldLabel extends StatelessWidget {
           fontSize: context.fs(8),
           fontWeight: FontWeight.w600,
           letterSpacing: 0.2,
-          color: InsTokens.subGrey,
+          color: context.tFg(InsTokens.subGrey),
         ),
         children: [
           if (required)
-            const TextSpan(
+            TextSpan(
               text: '*',
-              style: TextStyle(color: Color(0xFFE4572E)),
+              style: TextStyle(color: context.tFg(Color(0xFFE4572E))),
             ),
         ],
       ),
@@ -288,12 +290,11 @@ class InsSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(16)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), margin: EdgeInsets.only(bottom: context.h(16)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: InsTokens.line, width: 0.8),
+        border: Border.all(color: context.tLine(InsTokens.line), width: 0.8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,7 +316,7 @@ class InsSectionCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w600,
-                      color: InsTokens.navy,
+                      color: context.tFg(InsTokens.navy),
                     ),
                   ),
                 ),
@@ -323,7 +324,7 @@ class InsSectionCard extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, color: InsTokens.line),
+          Divider(height: 1, color: context.tLine(InsTokens.line)),
           Padding(
             padding: EdgeInsets.fromLTRB(
               context.w(14),
@@ -338,13 +339,13 @@ class InsSectionCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _icon(BuildContext context) {
     final asset = iconAsset;
     if (asset == null) {
-      return Icon(icon, size: context.w(22), color: iconColour);
+      return Icon(icon, size: context.w(22), color: context.tFg(iconColour));
     }
     return Image.asset(
       asset,
@@ -352,7 +353,7 @@ class InsSectionCard extends StatelessWidget {
       height: context.w(22),
       fit: BoxFit.contain,
       errorBuilder: (_, __, ___) =>
-          Icon(icon, size: context.w(22), color: iconColour),
+          Icon(icon, size: context.w(22), color: context.tFg(iconColour)),
     );
   }
 }

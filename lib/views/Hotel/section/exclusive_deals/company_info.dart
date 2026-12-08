@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../core/resources/app_colours.dart';
@@ -80,7 +82,7 @@ class _CompanyInformationSectionState
                   style: TextStyle(
                     fontSize: context.sp(24),
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF0F172A),
+                    color: context.tFg(const Color(0xFF0F172A)),
                   ),
                 ),
 
@@ -129,9 +131,9 @@ class _CompanyInformationSectionState
                           Icon(
                             tab.icon,
                             size: context.iconMedium,
-                            color: isSelected
+                            color: context.tFg(isSelected
                                 ? AppColors.primary
-                                : Colors.grey.shade500,
+                                : Colors.grey.shade500),
                           ),
 
                           SizedBox(width: context.gapSmall),
@@ -143,9 +145,9 @@ class _CompanyInformationSectionState
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
-                              color: isSelected
+                              color: context.tFg(isSelected
                                   ? AppColors.primary
-                                  : Colors.grey.shade600,
+                                  : Colors.grey.shade600),
                             ),
                           ),
                         ],
@@ -186,19 +188,17 @@ class _CompanyInformationSectionState
   }
 
   Widget _buildContentCard(BuildContext context, InfoTab tab) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(24), margin: EdgeInsets.symmetric(horizontal: context.wp(5)), child: Container(
       key: ValueKey(tab.title),
-
-      margin: EdgeInsets.symmetric(horizontal: context.wp(5)),
 
       padding: EdgeInsets.all(context.wp(5)),
 
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(24),
 
         border: Border.all(
-          color: Colors.grey.shade200,
+          color: context.tLine(Colors.grey.shade200),
         ),
 
         boxShadow: [
@@ -226,7 +226,7 @@ class _CompanyInformationSectionState
 
                 child: Icon(
                   tab.icon,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   size: context.iconMedium,
                 ),
               ),
@@ -239,7 +239,7 @@ class _CompanyInformationSectionState
                   style: TextStyle(
                     fontSize: context.sp(18),
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primary,
+                    color: context.tFg(AppColors.primary),
                   ),
                 ),
               ),
@@ -254,14 +254,14 @@ class _CompanyInformationSectionState
             style: TextStyle(
               fontSize: context.sp(14),
               height: 1.8,
-              color: const Color(0xFF475569),
+              color: context.tFg(const Color(0xFF475569)),
               fontWeight: FontWeight.w400,
             ),
             textAlign: TextAlign.justify,
           ),
         ],
       ),
-    );
+    ));
   }
 }
 

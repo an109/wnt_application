@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../utils/visa_rules.dart';
@@ -53,8 +54,8 @@ class _VisaInsuranceSheetState extends State<VisaInsuranceSheet> {
                 child: Container(
                   width: 36,
                   height: 36,
-                  decoration: BoxDecoration(color: VisaColors.primary, borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.flight, color: Colors.white, size: 20),
+                  decoration: BoxDecoration(color: context.tBg(VisaColors.primary), borderRadius: BorderRadius.circular(8)),
+                  child: Icon(Icons.flight, color: context.tFg(Colors.white), size: 20),
                 ),
               ),
               const SizedBox(height: 10),
@@ -65,11 +66,11 @@ class _VisaInsuranceSheetState extends State<VisaInsuranceSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
-                  gradient: const LinearGradient(colors: [Color(0xFFE6F6FD), Color(0xFFBFE6F8)]),
+                  gradient: LinearGradient(colors: [context.tBg(Color(0xFFE6F6FD)), context.tBg(Color(0xFFBFE6F8))]),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.health_and_safety, size: 16, color: Color(0xFF2E7D32)),
+                    Icon(Icons.health_and_safety, size: 16, color: context.tFg(Color(0xFF2E7D32))),
                     const SizedBox(width: 8),
                     Text('Provided by ${VisaInsurancePlan.provider}', style: visaText(10, color: VisaColors.title)),
                   ],
@@ -80,7 +81,7 @@ class _VisaInsuranceSheetState extends State<VisaInsuranceSheet> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFFE5E7EB)),
+                  border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
                 ),
                 child: Column(
                   children: [
@@ -91,7 +92,7 @@ class _VisaInsuranceSheetState extends State<VisaInsuranceSheet> {
                         _date('VALID TILL', till, CrossAxisAlignment.end),
                       ],
                     ),
-                    const Divider(height: 20, color: VisaColors.divider),
+                    Divider(height: 20, color: context.tLine(VisaColors.divider)),
                     Row(
                       children: [
                         Text('Trip Duration', style: visaText(10, color: VisaColors.text)),
@@ -112,12 +113,12 @@ class _VisaInsuranceSheetState extends State<VisaInsuranceSheet> {
                   margin: const EdgeInsets.only(bottom: 6),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                   decoration: BoxDecoration(
-                    color: i.isEven ? VisaColors.greenSoft : VisaColors.surface,
+                    color: context.tBg(i.isEven ? VisaColors.greenSoft : VisaColors.surface),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.shield_outlined, size: 13, color: VisaColors.text),
+                      Icon(Icons.shield_outlined, size: 13, color: context.tFg(VisaColors.text)),
                       const SizedBox(width: 8),
                       Expanded(
                           child: Text(VisaInsurancePlan.benefits[i].$1,
@@ -132,8 +133,8 @@ class _VisaInsuranceSheetState extends State<VisaInsuranceSheet> {
         ),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, -2))],
           ),
           child: VisaPrimaryButton(
@@ -188,7 +189,7 @@ class _VisaValiditySheetState extends State<VisaValiditySheet> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFE5E7EB)),
+                    border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
                   ),
                   child: Row(
                     children: [
@@ -218,8 +219,8 @@ class _VisaValiditySheetState extends State<VisaValiditySheet> {
         ),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, -2))],
           ),
           child: VisaPrimaryButton(label: 'Confirm', onPressed: () => Navigator.pop(context, _start)),
@@ -255,16 +256,16 @@ class _PlaneLine extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(
-                color: VisaColors.surface,
+                color: context.tBg(VisaColors.surface),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFE5E7EB)),
+                border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
               ),
               child: Text(label!, style: visaText(7, weight: FontWeight.w600, color: VisaColors.text)),
             ),
           Row(
             children: [
               const Expanded(child: _Dashes()),
-              Transform.rotate(angle: 1.5708, child: const Icon(Icons.flight, size: 14, color: VisaColors.primary)),
+              Transform.rotate(angle: 1.5708, child: Icon(Icons.flight, size: 14, color: context.tFg(VisaColors.primary))),
               const Expanded(child: _Dashes()),
             ],
           ),
@@ -284,7 +285,7 @@ class _Dashes extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: List.generate(
           (c.maxWidth / 5).floor().clamp(0, 200),
-          (_) => Container(width: 2, height: 1, color: VisaColors.stroke),
+          (_) => Container(width: 2, height: 1, color: context.tBg(VisaColors.stroke)),
         ),
       ),
     );
@@ -304,15 +305,15 @@ class _Stepper extends StatelessWidget {
           child: Container(
             width: 18,
             height: 18,
-            decoration: BoxDecoration(color: onTap == null ? VisaColors.surface : bg, shape: BoxShape.circle),
-            child: Icon(icon, size: 12, color: onTap == null ? VisaColors.stroke : Colors.white),
+            decoration: BoxDecoration(color: context.tBg(onTap == null ? VisaColors.surface : bg), shape: BoxShape.circle),
+            child: Icon(icon, size: 12, color: context.tFg(onTap == null ? VisaColors.stroke : Colors.white)),
           ),
         );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

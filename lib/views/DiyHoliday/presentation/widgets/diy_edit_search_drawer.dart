@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../data/diy_dates.dart';
@@ -122,10 +124,13 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
+              GlassCard(borderRadius: BorderRadius.only(
+                    bottomLeft: radius,
+                    bottomRight: radius,
+                  ), child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.only(
                     bottomLeft: radius,
                     bottomRight: radius,
@@ -154,7 +159,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
                               Icon(
                                 Icons.location_on,
                                 size: context.w(18),
-                                color: DiyTokens.blue,
+                                color: context.tFg(DiyTokens.blue),
                               ),
                               SizedBox(width: context.w(8)),
                               Expanded(
@@ -178,7 +183,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
                               Icon(
                                 Icons.location_on,
                                 size: context.w(18),
-                                color: DiyTokens.blue,
+                                color: context.tFg(DiyTokens.blue),
                               ),
                               SizedBox(width: context.w(8)),
                               Expanded(
@@ -209,7 +214,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
                     ),
                   ),
                 ),
-              ),
+              )),
               SizedBox(height: context.h(14)),
               // Close — floats outside the drawer, bottom centre, same as the
               // transfer drawer.
@@ -220,15 +225,15 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
                   width: context.w(38),
                   height: context.w(38),
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: context.tBg(Colors.white),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
+                  child: GlassClose(child: Icon(
                     Icons.close_rounded,
                     size: context.w(21),
-                    color: Colors.black87,
-                  ),
+                    color: context.tFg(Colors.black87),
+                  )),
                 ),
               ),
               SizedBox(height: context.h(16)),
@@ -248,7 +253,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
           child: Icon(
             Icons.arrow_back,
             size: context.w(22),
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
         SizedBox(width: context.w(14)),
@@ -257,7 +262,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
           style: TextStyle(
             fontSize: context.fs(19),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
       ],
@@ -267,14 +272,14 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
   TextStyle _valueStyle({bool muted = false}) => TextStyle(
     fontSize: context.fs(15),
     fontWeight: FontWeight.w600,
-    color: muted ? DiyTokens.labelGrey : DiyTokens.navy,
+    color: context.tFg(muted ? DiyTokens.labelGrey : DiyTokens.navy),
   );
 
   TextStyle _labelStyle() => TextStyle(
     fontSize: context.fs(9.5),
     fontWeight: FontWeight.w600,
     letterSpacing: 0.5,
-    color: DiyTokens.labelGrey,
+    color: context.tFg(DiyTokens.labelGrey),
   );
 
   Widget _fieldBox({
@@ -286,7 +291,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(
           context.w(14),
@@ -295,8 +300,8 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
           context.h(12),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: const Color(0xFFE3E7EF)),
+          color: context.tBg(Colors.white),
+          border: Border.all(color: context.tLine(const Color(0xFFE3E7EF))),
           borderRadius: BorderRadius.circular(context.r(12)),
         ),
         child: Row(
@@ -315,7 +320,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
             if (trailing != null) trailing,
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -330,13 +335,13 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
         height: context.w(34),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: DiyTokens.orange,
+          color: context.tBg(DiyTokens.orange),
           borderRadius: BorderRadius.circular(context.r(8)),
         ),
         child: Icon(
           Icons.photo_camera_rounded,
           size: context.w(19),
-          color: Colors.white,
+          color: context.tFg(Colors.white),
         ),
       ),
     );
@@ -363,7 +368,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
             errorBuilder: (_, __, ___) => Icon(
               Icons.calendar_today_rounded,
               size: context.w(17),
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
           ),
           SizedBox(width: context.w(8)),
@@ -383,7 +388,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
                     diyWeekday(d),
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
               ],
@@ -414,7 +419,7 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
     width: 0.5,
     height: context.w(18),
     margin: EdgeInsets.symmetric(horizontal: context.w(8)),
-    color: Colors.grey.shade300,
+    color: context.tBg(Colors.grey.shade300),
   );
 
   Widget _countChip({IconData? icon, String? asset, required int count}) {
@@ -430,18 +435,18 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
             errorBuilder: (_, __, ___) => Icon(
               Icons.person_rounded,
               size: context.w(15),
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
           )
         else
-          Icon(icon, size: context.w(15), color: DiyTokens.blue),
+          Icon(icon, size: context.w(15), color: context.tFg(DiyTokens.blue)),
         SizedBox(width: context.w(4)),
         Text(
           '$count',
           style: TextStyle(
             fontSize: context.fs(12),
             fontWeight: FontWeight.w600,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
       ],
@@ -475,8 +480,8 @@ class _DiyEditSearchDrawerState extends State<_DiyEditSearchDrawer> {
       child: ElevatedButton(
         onPressed: _modify,
         style: ElevatedButton.styleFrom(
-          backgroundColor: DiyTokens.orange,
-          foregroundColor: Colors.white,
+          backgroundColor: context.tBg(DiyTokens.orange),
+          foregroundColor: context.tFg(Colors.white),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.r(30)),

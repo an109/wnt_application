@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../core/resources/app_colours.dart';
@@ -26,7 +27,7 @@ class _ExpandableSectionState extends State<ExpandableSection> {
       margin: EdgeInsets.symmetric(horizontal: context.wp(4)),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.divider, width: 1),
+          bottom: BorderSide(color: context.tLine(AppColors.divider), width: 1),
         ),
       ),
       child: Column(
@@ -49,13 +50,13 @@ class _ExpandableSectionState extends State<ExpandableSection> {
                     style: TextStyle(
                       fontSize: context.bodyMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.tFg(AppColors.primary),
                     ),
                   ),
                   Spacer(),
                   Icon(
                     _isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                    color: AppColors.primary,
+                    color: context.tFg(AppColors.primary),
                     size: context.iconMedium,
                   ),
                 ],

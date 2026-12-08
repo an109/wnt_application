@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../T_location/presentation/screen/booking_card.dart';
 
@@ -83,10 +85,10 @@ class _EditSearchDrawerState extends State<_EditSearchDrawer> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
+              GlassCard(borderRadius: BorderRadius.only(bottomLeft: radius, bottomRight: radius), child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius:
                       BorderRadius.only(bottomLeft: radius, bottomRight: radius),
                 ),
@@ -104,7 +106,7 @@ class _EditSearchDrawerState extends State<_EditSearchDrawer> {
                   onDateChanged: (d) => setState(() => _date = d),
                   onTimeChanged: (t) => setState(() => _time = t),
                 ),
-              ),
+              )),
               SizedBox(height: context.h(14)),
               // Close — floating outside the drawer, bottom centre.
               GestureDetector(
@@ -114,12 +116,12 @@ class _EditSearchDrawerState extends State<_EditSearchDrawer> {
                   width: context.w(34),
                   height: context.w(34),
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: context.tBg(Colors.white),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.close_rounded,
-                      size: context.w(20), color: Colors.black87),
+                  child: GlassClose(child: Icon(Icons.close_rounded,
+                      size: context.w(20), color: context.tFg(Colors.black87))),
                 ),
               ),
               SizedBox(height: context.h(16)),

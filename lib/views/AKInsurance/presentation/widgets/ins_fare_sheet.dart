@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../tokens/ins_tokens.dart';
@@ -63,11 +65,11 @@ class InsFareSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [_closeButton(context)]),
         ),
-        Container(
+        GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
           width: double.infinity,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius:
                 BorderRadius.vertical(top: Radius.circular(context.r(20))),
           ),
@@ -90,7 +92,7 @@ class InsFareSheet extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w800,
-                        color: InsTokens.navy,
+                        color: context.tFg(InsTokens.navy),
                       ),
                     ),
                     // SizedBox(height: context.h(6)),
@@ -104,7 +106,7 @@ class InsFareSheet extends StatelessWidget {
                     // ),
                     SizedBox(height: context.h(24)),
                     _row(context, 'Base Fare', baseFare),
-                    const Divider(height: 1, color: InsTokens.line),
+                    Divider(height: 1, color: context.tLine(InsTokens.line)),
                     _row(
                       context,
                       'Taxes & Surcharges',
@@ -117,7 +119,7 @@ class InsFareSheet extends StatelessWidget {
               _footer(context),
             ],
           ),
-        ),
+        )),
       ],
     );
   }
@@ -131,12 +133,12 @@ class InsFareSheet extends StatelessWidget {
         width: context.w(34),
         height: context.w(34),
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.close_rounded,
-            size: context.w(20), color: InsTokens.navy),
+        child: GlassClose(child: Icon(Icons.close_rounded,
+            size: context.w(20), color: context.tFg(InsTokens.navy))),
       ),
     );
   }
@@ -146,7 +148,7 @@ class InsFareSheet extends StatelessWidget {
   Widget _footer(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
@@ -171,7 +173,7 @@ class InsFareSheet extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w700,
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
             ),
@@ -180,7 +182,7 @@ class InsFareSheet extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(24),
                 fontWeight: FontWeight.w700,
-                color: InsTokens.blue,
+                color: context.tFg(InsTokens.blue),
               ),
             ),
           ],
@@ -209,7 +211,7 @@ class InsFareSheet extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w400,
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                 ),
                 // if (note != null) ...[
@@ -230,7 +232,7 @@ class InsFareSheet extends StatelessWidget {
             InsTokens.price(value),
             style: TextStyle(
               fontSize: context.fs(19),
-              color: InsTokens.navy,
+              color: context.tFg(InsTokens.navy),
             ),
           ),
         ],

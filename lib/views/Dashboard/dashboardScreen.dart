@@ -14,6 +14,7 @@ import '../MainApi/presentation/bloc/general_settings_event.dart';
 import '../MainApi/presentation/bloc/general_settings_state.dart';
 import '../MyBookings/Screen/MyBooking_Screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class DashboardScreen extends StatefulWidget {
   final String userEmail;
   final String userName;
@@ -137,7 +138,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: context.tPage(Color(0xFFF5F5F5)),
       body: BlocProvider<GeneralSettingsBloc>(
         create: (_) => sl<GeneralSettingsBloc>()
           ..add(const LoadGeneralSettings(domain: 'thewandernova.com')),
@@ -187,8 +188,8 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
 
     if (bannerUrl == null) {
-      return const DecoratedBox(
-        decoration: BoxDecoration(color: Color(0xFFF5F5F5)),
+      return  DecoratedBox(
+        decoration: BoxDecoration(color: context.tBg(Color(0xFFF5F5F5))),
       );
     }
 
@@ -264,7 +265,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 style: TextStyle(
                   fontSize: context.isMobile ? 24 : 28,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
               const SizedBox(height: 4),
@@ -501,7 +502,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 child: Icon(
                   icon,
                   size: 24,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
 
@@ -512,7 +513,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 style: TextStyle(
                   fontSize: context.bodySmall,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 2,
@@ -529,7 +530,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -562,10 +563,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade50,
+                    color: context.tBg(Colors.grey.shade50),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: Colors.grey.shade200,
+                      color: context.tLine(Colors.grey.shade200),
                     ),
                   ),
                   child: Row(
@@ -573,7 +574,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                       Icon(
                         Icons.tag,
                         size: 18,
-                        color: Colors.grey.shade400,
+                        color: context.tFg(Colors.grey.shade400),
                       ),
 
                       const SizedBox(width: 8),
@@ -583,7 +584,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           'AT - Enter reference number',
                           style: TextStyle(
                             fontSize: context.fs(13),
-                            color: Colors.grey.shade500,
+                            color: context.tFg(Colors.grey.shade500),
                           ),
                         ),
                       ),
@@ -600,13 +601,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.red,
+                  color: context.tBg(Colors.red),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   'Get Itinerary',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     fontSize: context.bodySmall,
                     fontWeight: FontWeight.w600,
                   ),
@@ -687,7 +688,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -702,13 +703,13 @@ class _DashboardScreenState extends State<DashboardScreen>
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.grey.shade50,
+              color: context.tBg(Colors.grey.shade50),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.flight_takeoff,
               size: 48,
-              color: Colors.grey.shade300,
+              color: context.tFg(Colors.grey.shade300),
             ),
           ),
 
@@ -729,7 +730,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             'When you book a trip, you will see your itinerary here.',
             style: TextStyle(
               fontSize: context.fs(13),
-              color: Colors.grey.shade600,
+              color: context.tFg(Colors.grey.shade600),
             ),
             textAlign: TextAlign.center,
           ),
@@ -751,9 +752,9 @@ class _DashboardScreenState extends State<DashboardScreen>
           ),
           title: Row(
             children: [
-              const Icon(
+               Icon(
                 Icons.construction,
-                color: Colors.blue,
+                color: context.tFg(Colors.blue),
                 size: 24,
               ),
               const SizedBox(width: 8),

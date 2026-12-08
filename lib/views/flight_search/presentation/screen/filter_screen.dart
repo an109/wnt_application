@@ -1,4 +1,5 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 // import 'package:wander_nova/UI_helper/currency_converter.dart';
 // import 'package:wander_nova/UI_helper/responsive_layout.dart';
 // import 'package:wander_nova/common_widgets/airline_logo.dart';
@@ -1250,6 +1251,7 @@ import 'package:wander_nova/common_widgets/airline_logo.dart';
 
 import '../../../../core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class FlightFilterResult {
   final RangeValues priceRange;
   final Set<String> selectedAirlines;
@@ -1531,7 +1533,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
       // Dark status-bar icons over the header's white background.
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         // Header lives in the Scaffold's appBar slot so it's painted AFTER
         // the body — its drop shadow stays visible while the list scrolls
         // underneath, matching the bottom bar's behaviour.
@@ -1723,7 +1725,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ),
@@ -1755,16 +1757,16 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
     Widget? trailing,
   }) {
     final hasHeader = trailing != null;
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(16)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: context.w(12.5),
         vertical: context.h(20),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(16)),
-        border: Border.all(color: _sectionBorder, width: 0.5),
+        border: Border.all(color: context.tLine(_sectionBorder), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -1780,8 +1782,8 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
             Container(
               width: double.infinity,
               padding: EdgeInsets.only(bottom: context.h(12)),
-              decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: _stroke, width: 0.5)),
+              decoration:  BoxDecoration(
+                border: Border(bottom: BorderSide(color: context.tLine(_stroke), width: 0.5)),
               ),
               child: Row(
                 children: [
@@ -1793,7 +1795,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                       style: TextStyle(
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w400,
-                        color: AppColors.subhead,
+                        color: context.tFg(AppColors.subhead),
                       ),
                     ),
                   ),
@@ -1808,7 +1810,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w500,
-                color: AppColors.subhead,
+                color: context.tFg(AppColors.subhead),
                 height: 1.5,
               ),
             ),
@@ -1816,7 +1818,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
           child,
         ],
       ),
-    );
+    ));
   }
 
   /// "Select All" text action shown opposite a section title. Toggles all
@@ -1835,7 +1837,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
         style: TextStyle(
           fontSize: context.fs(12),
           fontWeight: FontWeight.w600,
-          color: AppColors.AppBlue,
+          color: context.tFg(AppColors.AppBlue),
         ),
       ),
     );
@@ -1851,15 +1853,15 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
       width: context.w(20),
       height: context.w(20),
       decoration: BoxDecoration(
-        color: selected ? AppColors.AppBlue : Colors.white,
+        color: context.tBg(selected ? AppColors.AppBlue : Colors.white),
         borderRadius: BorderRadius.circular(context.r(4)),
         border: Border.all(
-          color: selected ? AppColors.AppBlue : _stroke,
+          color: context.tLine(selected ? AppColors.AppBlue : _stroke),
           width: selected ? 1 : 0.5,
         ),
       ),
       child: selected
-          ? Icon(Icons.check_rounded, size: context.w(14), color: Colors.white)
+          ? Icon(Icons.check_rounded, size: context.w(14), color: context.tFg(Colors.white))
           : null,
     );
   }
@@ -1896,7 +1898,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                         Text(
                           name,
                           style: TextStyle(
-                              fontSize: context.fs(16), color: AppColors.black),
+                              fontSize: context.fs(16), color: context.tFg(AppColors.black)),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -1906,7 +1908,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                             _money(price),
                             style: TextStyle(
                               fontSize: context.fs(13),
-                              color: AppColors.black,
+                              color: context.tFg(AppColors.black),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -1968,7 +1970,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.black,
+                  color: context.tFg(AppColors.black),
                 ),
               ),
             ),
@@ -1994,7 +1996,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -2014,11 +2016,11 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
             children: [
               GestureDetector(
                 onTap: () => Navigator.maybePop(context),
-                child: Icon(
+                child: GlassClose(size: context.w(34), child: Icon(
                   Icons.close,
                   size: context.w(24),
-                  color: _title900,
-                ),
+                  color: context.tFg(_title900),
+                )),
               ),
               SizedBox(width: context.w(12)),
               Text(
@@ -2026,7 +2028,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                 style: TextStyle(
                   fontSize: context.fs(20),
                   fontWeight: FontWeight.w600,
-                  color: _title900,
+                  color: context.tFg(_title900),
                 ),
               ),
               const Spacer(),
@@ -2035,7 +2037,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                 child: Text(
                   "Reset",
                   style: TextStyle(
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
                   ),
@@ -2095,9 +2097,9 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(4)),
-            color: selected ? AppColors.AppBlue.withValues(alpha: 0.06) : Colors.white,
+            color: context.tBg(selected ? AppColors.AppBlue.withValues(alpha: 0.06) : Colors.white),
             border: Border.all(
-              color: selected ? AppColors.AppBlue : _stroke,
+              color: context.tLine(selected ? AppColors.AppBlue : _stroke),
               width: selected ? 1 : 0.5,
             ),
           ),
@@ -2109,7 +2111,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                 style: TextStyle(
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w600,
-                  color: selected ? AppColors.AppBlue : _title900,
+                  color: context.tFg(selected ? AppColors.AppBlue : _title900),
                 ),
               ),
               SizedBox(height: context.h(2)),
@@ -2117,7 +2119,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                 small,
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                 ),
               ),
               if (price != null) ...[
@@ -2127,7 +2129,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w600,
-                    color: selected ? AppColors.AppBlue : AppColors.subhead,
+                    color: context.tFg(selected ? AppColors.AppBlue : AppColors.subhead),
                   ),
                 ),
               ],
@@ -2233,7 +2235,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
   }
 
   TextStyle get _boundStyle => TextStyle(
-    color: _title900,
+    color: context.tFg(_title900),
     fontWeight: FontWeight.w400,
     fontSize: context.fs(12),
   );
@@ -2258,7 +2260,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
         ),
         valueIndicatorColor: Colors.white,
         valueIndicatorTextStyle: TextStyle(
-          color: _title900,
+          color: context.tFg(_title900),
           fontSize: context.fs(12),
           fontWeight: FontWeight.w600,
         ),
@@ -2311,14 +2313,14 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontSize: context.fs(16), color: AppColors.black),
+                          fontSize: context.fs(16), color: context.tFg(AppColors.black)),
                     ),
                   ),
                   Text(
                     "($count)",
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: Colors.grey.shade500,
+                      color: context.tFg(Colors.grey.shade500),
                     ),
                   ),
                   if (minPrice != null) ...[
@@ -2327,7 +2329,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                       _money(minPrice),
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -2369,11 +2371,11 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.r(4)),
-              color: selected
+              color: context.tBg(selected
                   ? AppColors.AppBlue.withValues(alpha: 0.06)
-                  : Colors.white,
+                  : Colors.white),
               border: Border.all(
-                color: selected ? AppColors.AppBlue : _stroke,
+                color: context.tLine(selected ? AppColors.AppBlue : _stroke),
                 width: selected ? 1 : 0.5,
               ),
             ),
@@ -2387,7 +2389,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w600,
-                    color: selected ? AppColors.AppBlue : AppColors.black,
+                    color: context.tFg(selected ? AppColors.AppBlue : AppColors.black),
                   ),
                 ),
                 SizedBox(height: context.h(2)),
@@ -2395,7 +2397,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
                   hasPrices ? _money(price ?? 0) : '',
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: AppColors.subhead,
+                    color: context.tFg(AppColors.subhead),
                   ),
                 ),
               ],
@@ -2425,14 +2427,14 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
   }
 
   Widget _buildBottomBar() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.r(24))), child: Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: context.w(19),
         vertical: context.h(12),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.r(24))),
         boxShadow: [
           BoxShadow(
@@ -2448,7 +2450,7 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
         child: ElevatedButton(
           onPressed: _apply,
           style: ElevatedButton.styleFrom(
-            backgroundColor: _orange,
+            backgroundColor: context.tBg(_orange),
             elevation: 0,
             padding: EdgeInsets.symmetric(
               horizontal: context.w(16),
@@ -2462,12 +2464,12 @@ class _FlightFilterScreenState extends State<FlightFilterScreen> {
             "APPLY FILTER",
             style: TextStyle(
               fontSize: context.fs(14),
-              color: AppColors.white,
+              color: context.tFg(AppColors.white),
               fontWeight: FontWeight.w600,
             ),
           ),
         ),
       ),
-    );
+    ));
   }
 }

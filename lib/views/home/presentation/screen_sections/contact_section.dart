@@ -3,13 +3,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(
         horizontal: context.w(20),
         vertical: context.h(40),
@@ -23,7 +24,7 @@ class ContactSection extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: context.fs(24),
               fontWeight: FontWeight.w700,
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
             ),
           ),
           SizedBox(height: context.h(4)),
@@ -32,7 +33,7 @@ class ContactSection extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: context.fs(11),
               fontWeight: FontWeight.w600,
-              color: Colors.grey[600],
+              color: context.tFg(Colors.grey[600]!),
               letterSpacing: 0.5,
             ),
           ),
@@ -46,7 +47,7 @@ class ContactSection extends StatelessWidget {
                 'For legal inquiries, grievances, operational support, or questions about our services, you can contact the Wander Nova corporate headquarters.',
                 style: GoogleFonts.inter(
                   fontSize: context.fs(14),
-                  color: Colors.grey[700],
+                  color: context.tFg(Colors.grey[700]!),
                   height: 1.6,
                 ),
               ),
@@ -94,7 +95,7 @@ class ContactSection extends StatelessWidget {
       children: [
         Icon(
           icon,
-          color: Colors.green[600],
+          color: context.tFg(Colors.green[600]!),
           size: context.w(16),
         ),
         SizedBox(width: context.w(8)),
@@ -103,7 +104,7 @@ class ContactSection extends StatelessWidget {
             text,
             style: GoogleFonts.inter(
               fontSize: context.fs(14),
-              color: isLink ? AppColors.primary : Colors.grey[800],
+              color: context.tFg(isLink ? AppColors.primary : Colors.grey[800]!),
               fontWeight: isLink ? FontWeight.w600 : FontWeight.normal,
               height: 1.5,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/currency_converter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -26,6 +27,7 @@ import 'package:wander_nova/views/AKSelectSsr/domain/usecase/AKSelectSsr_usecase
 
 import 'booking_screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 const _blue = Color(0xFF1769F6);
 const _navy = Color(0xFF071638);
 const _border = Color(0xFFE2E7F0);
@@ -546,7 +548,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -559,9 +561,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 children: [
                   // Opaque so a page never shows another tab's content behind
                   // it while the PageView is mid-transition.
-                  ColoredBox(color: Colors.white, child: _seatsPage(context)),
-                  ColoredBox(color: Colors.white, child: _mealsPage(context)),
-                  ColoredBox(color: Colors.white, child: _baggagePage(context)),
+                  ColoredBox(color: context.tBg(Colors.white), child: _seatsPage(context)),
+                  ColoredBox(color: context.tBg(Colors.white), child: _mealsPage(context)),
+                  ColoredBox(color: context.tBg(Colors.white), child: _baggagePage(context)),
                 ],
               ),
             ),
@@ -585,14 +587,14 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
               'assets/NewIcons/arrowBack.png',
               width: context.w(24),
               height: context.h(24),
-              color: _title900,
+              color: context.tFg(_title900),
             ),
           ),
           SizedBox(width: context.w(12)),
           Expanded(
             child: Text(
               'Add-ons',
-              style: TextStyle(color: _title900, fontSize: context.fs(20), fontWeight: FontWeight.w600),
+              style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(20), fontWeight: FontWeight.w600),
             ),
           ),
           if (widget.route.from.isNotEmpty) ...[
@@ -609,7 +611,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             child: Text(
               'Skip',
               style: TextStyle(
-                color: AppColors.subhead,
+                color: context.tFg(AppColors.subhead),
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
               ),
@@ -666,7 +668,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
         SizedBox(width: context.w(8)),
         Text(
           _routeLabel(),
-          style: TextStyle(color: _title900, fontSize: context.fs(14), fontWeight: FontWeight.w700),
+          style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(14), fontWeight: FontWeight.w700),
         ),
       ],
     );
@@ -722,10 +724,10 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
         duration: const Duration(milliseconds: 180),
         padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(6)),
         decoration: BoxDecoration(
-          color: active ? AppColors.AppBlue : Colors.white.withValues(alpha: 0.5),
+          color: context.tBg(active ? AppColors.AppBlue : Colors.white.withValues(alpha: 0.5)),
           borderRadius: BorderRadius.circular(context.r(20)),
           border: Border.all(
-            color: active ? AppColors.AppBlue : const Color(0xFFB0C4DE),
+            color: context.tLine(active ? AppColors.AppBlue : const Color(0xFFB0C4DE)),
             width: 1.2,
           ),
         ),
@@ -742,7 +744,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             Text(
               _legPillLabel(index),
               style: TextStyle(
-                color: active ? Colors.white : _title900,
+                color: context.tFg(active ? Colors.white : _title900),
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
               ),
@@ -759,12 +761,12 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(20)),
-      decoration: const BoxDecoration(
+      decoration:  BoxDecoration(
         // Figma: linear-gradient(-75deg, #FFFFFF 44%, rgba(128,218,255,.894) 176%)
         gradient: LinearGradient(
           begin: Alignment(0.9, -1),
           end: Alignment(-0.5, 1),
-          colors: [Color(0xE480DAFF), Colors.white],
+          colors: [context.tBg(Color(0xE480DAFF)), context.tBg(Colors.white)],
           stops: [0.0, 0.62],
         ),
       ),
@@ -787,7 +789,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   Text(
                     _routeLabel(),
                     style: TextStyle(
-                      color: _title900,
+                      color: context.tFg(_title900),
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w700,
                       height: 1.4,
@@ -797,7 +799,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                     route.airline.isNotEmpty ? route.airline : _routeLabel(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: _title900, fontSize: context.fs(12), height: 1.33),
+                    style: TextStyle(color: context.tFg(_title900), fontSize: context.fs(12), height: 1.33),
                   ),
                 ],
               ),
@@ -823,7 +825,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(8)),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.34),
+                color: context.tBg(Colors.white.withValues(alpha: 0.34)),
                 borderRadius: BorderRadius.circular(context.r(8)),
               ),
               child: Row(
@@ -832,13 +834,13 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   Text(
                     'Change Flight',
                     style: TextStyle(
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   SizedBox(width: context.w(6)),
-                  Icon(Icons.keyboard_arrow_down_rounded, size: context.w(14), color: AppColors.AppBlue),
+                  Icon(Icons.keyboard_arrow_down_rounded, size: context.w(14), color: context.tFg(AppColors.AppBlue)),
                 ],
               ),
             ),
@@ -861,7 +863,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
       height: context.h(116),
       // `clipBehavior` needs a real decoration (Container asserts
       // `decoration != null || clipBehavior == Clip.none`).
-      decoration: const BoxDecoration(color: Color(0xA3000000)), // black @ 64%
+      decoration:  BoxDecoration(color: context.tBg(Color(0xA3000000))), // black @ 64%
       clipBehavior: Clip.hardEdge,
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -897,8 +899,8 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   width: boxW,
                   height: boxH,
                   decoration: BoxDecoration(
-                    color: const Color(0x57FF383C), // rgba(255,56,60,0.34)
-                    border: Border.all(color: const Color(0xFFFF383C)),
+                    color: context.tBg(Color(0x57FF383C)), // rgba(255,56,60,0.34)
+                    border: Border.all(color: context.tLine(Color(0xFFFF383C))),
                     borderRadius: BorderRadius.circular(context.r(4)),
                   ),
                 ),
@@ -916,8 +918,8 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
   /// page settles. Nothing here calls `setState` while scrolling.
   Widget _tabBar(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      decoration:  BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.tLine(Color(0xFFE5E7EB)))),
       ),
       child: ValueListenableBuilder<double>(
         valueListenable: _pageOffset,
@@ -960,7 +962,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                     child: Container(
                       width: tabWidth,
                       height: 2,
-                      color: AppColors.AppBlue,
+                      color: context.tBg(AppColors.AppBlue),
                     ),
                   ),
                 ],
@@ -992,16 +994,16 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 padding: EdgeInsets.symmetric(horizontal: context.w(14)),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: active ? _blue : Colors.white,
+                  color: context.tBg(active ? _blue : Colors.white),
                   borderRadius: BorderRadius.circular(context.r(18)),
-                  border: Border.all(color: active ? _blue : _border),
+                  border: Border.all(color: context.tLine(active ? _blue : _border)),
                 ),
                 child: Text(
                   p.label,
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
-                    color: active ? Colors.white : _navy,
+                    color: context.tFg(active ? Colors.white : _navy),
                   ),
                 ),
               ),
@@ -1121,7 +1123,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           height: context.h(10),
           margin: EdgeInsets.only(bottom: context.h(10)),
           decoration: BoxDecoration(
-            color: const Color(0xFFE7EAF2),
+            color: context.tBg(Color(0xFFE7EAF2)),
             borderRadius: BorderRadius.circular(context.r(6)),
           ),
         );
@@ -1133,14 +1135,14 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           bar(220),
           SizedBox(height: context.h(16)),
           Expanded(
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.r(24)), child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(24)),
               ),
               alignment: Alignment.center,
               child: const AppLoadingView(message: 'Loading seat map…'),
-            ),
+            )),
           ),
         ],
       ),
@@ -1157,7 +1159,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
       padding: EdgeInsets.only(left: context.w(4)),
       child: Text(
         text,
-        style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w900, color: _navy),
+        style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w900, color: context.tFg(_navy)),
       ),
     );
   }
@@ -1240,7 +1242,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w700,
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                 ),
               ),
               SizedBox(height: context.h(12)),
@@ -1256,7 +1258,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.subhead,
+                      color: context.tFg(AppColors.subhead),
                     ),
                   ),
                 ),
@@ -1284,7 +1286,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w700,
-                            color: AppColors.subhead,
+                            color: context.tFg(AppColors.subhead),
                           ),
                         ),
                       ),
@@ -1348,9 +1350,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
 
     Border? border;
     if (inactive) {
-      border = Border.all(color: const Color(0xFFF1F5F9));
+      border = Border.all(color: context.tLine(Color(0xFFF1F5F9)));
     } else if (nonReclining) {
-      border = const Border(bottom: BorderSide(color: Colors.black, width: 2));
+      border =  Border(bottom: BorderSide(color: context.tLine(Colors.black), width: 2));
     }
 
     List<BoxShadow>? shadow;
@@ -1395,18 +1397,18 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: bg,
+        color: context.tBg(bg),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: border,
         boxShadow: shadow,
       ),
       child: inactive
-          ? Icon(Icons.close_rounded, size: size * 0.3, color: const Color(0xFFCBD5E1))
+          ? Icon(Icons.close_rounded, size: size * 0.3, color: context.tFg(Color(0xFFCBD5E1)))
           : label.isEmpty
               ? null
               : Text(label,
                   style: TextStyle(
-                      fontSize: context.fs(10), fontWeight: FontWeight.w700, color: fg)),
+                      fontSize: context.fs(10), fontWeight: FontWeight.w700, color: context.tFg(fg))),
     );
 
     return Tooltip(
@@ -1440,7 +1442,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                     width: context.w(13),
                     height: context.w(13),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF383C),
+                      color: context.tBg(Color(0xFFFF383C)),
                       borderRadius: BorderRadius.circular(context.r(4)),
                     ),
                   ),
@@ -1451,8 +1453,8 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   top: -context.h(5),
                   child: Container(
                     padding: EdgeInsets.all(context.w(1)),
-                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                    child: Icon(Icons.check_circle, size: context.w(15), color: const Color(0xFF34C759)),
+                    decoration:  BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
+                    child: Icon(Icons.check_circle, size: context.w(15), color: context.tFg(Color(0xFF34C759))),
                   ),
                 ),
               if (isMine)
@@ -1485,12 +1487,12 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
             padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(4)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(6)),
-              border: Border.all(color: AppColors.AppBlue.withValues(alpha: 0.4)),
+              border: Border.all(color: context.tLine(AppColors.AppBlue.withValues(alpha: 0.4))),
               boxShadow: [
                 BoxShadow(
                     color: Colors.black.withValues(alpha: 0.12),
@@ -1505,14 +1507,14 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
               style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.AppBlue),
+                  color: context.tFg(AppColors.AppBlue)),
             ),
-          ),
+          )),
           Transform.translate(
             offset: Offset(0, -context.h(3)),
             child: Transform.rotate(
               angle: 0.785398,
-              child: Container(width: context.w(7), height: context.w(7), color: Colors.white),
+              child: Container(width: context.w(7), height: context.w(7), color: context.tBg(Colors.white)),
             ),
           ),
         ],
@@ -1568,29 +1570,29 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           if (standard.isNotEmpty)
             _legendChip(context,
                 color: AppColors.AppBlue.withValues(alpha: 0.24),
-                border: Border.all(color: _stroke),
+                border: Border.all(color: context.tLine(_stroke)),
                 label: range(standard)),
           if (premium.isNotEmpty)
             _legendChip(context, color: AppColors.AppBlue, label: range(premium)),
           _legendChip(context,
               color: Colors.white,
-              border: Border.all(color: _stroke),
+              border: Border.all(color: context.tLine(_stroke)),
               label: 'Exit Row Seats',
               cornerMark: true),
           _legendChip(context,
               color: Colors.white,
-              border: Border.all(color: _stroke),
+              border: Border.all(color: context.tLine(_stroke)),
               label: 'Extra Legroom',
               xl: true),
           _legendChip(context,
               color: Colors.white,
-              border: const Border(bottom: BorderSide(color: Colors.black, width: 2)),
+              border:  Border(bottom: BorderSide(color: context.tLine(Colors.black), width: 2)),
               label: 'Non Reclining'),
         ];
 
         return Container(
           width: double.infinity,
-          color: const Color(0xFFF1F5F9),
+          color: context.tBg(Color(0xFFF1F5F9)),
           padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(6)),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -1628,7 +1630,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
               Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: color,
+                  color: context.tBg(color),
                   border: border,
                   borderRadius: BorderRadius.circular(context.r(2)),
                 ),
@@ -1637,7 +1639,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                         style: TextStyle(
                             fontSize: context.fs(4),
                             fontWeight: FontWeight.w900,
-                            color: _title900))
+                            color: context.tFg(_title900)))
                     : null,
               ),
               if (cornerMark)
@@ -1649,14 +1651,14 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                     child: Container(
                         width: context.w(7),
                         height: context.w(7),
-                        color: const Color(0xFFFF383C)),
+                        color: context.tBg(Color(0xFFFF383C))),
                   ),
                 ),
             ],
           ),
         ),
         SizedBox(width: context.w(4)),
-        Text(label, style: TextStyle(fontSize: context.fs(8), color: AppColors.subhead)),
+        Text(label, style: TextStyle(fontSize: context.fs(8), color: context.tFg(AppColors.subhead))),
       ],
     );
   }
@@ -1703,7 +1705,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.subhead),
+                    color: context.tFg(AppColors.subhead)),
               ));
               sections.add(SizedBox(height: context.h(16)));
               for (int i = 0; i < visible.length; i++) {
@@ -1836,10 +1838,10 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
       height: context.w(size),
       padding: EdgeInsets.all(context.w(size * 0.21)),
       decoration: BoxDecoration(
-        border: Border.all(color: c),
+        border: Border.all(color: context.tLine(c)),
         borderRadius: BorderRadius.circular(context.r(2)),
       ),
-      child: Container(decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+      child: Container(decoration: BoxDecoration(color: context.tBg(c), shape: BoxShape.circle)),
     );
   }
 
@@ -1858,9 +1860,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           duration: const Duration(milliseconds: 140),
           padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(4)),
           decoration: BoxDecoration(
-            color: active ? c.withValues(alpha: 0.08) : Colors.white,
+            color: context.tBg(active ? c.withValues(alpha: 0.08) : Colors.white),
             borderRadius: BorderRadius.circular(context.r(4)),
-            border: Border.all(color: active ? c : _stroke, width: 0.5),
+            border: Border.all(color: context.tLine(active ? c : _stroke), width: 0.5),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1872,7 +1874,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.subhead),
+                    color: context.tFg(AppColors.subhead)),
               ),
             ],
           ),
@@ -1897,17 +1899,17 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             child: Container(
               padding: EdgeInsets.all(context.w(6)),
               decoration: BoxDecoration(
-                  color: Colors.black, borderRadius: BorderRadius.circular(context.r(4))),
+                  color: context.tBg(Colors.black), borderRadius: BorderRadius.circular(context.r(4))),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.restaurant_menu, size: context.w(10), color: Colors.white),
+                  Icon(Icons.restaurant_menu, size: context.w(10), color: context.tFg(Colors.white)),
                   SizedBox(width: context.w(8)),
                   Text('Menu',
                       style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w500,
-                          color: Colors.white)),
+                          color: context.tFg(Colors.white))),
                 ],
               ),
             ),
@@ -1936,12 +1938,12 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
         width: context.w(200),
         child: Material(
           color: Colors.transparent,
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
             padding: EdgeInsets.all(context.w(12)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(8)),
-              border: Border.all(color: _stroke, width: 0.5),
+              border: Border.all(color: context.tLine(_stroke), width: 0.5),
               boxShadow: [
                 BoxShadow(
                     color: Colors.black.withValues(alpha: 0.12),
@@ -1963,7 +1965,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: i == 0 ? FontWeight.w600 : FontWeight.w400,
-                            color: i == 0 ? AppColors.AppBlue : Colors.black,
+                            color: context.tFg(i == 0 ? AppColors.AppBlue : Colors.black),
                           ),
                         ),
                       ),
@@ -1972,7 +1974,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: i == 0 ? FontWeight.w600 : FontWeight.w400,
-                          color: i == 0 ? AppColors.AppBlue : Colors.black,
+                          color: context.tFg(i == 0 ? AppColors.AppBlue : Colors.black),
                         ),
                       ),
                     ],
@@ -1980,7 +1982,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 ],
               ],
             ),
-          ),
+          )),
         ),
       ),
     ];
@@ -2000,9 +2002,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12.5)),
       decoration: BoxDecoration(
-        color: selected ? AppColors.AppBlue.withValues(alpha: 0.04) : Colors.white,
+        color: context.tBg(selected ? AppColors.AppBlue.withValues(alpha: 0.04) : Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: selected ? AppColors.AppBlue : _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(selected ? AppColors.AppBlue : _stroke), width: 0.5),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2039,7 +2041,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w400,
-                            color: AppColors.subhead,
+                            color: context.tFg(AppColors.subhead),
                             height: 1.35,
                           ),
                         ),
@@ -2057,7 +2059,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF16A34A),
+                                  color: context.tFg(Color(0xFF16A34A)),
                                 ),
                               )
                             : Text.rich(
@@ -2067,7 +2069,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                                     style: TextStyle(
                                       fontSize: context.fs(14),
                                       fontWeight: FontWeight.w700,
-                                      color: _title900,
+                                      color: context.tFg(_title900),
                                     ),
                                   ),
                                   TextSpan(
@@ -2075,7 +2077,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                                     style: TextStyle(
                                       fontSize: context.fs(10),
                                       fontWeight: FontWeight.w400,
-                                      color: AppColors.subhead,
+                                      color: context.tFg(AppColors.subhead),
                                     ),
                                   ),
                                 ]),
@@ -2099,13 +2101,13 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           onTap: onTap,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(8)),
-            child: Icon(icon, size: context.w(12), color: onTap == null ? _stroke : _title900),
+            child: Icon(icon, size: context.w(12), color: context.tFg(onTap == null ? _stroke : _title900)),
           ),
         );
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.tLine(Color(0xFFE2E8F0))),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -2117,7 +2119,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             child: Text(
               '$qty',
               style: TextStyle(
-                  fontSize: context.fs(14), fontWeight: FontWeight.w600, color: _title900),
+                  fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(_title900)),
             ),
           ),
           btn(Icons.add, qty < maxQ ? () => _setMealQty(e, qty + 1) : null),
@@ -2138,9 +2140,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(6)),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: _stroke, width: 0.5)),
+      decoration:  BoxDecoration(
+        color: context.tBg(Colors.white),
+        border: Border(top: BorderSide(color: context.tLine(_stroke), width: 0.5)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2152,11 +2154,11 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
               Text(
                 '${picks.length} meal(s) Selected',
                 style: TextStyle(
-                    fontSize: context.fs(12), fontWeight: FontWeight.w500, color: Colors.black),
+                    fontSize: context.fs(12), fontWeight: FontWeight.w500, color: context.tFg(Colors.black)),
               ),
               Text(
                 '$paxWithMeal of ${_pax.length} Meal(s) Selected',
-                style: TextStyle(fontSize: context.fs(8), color: const Color(0xFF0B9D9D)),
+                style: TextStyle(fontSize: context.fs(8), color: context.tFg(Color(0xFF0B9D9D))),
               ),
             ],
           ),
@@ -2168,14 +2170,14 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
               Text(
                 _displayAmount(total),
                 style: TextStyle(
-                    fontSize: context.fs(12), fontWeight: FontWeight.w700, color: Colors.black),
+                    fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(Colors.black)),
               ),
               Text(
                 'Added to fare',
                 style: TextStyle(
                     fontSize: context.fs(8),
                     fontWeight: FontWeight.w400,
-                    color: AppColors.subhead),
+                    color: context.tFg(AppColors.subhead)),
               ),
             ],
           ),
@@ -2326,9 +2328,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             width: double.infinity,
             padding: EdgeInsets.all(context.w(12)),
             decoration: BoxDecoration(
-              color: selected ? pri.withValues(alpha: 0.04) : Colors.white,
+              color: context.tBg(selected ? pri.withValues(alpha: 0.04) : Colors.white),
               borderRadius: BorderRadius.circular(context.r(8)),
-              border: Border.all(color: selected ? pri : _stroke, width: 0.5),
+              border: Border.all(color: context.tLine(selected ? pri : _stroke), width: 0.5),
             ),
             child: Row(
               children: [
@@ -2337,7 +2339,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   width: context.w(16.5),
                   height: context.h(23.5),
                   fit: BoxFit.contain,
-                  color: pri,
+                  color: context.tFg(pri),
                 ),
                 SizedBox(width: context.w(12)),
                 Expanded(
@@ -2350,7 +2352,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
-                          color: _title900,
+                          color: context.tFg(_title900),
                           letterSpacing: 0.14,
                         ),
                       ),
@@ -2362,7 +2364,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                             style: TextStyle(
                               fontSize: context.fs(8),
                               fontWeight: FontWeight.w500,
-                              color: AppColors.subhead,
+                              color: context.tFg(AppColors.subhead),
                             ),
                           ),
                         ),
@@ -2376,7 +2378,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF16A34A),
+                          color: context.tFg(Color(0xFF16A34A)),
                         ),
                       )
                     : Text.rich(
@@ -2386,7 +2388,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                             style: TextStyle(
                               fontSize: context.fs(14),
                               fontWeight: FontWeight.w600,
-                              color: _title900,
+                              color: context.tFg(_title900),
                               letterSpacing: 0.14,
                             ),
                           ),
@@ -2395,7 +2397,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                             style: TextStyle(
                               fontSize: context.fs(8),
                               fontWeight: FontWeight.w600,
-                              color: AppColors.subhead,
+                              color: context.tFg(AppColors.subhead),
                             ),
                           ),
                         ]),
@@ -2411,8 +2413,8 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 width: context.w(22),
                 height: context.w(22),
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(color: pri, shape: BoxShape.circle),
-                child: Icon(Icons.check, size: context.w(13), color: Colors.white),
+                decoration: BoxDecoration(color: context.tBg(pri), shape: BoxShape.circle),
+                child: Icon(Icons.check, size: context.w(13), color: context.tFg(Colors.white)),
               ),
             ),
         ],
@@ -2436,9 +2438,9 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(6)),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: _stroke, width: 0.5)),
+      decoration:  BoxDecoration(
+        color: context.tBg(Colors.white),
+        border: Border(top: BorderSide(color: context.tLine(_stroke), width: 0.5)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -2456,13 +2458,13 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 if (detail.isNotEmpty)
                   Text(
                     detail,
-                    style: TextStyle(fontSize: context.fs(8), color: const Color(0xFF0B9D9D)),
+                    style: TextStyle(fontSize: context.fs(8), color: context.tFg(Color(0xFF0B9D9D))),
                   ),
               ],
             ),
@@ -2477,7 +2479,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w700,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               Text(
@@ -2485,7 +2487,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(8),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                 ),
               ),
             ],
@@ -2500,7 +2502,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           margin: EdgeInsets.only(bottom: context.h(12)),
           height: context.h(70),
           decoration: BoxDecoration(
-            color: const Color(0xFFF3F5F9),
+            color: context.tBg(Color(0xFFF3F5F9)),
             borderRadius: BorderRadius.circular(context.r(12)),
           ),
         );
@@ -2539,21 +2541,21 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
               height: context.w(64),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                  color: Colors.white, shape: BoxShape.circle, border: Border.all(color: _border)),
-              child: Icon(icon, size: context.w(28), color: _muted),
+                  color: context.tBg(Colors.white), shape: BoxShape.circle, border: Border.all(color: context.tLine(_border))),
+              child: Icon(icon, size: context.w(28), color: context.tFg(_muted)),
             ),
             SizedBox(height: context.h(14)),
             Text(
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: context.fs(13), color: _muted, fontWeight: FontWeight.w600),
+                  fontSize: context.fs(13), color: context.tFg(_muted), fontWeight: FontWeight.w600),
             ),
             SizedBox(height: context.h(6)),
             Text(
               'You can still continue with your booking.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.fs(11.5), color: _muted.withValues(alpha: 0.8)),
+              style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(_muted.withValues(alpha: 0.8))),
             ),
           ],
         ),
@@ -2611,7 +2613,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(19), vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
               color: Colors.black.withValues(alpha: 0.12),
@@ -2640,7 +2642,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: _title900,
+                          color: context.tFg(_title900),
                           fontSize: context.fs(24),
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.6,
@@ -2648,7 +2650,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                       ),
                     ),
                     SizedBox(width: context.w(4)),
-                    Icon(Icons.info, size: context.w(12), color: AppColors.subhead),
+                    Icon(Icons.info, size: context.w(12), color: context.tFg(AppColors.subhead)),
                   ],
                 ),
                 // This total covers the whole party, so it says so for
@@ -2657,7 +2659,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   'FOR ${widget.travellerCount} '
                   '${widget.travellerCount > 1 ? 'TRAVELLERS' : 'ADULT'}',
                   style: TextStyle(
-                      color: AppColors.subhead,
+                      color: context.tFg(AppColors.subhead),
                       fontSize: context.fs(8),
                       fontWeight: FontWeight.w700),
                 ),
@@ -2671,7 +2673,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
             child: ElevatedButton(
               onPressed: _submitting ? null : _nextPage,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
                 disabledBackgroundColor: AppColors.OrangeColor.withValues(alpha: 0.6),
                 elevation: 0,
                 padding: EdgeInsets.symmetric(horizontal: context.w(24)),
@@ -2681,12 +2683,12 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                   ? SizedBox(
                       width: context.w(18),
                       height: context.w(18),
-                      child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
                     )
                   : Text(
                       'CONTINUE',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600),
                     ),

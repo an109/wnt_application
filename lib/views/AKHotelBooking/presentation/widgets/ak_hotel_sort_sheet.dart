@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/newUIWidgets/sheetActionButtons.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -107,11 +109,11 @@ class _AkHotelSortSheetContentState extends State<_AkHotelSortSheetContent> {
       children: [
         Padding(
           padding: EdgeInsets.only(top: context.h(closeButtonSpace)),
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))), child: Container(
             width: double.infinity,
             padding: EdgeInsets.fromLTRB(context.gapLarge, context.gapMedium, context.gapLarge, 0),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))),
             ),
             child: Column(
@@ -124,14 +126,14 @@ class _AkHotelSortSheetContentState extends State<_AkHotelSortSheetContent> {
                     height: context.h(5),
                     margin: EdgeInsets.only(bottom: context.gapLarge),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFD9D9E0),
+                      color: context.tBg(const Color(0xFFD9D9E0)),
                       borderRadius: BorderRadius.circular(context.r(4)),
                     ),
                   ),
                 ),
                 Text(
                   'Sort by',
-                  style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: _muted),
+                  style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(_muted)),
                 ),
                 SizedBox(height: context.gapMedium),
                 // "Popularity" carries no AkHotelSortOption of its own —
@@ -148,7 +150,7 @@ class _AkHotelSortSheetContentState extends State<_AkHotelSortSheetContent> {
                 SizedBox(height: context.gapLarge),
               ],
             ),
-          ),
+          )),
         ),
         Positioned(
           top: 0,
@@ -159,11 +161,11 @@ class _AkHotelSortSheetContentState extends State<_AkHotelSortSheetContent> {
               width: context.w(32),
               height: context.w(32),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 shape: BoxShape.circle,
                 boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8, offset: const Offset(0, 2))],
               ),
-              child: Icon(Icons.close_rounded, size: context.w(16), color: AppColors.navy),
+              child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(16), color: context.tFg(AppColors.navy))),
             ),
           ),
         ),
@@ -185,7 +187,7 @@ class _AkHotelSortSheetContentState extends State<_AkHotelSortSheetContent> {
                 style: TextStyle(
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.black,
+                  color: context.tFg(AppColors.black),
                 ),
               ),
             ),
@@ -202,15 +204,15 @@ class _AkHotelSortSheetContentState extends State<_AkHotelSortSheetContent> {
       height: context.w(18),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: selected ? AppColors.AppBlue : const Color(0xFFD9D9E0), width: 1),
-        color: Colors.white,
+        border: Border.all(color: context.tLine(selected ? AppColors.AppBlue : const Color(0xFFD9D9E0)), width: 1),
+        color: context.tBg(Colors.white),
       ),
       child: selected
           ? Center(
               child: Container(
                 width: context.w(11),
                 height: context.w(11),
-                decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.AppBlue),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: context.tBg(AppColors.AppBlue)),
               ),
             )
           : null,

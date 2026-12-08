@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -86,7 +88,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
     final showRecent = query.trim().isEmpty && _recent.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +96,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
             _searchField(),
             SizedBox(height: context.h(12)),
             _currentLocationRow(),
-            const Divider(height: 1, color: DiyTokens.line),
+            Divider(height: 1, color: context.tLine(DiyTokens.line)),
             Expanded(
               child: ListView(
                 padding: EdgeInsets.only(bottom: context.h(24)),
@@ -114,7 +116,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
                         'No departure city matches "$query".',
                         style: TextStyle(
                           fontSize: context.fs(13),
-                          color: DiyTokens.subGrey,
+                          color: context.tFg(DiyTokens.subGrey),
                         ),
                       ),
                     ),
@@ -135,13 +137,13 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
         context.w(14),
         0,
       ),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
         height: context.h(46),
         padding: EdgeInsets.symmetric(horizontal: context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: DiyTokens.blue, width: 1.4),
+          border: Border.all(color: context.tLine(DiyTokens.blue), width: 1.4),
         ),
         child: Row(
           children: [
@@ -151,7 +153,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
               child: Icon(
                 Icons.arrow_back,
                 size: context.w(20),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
             SizedBox(width: context.w(12)),
@@ -165,14 +167,14 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
                   hintText: 'Starting From...',
                   hintStyle: TextStyle(
                     fontSize: context.fs(14),
-                    color: DiyTokens.labelGrey,
+                    color: context.tFg(DiyTokens.labelGrey),
                   ),
                   border: InputBorder.none,
                   isDense: true,
                 ),
                 style: TextStyle(
                   fontSize: context.fs(14),
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ),
@@ -182,12 +184,12 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
                 child: Icon(
                   Icons.close,
                   size: context.w(18),
-                  color: DiyTokens.labelGrey,
+                  color: context.tFg(DiyTokens.labelGrey),
                 ),
               ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -211,14 +213,14 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
                 ),
               )
             else
-              Icon(Icons.near_me, size: context.w(18), color: DiyTokens.navy),
+              Icon(Icons.near_me, size: context.w(18), color: context.tFg(DiyTokens.navy)),
             SizedBox(width: context.w(12)),
             Text(
               _locating ? 'Finding you…' : 'Use current location',
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ],
@@ -241,7 +243,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
           fontSize: context.fs(10),
           fontWeight: FontWeight.w700,
           letterSpacing: 0.8,
-          color: DiyTokens.labelGrey,
+          color: context.tFg(DiyTokens.labelGrey),
         ),
       ),
     );
@@ -260,7 +262,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
             Icon(
               recent ? Icons.history : Icons.location_on_outlined,
               size: context.w(18),
-              color: recent ? DiyTokens.blue : const Color(0xFFC7CCD6),
+              color: context.tFg(recent ? DiyTokens.blue : const Color(0xFFC7CCD6)),
             ),
             SizedBox(width: context.w(14)),
             Expanded(
@@ -272,7 +274,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   if (origin.state.isNotEmpty && origin.state != origin.name)
@@ -280,7 +282,7 @@ class _DiyOriginSearchScreenState extends State<DiyOriginSearchScreen> {
                       origin.state,
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                 ],

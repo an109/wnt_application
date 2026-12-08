@@ -1,6 +1,11 @@
 import 'package:wander_nova/views/MyBookings/Screen/MyBooking_Screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/views/countries/presentation/bloc/country_bloc.dart';
+import 'package:wander_nova/views/countries/presentation/bloc/country_event.dart';
+import 'package:wander_nova/views/countries/presentation/bloc/country_state.dart';
+import 'package:wander_nova/views/AKInsurance/domain/usecase/AKInsurance_usecase.dart';
+import 'package:wander_nova/views/AKInsurance/domain/entity/AKInsurance_entity.dart';
 import 'package:wander_nova/views/wishlist/wishlist_screen.dart';
 import 'package:wander_nova/views/ScratchReward/scratch_reward_service.dart';
 import 'package:flutter/services.dart';
@@ -30,7 +35,6 @@ import '../../../flight_popularDestination/presentation/bloc/destination_bloc.da
 import '../../../flight_popularDestination/presentation/bloc/destination_event.dart';
 import '../../../notifications/notifications_screen.dart';
 import '../../../travel_stories/presentation/bloc/travel_stories_bloc.dart';
-import '../../../travel_stories/presentation/bloc/travel_stories_event.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_bloc.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_event.dart';
 import '../../../visa/presentation/screen/visa_screen.dart';
@@ -38,6 +42,8 @@ import '../../../AKInsurance/presentation/screens/ins_home_screen.dart';
 import '../../flight/flight_screen.dart';
 import '../../../offers/offers_screen.dart';
 import '../widgets/home_sections.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import '../widgets/whats_new/whats_new_section.dart';
 import '../widgets/animated_search_hints.dart';
 import '../widgets/shimmer_border.dart';
 import '../widgets/home_top_widgets.dart';
@@ -47,6 +53,7 @@ import '../festive/santa_feature_tour.dart';
 // import '../festive/santa_mascot.dart'; // floating Santa removed
 import '../festive/welcome_reward.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Remembers the hero banner URL the General Settings API last returned and
 /// keeps it warm in the image caches.
 ///
@@ -182,6 +189,22 @@ class _HomeScreenState extends State<HomeScreen> {
     // }
     // The welcome-reward popup isn't seasonal, so always check on open.
     WidgetsBinding.instance.addPostFrameCallback((_) => _startFestive());
+    // Warm what the Insurance landing waits on, once home has settled, so
+    // tapping Insurance opens straight onto the form.
+    Future.delayed(const Duration(seconds: 2), _prefetchInsurance);
+  }
+
+  void _prefetchInsurance() {
+    if (!mounted) return;
+    final countries = context.read<CountryBloc>();
+    if (countries.state is! CountryLoaded && countries.state is! CountryLoading) {
+      countries.add(const LoadCountriesEvent());
+    }
+    // The repository caches the answer; failures are ignored (the screen
+    // retries on open as before).
+    sl<AkInsuranceProviderChecklistUseCase>()
+        .call(const AkInsuranceProviderChecklistRequestEntity())
+        .ignore();
   }
 
   // Old flow: seasonal congrats popup once a day for everyone.
@@ -278,6 +301,9 @@ class _HomeScreenState extends State<HomeScreen> {
           : (claim.isReferral ? SignupRewardKind.referral : SignupRewardKind.uniqueCode);
       final name = await WelcomeReward.firstName();
       await WelcomeReward.clearPending();
+      // Plain "Welcome back" popup after a normal login is switched off;
+      // only new signups get a welcome popup.
+      if (!isSignup) return;
       if (!mounted) return;
       // if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
       if (!await _waitUntilHomeOnTop()) return;
@@ -448,7 +474,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: context.isDarkMode
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
       child: PopScope(
         canPop: selectedNavIndex == 0,
         onPopInvokedWithResult: (didPop, _) {
@@ -585,20 +613,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   const RefreshTrendingRoutes(domain: 'thewandernova.com'),
                 );
                 context.read<TravelStoriesBloc>().add(
-                  const GetTravelStoriesEvent(
-                    status: 'published',
-                    domain: 'thewandernova.com',
-                    limit: 8,
-                  ),
+                  HomeTravelStories.loadEvent,
                 );
                 _loadRecentSearches();
 
                 await Future.delayed(const Duration(milliseconds: 500));
               },
               color: const Color(0xff005B7F),
-              backgroundColor: Colors.white,
+              backgroundColor: context.tBg(Colors.white),
               child: Container(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 child: CustomScrollView(
                   controller: _scrollController,
                   physics: context.scrollPhysics,
@@ -670,8 +694,10 @@ class _HomeScreenState extends State<HomeScreen> {
   // =========================================================================
   static const List<Widget> _sections = [
     // HomePopularDestinations(),
+
     HomeTravelRoutes(),
     HomeStaySection(),
+    // HomeWhatsNew(),
     HomeTravelStories(),
   ];
 
@@ -679,7 +705,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static int get _sectionCount => _sections.length * 2;
 
   Widget _buildSection(int index) {
-    if (index == _sectionCount - 1) return const HomeFooter();
+    // if (index == _sectionCount - 1) return const HomeFooter();
     if (index.isOdd) return SizedBox(height: context.fx(44));
     return _sections[index ~/ 2];
     // Offers ("HOT DEAL / FLIGHT / HOTEL…") isn't part of the new design:
@@ -752,7 +778,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 context.fx(12),
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.12),
@@ -822,11 +848,18 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         GestureDetector(
           onTap: () => _scaffoldKey.currentState?.openDrawer(),
-          child: SvgPicture.asset(
-            'assets/home/menu.svg',
-            width: context.fx(22),
-            height: context.fx(22),
-          ),
+          child: context.isDarkMode
+              // Dark: dedicated menu icon (orange dot built in), 112×88.
+              ? Image.asset(
+                  'assets/NewIcons/menu_dark.png',
+                  width: context.fx(24),
+                  height: context.fx(24 * 88 / 112),
+                )
+              : SvgPicture.asset(
+                  'assets/home/menu.svg',
+                  width: context.fx(22),
+                  height: context.fx(22),
+                ),
         ),
         const Spacer(),
         const CurrencyChip(),
@@ -838,10 +871,16 @@ class _HomeScreenState extends State<HomeScreen> {
               MaterialPageRoute(builder: (_) => const NotificationsScreen()),
             );
           },
-          child: SvgPicture.asset(
+          child: context.isDarkMode
+                // Dark: dedicated dark-mode bell (orange dot built in).
+                ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(22), height: context.fx(22))
+                : SvgPicture.asset(
             'assets/home/notification.svg',
             width: context.fx(22),
             height: context.fx(22),
+            colorMapper: context.isDarkMode
+                ? _InkColorMapper(context.palette.icon)
+                : null,
           ),
         ),
       ],
@@ -876,7 +915,7 @@ class _HomeScreenState extends State<HomeScreen> {
             vertical: context.fx(12),
           ),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.fx(24)),
           ),
           child: Row(
@@ -900,7 +939,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     'It \'s time to turn your travel plans into reality.',
                   ],
                   style: TextStyle(
-                    color: const Color(0xFF757575),
+                    color: context.tFg(Color(0xFF757575)),
                     fontSize: context.ffs(13),
                     fontWeight: FontWeight.w500,
                   ),
@@ -975,50 +1014,69 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildServiceCard(BuildContext context, _HomeService service) {
+    final dark = context.isDarkMode;
+    final content = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: context.fx(6),
+        vertical: context.fx(dark ? 16 : 8),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HomeCroppedImage(
+            asset: service.sprite,
+            width: service.iconWidth,
+            height: service.iconHeight,
+            imageWidthFactor: service.imageWidthFactor,
+            imageHeightFactor: service.imageHeightFactor,
+            leftFactor: service.leftFactor,
+            topFactor: service.topFactor,
+          ),
+          SizedBox(height: context.fx(dark ? 8 : 4)),
+          Text(
+            service.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: dark ? Colors.white : Colors.black,
+              fontSize: context.ffs(dark ? 16 : 14),
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+
     return GestureDetector(
       onTap: () => _openService(context, service.label),
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.fx(6),
-          vertical: context.fx(8),
-        ),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(context.fx(8)),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x1F000000),
-              blurRadius: 2,
-              offset: Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            HomeCroppedImage(
-              asset: service.sprite,
-              width: service.iconWidth,
-              height: service.iconHeight,
-              imageWidthFactor: service.imageWidthFactor,
-              imageHeightFactor: service.imageHeightFactor,
-              leftFactor: service.leftFactor,
-              topFactor: service.topFactor,
-            ),
-            SizedBox(height: context.fx(4)),
-            Text(
-              service.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: context.ffs(14),
-                fontWeight: FontWeight.w700,
+      child: dark
+          // Dark (Figma): black liquid-glass tile, light-catching rim.
+          ? LiquidGlass(
+              borderRadius: BorderRadius.circular(context.fx(14)),
+              frost: 0,
+              intensity: 0.75,
+              tint: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF050506), Color(0xFF0B0C0F), Color(0xFF181A1F)],
+                stops: [0.0, 0.55, 1.0],
               ),
+              child: content,
+            )
+          : Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(context.fx(8)),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x1F000000),
+                    blurRadius: 2,
+                    offset: Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: content,
             ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -1083,9 +1141,9 @@ class _HomeScreenState extends State<HomeScreen> {
       margin: EdgeInsets.only(right: context.w(12)),
       padding: EdgeInsets.all(context.w(15)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(16)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -1104,7 +1162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 typeLabel,
                 style: TextStyle(
                   fontSize: context.bodyMedium,
-                  color: AppColors.primary,
+                  color: context.tFg(AppColors.primary),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -1113,7 +1171,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 date,
                 style: TextStyle(
                   fontSize: context.labelMedium,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1135,7 +1193,7 @@ class _HomeScreenState extends State<HomeScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
               fontWeight: FontWeight.w500,
               fontSize: context.bodySmall,
             ),
@@ -1229,4 +1287,24 @@ class _HomeService {
     _HomeService('Transfers', _row2, 40, 35, 3.3585, 1.2857, -2.2909, -0.2143),
     _HomeService('Insurance', _row2, 34, 35, 3.9512, 1.2857, -1.3422, -0.2143),
   ];
+}
+
+
+/// Recolours the black ink of a two-tone SVG icon (e.g. the home top-bar
+/// menu and bell) while leaving accent colours such as the orange dot alone.
+class _InkColorMapper extends ColorMapper {
+  const _InkColorMapper(this.ink);
+
+  final Color ink;
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final isBlack = color.r < 0.1 && color.g < 0.1 && color.b < 0.1;
+    return isBlack ? ink.withValues(alpha: color.a) : color;
+  }
 }

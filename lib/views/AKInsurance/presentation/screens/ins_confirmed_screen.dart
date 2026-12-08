@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -61,7 +63,7 @@ class InsConfirmedScreen extends StatelessWidget {
       // There is nothing useful to go back to — the quote is spent.
       canPop: false,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: ListView(
             padding: EdgeInsets.fromLTRB(
@@ -119,17 +121,17 @@ class InsConfirmedScreen extends StatelessWidget {
               child: Container(
                 width: context.w(74),
                 height: context.w(74),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFEAFBF1),
+                decoration: BoxDecoration(
+                  color: context.tBg(Color(0xFFEAFBF1)),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   issuePending
                       ? Icons.hourglass_top_rounded
                       : Icons.check_circle_rounded,
-                  color: issuePending
+                  color: context.tFg(issuePending
                       ? InsTokens.orange
-                      : const Color(0xFF16A34A),
+                      : const Color(0xFF16A34A)),
                   size: context.w(44),
                 ),
               ),
@@ -147,7 +149,7 @@ class InsConfirmedScreen extends StatelessWidget {
             style: GoogleFonts.pottaOne(
               fontSize: context.fs(24),
               fontWeight: FontWeight.w400,
-              color: Colors.white,          // ShaderMask needs white to tint
+              color: context.tFg(Colors.white),          // ShaderMask needs white to tint
               letterSpacing: -0.6,
             ),
           ),
@@ -159,7 +161,7 @@ class InsConfirmedScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w500,
-            color: InsTokens.subGrey,       // closest analogue of _muted
+            color: context.tFg(InsTokens.subGrey),       // closest analogue of _muted
           ),
         ),
 
@@ -181,7 +183,7 @@ class InsConfirmedScreen extends StatelessWidget {
             vertical: context.h(12),
           ),
           decoration: BoxDecoration(
-            color: InsTokens.blue.withOpacity(0.10),
+            color: context.tBg(InsTokens.blue.withOpacity(0.10)),
             borderRadius: BorderRadius.circular(context.r(10)),
           ),
           child: Row(
@@ -191,7 +193,7 @@ class InsConfirmedScreen extends StatelessWidget {
                 'Booking ID: ',
                 style: TextStyle(
                   fontSize: context.fs(15),
-                  color: InsTokens.subGrey,
+                  color: context.tFg(InsTokens.subGrey),
                 ),
               ),
               Flexible(
@@ -201,13 +203,13 @@ class InsConfirmedScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w600,
-                    color: InsTokens.blue,
+                    color: context.tFg(InsTokens.blue),
                   ),
                 ),
               ),
               SizedBox(width: context.w(10)),
               Icon(Icons.copy_rounded,
-                  size: context.w(19), color: InsTokens.blue),
+                  size: context.w(19), color: context.tFg(InsTokens.blue)),
             ],
           ),
         ),
@@ -224,7 +226,7 @@ class InsConfirmedScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: InsTokens.line),
+        border: Border.all(color: context.tLine(InsTokens.line)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -249,7 +251,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     letterSpacing: 0.3,
-                    color: Colors.white.withOpacity(0.9),
+                    color: context.tFg(Colors.white.withOpacity(0.9)),
                   ),
                 ),
                 SizedBox(height: context.h(5)),
@@ -258,7 +260,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(21),
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ],
@@ -279,7 +281,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     letterSpacing: 0.3,
-                    color: InsTokens.subGrey,
+                    color: context.tFg(InsTokens.subGrey),
                   ),
                 ),
                 SizedBox(height: context.h(4)),
@@ -288,7 +290,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(18),
                     fontWeight: FontWeight.w600,
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                 ),
                 SizedBox(height: context.h(10)),
@@ -313,13 +315,13 @@ class InsConfirmedScreen extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.w(17), color: InsTokens.subGrey),
+        Icon(icon, size: context.w(17), color: context.tFg(InsTokens.subGrey)),
         SizedBox(width: context.w(6)),
         Text(
           text,
           style: TextStyle(
             fontSize: context.fs(14),
-            color: InsTokens.subGrey,
+            color: context.tFg(InsTokens.subGrey),
           ),
         ),
       ],
@@ -333,7 +335,7 @@ class InsConfirmedScreen extends StatelessWidget {
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: InsTokens.line),
+        border: Border.all(color: context.tLine(InsTokens.line)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -355,7 +357,7 @@ class InsConfirmedScreen extends StatelessWidget {
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w600,
                     height: 1.25,
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                 ),
                 SizedBox(height: context.h(10)),
@@ -386,13 +388,13 @@ class InsConfirmedScreen extends StatelessWidget {
         vertical: context.h(8),
       ),
       decoration: BoxDecoration(
-        color: InsTokens.pageBg,
+        color: context.tBg(InsTokens.pageBg),
         borderRadius: BorderRadius.circular(context.r(8)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: context.w(16), color: InsTokens.blue),
+          Icon(icon, size: context.w(16), color: context.tFg(InsTokens.blue)),
           SizedBox(width: context.w(7)),
           Expanded(
             child: Text(
@@ -400,7 +402,7 @@ class InsConfirmedScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(13.5),
                 height: 1.3,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
             ),
           ),
@@ -434,17 +436,17 @@ class InsConfirmedScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: context.fs(13.5),
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ],
             ),
           ),
           Expanded(
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(context.r(9)), child: Container(
               padding: EdgeInsets.all(context.w(14)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(9)),
               ),
               child: Column(
@@ -458,7 +460,7 @@ class InsConfirmedScreen extends StatelessWidget {
                     muted: true,
                   ),
                   SizedBox(height: context.h(10)),
-                  const Divider(height: 1, color: InsTokens.line),
+                  Divider(height: 1, color: context.tLine(InsTokens.line)),
                   SizedBox(height: context.h(10)),
                   Row(
                     children: [
@@ -468,7 +470,7 @@ class InsConfirmedScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.fs(17),
                             fontWeight: FontWeight.w500,
-                            color: InsTokens.navy,
+                            color: context.tFg(InsTokens.navy),
                           ),
                         ),
                       ),
@@ -477,14 +479,14 @@ class InsConfirmedScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(19),
                           fontWeight: FontWeight.w700,
-                          color: InsTokens.green,
+                          color: context.tFg(InsTokens.green),
                         ),
                       ),
                     ],
                   ),
                 ],
               ),
-            ),
+            )),
           ),
         ],
       ),
@@ -504,7 +506,7 @@ class InsConfirmedScreen extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: context.fs(15),
-              color: InsTokens.navy,
+              color: context.tFg(InsTokens.navy),
             ),
           ),
         ),
@@ -512,7 +514,7 @@ class InsConfirmedScreen extends StatelessWidget {
           value,
           style: TextStyle(
             fontSize: context.fs(15),
-            color: muted ? InsTokens.subGrey : InsTokens.navy,
+            color: context.tFg(muted ? InsTokens.subGrey : InsTokens.navy),
           ),
         ),
       ],
@@ -526,7 +528,7 @@ class InsConfirmedScreen extends StatelessWidget {
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: InsTokens.line),
+        border: Border.all(color: context.tLine(InsTokens.line)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -540,7 +542,7 @@ class InsConfirmedScreen extends StatelessWidget {
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.2,
-                    color: InsTokens.blue,
+                    color: context.tFg(InsTokens.blue),
                   ),
                 ),
               ),
@@ -552,14 +554,14 @@ class InsConfirmedScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(context.r(20)),
                   border: Border.all(
-                    color: issuePending ? InsTokens.orange : InsTokens.green,
+                    color: context.tLine(issuePending ? InsTokens.orange : InsTokens.green),
                   ),
                 ),
                 child: Text(
                   issuePending ? 'Issuing' : 'Confirmed',
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: issuePending ? InsTokens.orange : InsTokens.green,
+                    color: context.tFg(issuePending ? InsTokens.orange : InsTokens.green),
                   ),
                 ),
               ),
@@ -569,7 +571,7 @@ class InsConfirmedScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(vertical: context.h(12)),
             decoration: BoxDecoration(
-              color: InsTokens.pageBg,
+              color: context.tBg(InsTokens.pageBg),
               borderRadius: BorderRadius.circular(context.r(8)),
             ),
             child: IntrinsicHeight(
@@ -586,7 +588,7 @@ class InsConfirmedScreen extends StatelessWidget {
                       'Razorpay',
                     ),
                   ),
-                  const VerticalDivider(width: 1, color: InsTokens.line),
+                  VerticalDivider(width: 1, color: context.tLine(InsTokens.line)),
                   Expanded(
                     child: _summaryCell(
                       context,
@@ -614,7 +616,7 @@ class InsConfirmedScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: context.w(12)),
       child: Row(
         children: [
-          Icon(icon, size: context.w(19), color: InsTokens.labelGrey),
+          Icon(icon, size: context.w(19), color: context.tFg(InsTokens.labelGrey)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Column(
@@ -625,7 +627,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(11.5),
                     letterSpacing: 0.2,
-                    color: InsTokens.subGrey,
+                    color: context.tFg(InsTokens.subGrey),
                   ),
                 ),
                 SizedBox(height: context.h(2)),
@@ -635,7 +637,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: context.fs(15),
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                 ),
               ],
@@ -654,7 +656,7 @@ class InsConfirmedScreen extends StatelessWidget {
 
   Widget _actions(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.fromLTRB(
         context.w(14),
         context.h(12),
@@ -672,7 +674,7 @@ class InsConfirmedScreen extends StatelessWidget {
                   onPressed: () => Navigator.of(context)
                       .popUntil((route) => route.isFirst),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: InsTokens.orange),
+                    side: BorderSide(color: context.tLine(InsTokens.orange)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(12)),
                     ),
@@ -682,7 +684,7 @@ class InsConfirmedScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(14.5),
                       fontWeight: FontWeight.w600,
-                      color: InsTokens.orange,
+                      color: context.tFg(InsTokens.orange),
                     ),
                   ),
                 ),

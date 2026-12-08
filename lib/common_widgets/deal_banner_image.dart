@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'fast_network_image_cache_manager.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// The full-bleed photo behind an exclusive-deal banner card.
 ///
 /// Replaces the plain `DecorationImage(NetworkImage(...))` these cards used
@@ -76,7 +77,7 @@ class DealBannerImage extends StatelessWidget {
       fit: BoxFit.cover,
       memCacheWidth: _decodeWidth(context),
       fadeInDuration: const Duration(milliseconds: 150),
-      placeholder: (_, __) => Container(color: Colors.grey.shade200),
+      placeholder: (_, __) => Container(color: context.tBg(Colors.grey.shade200)),
       errorWidget: (_, __, ___) => _fallback(),
     );
   }

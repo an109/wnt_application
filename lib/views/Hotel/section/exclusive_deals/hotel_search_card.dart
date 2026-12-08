@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -72,13 +74,13 @@ class HotelSearchCard extends StatefulWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
+                  GlassCard(borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)), child: Container(
                     width: MediaQuery.sizeOf(ctx).width,
                     constraints: BoxConstraints(
                       maxHeight: MediaQuery.sizeOf(ctx).height * 0.78,
                     ),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
+                    decoration: BoxDecoration(
+                      color: context.tBg(Colors.white),
                       borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
                     ),
                     child: const SafeArea(
@@ -87,7 +89,7 @@ class HotelSearchCard extends StatefulWidget {
                         child: HotelSearchCard(),
                       ),
                     ),
-                  ),
+                  )),
                   const SizedBox(height: 16),
                   GestureDetector(
                     onTap: () => Navigator.of(ctx).pop(),
@@ -95,13 +97,13 @@ class HotelSearchCard extends StatefulWidget {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8),
                         ],
                       ),
-                      child: const Icon(Icons.close, size: 22, color: Colors.black87),
+                      child: GlassClose(child: Icon(Icons.close, size: 22, color: context.tFg(Colors.black87))),
                     ),
                   ),
                 ],
@@ -356,9 +358,10 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                 // Flexible so the sheet's inner scroll area gets a bounded
                 // height — with 3 rooms the content is taller than the screen.
                 Flexible(
-                  child: Container(
+                  child: GlassCard(borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(context.r(24))), child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.vertical(
                         top: Radius.circular(context.r(24))),
                   ),
@@ -383,7 +386,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                             style: TextStyle(
                               fontSize: context.fs(16),
                               fontWeight: FontWeight.w700,
-                              color: AppColors.black,
+                              color: context.tFg(AppColors.black),
                             ),
                           ),
                           SizedBox(height: context.h(16)),
@@ -411,7 +414,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                                             style: TextStyle(
                                               fontSize: context.fs(13),
                                               fontWeight: FontWeight.w700,
-                                              color: AppColors.subhead,
+                                              color: context.tFg(AppColors.subhead),
                                             ),
                                           ),
                                           const Spacer(),
@@ -423,7 +426,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                                               child: Icon(
                                                 Icons.remove_circle_outline,
                                                 size: context.w(18),
-                                                color: const Color(0xFFEF4444),
+                                                color: context.tFg(const Color(0xFFEF4444)),
                                               ),
                                             ),
                                         ],
@@ -472,7 +475,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                       ),
                     ),
                   ),
-                ),
+                )),
                 ),
               ],
             );
@@ -491,7 +494,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
         height: context.w(34),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -501,8 +504,8 @@ class HotelSearchCardState extends State<HotelSearchCard> {
             ),
           ],
         ),
-        child: Icon(Icons.close_rounded,
-            size: context.w(19), color: AppColors.black),
+        child: GlassClose(child: Icon(Icons.close_rounded,
+            size: context.w(19), color: context.tFg(AppColors.black))),
       ),
     );
   }
@@ -512,7 +515,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
       width: context.w(103),
       height: context.h(8),
       decoration: BoxDecoration(
-        color: Colors.grey.shade300,
+        color: context.tBg(Colors.grey.shade300),
         borderRadius: BorderRadius.circular(context.r(24)),
       ),
     );
@@ -525,8 +528,8 @@ class HotelSearchCardState extends State<HotelSearchCard> {
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.OrangeColor,
-          foregroundColor: Colors.white,
+          backgroundColor: context.tBg(AppColors.OrangeColor),
+          foregroundColor: context.tFg(Colors.white),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.r(12)),
@@ -559,7 +562,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           horizontal: context.w(16), vertical: context.h(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(16)),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.tLine(const Color(0xFFE2E8F0))),
       ),
       child: Row(
         children: [
@@ -574,7 +577,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     style: TextStyle(
                       fontSize: context.fs(15),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                 ),
@@ -584,7 +587,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     padding: EdgeInsets.symmetric(
                         horizontal: context.w(8), vertical: context.h(2)),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: context.tBg(const Color(0xFFF1F5F9)),
                       borderRadius: BorderRadius.circular(context.r(12)),
                     ),
                     child: Text(
@@ -592,7 +595,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.subhead,
+                        color: context.tFg(AppColors.subhead),
                       ),
                     ),
                   ),
@@ -604,7 +607,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           Container(
             padding: EdgeInsets.all(context.w(4)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.tBg(const Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.circular(context.r(12)),
             ),
             child: Row(
@@ -620,7 +623,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0F172A),
+                      color: context.tFg(const Color(0xFF0F172A)),
                     ),
                   ),
                 ),
@@ -642,20 +645,20 @@ class HotelSearchCardState extends State<HotelSearchCard> {
     return GestureDetector(
       onTap: enabled ? onTap : null,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         width: context.w(36),
         height: context.w(36),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
         ),
         child: Icon(
           icon,
           size: context.w(14),
-          color: enabled ? AppColors.AppBlue : Colors.grey.shade300,
+          color: context.tFg(enabled ? AppColors.AppBlue : Colors.grey.shade300),
         ),
-      ),
+      )),
     );
   }
 
@@ -667,7 +670,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
       padding: EdgeInsets.symmetric(
           horizontal: context.w(14), vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.tBg(const Color(0xFFF8FAFC)),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
@@ -678,7 +681,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
             style: TextStyle(
               fontSize: context.fs(11),
               fontWeight: FontWeight.w600,
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
             ),
           ),
           for (int j = 0; j < room.children; j++) ...[
@@ -690,7 +693,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     'Child ${j + 1}',
                     style: TextStyle(
                       fontSize: context.fs(13),
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                 ),
@@ -708,7 +711,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0F172A),
+                      color: context.tFg(const Color(0xFF0F172A)),
                     ),
                   ),
                 ),
@@ -930,7 +933,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: context.fx(6)),
-                child: Icon(Icons.arrow_back, size: context.fx(24), color: Colors.black),
+                child: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(Colors.black)),
               ),
             ),
           ),
@@ -940,16 +943,23 @@ class HotelSearchCardState extends State<HotelSearchCard> {
             style: TextStyle(
               fontSize: context.ffs(20),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           const Spacer(),
           const CurrencyChip(),
           SizedBox(width: context.fx(16)),
-          SvgPicture.asset(
+          context.isDarkMode
+                // Dark: dedicated dark-mode bell (orange dot built in).
+                ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(24), height: context.fx(24))
+                : SvgPicture.asset(
             'assets/home/notification.svg',
             width: context.fx(24),
             height: context.fx(24),
+            // Dark mode: black bell → white, orange dot kept.
+            colorMapper: context.isDarkMode
+                ? const _InkColorMapper(Colors.white)
+                : null,
           ),
         ],
       ),
@@ -957,10 +967,10 @@ class HotelSearchCardState extends State<HotelSearchCard> {
   }
 
   Widget _buildModeToggle(BuildContext context) {
-    return Container(
+    return GlassTrack(borderRadius: BorderRadius.circular(context.fx(26)), child: Container(
       padding: EdgeInsets.all(context.fx(8)),
       decoration: BoxDecoration(
-        color: _kTrackBg,
+        color: context.isDarkMode ? Colors.transparent : _kTrackBg,
         borderRadius: BorderRadius.circular(context.fx(26)),
       ),
       child: Row(
@@ -983,7 +993,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _modeSegment(
@@ -1003,13 +1013,13 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           if (id == 'nearby') _useNearMe();
         },
         behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
+        child: GlassPill(selected: selected, borderRadius: BorderRadius.circular(context.fx(17)), child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           height: context.fx(34),
           decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
+            color: context.isDarkMode ? Colors.transparent : (selected ? Colors.white : Colors.transparent),
             borderRadius: BorderRadius.circular(context.fx(17)),
-            boxShadow: selected
+            boxShadow: selected && !context.isDarkMode
                 ? const [
                     BoxShadow(
                       color: Color(0x14000000),
@@ -1026,7 +1036,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                 iconPath,
                 width: context.fx(16),
                 height: context.fx(16),
-                color: color,
+                color: context.tFg(color),
               ),
               SizedBox(width: context.fx(6)),
               Text(
@@ -1034,12 +1044,12 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                 style: TextStyle(
                   fontSize: context.ffs(14),
                   fontWeight: FontWeight.w500,
-                  color: color,
+                  color: context.tFg(color),
                 ),
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
@@ -1047,9 +1057,10 @@ class HotelSearchCardState extends State<HotelSearchCard> {
   // ------------------------------------------------------ CARD BUILDING BLOCKS
 
   BoxDecoration get _cardDecoration => BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        boxShadow: kRaisedCardShadow,
+        // Dark mode: glass rim (GlassCard) instead of the drop shadow.
+        boxShadow: context.isDarkMode ? kRaisedCardShadowDark : kRaisedCardShadow,
       );
 
   Widget _cardLabel(String text, {bool showChevron = true}) {
@@ -1061,7 +1072,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           style: TextStyle(
             fontSize: context.ffs(9),
             fontWeight: FontWeight.w600,
-            color: _kMuted,
+            color: context.tFg(_kMuted),
             letterSpacing: 0.6,
           ),
         ),
@@ -1070,7 +1081,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           Icon(
             Icons.keyboard_arrow_down_rounded,
             size: context.fx(14),
-            color: _kMuted,
+            color: context.tFg(_kMuted),
           ),
         ],
       ],
@@ -1147,7 +1158,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
 
   Widget _buildDestinationCard(BuildContext context) {
     final loc = _selectedLocation;
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: _cardDecoration,
       child: Column(
@@ -1158,7 +1169,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           SizedBox(height: context.fx(6)),
           Row(
             children: [
-              Icon(Icons.search, size: context.fx(24), color: AppColors.AppBlue),
+              Icon(Icons.search, size: context.fx(24), color: context.tFg(AppColors.AppBlue)),
               SizedBox(width: context.fx(8)),
               Expanded(
                 child: GestureDetector(
@@ -1172,7 +1183,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                             style: TextStyle(
                               fontSize: context.ffs(14),
                               fontWeight: FontWeight.w600,
-                              color: Colors.grey.shade400,
+                              color: context.tFg(Colors.grey.shade400),
                             ),
                           ),
                         )
@@ -1187,7 +1198,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                               style: TextStyle(
                                 fontSize: context.ffs(14),
                                 fontWeight: FontWeight.w600,
-                                color: Colors.black,
+                                color: context.tFg(Colors.black),
                               ),
                             ),
                             if (loc.fullName.trim().isNotEmpty &&
@@ -1198,7 +1209,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: context.ffs(10),
-                                  color: _kMuted,
+                                  color: context.tFg(_kMuted),
                                 ),
                               ),
                           ],
@@ -1211,7 +1222,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _nearMeButton(BuildContext context) {
@@ -1222,7 +1233,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(6)),
-          border: Border.all(color: AppColors.OrangeColor, width: 0.5),
+          border: Border.all(color: context.tLine(AppColors.OrangeColor), width: 0.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1237,14 +1248,14 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     ),
                   )
                 : Icon(Icons.my_location,
-                    size: context.w(14), color: AppColors.OrangeColor),
+                    size: context.w(14), color: context.tFg(AppColors.OrangeColor)),
             SizedBox(width: context.w(8)),
             Text(
               'Near me',
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: AppColors.OrangeColor,
+                color: context.tFg(AppColors.OrangeColor),
               ),
             ),
           ],
@@ -1256,7 +1267,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
   // ------------------------------------------------------------ DATE CARD
 
   Widget _buildDateCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: _cardDecoration,
       child: Row(
@@ -1265,7 +1276,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
             'assets/NewIcons/departureCalendar.png',
             width: context.fx(26),
             height: context.fx(26),
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           ),
           SizedBox(width: context.fx(8)),
           Expanded(
@@ -1281,7 +1292,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
               Container(
                 width: context.w(32), // Width of the divider line
                 height: 1, // Thickness of the line
-                color: AppColors.OrangeColor,
+                color: context.tBg(AppColors.OrangeColor),
                 margin: EdgeInsets.only(bottom: context.h(4)), // Space below divider
               ),
               _nightPill(context),
@@ -1297,7 +1308,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _dateColumn(
@@ -1317,13 +1328,13 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           style: TextStyle(
             fontSize: context.ffs(12),
             fontWeight: FontWeight.w600,
-            color: date != null ? Colors.black : Colors.grey.shade400,
+            color: context.tFg(date != null ? Colors.black : Colors.grey.shade400),
           ),
         ),
         SizedBox(height: context.fx(2)),
         Text(
           _formatDay(date),
-          style: TextStyle(fontSize: context.ffs(10), color: _kMuted),
+          style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_kMuted)),
         ),
       ],
     );
@@ -1337,14 +1348,14 @@ class HotelSearchCardState extends State<HotelSearchCard> {
       decoration: BoxDecoration(
         // color: Color(0xFFE2E8F0),
         borderRadius: BorderRadius.circular(context.r(50)),
-        border: Border.all(color: Color(0xFFE2E8F0), width: 1),
+        border: Border.all(color: context.tLine(Color(0xFFE2E8F0)), width: 1),
       ),
       child: Text(
         n == null ? '—' : '$n NIGHT${n > 1 ? 'S' : ''}',
         style: TextStyle(
           fontSize: context.fs(12),
           fontWeight: FontWeight.w700,
-          color: Color(0xFF94A3B8),
+          color: context.tFg(Color(0xFF94A3B8)),
         ),
       ),
     );
@@ -1359,7 +1370,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
     return GestureDetector(
       onTap: _showRoomSelectionModal,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _cardDecoration,
         child: Column(
@@ -1406,7 +1417,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -1419,16 +1430,16 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           icon, // icon will be a String path
           width: context.fx(16),
           height: context.fx(16),
-          color: AppColors.AppBlue,
+          color: context.tFg(AppColors.AppBlue),
         )
-            : Icon(icon, size: context.fx(16), color: AppColors.AppBlue),
+            : Icon(icon, size: context.fx(16), color: context.tFg(AppColors.AppBlue)),
         SizedBox(width: context.fx(8)),
         Text(
           '$count',
           style: TextStyle(
             fontSize: context.ffs(12),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ],
@@ -1439,7 +1450,7 @@ class HotelSearchCardState extends State<HotelSearchCard> {
     return Container(
       width: 0.5,
       height: context.fx(20),
-      color: const Color(0xFFCCCCCC),
+      color: context.tBg(const Color(0xFFCCCCCC)),
     );
   }
 
@@ -1460,8 +1471,8 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           height: context.fx(42),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.orange,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(AppColors.orange),
+              foregroundColor: context.tFg(Colors.white),
               disabledBackgroundColor: AppColors.orange.withValues(alpha: 0.85),
               elevation: 6,
               shadowColor: AppColors.orange.withValues(alpha: 0.45),
@@ -1491,11 +1502,11 @@ class HotelSearchCardState extends State<HotelSearchCard> {
                     style: TextStyle(
                       fontSize: context.ffs(14),
                       fontWeight: FontWeight.w500,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                   SizedBox(width: context.fx(10)),
-                  Icon(Icons.arrow_forward, size: context.fx(18), color: Colors.white),
+                  Icon(Icons.arrow_forward, size: context.fx(18), color: context.tFg(Colors.white)),
                 ],
               ),
             ),
@@ -1503,5 +1514,24 @@ class HotelSearchCardState extends State<HotelSearchCard> {
         ),
       ),
     );
+  }
+}
+
+
+/// Recolours the black parts of an SVG (keeps accent colours).
+class _InkColorMapper extends ColorMapper {
+  const _InkColorMapper(this.ink);
+
+  final Color ink;
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final isBlack = color.r < 0.1 && color.g < 0.1 && color.b < 0.1;
+    return isBlack ? ink.withValues(alpha: color.a) : color;
   }
 }

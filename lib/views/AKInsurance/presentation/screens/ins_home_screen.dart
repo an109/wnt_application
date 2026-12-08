@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/home/presentation/widgets/home_top_widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,7 +53,9 @@ class _InsHomeScreenState extends State<InsHomeScreen> {
     _bloc = di.sl<AkInsuranceBloc>()
       ..add(const LoadAkInsuranceProviderChecklistEvent());
 
-    if (context.read<CountryBloc>().state is! CountryLoaded) {
+    final countryState = context.read<CountryBloc>().state;
+    // Skip if home's prefetch already has the list loaded or on its way.
+    if (countryState is! CountryLoaded && countryState is! CountryLoading) {
       context.read<CountryBloc>().add(const LoadCountriesEvent());
     }
   }
@@ -129,10 +132,10 @@ class _InsHomeScreenState extends State<InsHomeScreen> {
   Widget build(BuildContext context) {
     // White page (no hero photo), so the status bar icons go dark.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: context.isDarkMode ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
         drawer: const CustomDrawer(),
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         extendBodyBehindAppBar: true,
         body: BlocBuilder<CountryBloc, CountryState>(
           builder: (context, countryState) {
@@ -143,10 +146,19 @@ class _InsHomeScreenState extends State<InsHomeScreen> {
             return BlocBuilder<AkInsuranceBloc, AkInsuranceState>(
               bloc: _bloc,
               builder: (context, akState) {
-                final types = [
+                var types = [
                   for (final code in akState.checklist?.policyTypes ?? const [])
                     InsPolicyType.fromCode(code),
                 ];
+                // The checklist only tunes the form: if it failed (or came
+                // back empty) show the standard Individual policy instead of
+                // leaving the loader up forever. _ensureQuery re-points the
+                // tab if a real checklist lands later.
+                if (types.isEmpty &&
+                    (akState.checklistStatus == AkInsuranceStatus.failed ||
+                        akState.checklistStatus == AkInsuranceStatus.loaded)) {
+                  types = [InsPolicyType.fromCode('INDIVIDUAL')];
+                }
                 final query = _ensureQuery(types, countries);
 
                 return CustomScrollView(

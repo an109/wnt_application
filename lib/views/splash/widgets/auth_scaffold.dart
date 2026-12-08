@@ -6,6 +6,7 @@ import 'package:wander_nova/core/resources/app_colours.dart';
 import '../../../common_widgets/country_flag_image.dart';
 import '../../../newUIWidgets/FooterImage.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Dial codes offered by the phone field on the auth screens.
 class AuthDial {
   const AuthDial(this.isoCode, this.code, this.country, {this.flag});
@@ -44,7 +45,7 @@ class AuthScaffold extends StatelessWidget {
     final isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(                          // 👈 NEW
           children: [
@@ -79,7 +80,7 @@ class AuthScaffold extends StatelessWidget {
                                       icon: Icon(
                                         Icons.arrow_back,
                                         size: context.w(22),
-                                        color: AppColors.authInk,
+                                        color: context.tFg(AppColors.authInk),
                                       ),
                                     ),
                                   ),
@@ -113,7 +114,7 @@ TextStyle authDisplayStyle(BuildContext context, {double size = 20}) {
   return GoogleFonts.merienda(
     fontSize: context.fs(size),
     fontWeight: FontWeight.w700,
-    color: AppColors.authInk,
+    color: context.tFg(AppColors.authInk),
     height: 1,
   );
 }
@@ -132,7 +133,7 @@ InputDecoration authFieldDecoration(
     fontSize: context.fs(8),
     fontWeight: FontWeight.w600,
     letterSpacing: 0.6,
-    color: AppColors.subhead,
+    color: context.tFg(AppColors.subhead),
   );
 
   OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
@@ -151,15 +152,15 @@ InputDecoration authFieldDecoration(
     hintStyle: TextStyle(
       fontSize: context.fs(10),
       fontWeight: FontWeight.w600,
-      color: AppColors.authHint,
+      color: context.tFg(AppColors.authHint),
     ),
     filled: true,
-    fillColor: Colors.white,
+    fillColor: context.tBg(Colors.white),
     prefixIcon: icon == null
         ? null
         : Padding(
             padding: EdgeInsets.only(left: context.w(14), right: context.w(10)),
-            child: Icon(icon, size: context.w(18), color: AppColors.authFieldIcon),
+            child: Icon(icon, size: context.w(18), color: context.tFg(AppColors.authFieldIcon)),
           ),
     prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
     suffixIcon: suffix,
@@ -198,7 +199,7 @@ class AuthPrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.OrangeColor,
+          backgroundColor: context.tBg(AppColors.OrangeColor),
           disabledBackgroundColor: AppColors.OrangeColor.withOpacity(0.55),
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -220,7 +221,7 @@ class AuthPrimaryButton extends StatelessWidget {
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
                   // letterSpacing: 0.4,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
       ),
@@ -237,7 +238,7 @@ class AuthDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final line = Expanded(
-      child: Container(height: 1, color: AppColors.authFieldBorder),
+      child: Container(height: 1, color: context.tBg(AppColors.authFieldBorder)),
     );
 
     return Row(
@@ -250,7 +251,7 @@ class AuthDivider extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w600,
-              color: AppColors.authHint,
+              color: context.tFg(AppColors.authHint),
             ),
           ),
         ),
@@ -299,7 +300,7 @@ class AuthSocialRow extends StatelessWidget {
             child: Icon(
               Icons.apple,
               size: context.w(32),
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
         ],
@@ -371,9 +372,9 @@ class AuthPhoneRow extends StatelessWidget {
             height: context.w(48),
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.w(8)),
-              border: Border.all(color: AppColors.authFieldBorder),
+              border: Border.all(color: context.tLine(AppColors.authFieldBorder)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -391,14 +392,14 @@ class AuthPhoneRow extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.authInk,
+                    color: context.tFg(AppColors.authInk),
                   ),
                 ),
                 if (AuthDial.isPickable)
                   Icon(
                     Icons.keyboard_arrow_down_rounded,
                     size: context.w(20),
-                    color: AppColors.authFieldIcon,
+                    color: context.tFg(AppColors.authFieldIcon),
                   ),
               ],
             ),
@@ -414,7 +415,7 @@ class AuthPhoneRow extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(14.5),
               fontWeight: FontWeight.w500,
-              color: AppColors.authInk,
+              color: context.tFg(AppColors.authInk),
             ),
             decoration: authFieldDecoration(
               context,
@@ -434,7 +435,7 @@ Future<AuthDial?> showAuthDialPicker(BuildContext context) {
 
   return showModalBottomSheet<AuthDial>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: context.tBg(Colors.white),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(context.w(20))),
     ),
@@ -460,7 +461,7 @@ Future<AuthDial?> showAuthDialPicker(BuildContext context) {
                 style: TextStyle(
                   fontSize: context.fs(14.5),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.authInk,
+                  color: context.tFg(AppColors.authInk),
                 ),
               ),
               trailing: Text(
@@ -468,7 +469,7 @@ Future<AuthDial?> showAuthDialPicker(BuildContext context) {
                 style: TextStyle(
                   fontSize: context.fs(14.5),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.authSubtle,
+                  color: context.tFg(AppColors.authSubtle),
                 ),
               ),
             );

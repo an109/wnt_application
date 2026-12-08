@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../data/models/diy_models.dart';
@@ -102,7 +103,7 @@ class DiyFlightArc extends StatelessWidget {
             child: Icon(
               Icons.flight_rounded,
               size: context.w(22),
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
           ),
         ),
@@ -185,14 +186,14 @@ class DiyLayoverBand extends StatelessWidget {
       width: double.infinity,
       margin: EdgeInsets.symmetric(vertical: context.h(14)),
       padding: EdgeInsets.symmetric(vertical: context.h(4)),
-      color: const Color(0xFFE1F1FB),
+      color: context.tBg(const Color(0xFFE1F1FB)),
       alignment: Alignment.center,
       child: Text(
         [
           if (gap > 0) '${diyDuration(gap)} Layover',
           if (airport.isNotEmpty) 'in $airport, ${diyAirportCity(airport)}',
         ].join(' '),
-        style: TextStyle(fontSize: context.fs(11), color: DiyTokens.blue),
+        style: TextStyle(fontSize: context.fs(11), color: context.tFg(DiyTokens.blue)),
       ),
     );
   }

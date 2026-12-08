@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../domain/entity/AKInsurance_entity.dart';
@@ -176,7 +177,7 @@ class InsPlanCard extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: context.fs(12),
                                     fontWeight: FontWeight.w500,
-                                    color: InsTokens.navy,
+                                    color: context.tFg(InsTokens.navy),
                                   ),
                                 ),
                               ),
@@ -189,7 +190,7 @@ class InsPlanCard extends StatelessWidget {
                                       fontFamilyFallback: const ['Dirham'], // AED sign; RichText skips the theme
                                       fontSize: context.fs(10),
                                       fontWeight: FontWeight.w500,
-                                      color: InsTokens.subGrey,
+                                      color: context.tFg(InsTokens.subGrey),
                                     ),
                                     children: [
                                       TextSpan(
@@ -199,7 +200,7 @@ class InsPlanCard extends StatelessWidget {
                                         ),
                                         style: TextStyle(
                                           fontSize: context.fs(10),
-                                          color: InsTokens.navy,
+                                          color: context.tFg(InsTokens.navy),
                                           fontWeight: FontWeight.w500
                                         ),
                                       ),
@@ -225,12 +226,12 @@ class InsPlanCard extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: context.fs(10),
                                   fontWeight: FontWeight.w600,
-                                  color: InsTokens.blue,
+                                  color: context.tFg(InsTokens.blue),
                                 ),
                               ),
                               SizedBox(width: context.w(4)),
                               Icon(Icons.chevron_right_rounded,
-                                  size: context.w(19), color: InsTokens.blue),
+                                  size: context.w(19), color: context.tFg(InsTokens.blue)),
                             ],
                           ),
                         ),
@@ -244,7 +245,7 @@ class InsPlanCard extends StatelessWidget {
                                 fontSize: context.fs(10),
                                 fontWeight: FontWeight.w400,
                                 letterSpacing: 0.3,
-                                color: InsTokens.premiumLabel,
+                                color: context.tFg(InsTokens.premiumLabel),
                               ),
                             ),
                             SizedBox(height: context.h(2)),
@@ -253,7 +254,7 @@ class InsPlanCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: context.fs(14),
                                 fontWeight: FontWeight.w600,
-                                color: InsTokens.blue,
+                                color: context.tFg(InsTokens.blue),
                               ),
                             ),
                           ],
@@ -284,7 +285,7 @@ class InsPlanCard extends StatelessWidget {
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.3,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 import '../../../Hotel_Details/presentation/screens/widgets/photo_gallery_section.dart';
@@ -23,16 +24,16 @@ class AkHotelPhotoGalleryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.black),
+        iconTheme: IconThemeData(color: context.tFg(AppColors.black)),
         title: Text(
           hotelName,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: context.titleSmall, fontWeight: FontWeight.w700, color: AppColors.black),
+          style: TextStyle(fontSize: context.titleSmall, fontWeight: FontWeight.w700, color: context.tFg(AppColors.black)),
         ),
       ),
       body: SingleChildScrollView(

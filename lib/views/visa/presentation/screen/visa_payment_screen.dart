@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 import 'package:wander_nova/core/constants/urls.dart';
@@ -432,12 +434,12 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
     return PopScope(
       canPop: !_processing,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
               _header(context),
-              const Divider(height: 1, color: _stroke),
+              Divider(height: 1, color: context.tLine(_stroke)),
               Expanded(
                 child: SingleChildScrollView(
                   physics: context.scrollPhysics,
@@ -473,7 +475,7 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                               tileId: 'wallet',
                               onTap: _payWithWallet,
                               icon: Icons.account_balance_wallet_rounded,
-                              iconColor: _offer,
+                              iconColor: context.tFg(_offer),
                               title: 'My Wallet',
                               subtitle: 'Pay using your wallet balance',
                             ),
@@ -607,17 +609,17 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _processing ? null : () => Navigator.of(context).maybePop(),
-            child: Icon(Icons.arrow_back_rounded, size: context.w(22), color: Colors.black),
+            child: Icon(Icons.arrow_back_rounded, size: context.w(22), color: context.tFg(Colors.black)),
           ),
           SizedBox(width: context.w(15)),
           Expanded(
             child: Text('Payment',
-                style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: Colors.black)),
+                style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(Colors.black))),
           ),
-          Icon(Icons.timer, size: context.w(16), color: color),
+          Icon(Icons.timer, size: context.w(16), color: context.tFg(color)),
           SizedBox(width: context.w(4)),
           Text('$_minutes:$_seconds',
-              style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: color)),
+              style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(color))),
         ],
       ),
     );
@@ -637,13 +639,13 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: _offer,
+                color: context.tFg(_offer),
               ),
             ),
           ),
         // UAE already shows AED, so no "≈ … · charged in INR" line.
         if (hint.isNotEmpty && !PaymentGatewayService.isNomod)
-          Text('$hint · charged in INR', style: TextStyle(fontSize: context.fs(12), color: _muted)),
+          Text('$hint · charged in INR', style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted))),
       ],
     );
   }
@@ -654,11 +656,11 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
       children: [
         Expanded(
           child: Text('Total Due',
-              style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w700, color: Colors.black)),
+              style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w700, color: context.tFg(Colors.black))),
         ),
         SizedBox(width: context.w(8)),
         Text(PaymentGatewayService.aedDisplay(widget.amountInr) ?? formatInr(widget.amountInr),
-            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: Colors.black)),
+            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: context.tFg(Colors.black))),
       ],
     );
   }
@@ -667,16 +669,16 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
     final placeholder = Container(
       width: context.w(44),
       height: context.w(44),
-      color: const Color(0xFFF1F5F9),
-      child: Icon(Icons.public, size: context.w(20), color: _muted),
+      color: context.tBg(const Color(0xFFF1F5F9)),
+      child: Icon(Icons.public, size: context.w(20), color: context.tFg(_muted)),
     );
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -704,13 +706,13 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                     Text(widget.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: context.fs(13.5), fontWeight: FontWeight.w700, color: _ink)),
+                        style: TextStyle(fontSize: context.fs(13.5), fontWeight: FontWeight.w700, color: context.tFg(_ink))),
                     if (widget.subtitle.isNotEmpty) ...[
                       SizedBox(height: context.h(3)),
                       Text(widget.subtitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: context.fs(11), color: _muted)),
+                          style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
                     ],
                   ],
                 ),
@@ -720,33 +722,32 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
           if (widget.travellersSummary.isNotEmpty) ...[
             Padding(
               padding: EdgeInsets.symmetric(vertical: context.h(10)),
-              child: const Divider(height: 1, color: _stroke),
+              child: Divider(height: 1, color: context.tLine(_stroke)),
             ),
             Text(widget.travellersSummary,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.fs(11.5), color: _muted)),
+                style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(_muted))),
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _sectionLabel(BuildContext context, String text) =>
-      Text(text, style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w600, color: Colors.black));
+      Text(text, style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w600, color: context.tFg(Colors.black)));
 
   Widget _optionCard(BuildContext context, {required List<Widget> children}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       width: double.infinity,
-      margin: EdgeInsets.only(bottom: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(children: children),
-    );
+    ));
   }
 
   Widget _optionRow(
@@ -765,10 +766,10 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
-        color: selected ? _pri.withValues(alpha: 0.05) : Colors.white,
+        color: context.tBg(selected ? _pri.withValues(alpha: 0.05) : Colors.white),
         child: Row(
           children: [
-            Icon(icon, size: context.w(22), color: iconColor),
+            Icon(icon, size: context.w(22), color: context.tFg(iconColor)),
             SizedBox(width: context.w(14)),
             Expanded(
               child: Column(
@@ -778,18 +779,18 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
                   Text(title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: _ink)),
+                      style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(_ink))),
                   SizedBox(height: context.h(3)),
                   Text(subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(12), color: _muted)),
+                      style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted))),
                 ],
               ),
             ),
             SizedBox(width: context.w(8)),
             Icon(selected ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
-                size: context.w(22), color: _pri),
+                size: context.w(22), color: context.tFg(_pri)),
           ],
         ),
       ),
@@ -799,13 +800,13 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
   Widget _emiIcon(BuildContext context) => Container(
         width: context.w(34),
         height: context.w(34),
-        decoration: BoxDecoration(color: const Color(0xFFFFF4E5), borderRadius: BorderRadius.circular(context.r(8))),
-        child: Icon(Icons.calendar_month_rounded, size: context.w(20), color: const Color(0xFFF59E0B)),
+        decoration: BoxDecoration(color: context.tBg(const Color(0xFFFFF4E5)), borderRadius: BorderRadius.circular(context.r(8))),
+        child: Icon(Icons.calendar_month_rounded, size: context.w(20), color: context.tFg(const Color(0xFFF59E0B))),
       );
 
   Widget _googlePayTile(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
@@ -814,7 +815,7 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
           padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: context.tLine(const Color(0xFFE2E8F0))),
           ),
           child: Row(children: [
             const CheckoutIcon('assets/NewIcons/gpay.png'),
@@ -822,12 +823,12 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                 Text('Google Pay',
-                    style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: _ink)),
+                    style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(_ink))),
                 SizedBox(height: context.h(2)),
                 Text('Pay instantly from the Google Pay app',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(12), color: _muted)),
+                    style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted))),
               ]),
             ),
           ]),
@@ -841,16 +842,16 @@ class _VisaPaymentScreenState extends State<VisaPaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: context.w(16), color: const Color(0xffB42318)),
+          Icon(Icons.error_outline_rounded, size: context.w(16), color: context.tFg(const Color(0xffB42318))),
           SizedBox(width: context.w(8)),
-          Expanded(child: Text(message, style: TextStyle(color: const Color(0xffB42318), fontSize: context.fs(12)))),
+          Expanded(child: Text(message, style: TextStyle(color: context.tFg(const Color(0xffB42318)), fontSize: context.fs(12)))),
         ],
       ),
     );

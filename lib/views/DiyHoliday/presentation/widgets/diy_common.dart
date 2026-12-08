@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -97,11 +98,11 @@ class DiyImage extends StatelessWidget {
     final placeholder = Container(
       width: width,
       height: height,
-      color: const Color(0xFFE9EDF3),
+      color: context.tBg(const Color(0xFFE9EDF3)),
       alignment: Alignment.center,
       child: Icon(
         Icons.image_outlined,
-        color: DiyTokens.labelGrey,
+        color: context.tFg(DiyTokens.labelGrey),
         size: context.w(20),
       ),
     );
@@ -140,7 +141,7 @@ class DiyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         onTap: onTap,
@@ -154,7 +155,7 @@ class DiyCard extends StatelessWidget {
               ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: borderColor ?? DiyTokens.line),
+            border: Border.all(color: context.tLine(borderColor ?? DiyTokens.line)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.04),
@@ -192,8 +193,8 @@ class DiyPrimaryButton extends StatelessWidget {
       height: context.h(48),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: DiyTokens.orange,
-          foregroundColor: Colors.white,
+          backgroundColor: context.tBg(DiyTokens.orange),
+          foregroundColor: context.tFg(Colors.white),
           disabledBackgroundColor: const Color(0xFFE3E6EC),
           disabledForegroundColor: DiyTokens.labelGrey,
           elevation: 0,
@@ -265,7 +266,7 @@ class DiyErrorView extends StatelessWidget {
             Icon(
               Icons.error_outline_rounded,
               size: context.w(40),
-              color: Colors.red.shade300,
+              color: context.tFg(Colors.red.shade300),
             ),
             SizedBox(height: context.h(12)),
             Text(
@@ -273,7 +274,7 @@ class DiyErrorView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
             if (onRetry != null) ...[
@@ -281,8 +282,8 @@ class DiyErrorView extends StatelessWidget {
               OutlinedButton(
                 onPressed: onRetry,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: DiyTokens.blue,
-                  side: const BorderSide(color: DiyTokens.blue),
+                  foregroundColor: context.tFg(DiyTokens.blue),
+                  side: BorderSide(color: context.tLine(DiyTokens.blue)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(context.r(8)),
                   ),
@@ -307,7 +308,7 @@ PreferredSizeWidget diyAppBar(
   bool closeIcon = false,
 }) {
   return AppBar(
-    backgroundColor: Colors.white,
+    backgroundColor: context.tPage(Colors.white),
     surfaceTintColor: Colors.white,
     elevation: 0,
     scrolledUnderElevation: 0.5,
@@ -316,7 +317,7 @@ PreferredSizeWidget diyAppBar(
         IconButton(
           icon: Icon(
             closeIcon ? Icons.close : Icons.arrow_back,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
             size: context.w(22),
           ),
           onPressed: () => Navigator.of(context).maybePop(),
@@ -327,7 +328,7 @@ PreferredSizeWidget diyAppBar(
       style: TextStyle(
         fontSize: context.fs(20),
         fontWeight: FontWeight.w700,
-        color: DiyTokens.navy,
+        color: context.tFg(DiyTokens.navy),
       ),
     ),
     actions: actions,
@@ -340,7 +341,7 @@ void diySnack(BuildContext context, String message, {bool isError = false}) {
     ..showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: isError ? Colors.red.shade600 : DiyTokens.navy,
+        backgroundColor: context.tBg(isError ? Colors.red.shade600 : DiyTokens.navy),
         behavior: SnackBarBehavior.floating,
       ),
     );

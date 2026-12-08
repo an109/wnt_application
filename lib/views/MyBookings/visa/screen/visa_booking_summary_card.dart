@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../core/resources/app_colours.dart';
@@ -8,6 +9,7 @@ import '../../../../core/services/pdf_generator.dart';
 import '../../../UpcomingTrips/data/models/tripModel.dart';
 import 'visa_pdf_builder.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class VisaBookingSummaryScreen extends StatefulWidget {
   final TripItem trip;
 
@@ -69,7 +71,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not generate invoice: $e'), backgroundColor: Colors.red),
+        SnackBar(content: Text('Could not generate invoice: $e'), backgroundColor: context.tBg(Colors.red)),
       );
     } finally {
       if (mounted) setState(() => _isDownloading = false);
@@ -91,10 +93,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
                 height: ctx.w(70),
                 width: ctx.w(70),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECFDF5),
+                  color: context.tBg(Color(0xFFECFDF5)),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.check_circle_rounded, color: const Color(0xFF10B981), size: ctx.w(42)),
+                child: Icon(Icons.check_circle_rounded, color: context.tFg(Color(0xFF10B981)), size: ctx.w(42)),
               ),
               SizedBox(height: ctx.h(16)),
               Text('Download Complete', style: TextStyle(fontSize: ctx.fs(18), fontWeight: FontWeight.w600)),
@@ -102,7 +104,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
               Text(
                 file.path.split('/').last,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: ctx.fs(14), color: AppColors.textSecondary),
+                style: TextStyle(fontSize: ctx.fs(14), color: context.tFg(AppColors.textSecondary)),
               ),
               SizedBox(height: ctx.h(24)),
               Row(
@@ -128,10 +130,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
                         Navigator.pop(ctx);
                         await PDFService.sharePDF(file);
                       },
-                      icon: Icon(Icons.share, size: ctx.w(18), color: Colors.white),
-                      label: const Text('Share', style: TextStyle(color: Colors.white)),
+                      icon: Icon(Icons.share, size: ctx.w(18), color: context.tFg(Colors.white)),
+                      label:  Text('Share', style: TextStyle(color: context.tFg(Colors.white))),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
+                        backgroundColor: context.tBg(AppColors.primary),
                         padding: EdgeInsets.symmetric(vertical: ctx.h(12)),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ctx.r(10))),
                       ),
@@ -156,7 +158,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
           IconButton(
             tooltip: 'Back',
             onPressed: () => Navigator.of(context).maybePop(),
-            icon: Icon(Icons.arrow_back, size: context.w(24), color: _kInk),
+            icon: Icon(Icons.arrow_back, size: context.w(24), color: context.tFg(_kInk)),
           ),
           Expanded(
             child: Column(
@@ -166,15 +168,15 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
                   children: [
                     Text(
                       'Visa Invoice',
-                      style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: _kInk),
+                      style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                     ),
                     SizedBox(width: context.w(8)),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(2)),
-                      decoration: BoxDecoration(color: _chipColor, borderRadius: BorderRadius.circular(context.r(20))),
+                      decoration: BoxDecoration(color: context.tBg(_chipColor), borderRadius: BorderRadius.circular(context.r(20))),
                       child: Text(
                         _statusLabel,
-                        style: TextStyle(fontSize: context.fs(10.5), fontWeight: FontWeight.w600, color: Colors.white),
+                        style: TextStyle(fontSize: context.fs(10.5), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
                       ),
                     ),
                   ],
@@ -183,7 +185,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
                   'Booking ID: ${trip.bookingId}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(11), color: _kMuted),
+                  style: TextStyle(fontSize: context.fs(11), color: context.tFg(_kMuted)),
                 ),
               ],
             ),
@@ -195,8 +197,8 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
 
   Widget _bottomBar() {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration:  BoxDecoration(
+        color: context.tBg(Colors.white),
         boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 12, offset: Offset(0, -3))],
       ),
       child: SafeArea(
@@ -206,7 +208,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
           child: FilledButton(
             onPressed: _isDownloading ? null : _handleDownload,
             style: FilledButton.styleFrom(
-              backgroundColor: _kOrange,
+              backgroundColor: context.tBg(_kOrange),
               disabledBackgroundColor: const Color(0xFFF5C3A6),
               disabledForegroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(10))),
@@ -216,7 +218,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
                 ? SizedBox(
                     width: context.w(20),
                     height: context.w(20),
-                    child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                    child: CircularProgressIndicator(color: context.tFg(Colors.white), strokeWidth: 2),
                   )
                 : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -238,7 +240,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.tPage(Color(0xFFF8FAFC)),
       body: SafeArea(
         child: Column(
           children: [
@@ -273,10 +275,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
   }
 
   Widget _buildStatusCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
         boxShadow: [BoxShadow(color: const Color(0x08000000), blurRadius: 12, offset: const Offset(0, 2))],
       ),
@@ -286,10 +288,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
             width: context.w(48),
             height: context.w(48),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: context.tBg(Color(0xFFEFF6FF)),
               borderRadius: BorderRadius.circular(context.r(12)),
             ),
-            child: Icon(Icons.receipt_long_rounded, color: AppColors.primary, size: context.w(24)),
+            child: Icon(Icons.receipt_long_rounded, color: context.tFg(AppColors.primary), size: context.w(24)),
           ),
           SizedBox(width: context.w(14)),
           Expanded(
@@ -298,12 +300,12 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
               children: [
                 Text(
                   'Invoice ${trip.bookingId}',
-                  style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
+                  style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w600, color: context.tFg(Color(0xFF111827))),
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
                   trip.bookedDate.isNotEmpty ? trip.bookedDate : 'N/A',
-                  style: TextStyle(fontSize: context.fs(12), color: const Color(0xFF6B7280)),
+                  style: TextStyle(fontSize: context.fs(12), color: context.tFg(Color(0xFF6B7280))),
                 ),
               ],
             ),
@@ -311,23 +313,23 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(6)),
             decoration: BoxDecoration(
-              color: _statusBg,
+              color: context.tBg(_statusBg),
               borderRadius: BorderRadius.circular(context.r(20)),
             ),
             child: Text(
               trip.status.isNotEmpty ? trip.status : 'N/A',
-              style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: _statusColor),
+              style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(_statusColor)),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildApplicationDetails(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
         boxShadow: [BoxShadow(color: const Color(0x08000000), blurRadius: 12, offset: const Offset(0, 2))],
       ),
@@ -338,16 +340,16 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
             padding: EdgeInsets.fromLTRB(context.w(16), context.h(16), context.w(16), context.h(12)),
             child: Row(
               children: [
-                Icon(Icons.description_outlined, size: context.w(18), color: AppColors.primary),
+                Icon(Icons.description_outlined, size: context.w(18), color: context.tFg(AppColors.primary)),
                 SizedBox(width: context.w(8)),
                 Text(
                   'Application Details',
-                  style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
+                  style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(Color(0xFF111827))),
                 ),
               ],
             ),
           ),
-          Divider(height: 1, color: const Color(0xFFF3F4F6)),
+          Divider(height: 1, color: context.tLine(Color(0xFFF3F4F6))),
           _detailRow(context, 'Service Type', 'Visa Application'),
           _detailRow(context, 'Category', trip.category.isNotEmpty ? trip.category : 'N/A'),
           _detailRow(context, 'Country', trip.destination.isNotEmpty ? trip.destination : 'N/A'),
@@ -357,14 +359,14 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
           _detailRow(context, 'Reference', trip.refId.isNotEmpty ? trip.refId : 'N/A', isLast: true),
         ],
       ),
-    );
+    ));
   }
 
   Widget _detailRow(BuildContext context, String label, String value, {bool isLast = false}) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(12)),
       decoration: BoxDecoration(
-        border: isLast ? null : Border(bottom: BorderSide(color: const Color(0xFFF3F4F6))),
+        border: isLast ? null : Border(bottom: BorderSide(color: context.tLine(Color(0xFFF3F4F6)))),
       ),
       child: Row(
         children: [
@@ -372,14 +374,14 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
             flex: 2,
             child: Text(
               label,
-              style: TextStyle(fontSize: context.fs(13), color: const Color(0xFF6B7280)),
+              style: TextStyle(fontSize: context.fs(13), color: context.tFg(Color(0xFF6B7280))),
             ),
           ),
           Expanded(
             flex: 3,
             child: Text(
               value,
-              style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w500, color: const Color(0xFF111827)),
+              style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w500, color: context.tFg(Color(0xFF111827))),
               textAlign: TextAlign.right,
             ),
           ),
@@ -389,9 +391,9 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
   }
 
   Widget _buildPricingCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
         boxShadow: [BoxShadow(color: const Color(0x08000000), blurRadius: 12, offset: const Offset(0, 2))],
       ),
@@ -401,26 +403,26 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
             padding: EdgeInsets.fromLTRB(context.w(16), context.h(16), context.w(16), context.h(12)),
             child: Row(
               children: [
-                Icon(Icons.payments_outlined, size: context.w(18), color: AppColors.primary),
+                Icon(Icons.payments_outlined, size: context.w(18), color: context.tFg(AppColors.primary)),
                 SizedBox(width: context.w(8)),
                 Text(
                   'Payment Summary',
-                  style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
+                  style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(Color(0xFF111827))),
                 ),
               ],
             ),
           ),
-          Divider(height: 1, color: const Color(0xFFF3F4F6)),
+          Divider(height: 1, color: context.tLine(Color(0xFFF3F4F6))),
           _priceRow(context, 'Visa Fee', trip.getFormattedPrice()),
           _priceRow(context, 'Tax & Fees', '${trip.getPreferredCurrencyCode()} 0.00'),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: context.w(16)),
-            child: Divider(height: 1, color: const Color(0xFFE5E7EB)),
+            child: Divider(height: 1, color: context.tLine(Color(0xFFE5E7EB))),
           ),
           Container(
             padding: EdgeInsets.all(context.w(16)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.tBg(Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(context.r(14)),
                 bottomRight: Radius.circular(context.r(14)),
@@ -431,18 +433,18 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
               children: [
                 Text(
                   'Total Amount',
-                  style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
+                  style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(Color(0xFF111827))),
                 ),
                 Text(
                   trip.getFormattedPrice(),
-                  style: TextStyle(fontSize: context.fs(17), fontWeight: FontWeight.w700, color: AppColors.primary),
+                  style: TextStyle(fontSize: context.fs(17), fontWeight: FontWeight.w700, color: context.tFg(AppColors.primary)),
                 ),
               ],
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _priceRow(BuildContext context, String label, String value) {
@@ -451,18 +453,18 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: context.fs(13), color: const Color(0xFF6B7280))),
-          Text(value, style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w500, color: const Color(0xFF111827))),
+          Text(label, style: TextStyle(fontSize: context.fs(13), color: context.tFg(Color(0xFF6B7280)))),
+          Text(value, style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w500, color: context.tFg(Color(0xFF111827)))),
         ],
       ),
     );
   }
 
   Widget _buildBillingInfo(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
         boxShadow: [BoxShadow(color: const Color(0x08000000), blurRadius: 12, offset: const Offset(0, 2))],
       ),
@@ -471,11 +473,11 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.business_outlined, size: context.w(18), color: AppColors.primary),
+              Icon(Icons.business_outlined, size: context.w(18), color: context.tFg(AppColors.primary)),
               SizedBox(width: context.w(8)),
               Text(
                 'Billing Information',
-                style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
+                style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(Color(0xFF111827))),
               ),
             ],
           ),
@@ -487,7 +489,7 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
           _billingItem(context, 'Invoice Status', trip.status.isNotEmpty ? trip.status.toUpperCase() : 'N/A'),
         ],
       ),
-    );
+    ));
   }
 
   Widget _billingItem(BuildContext context, String label, String value) {
@@ -498,10 +500,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
         children: [
           SizedBox(
             width: context.w(110),
-            child: Text(label, style: TextStyle(fontSize: context.fs(12), color: const Color(0xFF9CA3AF))),
+            child: Text(label, style: TextStyle(fontSize: context.fs(12), color: context.tFg(Color(0xFF9CA3AF)))),
           ),
           Expanded(
-            child: Text(value, style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w500, color: const Color(0xFF374151))),
+            child: Text(value, style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w500, color: context.tFg(Color(0xFF374151)))),
           ),
         ],
       ),
@@ -509,10 +511,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
   }
 
   Widget _buildTermsCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
         boxShadow: [BoxShadow(color: const Color(0x08000000), blurRadius: 12, offset: const Offset(0, 2))],
       ),
@@ -521,11 +523,11 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.gavel_rounded, size: context.w(16), color: const Color(0xFF9CA3AF)),
+              Icon(Icons.gavel_rounded, size: context.w(16), color: context.tFg(Color(0xFF9CA3AF))),
               SizedBox(width: context.w(8)),
               Text(
                 'Terms and Conditions',
-                style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w600, color: const Color(0xFF6B7280)),
+                style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w600, color: context.tFg(Color(0xFF6B7280))),
               ),
             ],
           ),
@@ -535,10 +537,10 @@ class _VisaBookingSummaryScreenState extends State<VisaBookingSummaryScreen> {
             'All visa applications are subject to approval by the respective embassy/consulate. '
             'We recommend applying well in advance of your travel date. '
             'For any queries or support, please contact our visa assistance team.',
-            style: TextStyle(fontSize: context.fs(11), color: const Color(0xFF9CA3AF), height: 1.6),
+            style: TextStyle(fontSize: context.fs(11), color: context.tFg(Color(0xFF9CA3AF)), height: 1.6),
           ),
         ],
       ),
-    );
+    ));
   }
 }

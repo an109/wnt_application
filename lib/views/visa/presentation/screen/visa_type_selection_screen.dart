@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../Visa_popularDestinaton/domain/entities/visa_destination_entity.dart';
@@ -46,7 +47,7 @@ class _VisaTypeSelectionScreenState extends State<VisaTypeSelectionScreen> {
     final bottom = MediaQuery.of(context).padding.bottom;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
+      backgroundColor: context.tPage(const Color(0xFFF5F6FA)),
       body: Column(
         children: [
           SizedBox(height: top),
@@ -97,10 +98,10 @@ class _VisaTypeSelectionScreenState extends State<VisaTypeSelectionScreen> {
               height: 36,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white,
-                border: Border.all(color: const Color(0xFFE5E7EB)),
+                color: context.tBg(Colors.white),
+                border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
               ),
-              child: const Icon(Icons.arrow_back_ios_new, size: 16, color: Color(0xFF111827)),
+              child: Icon(Icons.arrow_back_ios_new, size: 16, color: context.tFg(Color(0xFF111827))),
             ),
           ),
           const SizedBox(width: 12),
@@ -118,12 +119,12 @@ class _VisaTypeSelectionScreenState extends State<VisaTypeSelectionScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFFFFF), Color(0xFFF5F6FA)],
+          colors: [context.tBg(Color(0xFFFFFFFF)), context.tBg(Color(0xFFF5F6FA))],
         ),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: Row(
         children: [
@@ -137,7 +138,7 @@ class _VisaTypeSelectionScreenState extends State<VisaTypeSelectionScreen> {
                   _d.shortName,
                   style: GoogleFonts.goblinOne(
                     fontSize: 20,
-                    color: const Color(0xFF111827),
+                    color: context.tFg(const Color(0xFF111827)),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -158,9 +159,9 @@ class _VisaTypeSelectionScreenState extends State<VisaTypeSelectionScreen> {
     final enabled = _selectedIndex != null;
     return Container(
       padding: EdgeInsets.fromLTRB(20, 12, 20, bottomPadding + 12),
-      decoration: const BoxDecoration(
-        color: Color(0xFFF5F6FA),
-        border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+      decoration: BoxDecoration(
+        color: context.tBg(Color(0xFFF5F6FA)),
+        border: Border(top: BorderSide(color: context.tLine(Color(0xFFE5E7EB)))),
       ),
       child: GestureDetector(
         onTap: enabled ? _onContinue : null,
@@ -212,9 +213,9 @@ class _VisaTypeCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
-          color: selected ? const Color(0xFFFFF4EE) : Colors.white,
+          color: context.tBg(selected ? const Color(0xFFFFF4EE) : Colors.white),
           border: Border.all(
-            color: selected ? const Color(0xFFFF6B35) : const Color(0xFFE5E7EB),
+            color: context.tLine(selected ? const Color(0xFFFF6B35) : const Color(0xFFE5E7EB)),
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -247,7 +248,7 @@ class _VisaTypeCard extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: const Color(0xFFF9FAFB),
+                  color: context.tBg(const Color(0xFFF9FAFB)),
                 ),
                 child: Row(
                   children: [
@@ -270,7 +271,7 @@ class _VisaTypeCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(6),
-                color: _kindColor(kind).withOpacity(0.12),
+                color: context.tBg(_kindColor(kind).withOpacity(0.12)),
               ),
               child: Text(
                 kind.badge,

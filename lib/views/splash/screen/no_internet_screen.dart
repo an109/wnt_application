@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class NoInternetScreen extends StatefulWidget {
   const NoInternetScreen({super.key, required this.onConnected});
 
@@ -46,7 +47,7 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: context.w(74)),
@@ -65,7 +66,7 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
                 style: TextStyle(
                   fontSize: context.w(16),
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               SizedBox(height: context.w(4)),
@@ -75,7 +76,7 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
                 style: TextStyle(
                   fontSize: context.w(12),
                   fontWeight: FontWeight.w400,
-                  color: const Color(0xFF757575),
+                  color: context.tFg(Color(0xFF757575)),
                 ),
               ),
             ],

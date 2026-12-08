@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/airline_logo.dart';
@@ -48,6 +49,7 @@ import '../Insurance/domain/entity/InsuranceBookingEntity.dart';
 import '../Insurance/screen/insurance_detail_screen.dart';
 import '../../home/presentation/widgets/home_sections.dart' show HomeCroppedImage;
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // "My Bookings": every booking the user has — flights, hotels, transfers,
 // visas — filtered by service, searchable, and (outside Visa) sorted into
 // Upcoming / Past / Cancelled by travel date and cancellation state. Visa has
@@ -366,7 +368,7 @@ class _MyBookingScreenState extends State<MyBookingScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         extendBody: true,
         // bottomNavigationBar: widget.showBottomNav
         //     ? SafeArea(
@@ -407,7 +409,7 @@ class _MyBookingScreenState extends State<MyBookingScreen> {
                         if (!widget.showBottomNav && Navigator.of(context).canPop()) ...[
                           GestureDetector(
                             onTap: () => Navigator.of(context).maybePop(),
-                            child: Icon(Icons.arrow_back, size: context.fx(24), color: _kInk),
+                            child: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(_kInk)),
                           ),
                           SizedBox(width: context.fx(12)),
                         ],
@@ -421,7 +423,7 @@ class _MyBookingScreenState extends State<MyBookingScreen> {
                             _Service.insurance => 'Insurance',
                             _Service.holiday => 'Holiday Bookings',
                           },
-                          style: TextStyle(fontSize: context.ffs(24), fontWeight: FontWeight.w500, color: _kInk),
+                          style: TextStyle(fontSize: context.ffs(24), fontWeight: FontWeight.w500, color: context.tFg(_kInk)),
                         ),
                       ],
                     ),
@@ -436,7 +438,7 @@ class _MyBookingScreenState extends State<MyBookingScreen> {
                         _Service.insurance => 'Track and manage your insurance policies.',
                         _Service.holiday => 'Track and manage your holiday packages.',
                       },
-                      style: TextStyle(fontSize: context.ffs(13), color: const Color(0xFF4B5563)),
+                      style: TextStyle(fontSize: context.ffs(13), color: context.tFg(Color(0xFF4B5563))),
                     ),
                     SizedBox(height: context.fx(14)),
                   ],
@@ -614,6 +616,29 @@ class _ServiceChips extends StatelessWidget {
     };
   }
 
+  /// Dark: each chip is a liquid-glass pill; the selected one is tinted blue.
+  static Widget _chipGlass(BuildContext context, bool on, Widget chip) {
+    if (!context.isDarkMode) return chip;
+    return LiquidGlass(
+      borderRadius: BorderRadius.circular(context.fx(20)),
+      color: const Color(0x00000000),
+      intensity: on ? 1 : 0.7,
+      tint: on
+          ? const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xCC2F7FD8), Color(0x991E5FB0)],
+            )
+          : const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0x26FFFFFF), Color(0x0DFFFFFF), Color(0x1AFFFFFF)],
+              stops: [0.0, 0.55, 1.0],
+            ),
+      child: chip,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -634,36 +659,38 @@ class _ServiceChips extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => onSelect(service),
-              child: AnimatedContainer(
+              child: _chipGlass(context, on, AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 padding: EdgeInsets.symmetric(horizontal: context.fx(14)),
-                decoration: BoxDecoration(
-                  color: on ? AppColors.AppBlue : Colors.white,
-                  borderRadius: BorderRadius.circular(context.fx(20)),
-                  border: Border.all(color: on ? AppColors.AppBlue : const Color(0xFFCCCCCC)),
-                  boxShadow: on
-                      ? [BoxShadow(color: const Color(0x4D3B82F6), blurRadius: 1, offset: const Offset(0, 1))]
-                      : null,
-                ),
+                decoration: context.isDarkMode
+                    ? BoxDecoration(borderRadius: BorderRadius.circular(context.fx(20)))
+                    : BoxDecoration(
+                        color: on ? AppColors.AppBlue : Colors.white,
+                        borderRadius: BorderRadius.circular(context.fx(20)),
+                        border: Border.all(color: on ? AppColors.AppBlue : const Color(0xFFCCCCCC)),
+                        boxShadow: on
+                            ? [BoxShadow(color: const Color(0x4D3B82F6), blurRadius: 1, offset: const Offset(0, 1))]
+                            : null,
+                      ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (icon != null)
                       icon
                     else
-                      Icon(Icons.grid_view_rounded, size: context.fx(14), color: on ? Colors.white : _kMuted),
+                      Icon(Icons.grid_view_rounded, size: context.fx(14), color: context.tFg(on ? Colors.white : _kMuted)),
                     SizedBox(width: context.fx(6)),
                     Text(
                       label,
                       style: TextStyle(
                         fontSize: context.ffs(12),
                         fontWeight: FontWeight.w600,
-                        color: on ? Colors.white : const Color(0xFF757575),
+                        color: context.tFg(on ? Colors.white : const Color(0xFF757575)),
                       ),
                     ),
                   ],
                 ),
-              ),
+              )),
             ),
           );
         },
@@ -686,15 +713,15 @@ class _SearchField extends StatelessWidget {
         controller: controller,
         onChanged: onChanged,
         textInputAction: TextInputAction.search,
-        style: TextStyle(fontSize: context.ffs(13.5), color: _kInk),
+        style: TextStyle(fontSize: context.ffs(13.5), color: context.tFg(_kInk)),
         decoration: InputDecoration(
           hintText: 'Search by booking ID, destination or applicant',
-          hintStyle: TextStyle(fontSize: context.ffs(13), color: const Color(0xFF9CA3AF)),
-          prefixIcon: Icon(Icons.search_rounded, size: context.fx(20), color: _kMuted),
+          hintStyle: TextStyle(fontSize: context.ffs(13), color: context.tFg(Color(0xFF9CA3AF))),
+          prefixIcon: Icon(Icons.search_rounded, size: context.fx(20), color: context.tFg(_kMuted)),
           suffixIcon: controller.text.isEmpty
               ? null
               : IconButton(
-                  icon: Icon(Icons.close_rounded, size: context.fx(18), color: _kMuted),
+                  icon: Icon(Icons.close_rounded, size: context.fx(18), color: context.tFg(_kMuted)),
                   onPressed: () {
                     controller.clear();
                     onChanged('');
@@ -702,18 +729,18 @@ class _SearchField extends StatelessWidget {
                 ),
           contentPadding: EdgeInsets.zero,
           filled: true,
-          fillColor: Colors.white,
+          fillColor: context.tBg(Colors.white),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.fx(12)),
-            borderSide: const BorderSide(color: Color(0xFFD9DEE5)),
+            borderSide:  BorderSide(color: context.tLine(Color(0xFFD9DEE5))),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.fx(12)),
-            borderSide: const BorderSide(color: Color(0xFFD9DEE5)),
+            borderSide:  BorderSide(color: context.tLine(Color(0xFFD9DEE5))),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.fx(12)),
-            borderSide: BorderSide(color: AppColors.AppBlue),
+            borderSide: BorderSide(color: context.tLine(AppColors.AppBlue)),
           ),
         ),
       ),
@@ -733,11 +760,12 @@ class _SegmentBar<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final dark = context.isDarkMode;
+    return GlassTrack(borderRadius: BorderRadius.circular(context.fx(26)), child: Container(
       height: context.fx(50),
       padding: EdgeInsets.all(context.fx(5)),
       decoration: BoxDecoration(
-        color: const Color(0xFFE9F6FD),
+        color: dark ? Colors.transparent : const Color(0xFFE9F6FD),
         borderRadius: BorderRadius.circular(context.fx(26)),
       ),
       child: Row(
@@ -750,13 +778,16 @@ class _SegmentBar<T> extends StatelessWidget {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => onSelect(tab),
-                  child: AnimatedContainer(
+                  child: GlassPill(
+                    selected: tab == selected,
+                    borderRadius: BorderRadius.circular(context.fx(22)),
+                    child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: tab == selected ? Colors.white : Colors.transparent,
+                      color: dark ? Colors.transparent : (tab == selected ? Colors.white : Colors.transparent),
                       borderRadius: BorderRadius.circular(context.fx(22)),
-                      boxShadow: tab == selected
+                      boxShadow: tab == selected && !dark
                           ? const [BoxShadow(color: Color(0x14000000), blurRadius: 6, offset: Offset(0, 2))]
                           : null,
                     ),
@@ -765,17 +796,19 @@ class _SegmentBar<T> extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: context.ffs(values.length > 3 ? 12.5 : 14.5),
-                        fontWeight: FontWeight.w500,
-                        color: tab == selected ? AppColors.AppBlue : _kMuted,
+                        fontWeight: tab == selected && dark ? FontWeight.w600 : FontWeight.w500,
+                        color: dark
+                            ? (tab == selected ? Colors.white : const Color(0xFFA1A1AA))
+                            : (tab == selected ? AppColors.AppBlue : _kMuted),
                       ),
                     ),
-                  ),
+                  )),
                 ),
               ),
             ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -794,8 +827,8 @@ class _HolidayByThemeEmpty extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.all(context.fx(20)),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF1E3A5F), Color(0xFF0F172A)],
+              gradient:  LinearGradient(
+                colors: [context.tBg(Color(0xFF1E3A5F)), context.tBg(Color(0xFF0F172A))],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -803,7 +836,7 @@ class _HolidayByThemeEmpty extends StatelessWidget {
             ),
             child: Column(
               children: [
-                Icon(Icons.luggage_outlined, size: context.fx(40), color: Colors.white.withOpacity(0.8)),
+                Icon(Icons.luggage_outlined, size: context.fx(40), color: context.tFg(Colors.white.withOpacity(0.8))),
                 SizedBox(height: context.fx(12)),
                 Text(
                   'Your adventures start here!',
@@ -811,7 +844,7 @@ class _HolidayByThemeEmpty extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(18),
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
                 SizedBox(height: context.fx(6)),
@@ -821,7 +854,7 @@ class _HolidayByThemeEmpty extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(13),
                     height: 1.5,
-                    color: Colors.white.withOpacity(0.7),
+                    color: context.tFg(Colors.white.withOpacity(0.7)),
                   ),
                 ),
               ],
@@ -854,27 +887,27 @@ class _Message extends StatelessWidget {
             Container(
               width: context.fx(84),
               height: context.fx(84),
-              decoration: const BoxDecoration(color: Color(0xFFE9F6FD), shape: BoxShape.circle),
-              child: Icon(icon, size: context.fx(36), color: AppColors.AppBlue),
+              decoration:  BoxDecoration(color: context.tBg(Color(0xFFE9F6FD)), shape: BoxShape.circle),
+              child: Icon(icon, size: context.fx(36), color: context.tFg(AppColors.AppBlue)),
             ),
             SizedBox(height: context.fx(16)),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600, color: _kInk),
+              style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
             ),
             SizedBox(height: context.fx(6)),
             Text(
               body,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.ffs(13), height: 1.4, color: _kMuted),
+              style: TextStyle(fontSize: context.ffs(13), height: 1.4, color: context.tFg(_kMuted)),
             ),
             if (action != null) ...[
               SizedBox(height: context.fx(18)),
               FilledButton(
                 onPressed: action!.$2,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.AppBlue,
+                  backgroundColor: context.tBg(AppColors.AppBlue),
                   padding: EdgeInsets.symmetric(horizontal: context.fx(28), vertical: context.fx(12)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.fx(24))),
                 ),
@@ -1150,13 +1183,12 @@ class _InsuranceBookingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onDetails,
-      child: Container(
-      margin: EdgeInsets.only(bottom: context.h(12)),
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xFFCCCCCC), width: 0.5),
+        border: Border.all(color: context.tLine(Color(0xFFCCCCCC)), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -1174,7 +1206,7 @@ class _InsuranceBookingCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(3)),
                 decoration: BoxDecoration(
-                  color: status.background,
+                  color: context.tBg(status.background),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
                 child: Text(
@@ -1182,16 +1214,16 @@ class _InsuranceBookingCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(11),
                     fontWeight: FontWeight.w600,
-                    color: status.color,
+                    color: context.tFg(status.color),
                   ),
                 ),
               ),
               const Spacer(),
-              Icon(Icons.shield_outlined, size: context.fx(16), color: _kMuted),
+              Icon(Icons.shield_outlined, size: context.fx(16), color: context.tFg(_kMuted)),
               SizedBox(width: context.w(4)),
               Text(
                 'Insurance',
-                style: TextStyle(fontSize: context.ffs(11), color: _kMuted),
+                style: TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted)),
               ),
             ],
           ),
@@ -1203,14 +1235,14 @@ class _InsuranceBookingCard extends StatelessWidget {
             style: TextStyle(
               fontSize: context.ffs(15),
               fontWeight: FontWeight.w600,
-              color: _kInk,
+              color: context.tFg(_kInk),
             ),
           ),
           if (providerName.isNotEmpty) ...[
             SizedBox(height: context.h(2)),
             Text(
               providerName,
-              style: TextStyle(fontSize: context.ffs(12), color: _kMuted),
+              style: TextStyle(fontSize: context.ffs(12), color: context.tFg(_kMuted)),
             ),
           ],
           SizedBox(height: context.h(12)),
@@ -1218,24 +1250,24 @@ class _InsuranceBookingCard extends StatelessWidget {
           // Destination + Travellers
           Row(
             children: [
-              Icon(Icons.location_on_outlined, size: context.fx(14), color: _kMuted),
+              Icon(Icons.location_on_outlined, size: context.fx(14), color: context.tFg(_kMuted)),
               SizedBox(width: context.w(4)),
               Text(
                 destination.isNotEmpty ? destination : '—',
-                style: TextStyle(fontSize: context.ffs(12), color: _kInk),
+                style: TextStyle(fontSize: context.ffs(12), color: context.tFg(_kInk)),
               ),
               SizedBox(width: context.w(16)),
-              Icon(Icons.people_outline, size: context.fx(14), color: _kMuted),
+              Icon(Icons.people_outline, size: context.fx(14), color: context.tFg(_kMuted)),
               SizedBox(width: context.w(4)),
               Text(
                 '$travellers Traveller${travellers == 1 ? '' : 's'}',
-                style: TextStyle(fontSize: context.ffs(12), color: _kInk),
+                style: TextStyle(fontSize: context.ffs(12), color: context.tFg(_kInk)),
               ),
             ],
           ),
           SizedBox(height: context.h(12)),
 
-          const TripDashedLine(color: Color(0xFFCCCCCC)),
+          TripDashedLine(color: context.tLine(Color(0xFFCCCCCC))),
           SizedBox(height: context.h(12)),
 
           // Dates + Amount
@@ -1245,11 +1277,11 @@ class _InsuranceBookingCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Coverage Period', style: TextStyle(fontSize: context.ffs(10), color: _kMuted)),
+                    Text('Coverage Period', style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_kMuted))),
                     SizedBox(height: context.h(2)),
                     Text(
                       '${_fmtInsDate(startDate)} – ${_fmtInsDate(endDate)}',
-                      style: TextStyle(fontSize: context.ffs(12), fontWeight: FontWeight.w500, color: _kInk),
+                      style: TextStyle(fontSize: context.ffs(12), fontWeight: FontWeight.w500, color: context.tFg(_kInk)),
                     ),
                   ],
                 ),
@@ -1257,11 +1289,11 @@ class _InsuranceBookingCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('Premium', style: TextStyle(fontSize: context.ffs(10), color: _kMuted)),
+                  Text('Premium', style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_kMuted))),
                   SizedBox(height: context.h(2)),
                   Text(
                     '$currency $amount',
-                    style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w600, color: _kInk),
+                    style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                   ),
                 ],
               ),
@@ -1272,12 +1304,12 @@ class _InsuranceBookingCard extends StatelessWidget {
             SizedBox(height: context.h(8)),
             Text(
               'Policy: $policyNumber',
-              style: TextStyle(fontSize: context.ffs(10), color: _kMuted),
+              style: TextStyle(fontSize: context.ffs(10), color: context.tFg(_kMuted)),
             ),
           ],
         ],
       ),
-    ),
+    )),
     );
   }
 }

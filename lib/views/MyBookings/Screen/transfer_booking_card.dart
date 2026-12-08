@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'trip_card.dart' show TripDashedLine, TripIconTile, TripStatus;
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 const Color _kInk = Color(0xFF111527);
 const Color _kMuted = Color(0xFF757575);
 const Color _kLine = Color(0xFFCCCCCC);
@@ -70,13 +72,12 @@ class TransferBookingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onDetails,
-      child: Container(
-        margin: EdgeInsets.only(bottom: context.h(12)),
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: _kLine, width: 0.5),
+          border: Border.all(color: context.tLine(_kLine), width: 0.5),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -93,11 +94,11 @@ class TransferBookingCard extends StatelessWidget {
             SizedBox(height: context.h(16)),
             _imageAndColumns(context),
             SizedBox(height: context.h(16)),
-            const TripDashedLine(color: _kLine),
+            TripDashedLine(color: context.tLine(_kLine)),
             _footer(context),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -111,7 +112,7 @@ class TransferBookingCard extends StatelessWidget {
             fontFamily: 'Manrope',
             fontSize: context.fs(11),
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF00A1E4),
+            color: context.tFg(Color(0xFF00A1E4)),
           ),
         ),
         Container(
@@ -120,7 +121,7 @@ class TransferBookingCard extends StatelessWidget {
             vertical: context.h(4),
           ),
           decoration: BoxDecoration(
-            color: status.background,
+            color: context.tBg(status.background),
             borderRadius: BorderRadius.circular(24),
           ),
           child: Row(
@@ -130,7 +131,7 @@ class TransferBookingCard extends StatelessWidget {
                 width: 6,
                 height: 6,
                 decoration: BoxDecoration(
-                  color: status.color,
+                  color: context.tBg(status.color),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -141,7 +142,7 @@ class TransferBookingCard extends StatelessWidget {
                   fontFamily: 'Manrope',
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w500,
-                  color: status.color,
+                  color: context.tFg(status.color),
                 ),
               ),
             ],
@@ -154,8 +155,8 @@ class TransferBookingCard extends StatelessWidget {
   Widget _titleRow(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(top: context.h(8), bottom: context.h(8)),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: _kLine, width: 0.2)),
+      decoration:  BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.tLine(_kLine), width: 0.2)),
       ),
       child: Row(
         children: [
@@ -171,7 +172,7 @@ class TransferBookingCard extends StatelessWidget {
                     fontFamily: 'Manrope',
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w600,
-                    color: _kInk,
+                    color: context.tFg(_kInk),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -180,7 +181,7 @@ class TransferBookingCard extends StatelessWidget {
                   SizedBox(height: context.h(4)),
                   Row(
                     children: [
-                      Icon(Icons.location_on, size: context.w(8), color: _kMuted),
+                      Icon(Icons.location_on, size: context.w(8), color: context.tFg(_kMuted)),
                       SizedBox(width: context.w(2)),
                       Expanded(
                         child: Text(
@@ -189,7 +190,7 @@ class TransferBookingCard extends StatelessWidget {
                             fontFamily: 'Manrope',
                             fontSize: context.fs(6),
                             fontWeight: FontWeight.w500,
-                            color: _kMuted,
+                            color: context.tFg(_kMuted),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -227,7 +228,7 @@ class TransferBookingCard extends StatelessWidget {
                     errorBuilder: (_, __, ___) => Icon(
                       Icons.directions_car,
                       size: context.w(32),
-                      color: _kMuted,
+                      color: context.tFg(_kMuted),
                     ),
                   ),
                 ),
@@ -241,7 +242,7 @@ class TransferBookingCard extends StatelessWidget {
               Container(
                 width: 0.5,
                 height: context.h(60),
-                color: _kLine,
+                color: context.tBg(_kLine),
                 margin: EdgeInsets.symmetric(horizontal: context.w(12)),
               ),
               Expanded(child: _column(context, 'DROP - OFF', endAddress, dropoffTime)),
@@ -262,7 +263,7 @@ class TransferBookingCard extends StatelessWidget {
             fontFamily: 'Manrope',
             fontSize: context.fs(8),
             fontWeight: FontWeight.w600,
-            color: _kMuted,
+            color: context.tFg(_kMuted),
             letterSpacing: 0.5,
           ),
         ),
@@ -273,7 +274,7 @@ class TransferBookingCard extends StatelessWidget {
             fontFamily: 'Manrope',
             fontSize: context.fs(12),
             fontWeight: FontWeight.w500,
-            color: _kInk,
+            color: context.tFg(_kInk),
           ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -281,7 +282,7 @@ class TransferBookingCard extends StatelessWidget {
         SizedBox(height: context.h(8)),
         Row(
           children: [
-            Icon(Icons.access_time_filled_outlined, size: context.w(11), color: _kMuted),
+            Icon(Icons.access_time_filled_outlined, size: context.w(11), color: context.tFg(_kMuted)),
             SizedBox(width: context.w(4)),
             Expanded(
               child: Text(
@@ -290,7 +291,7 @@ class TransferBookingCard extends StatelessWidget {
                   fontFamily: 'Manrope',
                   fontSize: context.fs(9),
                   fontWeight: FontWeight.w600,
-                  color: _kMuted,
+                  color: context.tFg(_kMuted),
                 ),
                 maxLines: 2,
               ),
@@ -327,14 +328,14 @@ class TransferBookingCard extends StatelessWidget {
                     fontFamily: 'Manrope',
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF00A1E4),
+                    color: context.tFg(Color(0xFF00A1E4)),
                   ),
                 ),
                 SizedBox(width: context.w(4)),
                 Icon(
                   Icons.chevron_right,
                   size: context.w(12),
-                  color: const Color(0xFF00A1E4),
+                  color: context.tFg(Color(0xFF00A1E4)),
                 ),
               ],
             ),
@@ -348,13 +349,13 @@ class TransferBookingCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(right: context.w(16)),
       decoration: BoxDecoration(
-        border: Border(right: BorderSide(color: _kLine, width: 0.2)),
+        border: Border(right: BorderSide(color: context.tLine(_kLine), width: 0.2)),
       ),
       margin: EdgeInsets.only(right: context.w(4)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: context.w(12), color: _kMuted),
+          Icon(icon, size: context.w(12), color: context.tFg(_kMuted)),
           SizedBox(width: context.w(4)),
           Text(
             text,
@@ -362,7 +363,7 @@ class TransferBookingCard extends StatelessWidget {
               fontFamily: 'Manrope',
               fontSize: context.fs(11),
               fontWeight: FontWeight.w500,
-              color: _kMuted,
+              color: context.tFg(_kMuted),
             ),
           ),
         ],

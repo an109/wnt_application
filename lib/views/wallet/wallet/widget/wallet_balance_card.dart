@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -96,7 +98,7 @@ class WalletBalanceCard extends StatelessWidget {
                   const Spacer(),
                   _balanceBlock(context),
                   SizedBox(height: context.h(12)),
-                  _DashedRule(color: Colors.white.withOpacity(0.55)),
+                  _DashedRule(color: context.tLine(Colors.white.withOpacity(0.55))),
                   SizedBox(height: context.h(10)),
                   _holderRow(context),
                 ],
@@ -119,7 +121,7 @@ class WalletBalanceCard extends StatelessWidget {
         Icon(
           Icons.contactless,
           size: context.w(16),
-          color: Colors.white.withOpacity(0.9),
+          color: context.tFg(Colors.white.withOpacity(0.9)),
         ),
         const Spacer(),
         _MastercardMark(height: context.w(18)),
@@ -131,7 +133,7 @@ class WalletBalanceCard extends StatelessWidget {
             fontWeight: FontWeight.w800,
             fontStyle: FontStyle.italic,
             letterSpacing: 0.5,
-            color: Colors.white,
+            color: context.tFg(Colors.white),
           ),
         ),
       ],
@@ -151,18 +153,18 @@ class WalletBalanceCard extends StatelessWidget {
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.1,
-                color: AppColors.white,
+                color: context.tFg(AppColors.white),
               ),
             ),
             if (changeLabel != null) ...[
               SizedBox(width: context.w(8)),
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(8),
                   vertical: context.h(2),
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: Text(
@@ -170,10 +172,10 @@ class WalletBalanceCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF16A34A),
+                    color: context.tFg(const Color(0xFF16A34A)),
                   ),
                 ),
-              ),
+              )),
             ],
           ],
         ),
@@ -199,7 +201,7 @@ class WalletBalanceCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(24),
                 fontWeight: FontWeight.w800,
-                color: AppColors.white,
+                color: context.tFg(AppColors.white),
                 // height: 1.1,
               ),
             ),
@@ -212,7 +214,7 @@ class WalletBalanceCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: context.fs(10),
-              color: Colors.white.withOpacity(0.95),
+              color: context.tFg(Colors.white.withOpacity(0.95)),
             ),
           ),
         ],
@@ -235,7 +237,7 @@ class WalletBalanceCard extends StatelessWidget {
                   fontSize: context.fs(9),
                   fontWeight: FontWeight.w400,
                   letterSpacing: 1.0,
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                 ),
               ),
               SizedBox(height: context.h(2)),
@@ -246,7 +248,7 @@ class WalletBalanceCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(15),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ],
@@ -267,7 +269,7 @@ class _TopUpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(24)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -283,7 +285,7 @@ class _TopUpButton extends StatelessWidget {
               Icon(
                 Icons.add_rounded,
                 size: context.w(16),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
               SizedBox(width: context.w(5)),
               Text(
@@ -291,7 +293,7 @@ class _TopUpButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
             ],
@@ -315,10 +317,10 @@ class _ChipMark extends StatelessWidget {
       height: size * 0.76,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * 0.16),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFF7D98B), Color(0xFFE2B457)],
+          colors: [context.tBg(Color(0xFFF7D98B)), context.tBg(Color(0xFFE2B457))],
         ),
       ),
       child: Center(
@@ -326,7 +328,7 @@ class _ChipMark extends StatelessWidget {
           width: size * 0.52,
           height: size * 0.40,
           decoration: BoxDecoration(
-            border: Border.all(color: const Color(0x558A6520)),
+            border: Border.all(color: context.tLine(const Color(0x558A6520))),
             borderRadius: BorderRadius.circular(size * 0.06),
           ),
         ),
@@ -392,7 +394,7 @@ class _DashedRule extends StatelessWidget {
             (_) => SizedBox(
               width: dash,
               height: 1,
-              child: ColoredBox(color: color),
+              child: ColoredBox(color: context.tBg(color)),
             ),
           ),
         );

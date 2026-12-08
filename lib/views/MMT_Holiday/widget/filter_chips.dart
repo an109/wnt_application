@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -48,10 +49,10 @@ class _FilterChipsState extends State<FilterChips> {
                 // vertical: context.hp(1),
               ),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary.withOpacity(0.1) : AppColors.lightBg,
+                color: context.tBg(isSelected ? AppColors.primary.withOpacity(0.1) : AppColors.lightBg),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : AppColors.divider,
+                  color: context.tLine(isSelected ? AppColors.primary : AppColors.divider),
                   width: isSelected ? 1.5 : 1,
                 ),
               ),
@@ -61,7 +62,7 @@ class _FilterChipsState extends State<FilterChips> {
                   Icon(
                     filter['icon'],
                     size: context.iconXSmall,
-                    color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                    color: context.tFg(isSelected ? AppColors.primary : AppColors.textSecondary),
                   ),
                   SizedBox(width: context.gapXXSmall),
                   Text(
@@ -69,7 +70,7 @@ class _FilterChipsState extends State<FilterChips> {
                     style: TextStyle(
                       fontSize: context.labelMedium,
                       fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                      color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                      color: context.tFg(isSelected ? AppColors.primary : AppColors.textPrimary),
                     ),
                   ),
                   if (filter['name'] != 'All Filters') ...[
@@ -77,7 +78,7 @@ class _FilterChipsState extends State<FilterChips> {
                     Icon(
                       Icons.keyboard_arrow_down,
                       size: context.iconXSmall,
-                      color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                      color: context.tFg(isSelected ? AppColors.primary : AppColors.textSecondary),
                     ),
                   ],
                 ],

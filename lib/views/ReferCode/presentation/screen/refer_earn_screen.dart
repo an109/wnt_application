@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
@@ -68,7 +70,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
         builder: (context, state) {
           final referral = state is ReferralSuccess ? state.data : null;
           return Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: context.tPage(Colors.white),
             bottomNavigationBar: referral == null || referral.referralCode.isEmpty
                 ? null
                 : SafeArea(
@@ -121,7 +123,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                 Expanded(
                   child: _StatCard(
                     icon: Icons.card_giftcard_rounded,
-                    iconColor: const Color(0xFFEE7330),
+                    iconColor: context.tFg(const Color(0xFFEE7330)),
                     label: 'TOTAL REFERRAL',
                     value: '${referral.totalReferrals}',
                   ),
@@ -130,7 +132,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                 Expanded(
                   child: _StatCard(
                     icon: Icons.person_add_alt_1_rounded,
-                    iconColor: const Color(0xFF2EAD5B),
+                    iconColor: context.tFg(const Color(0xFF2EAD5B)),
                     label: 'TOTAL EARNED',
                     value: CurrencyConverter.format(
                       double.tryParse(referral.totalEarned) ?? 0,
@@ -155,7 +157,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.wifi_off_rounded, size: context.fx(40), color: kAccountMuted),
+              Icon(Icons.wifi_off_rounded, size: context.fx(40), color: context.tFg(kAccountMuted)),
               SizedBox(height: context.fx(12)),
               Text(
                 'Couldn’t load your referral details',
@@ -184,15 +186,15 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = TextStyle(fontSize: context.ffs(14), color: kAccountInk, height: 1.45);
+    final textStyle = TextStyle(fontSize: context.ffs(14), color: context.tFg(kAccountInk), height: 1.45);
     return Container(
       height: context.fx(176),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(10)),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFA9DDFA), Color(0xFFF4FBFF)],
+          colors: [context.tBg(Color(0xFFA9DDFA)), context.tBg(Color(0xFFF4FBFF))],
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -220,13 +222,13 @@ class _Banner extends StatelessWidget {
                             ? 'Earn rewards for every friend you invite to '
                             : 'Earn upto $bonus/friend you invite to ',
                       ),
-                      const TextSpan(
+                      TextSpan(
                         text: 'Wander',
-                        style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.AppBlue),
+                        style: TextStyle(fontWeight: FontWeight.w700, color: context.tFg(AppColors.AppBlue)),
                       ),
-                      const TextSpan(
+                      TextSpan(
                         text: 'Nova',
-                        style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFFEE7330)),
+                        style: TextStyle(fontWeight: FontWeight.w700, color: context.tFg(Color(0xFFEE7330))),
                       ),
                     ],
                   ),
@@ -246,7 +248,7 @@ class _Banner extends StatelessWidget {
     width: context.fx(size),
     height: context.fx(size * 0.62),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(size)),
     ),
   );
@@ -269,7 +271,7 @@ class _Gift extends StatelessWidget {
         child: Container(
           width: size * s,
           height: size * s * 0.45,
-          decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2)),
+          decoration: BoxDecoration(color: context.tBg(c), borderRadius: BorderRadius.circular(2)),
         ),
       ),
     );
@@ -290,16 +292,16 @@ class _Gift extends StatelessWidget {
               width: box,
               height: box * 0.95,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF8FD0FF), Color(0xFF3FA6E6)],
+                  colors: [context.tBg(Color(0xFF8FD0FF)), context.tBg(Color(0xFF3FA6E6))],
                 ),
                 borderRadius: BorderRadius.circular(size * 0.04),
                 boxShadow: const [BoxShadow(color: Color(0x332D8FD8), blurRadius: 10, offset: Offset(0, 6))],
               ),
               child: Center(
-                child: Container(width: box * 0.18, color: const Color(0xFF1E5FC8)),
+                child: Container(width: box * 0.18, color: context.tBg(const Color(0xFF1E5FC8))),
               ),
             ),
           ),
@@ -313,17 +315,17 @@ class _Gift extends StatelessWidget {
                 width: box * 1.12,
                 height: box * 0.26,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [Color(0xFF6EC1F7), Color(0xFF3FA6E6)]),
+                  gradient: LinearGradient(colors: [context.tBg(Color(0xFF6EC1F7)), context.tBg(Color(0xFF3FA6E6))]),
                   borderRadius: BorderRadius.circular(size * 0.03),
                 ),
-                child: Center(child: Container(width: box * 0.18, color: const Color(0xFF1E5FC8))),
+                child: Center(child: Container(width: box * 0.18, color: context.tBg(const Color(0xFF1E5FC8)))),
               ),
             ),
           ),
           Positioned(
             left: size * 0.36,
             top: size * 0.02,
-            child: Icon(Icons.auto_awesome_rounded, size: size * 0.2, color: const Color(0xFFF5B91E)),
+            child: Icon(Icons.auto_awesome_rounded, size: size * 0.2, color: context.tFg(const Color(0xFFF5B91E))),
           ),
         ],
       ),
@@ -343,7 +345,7 @@ class _CodePill extends StatelessWidget {
       height: context.fx(32),
       padding: EdgeInsets.only(left: context.fx(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFBDE4FA),
+        color: context.tBg(const Color(0xFFBDE4FA)),
         borderRadius: BorderRadius.circular(context.fx(8)),
       ),
       child: Row(
@@ -357,7 +359,7 @@ class _CodePill extends StatelessWidget {
                 fontSize: context.ffs(13),
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.6,
-                color: const Color(0xFFEE7330),
+                color: context.tFg(const Color(0xFFEE7330)),
                 decoration: TextDecoration.underline,
                 decorationColor: const Color(0xFFEE7330),
               ),
@@ -369,16 +371,16 @@ class _CodePill extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onCopy,
-              child: Container(
+              child: GlassCard(borderRadius: BorderRadius.circular(context.fx(8)), child: Container(
                 width: context.fx(32),
                 height: context.fx(32),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.fx(8)),
                   boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 4)],
                 ),
-                child: Icon(Icons.copy_rounded, size: context.fx(15), color: AppColors.AppBlue),
-              ),
+                child: Icon(Icons.copy_rounded, size: context.fx(15), color: context.tFg(AppColors.AppBlue)),
+              )),
             ),
           ),
         ],
@@ -397,26 +399,26 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(8)), child: Container(
       padding: EdgeInsets.symmetric(vertical: context.fx(16), horizontal: context.fx(8)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(8)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: context.fx(16), color: iconColor),
+              Icon(icon, size: context.fx(16), color: context.tFg(iconColor)),
               SizedBox(width: context.fx(6)),
               Flexible(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(11), fontWeight: FontWeight.w500, color: kAccountInk),
+                  style: TextStyle(fontSize: context.ffs(11), fontWeight: FontWeight.w500, color: context.tFg(kAccountInk)),
                 ),
               ),
             ],
@@ -424,11 +426,11 @@ class _StatCard extends StatelessWidget {
           SizedBox(height: context.fx(10)),
           Text(
             value,
-            style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600, color: kAccountInk),
+            style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -453,11 +455,11 @@ class _RewardWallet extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Reward wallet', style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: kAccountInk)),
+        Text('Reward wallet', style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk))),
         SizedBox(height: context.fx(4)),
         Text(
           'Each booking can use up to ${referral.redeemPercent}% of your reward balance.',
-          style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+          style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted)),
         ),
         SizedBox(height: context.fx(12)),
         Row(
@@ -465,7 +467,7 @@ class _RewardWallet extends StatelessWidget {
             Expanded(
               child: _StatCard(
                 icon: Icons.savings_rounded,
-                iconColor: const Color(0xFF2EAD5B),
+                iconColor: context.tFg(const Color(0xFF2EAD5B)),
                 label: 'BALANCE',
                 value: _money(referral.rewardBalance),
               ),
@@ -474,7 +476,7 @@ class _RewardWallet extends StatelessWidget {
             Expanded(
               child: _StatCard(
                 icon: Icons.shopping_bag_rounded,
-                iconColor: const Color(0xFFEE7330),
+                iconColor: context.tFg(const Color(0xFFEE7330)),
                 label: 'USED',
                 value: _money(referral.rewardUsed),
               ),
@@ -487,13 +489,13 @@ class _RewardWallet extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.all(context.fx(20)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF5F8FB),
+              color: context.tBg(const Color(0xFFF5F8FB)),
               borderRadius: BorderRadius.circular(context.fx(8)),
             ),
             child: Text(
               'No rewards yet. When a friend signs up with your code, your reward lands here.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+              style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted)),
             ),
           )
         else
@@ -509,7 +511,7 @@ class _RewardWallet extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(10)),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(context.fx(8)),
-                border: Border.all(color: kAccountLine),
+                border: Border.all(color: context.tLine(kAccountLine)),
               ),
               child: Row(
                 children: [
@@ -521,10 +523,10 @@ class _RewardWallet extends StatelessWidget {
                           t.description,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w500, color: kAccountInk),
+                          style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w500, color: context.tFg(kAccountInk)),
                         ),
                         SizedBox(height: context.fx(2)),
-                        Text(detail, style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted)),
+                        Text(detail, style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kAccountMuted))),
                       ],
                     ),
                   ),
@@ -537,10 +539,10 @@ class _RewardWallet extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.ffs(13),
                           fontWeight: FontWeight.w600,
-                          color: used ? const Color(0xFFD93025) : const Color(0xFF2EAD5B),
+                          color: context.tFg(used ? const Color(0xFFD93025) : const Color(0xFF2EAD5B)),
                         ),
                       ),
-                      Text('Balance ${_money(t.balanceAfter)}', style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted)),
+                      Text('Balance ${_money(t.balanceAfter)}', style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kAccountMuted))),
                     ],
                   ),
                 ],
@@ -567,17 +569,17 @@ class _HowItWorks extends StatelessWidget {
             width: context.fx(22),
             height: context.fx(22),
             alignment: Alignment.center,
-            decoration: const BoxDecoration(color: Color(0xFFE6F6FD), shape: BoxShape.circle),
+            decoration: BoxDecoration(color: context.tBg(Color(0xFFE6F6FD)), shape: BoxShape.circle),
             child: Text(
               '$n',
-              style: TextStyle(fontSize: context.ffs(11), fontWeight: FontWeight.w700, color: AppColors.AppBlue),
+              style: TextStyle(fontSize: context.ffs(11), fontWeight: FontWeight.w700, color: context.tFg(AppColors.AppBlue)),
             ),
           ),
           SizedBox(width: context.fx(10)),
           Expanded(
             child: Padding(
               padding: EdgeInsets.only(top: context.fx(2)),
-              child: Text(text, style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted)),
+              child: Text(text, style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted))),
             ),
           ),
         ],
@@ -589,7 +591,7 @@ class _HowItWorks extends StatelessWidget {
       children: [
         Text(
           'How it works',
-          style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: kAccountInk),
+          style: TextStyle(fontSize: context.ffs(14), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
         ),
         SizedBox(height: context.fx(12)),
         step(1, 'Share your code or link with friends.'),

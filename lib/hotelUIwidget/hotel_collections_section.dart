@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shimmer/shimmer.dart';
@@ -47,7 +48,7 @@ class HotelCollectionsSection extends StatelessWidget {
                 style: GoogleFonts.courierPrime(
                   fontSize: context.fs(22),
                   fontWeight: FontWeight.w400,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                   height: 1.0,
                   letterSpacing: 0.7,
                 ),
@@ -112,9 +113,9 @@ class HotelCollectionsSection extends StatelessWidget {
               placeholder: (context, url) => Shimmer.fromColors(
                 baseColor: Colors.grey.shade200,
                 highlightColor: Colors.grey.shade100,
-                child: Container(color: Colors.white),
+                child: Container(color: context.tBg(Colors.white)),
               ),
-              errorWidget: (context, url, error) => Container(color: Colors.grey.shade200),
+              errorWidget: (context, url, error) => Container(color: context.tBg(Colors.grey.shade200)),
             ),
             Positioned(
               left: 0,
@@ -126,14 +127,14 @@ class HotelCollectionsSection extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
-                    colors: [Colors.black.withValues(alpha: 0.55), Colors.transparent],
+                    colors: [context.tBg(Colors.black.withValues(alpha: 0.55)), context.tBg(Colors.transparent)],
                   ),
                 ),
                 child: Text(
                   deal.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: context.fs(11)),
+                  style: TextStyle(color: context.tFg(Colors.white), fontWeight: FontWeight.w700, fontSize: context.fs(11)),
                 ),
               ),
             ),
@@ -164,11 +165,11 @@ class HotelCollectionsSection extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.star, size: context.w(10), color: const Color(0xFFF4B400)),
+                Icon(Icons.star, size: context.w(10), color: context.tFg(const Color(0xFFF4B400))),
                 SizedBox(width: context.w(4)),
-                Icon(Icons.star, size: context.w(18), color: const Color(0xFFF4B400)),
+                Icon(Icons.star, size: context.w(18), color: context.tFg(const Color(0xFFF4B400))),
                 SizedBox(width: context.w(4)),
-                Icon(Icons.star, size: context.w(10), color: const Color(0xFFF4B400)),
+                Icon(Icons.star, size: context.w(10), color: context.tFg(const Color(0xFFF4B400))),
               ],
             ),
           ),

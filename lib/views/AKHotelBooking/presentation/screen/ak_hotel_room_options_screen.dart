@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
@@ -139,11 +141,11 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
   Widget build(BuildContext context) {
     final guests = widget.adults + widget.children;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        iconTheme: const IconThemeData(color: _navy),
+        iconTheme: IconThemeData(color: context.tFg(_navy)),
         titleSpacing: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,16 +153,16 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
           children: [
             Text(
               'Room Selection',
-              style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w700, color: _navy),
+              style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
             ),
             Text(
               '${_formatDate(widget.checkIn)} - ${_formatDate(widget.checkOut)} • $guests Guest${guests == 1 ? '' : 's'}',
-              style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted), fontWeight: FontWeight.w500),
             ),
           ],
         ),
         actions: [
-          IconButton(icon: Icon(Icons.share, size: context.w(20), color: _navy), onPressed: _shareHotel),
+          IconButton(icon: Icon(Icons.share, size: context.w(20), color: context.tFg(_navy)), onPressed: _shareHotel),
         ],
       ),
       body: SafeArea(
@@ -190,13 +192,13 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
               return Center(
                 child: Padding(
                   padding: context.responsivePadding,
-                  child: Text(errorMessage, textAlign: TextAlign.center, style: TextStyle(color: Colors.red.shade400)),
+                  child: Text(errorMessage, textAlign: TextAlign.center, style: TextStyle(color: context.tFg(Colors.red.shade400))),
                 ),
               );
             }
             if (recommendations.isEmpty) {
               return Center(
-                child: Text('No rooms available for these dates.', style: TextStyle(color: _muted)),
+                child: Text('No rooms available for these dates.', style: TextStyle(color: context.tFg(_muted))),
               );
             }
 
@@ -244,14 +246,14 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
         padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(7)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(6)),
-          border: Border.all(color: _breakfastOnly ? _blue : _border, width: 0.5),
-          color: _breakfastOnly ? _blue.withValues(alpha: 0.08) : Colors.white,
+          border: Border.all(color: context.tLine(_breakfastOnly ? _blue : _border), width: 0.5),
+          color: context.tBg(_breakfastOnly ? _blue.withValues(alpha: 0.08) : Colors.white),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (_breakfastOnly) ...[
-              Icon(Icons.check, size: context.w(14), color: _blue),
+              Icon(Icons.check, size: context.w(14), color: context.tFg(_blue)),
               SizedBox(width: context.w(4)),
             ],
             Text(
@@ -259,7 +261,7 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w400,
-                color: _breakfastOnly ? _blue : _muted,
+                color: context.tFg(_breakfastOnly ? _blue : _muted),
               ),
             ),
           ],
@@ -292,20 +294,19 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
     Widget bar(double width, double height) => Container(
           width: width,
           height: height,
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(context.r(4))),
+          decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(context.r(4))),
         );
 
-    Widget skeletonCard() => Container(
-          margin: EdgeInsets.only(bottom: context.gapMedium),
+    Widget skeletonCard() => GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.gapMedium), child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.r(12)),
-            border: Border.all(color: _border),
+            border: Border.all(color: context.tLine(_border)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(height: context.h(150), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(12))))),
+              Container(height: context.h(150), decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(12))))),
               Padding(
                 padding: EdgeInsets.all(context.w(14)),
                 child: Column(
@@ -329,7 +330,7 @@ class _AkHotelRoomOptionsScreenState extends State<AkHotelRoomOptionsScreen> {
               ),
             ],
           ),
-        );
+        ));
 
     return Shimmer.fromColors(
       baseColor: Colors.grey.shade200,
@@ -425,11 +426,11 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     final roomCount = rg.roomCount > 0 ? rg.roomCount : 1;
     final taxesTotal = rg.taxes.fold<double>(0, (sum, t) => sum + t.amount);
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _border, width: 0.5),
+        border: Border.all(color: context.tLine(_border), width: 0.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -468,7 +469,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                 if (_view != null) ...[
                   Text(
                     _view!,
-                    style: TextStyle(fontSize: context.fs(12), color: _blue, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: context.fs(12), color: context.tFg(_blue), fontWeight: FontWeight.w600),
                   ),
                   SizedBox(height: context.h(8)),
                 ],
@@ -484,7 +485,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                     style: TextStyle(
                       fontSize: context.fs(11),
                       fontWeight: FontWeight.w600,
-                      color: _muted,
+                      color: context.tFg(_muted),
                       letterSpacing: 0.3,
                     ),
                   ),
@@ -512,7 +513,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildOverlappingCard(BuildContext context) {
@@ -522,7 +523,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
         vertical: context.h(12),
       ),
       decoration: BoxDecoration(
-        color: Color(0xFFFFFFFF).withValues(alpha: 0.74),
+        color: context.tBg(Color(0xFFFFFFFF).withValues(alpha: 0.74)),
         borderRadius: BorderRadius.circular(context.r(8)),
         boxShadow: [
           BoxShadow(
@@ -544,7 +545,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
                 SizedBox(height: context.h(10)),
@@ -568,13 +569,13 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
               height: context.w(20),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.84), // Same style as carousel arrow
+                color: context.tBg(Colors.black.withValues(alpha: 0.84)), // Same style as carousel arrow
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.arrow_forward,
                 size: context.w(11),
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),
@@ -587,13 +588,13 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.w(12), color: _muted),
+        Icon(icon, size: context.w(12), color: context.tFg(_muted)),
         SizedBox(width: context.w(3)),
         Text(
           label,
           style: TextStyle(
             fontSize: context.fs(10.5),
-            color: _muted,
+            color: context.tFg(_muted),
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -626,7 +627,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w900,
-                color: _navy,
+                color: context.tFg(_navy),
               ),
             ),
             SizedBox(height: context.h(4)),
@@ -635,7 +636,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                 '+ $taxes taxes & fees per night for $roomCount room${roomCount == 1 ? '' : 's'}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.fs(10), color: _muted),
+                style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted)),
               ),
           ],
         );
@@ -648,7 +649,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     return ElevatedButton(
       onPressed: () => widget.onReserve(widget.options, _selected),
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.OrangeColor,
+        backgroundColor: context.tBg(AppColors.OrangeColor),
         elevation: 0,
         padding: EdgeInsets.symmetric(
           horizontal: context.w(20),
@@ -661,7 +662,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
       child: Text(
         'Reserve $roomCount Room${roomCount == 1 ? '' : 's'}',
         style: TextStyle(
-          color: Colors.white,
+          color: context.tFg(Colors.white),
           fontWeight: FontWeight.w700,
           fontSize: context.fs(13),
         ),
@@ -683,7 +684,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
         vertical: context.h(8),
       ),
       decoration: BoxDecoration(
-        color: Colors.green.shade50,
+        color: context.tBg(Colors.green.shade50),
         borderRadius: BorderRadius.circular(context.r(6)),
       ),
       child: Row(
@@ -691,7 +692,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
           Icon(
             Icons.local_offer,
             size: context.w(14),
-            color: Colors.green.shade700,
+            color: context.tFg(Colors.green.shade700),
           ),
           SizedBox(width: context.w(6)),
           Expanded(
@@ -699,7 +700,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
               'Discount of ₹60 included. Coupon code DEF1RST applied',
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: Colors.green.shade800,
+                color: context.tFg(Colors.green.shade800),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -719,10 +720,10 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBF0), // Light yellow background
+        color: context.tBg(const Color(0xFFFFFBF0)), // Light yellow background
         borderRadius: BorderRadius.circular(context.r(10)),
         border: Border.all(
-          color: const Color(0xFFF5E6B3),
+          color: context.tLine(const Color(0xFFF5E6B3)),
           width: 0.5,
         ),
       ),
@@ -736,7 +737,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
               Icon(
                 rg.refundable ? Icons.check_circle : Icons.cancel,
                 size: context.w(14),
-                color: rg.refundable ? Colors.green.shade600 : Colors.red.shade600,
+                color: context.tFg(rg.refundable ? Colors.green.shade600 : Colors.red.shade600),
               ),
               SizedBox(width: context.w(6)),
               Text(
@@ -744,7 +745,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: rg.refundable ? Colors.green.shade600 : Colors.red.shade600,
+                  color: context.tFg(rg.refundable ? Colors.green.shade600 : Colors.red.shade600),
                 ),
               ),
             ],
@@ -760,7 +761,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
               Icon(
                 Icons.check,
                 size: context.w(12),
-                color: Colors.green.shade700,
+                color: context.tFg(Colors.green.shade700),
               ),
               SizedBox(width: context.w(6)),
               Expanded(
@@ -768,7 +769,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                   '15% Discount on Food & Beverages',
                   style: TextStyle(
                     fontSize: context.fs(11.5),
-                    color: _navy,
+                    color: context.tFg(_navy),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -786,7 +787,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                   '+2 Inclusions',
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: _blue,
+                    color: context.tFg(_blue),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -805,7 +806,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
         Icon(
           Icons.check,
           size: context.w(12),
-          color: Colors.green.shade700,
+          color: context.tFg(Colors.green.shade700),
         ),
         SizedBox(width: context.w(6)),
         Expanded(
@@ -813,7 +814,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
             text,
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: _navy,
+              color: context.tFg(_navy),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -826,9 +827,9 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.w(14), color: _muted),
+        Icon(icon, size: context.w(14), color: context.tFg(_muted)),
         SizedBox(width: context.w(4)),
-        Text(label, style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w600)),
+        Text(label, style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted), fontWeight: FontWeight.w600)),
       ],
     );
   }
@@ -837,10 +838,10 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.check, size: context.w(12), color: Colors.green.shade700),
+        Icon(Icons.check, size: context.w(12), color: context.tFg(Colors.green.shade700)),
         SizedBox(width: context.w(6)),
         Expanded(
-          child: Text(text, style: TextStyle(fontSize: context.fs(11), color: _navy, fontWeight: FontWeight.w500)),
+          child: Text(text, style: TextStyle(fontSize: context.fs(11), color: context.tFg(_navy), fontWeight: FontWeight.w500)),
         ),
       ],
     );
@@ -907,7 +908,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
     final minRate = widget.options.first.value.totalRate;
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Column(
@@ -924,15 +925,15 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                 vertical: context.h(12),
               ),
               decoration: BoxDecoration(
-                color: isSelected ? _blue.withValues(alpha: 0.06) : Colors.transparent,
-                border: i == 0 ? null : Border(top: BorderSide(color: _border)),
+                color: context.tBg(isSelected ? _blue.withValues(alpha: 0.06) : Colors.transparent),
+                border: i == 0 ? null : Border(top: BorderSide(color: context.tLine(_border))),
               ),
               child: Row(
                 children: [
                   Icon(
                     isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
                     size: context.w(18),
-                    color: isSelected ? _blue : _muted,
+                    color: context.tFg(isSelected ? _blue : _muted),
                   ),
                   SizedBox(width: context.w(10)),
                   Expanded(
@@ -950,7 +951,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                                 style: TextStyle(
                                   fontSize: context.fs(13),
                                   fontWeight: FontWeight.w700,
-                                  color: _navy,
+                                  color: context.tFg(_navy),
                                 ),
                               ),
                             ),
@@ -961,7 +962,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                           'Early Check-In up to 12h',
                           style: TextStyle(
                             fontSize: context.fs(10.5),
-                            color: _muted,
+                            color: context.tFg(_muted),
                           ),
                         ),
                       ],
@@ -976,7 +977,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                           style: TextStyle(
                             fontSize: context.fs(13),
                             fontWeight: FontWeight.w700,
-                            color: _navy,
+                            color: context.tFg(_navy),
                           ),
                         );
                       }
@@ -990,7 +991,7 @@ class _RoomOptionCardState extends State<_RoomOptionCard> {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w700,
-                          color: _navy,
+                          color: context.tFg(_navy),
                         ),
                       );
                     },

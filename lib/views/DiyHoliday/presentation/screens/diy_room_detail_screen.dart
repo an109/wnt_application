@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../data/models/diy_models.dart';
@@ -65,16 +66,16 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -85,7 +86,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ),
@@ -104,7 +105,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -126,12 +127,12 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
               room.description,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],
           SizedBox(height: context.h(12)),
-          const Divider(height: 1, color: DiyTripStyle.divider),
+          Divider(height: 1, color: context.tLine(DiyTripStyle.divider)),
           if (groups.isNotEmpty) ...[
             SizedBox(height: context.h(18)),
             Text(
@@ -139,7 +140,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
               style: TextStyle(
                 fontSize: context.fs(17),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             SizedBox(height: context.h(12)),
@@ -151,7 +152,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
             style: TextStyle(
               fontSize: context.fs(17),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(12)),
@@ -159,7 +160,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
             padding: EdgeInsets.all(context.w(12)),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.r(10)),
-              border: Border.all(color: DiyTripStyle.border),
+              border: Border.all(color: context.tLine(DiyTripStyle.border)),
             ),
             child: Column(
               children: [
@@ -167,9 +168,9 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                   if (i > 0)
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: context.h(14)),
-                      child: const Divider(
+                      child: Divider(
                         height: 1,
-                        color: DiyTripStyle.divider,
+                        color: context.tLine(DiyTripStyle.divider),
                       ),
                     ),
                   _plan(widget.plans[i]),
@@ -219,7 +220,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                     height: context.w(6),
                     margin: EdgeInsets.symmetric(horizontal: context.w(2)),
                     decoration: BoxDecoration(
-                      color: i == _page ? DiyTokens.blue : Colors.white,
+                      color: context.tBg(i == _page ? DiyTokens.blue : Colors.white),
                       borderRadius: BorderRadius.circular(context.r(3)),
                     ),
                   ),
@@ -235,11 +236,11 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.w(14), color: DiyTripStyle.grey),
+        Icon(icon, size: context.w(14), color: context.tFg(DiyTripStyle.grey)),
         SizedBox(width: context.w(4)),
         Text(
           text,
-          style: TextStyle(fontSize: context.fs(11), color: DiyTripStyle.grey),
+          style: TextStyle(fontSize: context.fs(11), color: context.tFg(DiyTripStyle.grey)),
         ),
       ],
     );
@@ -251,10 +252,10 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: context.h(8)),
       decoration: BoxDecoration(
-        color: open ? const Color(0xFFF2FAFE) : Colors.white,
+        color: context.tBg(open ? const Color(0xFFF2FAFE) : Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         border: Border.all(
-          color: open ? const Color(0xFFBFE6F8) : Colors.transparent,
+          color: context.tLine(open ? const Color(0xFFBFE6F8) : Colors.transparent),
         ),
       ),
       child: Column(
@@ -278,14 +279,14 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w600,
-                              color: Colors.black,
+                              color: context.tFg(Colors.black),
                             ),
                           ),
                           TextSpan(
                             text: ' (${items.length} Facilities)',
                             style: TextStyle(
                               fontSize: context.fs(9),
-                              color: DiyTripStyle.grey,
+                              color: context.tFg(DiyTripStyle.grey),
                             ),
                           ),
                         ],
@@ -318,7 +319,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                           Icon(
                             diyFacilityIcon(f),
                             size: context.w(16),
-                            color: Colors.black87,
+                            color: context.tFg(Colors.black87),
                           ),
                           SizedBox(width: context.w(8)),
                           Expanded(
@@ -326,7 +327,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                               f,
                               style: TextStyle(
                                 fontSize: context.fs(12),
-                                color: DiyTripStyle.slate,
+                                color: context.tFg(DiyTripStyle.slate),
                               ),
                             ),
                           ),
@@ -361,7 +362,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             ),
@@ -373,15 +374,15 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                 ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(context.r(10)),
-                  border: Border.all(color: DiyTokens.blue),
-                  color: const Color(0xFFEAF7FD),
+                  border: Border.all(color: context.tLine(DiyTokens.blue)),
+                  color: context.tBg(const Color(0xFFEAF7FD)),
                 ),
                 child: Text(
                   'ON YOUR PACKAGE',
                   style: TextStyle(
                     fontSize: context.fs(8),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ),
               ),
@@ -402,7 +403,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                         '•  $b',
                         style: TextStyle(
                           fontSize: context.fs(11),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ),
@@ -417,7 +418,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                   style: TextStyle(
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 if (plan.delta != null && !plan.isSelected)
@@ -425,14 +426,14 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                     '${diyDelta(plan.delta!, currency: widget.currency)} on your package',
                     style: TextStyle(
                       fontSize: context.fs(8),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                 Text(
                   'For $nightsLabel, $roomsLabel',
                   style: TextStyle(
                     fontSize: context.fs(8),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -462,7 +463,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ),
@@ -472,7 +473,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(plan),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: DiyTripStyle.orange),
+                        side: BorderSide(color: context.tLine(DiyTripStyle.orange)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(context.r(6)),
                         ),
@@ -482,7 +483,7 @@ class _DiyRoomDetailScreenState extends State<DiyRoomDetailScreen> {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w600,
-                          color: DiyTripStyle.orange,
+                          color: context.tFg(DiyTripStyle.orange),
                         ),
                       ),
                     ),

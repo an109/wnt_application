@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/wishlist/wishlist_heart.dart';
 import 'package:wander_nova/views/wishlist/wishlist_store.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,7 +74,7 @@ Future<void> searchTrendingRouteFlights(
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(result.error?.message ?? 'Failed to search flights'),
-        backgroundColor: Colors.red,
+        backgroundColor: context.tBg(Colors.red),
       ),
     );
   }
@@ -171,7 +173,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                     style: TextStyle(
                       fontSize: context.fs(24),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: context.tFg(Colors.black87),
                     ),
                   ),
                   SizedBox(height: context.h(4)),
@@ -179,33 +181,10 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                     'Discover routes that take you further',
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                     ),
                   ),
                 ],
-              ),
-              GestureDetector(
-                onTap: () {
-                  print('View all tapped');
-                },
-                child: Row(
-                  children: [
-                    Text(
-                      'View all',
-                      style: TextStyle(
-                        fontSize: context.fs(12),
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.AppBlue,
-                      ),
-                    ),
-                    SizedBox(width: context.w(4)),
-                    Icon(
-                      Icons.arrow_forward,
-                      size: context.iconSmall,
-                      color: AppColors.AppBlue,
-                    ),
-                  ],
-                ),
               ),
             ],
           ),
@@ -238,7 +217,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                           Icon(
                             Icons.error_outline,
                             size: context.w(48),
-                            color: Colors.red.shade400,
+                            color: context.tFg(Colors.red.shade400),
                           ),
                           SizedBox(height: context.h(12)),
                           Text(
@@ -246,14 +225,14 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: context.fs(14),
-                              color: Colors.grey.shade600,
+                              color: context.tFg(Colors.grey.shade600),
                             ),
                           ),
                           SizedBox(height: context.h(16)),
                           ElevatedButton(
                             onPressed: _onRetry,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xff005B7F),
+                              backgroundColor: context.tBg(const Color(0xff005B7F)),
                               padding: EdgeInsets.symmetric(
                                 horizontal: context.w(24),
                                 vertical: context.h(12),
@@ -282,7 +261,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                         'No trending routes found',
                         style: TextStyle(
                           fontSize: context.fs(14),
-                          color: Colors.grey.shade600,
+                          color: context.tFg(Colors.grey.shade600),
                         ),
                       ),
                     );
@@ -335,7 +314,8 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
         height: context.h(230),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(16)),
-          boxShadow: [
+          // Dark: the glass frame replaces the drop shadow.
+          boxShadow: context.isDarkMode ? null : [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
               blurRadius: 10,
@@ -343,7 +323,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
             ),
           ],
         ),
-        child: Stack(
+        child: GlassFrame.dark(context, radius: 16, child: Stack(
           children: [
             // Full Image
             ClipRRect(
@@ -353,25 +333,25 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                 width: context.w(180),
                 child: route.imageUrl.isNotEmpty
                     ? Image.network(
-                  route.imageUrl,
+                  route.imageUrl, cacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      color: Colors.grey.shade300,
+                      color: context.tBg(Colors.grey.shade300),
                       child: Icon(
                         Icons.flight,
                         size: context.w(48),
-                        color: Colors.grey.shade600,
+                        color: context.tFg(Colors.grey.shade600),
                       ),
                     );
                   },
                 )
                     : Container(
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                   child: Icon(
                     Icons.flight,
                     size: context.w(48),
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
               ),
@@ -384,9 +364,9 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.transparent,
-                    Colors.transparent,
-                    Colors.black.withOpacity(0.7),
+                    context.tBg(Colors.transparent),
+                    context.tBg(Colors.transparent),
+                    context.tBg(Colors.black.withOpacity(0.7)),
                   ],
                   stops: const [0.0, 0.5, 1.0],
                 ),
@@ -400,6 +380,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                 width: context.w(22),
                 height: context.h(22),
                 decoration: BoxDecoration(
+                  // keep-light: white heart badge in both themes.
                   color: Colors.white,
                   shape: BoxShape.circle,
                   boxShadow: [
@@ -440,7 +421,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                           style: TextStyle(
                             fontSize: context.fs(16),
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -449,7 +430,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                       Icon(
                         Icons.flight_takeoff,
                         size: context.w(16),
-                        color: const Color(0xffFF6B00),
+                        color: context.tFg(const Color(0xffFF6B00)),
                       ),
                       SizedBox(width: context.w(4)),
                       Expanded(
@@ -458,7 +439,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                           style: TextStyle(
                             fontSize: context.fs(16),
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -475,14 +456,14 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xffFF6B00),
+                          color: context.tFg(const Color(0xffFF6B00)),
                         ),
                       ),
                       SizedBox(width: context.w(4)),
                       Icon(
                         Icons.chevron_right,
                         size: context.w(16),
-                        color: const Color(0xffFF6B00),
+                        color: context.tFg(const Color(0xffFF6B00)),
                       ),
                       SizedBox(width: context.w(4)),
                       Text(
@@ -490,7 +471,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xffFF6B00),
+                          color: context.tFg(const Color(0xffFF6B00)),
                         ),
                       ),
                     ],
@@ -505,7 +486,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white.withOpacity(0.9),
+                          color: context.tFg(Colors.white.withOpacity(0.9)),
                         ),
                       ),
                       Text(
@@ -513,7 +494,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
                         style: TextStyle(
                           fontSize: context.fs(20),
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ],
@@ -522,7 +503,7 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
               ),
             ),
           ],
-        ),
+        )),
       ),
     );
   }

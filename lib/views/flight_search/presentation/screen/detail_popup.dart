@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/common_widgets/airline_logo.dart';
 import 'package:intl/intl.dart';
@@ -50,6 +51,7 @@ import 'package:wander_nova/newUIWidgets/fare_breakup_sheet.dart';
 
 import '../../../../core/constants/urls.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class FlightDetailsPopup extends StatefulWidget {
   final String tui;
   final String resultIndex;
@@ -857,7 +859,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         // options", matching the Figma frame) above a scrolling body. Kept
         // the same FadeTransition it always had for the transition-in.
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.tPage(Colors.white),
           body: FadeTransition(
             opacity: _expansionAnimation,
             child: SafeArea(
@@ -907,7 +909,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               'assets/NewIcons/arrowBack.png',
               width: context.w(24),
               height: context.h(24),
-              color: _title900,
+              color: context.tFg(_title900),
             ),
           ),
           SizedBox(width: context.w(12)),
@@ -915,7 +917,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             child: Text(
               'Flight details & Fare options',
               style: TextStyle(
-                color: _title900,
+                color: context.tFg(_title900),
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w600,
               ),
@@ -934,8 +936,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
   Widget _legTabBar(BuildContext context, int totalLegs) {
     final isDm = widget.tripType == 'DM';
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      decoration:  BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.tLine(Color(0xFFE5E7EB)))),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -960,9 +962,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: _selectedLegTab == i
+                        color: context.tLine(_selectedLegTab == i
                             ? AppColors.AppBlue
-                            : Colors.transparent,
+                            : Colors.transparent),
                         width: 2,
                       ),
                     ),
@@ -972,9 +974,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       : Text(
                           _legTabLabel(i, totalLegs),
                           style: TextStyle(
-                            color: _selectedLegTab == i
+                            color: context.tFg(_selectedLegTab == i
                                 ? AppColors.AppBlue
-                                : AppColors.subhead,
+                                : AppColors.subhead),
                             fontSize: context.fs(14),
                             fontWeight: FontWeight.w600,
                           ),
@@ -985,7 +987,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 Container(
                   width: 1,
                   height: context.h(36),
-                  color: const Color(0xFFE5E7EB),
+                  color: context.tBg(Color(0xFFE5E7EB)),
                 ),
             ],
           ],
@@ -1014,7 +1016,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Text(
           'Trip ${index + 1}',
           style: TextStyle(
-            color: isActive ? AppColors.AppBlue : AppColors.subhead,
+            color: context.tFg(isActive ? AppColors.AppBlue : AppColors.subhead),
             fontSize: context.fs(12),
             fontWeight: FontWeight.w700,
           ),
@@ -1022,7 +1024,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Text(
           '$from → $to',
           style: TextStyle(
-            color: isActive ? AppColors.AppBlue : AppColors.subhead,
+            color: context.tFg(isActive ? AppColors.AppBlue : AppColors.subhead),
             fontSize: context.fs(10),
             fontWeight: FontWeight.w500,
           ),
@@ -1056,16 +1058,16 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             SizedBox(
               width: context.w(14),
               height: context.w(14),
-              child: const CircularProgressIndicator(
+              child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: Color(0xff3B82F6),
+                color: context.tFg(Color(0xff3B82F6)),
               ),
             ),
             SizedBox(width: context.w(8)),
             Text(
               'Fetching baggage, seats & fare details…',
               style: TextStyle(
-                color: const Color(0xff64748B),
+                color: context.tFg(Color(0xff64748B)),
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w500,
               ),
@@ -1077,11 +1079,11 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
   }
 
   Widget _flightRouteCardFromWidget(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(20)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -1139,7 +1141,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ==================== FLIGHT ROUTE CARD ====================
@@ -1165,11 +1167,11 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
       fallback: widget.airlineName,
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(20)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -1260,7 +1262,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ==================== ROUTE GRADIENT HEADER (Figma: DEL ✈ DXB) ====================
@@ -1275,10 +1277,10 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
       width: double.infinity,
       padding: EdgeInsets.all(context.w(24)),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient:  LinearGradient(
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
-          colors: [AppColors.AppBlue, Color(0xFFFFFFFF)],
+          colors: [context.tBg(AppColors.AppBlue), context.tBg(Color(0xFFFFFFFF))],
           stops: [0.0, 1.0], // Simple two-color gradient
         ),
       ),
@@ -1291,7 +1293,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               Text(
                 fromCode,
                 style: TextStyle(
-                  color: _title900,
+                  color: context.tFg(_title900),
                   fontSize: context.fs(24),
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.75,
@@ -1301,7 +1303,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 Text(
                   fromName,
                   style: TextStyle(
-                    color: _title900,
+                    color: context.tFg(_title900),
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
                   ),
@@ -1313,13 +1315,13 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               padding: EdgeInsets.symmetric(horizontal: context.w(16)),
               child: Row(
                 children: [
-                  Expanded(child: _dashedLine(context, color: Colors.white)),
+                  Expanded(child: _dashedLine(context, color: context.tLine(Colors.white))),
                   Container(
                     width: context.w(35),
                     height: context.w(35),
                     margin: EdgeInsets.symmetric(horizontal: context.w(4)),
                     decoration: BoxDecoration(
-                      color: AppColors.AppBlue.withValues(alpha: 0.24),
+                      color: context.tBg(AppColors.AppBlue.withValues(alpha: 0.24)),
                       shape: BoxShape.circle,
                     ),
                     child: ClipOval(
@@ -1329,14 +1331,14 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                           padding: EdgeInsets.all(context.w(12)),
                           child: Image.asset(
                             'assets/NewIcons/flight2.png',
-                            color: Color(0xFFF2F2F7),
+                            color: context.tFg(Color(0xFFF2F2F7)),
                             fit: BoxFit.contain,
                           ),
                         ),
                       ),
                     ),
                   ),
-                  Expanded(child: _dashedLine(context, color: Colors.white)),
+                  Expanded(child: _dashedLine(context, color: context.tLine(Colors.white))),
                 ],
               ),
             ),
@@ -1347,7 +1349,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               Text(
                 toCode,
                 style: TextStyle(
-                  color: _title900,
+                  color: context.tFg(_title900),
                   fontSize: context.fs(24),
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.75,
@@ -1357,7 +1359,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 Text(
                   toName,
                   style: TextStyle(
-                    color: _title900,
+                    color: context.tFg(_title900),
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
                   ),
@@ -1383,7 +1385,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
             count,
-            (_) => Container(width: dashWidth, height: 1, color: color),
+            (_) => Container(width: dashWidth, height: 1, color: context.tBg(color)),
           ),
         );
       },
@@ -1400,8 +1402,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     required String cabin,
   }) {
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+      decoration:  BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.tLine(Color(0xFFF1F5F9)))),
       ),
       padding: EdgeInsets.fromLTRB(
         context.w(16),
@@ -1427,7 +1429,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       child: Text(
                         airlineName,
                         style: TextStyle(
-                          color: _title900,
+                          color: context.tFg(_title900),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w700,
                         ),
@@ -1440,7 +1442,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       Text(
                         flightNo,
                         style: TextStyle(
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w500,
                         ),
@@ -1452,7 +1454,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                   Text(
                     aircraft,
                     style: TextStyle(
-                      color: AppColors.subhead,
+                      color: context.tFg(AppColors.subhead),
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w400,
                     ),
@@ -1467,14 +1469,14 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 vertical: context.h(4),
               ),
               decoration: BoxDecoration(
-                color: AppColors.AppBlue.withValues(alpha: 0.04),
+                color: context.tBg(AppColors.AppBlue.withValues(alpha: 0.04)),
                 borderRadius: BorderRadius.circular(context.r(9999)),
               ),
               child: Text(
                 _getFullCabinName(cabin).toUpperCase(),
                 // cabin.toUpperCase(),
                 style: TextStyle(
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.6,
@@ -1494,8 +1496,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
   }) {
     return Container(
       padding: EdgeInsets.only(top: context.h(17)),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: Color(0xFFF1F5F9))),
+      decoration:  BoxDecoration(
+        border: Border(top: BorderSide(color: context.tLine(Color(0xFFF1F5F9)))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1529,7 +1531,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 Text(
                   expanded ? 'Hide flight details' : 'View flight details',
                   style: TextStyle(
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w600,
                   ),
@@ -1540,7 +1542,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       ? Icons.keyboard_arrow_up
                       : Icons.keyboard_arrow_down,
                   size: context.w(14),
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ],
             ),
@@ -1613,16 +1615,16 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         vertical: context.h(8),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF8EE),
+        color: context.tBg(Color(0xFFFFF8EE)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xFFFFD580), width: 0.8),
+        border: Border.all(color: context.tLine(Color(0xFFFFD580)), width: 0.8),
       ),
       child: Row(
         children: [
           Icon(
             Icons.access_time_filled_rounded,
             size: context.w(14),
-            color: const Color(0xffE07B00),
+            color: context.tFg(Color(0xffE07B00)),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -1630,7 +1632,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               text: TextSpan(
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: const Color(0xff92400E),
+                  color: context.tFg(Color(0xff92400E)),
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
@@ -1643,9 +1645,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                   if (layoverText.isNotEmpty)
                     TextSpan(
                       text: '  $layoverText',
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: Color(0xffE07B00),
+                        color: context.tFg(Color(0xffE07B00)),
                       ),
                     ),
                 ],
@@ -1732,8 +1734,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     Widget dot() => Container(
       width: context.w(8),
       height: context.w(8),
-      decoration: const BoxDecoration(
-        color: AppColors.AppBlue,
+      decoration:  BoxDecoration(
+        color: context.tBg(AppColors.AppBlue),
         shape: BoxShape.circle,
       ),
     );
@@ -1743,12 +1745,12 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.schedule, size: context.w(12), color: AppColors.subhead),
+            Icon(Icons.schedule, size: context.w(12), color: context.tFg(AppColors.subhead)),
             SizedBox(width: context.w(4)),
             Text(
               duration,
               style: TextStyle(
-                color: AppColors.subhead,
+                color: context.tFg(AppColors.subhead),
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w700,
               ),
@@ -1759,7 +1761,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Row(
           children: [
             dot(),
-            Expanded(child: Container(height: 1, color: AppColors.AppBlue)),
+            Expanded(child: Container(height: 1, color: context.tBg(AppColors.AppBlue))),
             dot(),
           ],
         ),
@@ -1783,7 +1785,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Text(
           time,
           style: TextStyle(
-            color: const Color(0xff0F172A),
+            color: context.tFg(Color(0xff0F172A)),
             fontSize: context.fs(18),
             fontWeight: FontWeight.w700,
           ),
@@ -1793,7 +1795,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Text(
             code,
             style: TextStyle(
-              color: const Color(0xff475569),
+              color: context.tFg(Color(0xff475569)),
               fontSize: context.fs(13),
               fontWeight: FontWeight.w700,
             ),
@@ -1804,7 +1806,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Text(
             name,
             style: TextStyle(
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
               fontSize: context.fs(10),
               fontWeight: FontWeight.w500,
             ),
@@ -1817,7 +1819,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Text(
             extra,
             style: TextStyle(
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
               fontSize: context.fs(10),
               fontWeight: FontWeight.w400,
             ),
@@ -1847,8 +1849,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     Widget dot() => Container(
       width: context.w(8),
       height: context.w(8),
-      decoration: const BoxDecoration(
-        color: AppColors.AppBlue,
+      decoration:  BoxDecoration(
+        color: context.tBg(AppColors.AppBlue),
         shape: BoxShape.circle,
       ),
     );
@@ -1859,12 +1861,12 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.schedule, size: context.w(12), color: AppColors.subhead),
+            Icon(Icons.schedule, size: context.w(12), color: context.tFg(AppColors.subhead)),
             SizedBox(width: context.w(4)),
             Text(
               duration,
               style: TextStyle(
-                color: AppColors.subhead,
+                color: context.tFg(AppColors.subhead),
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w700,
               ),
@@ -1900,15 +1902,15 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 width: context.w(18),
                 height: context.w(18),
                 decoration: BoxDecoration(
-                  color: const Color(0xffF1F5F9),
+                  color: context.tBg(Color(0xffF1F5F9)),
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xff94A3B8), width: 1),
+                  border: Border.all(color: context.tLine(Color(0xff94A3B8)), width: 1),
                 ),
                 child: Center(
                   child: Text(
                     '$stopCount',
                     style: TextStyle(
-                      color: const Color(0xff475569),
+                      color: context.tFg(Color(0xff475569)),
                       fontSize: context.fs(9),
                       fontWeight: FontWeight.w700,
                     ),
@@ -1918,9 +1920,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               Expanded(
                 child: Container(
                   height: 1,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Color(0xff94A3B8), AppColors.AppBlue],
+                      colors: [context.tBg(Color(0xff94A3B8)), context.tBg(AppColors.AppBlue)],
                     ),
                   ),
                 ),
@@ -1933,7 +1935,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         Text(
           stopLabel,
           style: TextStyle(
-            color: AppColors.subhead,
+            color: context.tFg(AppColors.subhead),
             fontSize: context.fs(10),
             fontWeight: FontWeight.w700,
             letterSpacing: 1,
@@ -1944,7 +1946,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Text(
             'via ${_viaAirportsOf(segments).join(', ')}',
             style: TextStyle(
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
               fontSize: context.fs(9),
               fontWeight: FontWeight.w500,
             ),
@@ -1974,7 +1976,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Text(
             'Select Fare options',
             style: TextStyle(
-              color: _title900,
+              color: context.tFg(_title900),
               fontSize: context.fs(16),
               fontWeight: FontWeight.w600,
             ),
@@ -2064,10 +2066,10 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               vertical: context.h(10),
             ),
             decoration: BoxDecoration(
-              color: selected ? const Color(0xFFEFF6FF) : Colors.white,
+              color: context.tBg(selected ? const Color(0xFFEFF6FF) : Colors.white),
               borderRadius: BorderRadius.circular(context.r(12)),
               border: Border.all(
-                color: selected ? AppColors.AppBlue : _stroke,
+                color: context.tLine(selected ? AppColors.AppBlue : _stroke),
                 width: 1,
               ),
             ),
@@ -2078,7 +2080,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 Text(
                   _getFareLabel(option, rank, total),
                   style: TextStyle(
-                    color: selected ? AppColors.AppBlue : _title900,
+                    color: context.tFg(selected ? AppColors.AppBlue : _title900),
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
                   ),
@@ -2089,7 +2091,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 Text(
                   context.money(option.amount),
                   style: TextStyle(
-                    color: selected ? AppColors.AppBlue : AppColors.subhead,
+                    color: context.tFg(selected ? AppColors.AppBlue : AppColors.subhead),
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
                   ),
@@ -2101,9 +2103,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       Icon(
                         Icons.luggage_rounded,
                         size: context.fs(11),
-                        color: selected
+                        color: context.tFg(selected
                             ? AppColors.AppBlue.withValues(alpha: 0.75)
-                            : const Color(0xff64748B),
+                            : const Color(0xff64748B)),
                       ),
                       SizedBox(width: context.w(3)),
                       Flexible(
@@ -2117,9 +2119,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                           style: TextStyle(
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w500,
-                            color: selected
+                            color: context.tFg(selected
                                 ? AppColors.AppBlue.withValues(alpha: 0.75)
-                                : const Color(0xff64748B),
+                                : const Color(0xff64748B)),
                           ),
                         ),
                       ),
@@ -2138,13 +2140,13 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             child: Container(
               width: context.w(20),
               height: context.w(20),
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              decoration:  BoxDecoration(
+                color: context.tBg(Colors.white),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.check_circle,
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
                 size: context.w(20),
               ),
             ),
@@ -2154,7 +2156,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.05),
+                color: context.tBg(Colors.black.withValues(alpha: 0.05)),
                 borderRadius: BorderRadius.circular(context.r(12)),
               ),
               child: Center(
@@ -2163,7 +2165,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                   height: context.w(18),
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ),
@@ -2400,11 +2402,11 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     required String duration,
     int stops = 0,
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(20)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -2455,7 +2457,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   /// A completely empty AkFlightInfoEntity used as a placeholder when
@@ -2728,11 +2730,11 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
       fallback: airlineCode,
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(20)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -2818,7 +2820,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   /// Shared by [_fareFamilyDetailCard] and [_expandedFlightDetails] so both
@@ -2919,13 +2921,13 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(context.w(20)),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.r(12)),
-            border: Border.all(color: _stroke, width: 0.5),
+            border: Border.all(color: context.tLine(_stroke), width: 0.5),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2940,7 +2942,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       Text(
                         familyLabel,
                         style: TextStyle(
-                          color: _title900,
+                          color: context.tFg(_title900),
                           fontSize: context.fs(16),
                           fontWeight: FontWeight.w700,
                         ),
@@ -2948,7 +2950,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       Text(
                         'Essential travel benefits',
                         style: TextStyle(
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                           fontSize: context.fs(12),
                         ),
                       ),
@@ -2961,7 +2963,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       Text(
                         context.money(_activeLegAmount),
                         style: TextStyle(
-                          color: _title900,
+                          color: context.tFg(_title900),
                           fontSize: context.fs(16),
                           fontWeight: FontWeight.w700,
                         ),
@@ -2969,7 +2971,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       Text(
                         _fareCoverageLabel,
                         style: TextStyle(
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w500,
                         ),
@@ -3061,7 +3063,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               ),
             ],
           ),
-        ),
+        )),
         if (isCheapest)
           Positioned(
             left: context.w(17.5),
@@ -3072,13 +3074,13 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 vertical: context.h(4),
               ),
               decoration: BoxDecoration(
-                color: AppColors.AppBlue,
+                color: context.tBg(AppColors.AppBlue),
                 borderRadius: BorderRadius.circular(context.r(9999)),
               ),
               child: Text(
                 'RECOMMENDED',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w700,
                 ),
@@ -3101,12 +3103,12 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
       radius: context.r(radius),
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(16)), child: Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(16)),
-        border: Border.all(color: _stroke, width: 0.8),
+        border: Border.all(color: context.tLine(_stroke), width: 0.8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3162,7 +3164,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               ],
             ),
           ),
-          Divider(height: 1, thickness: 0.8, color: _stroke),
+          Divider(height: 1, thickness: 0.8, color: context.tLine(_stroke)),
           // Toggle row
           Padding(
             padding: EdgeInsets.fromLTRB(
@@ -3212,7 +3214,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             width: double.infinity,
             height: context.h(40),
             decoration: BoxDecoration(
-              color: const Color(0xFFE8F5E9).withValues(alpha: 0.5),
+              color: context.tBg(const Color(0xFFE8F5E9).withValues(alpha: 0.5)),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(context.r(16)),
                 bottomRight: Radius.circular(context.r(16)),
@@ -3226,7 +3228,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ==================== MMT-STYLE PER-FARE CARD (fare detail + toggle + book + promo) ====================
@@ -3267,10 +3269,10 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             duration: const Duration(milliseconds: 200),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: isSelected ? const Color(0xFFEFF6FF) : Colors.white,
+              color: context.tBg(isSelected ? const Color(0xFFEFF6FF) : Colors.white),
               borderRadius: BorderRadius.circular(context.r(16)),
               border: Border.all(
-                color: isSelected ? AppColors.AppBlue : _stroke,
+                color: context.tLine(isSelected ? AppColors.AppBlue : _stroke),
                 width: isSelected ? 1.5 : 0.8,
               ),
               boxShadow: [
@@ -3307,7 +3309,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: AppColors.black,
+                                color: context.tFg(AppColors.black),
                                 fontSize: context.fs(16),
                                 fontWeight: isSelected
                                     ? FontWeight.w800
@@ -3317,7 +3319,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                             Text(
                               'Essential travel benefits',
                               style: TextStyle(
-                                color: AppColors.subhead,
+                                color: context.tFg(AppColors.subhead),
                                 fontSize: context.fs(12),
                               ),
                             ),
@@ -3345,9 +3347,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      color: isSelected
+                                      color: context.tFg(isSelected
                                           ? AppColors.AppBlue
-                                          : _title900,
+                                          : _title900),
                                       fontSize: context.fs(16),
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -3356,7 +3358,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                 Text(
                                   '/traveller',
                                   style: TextStyle(
-                                    color: AppColors.subhead,
+                                    color: context.tFg(AppColors.subhead),
                                     fontSize: context.fs(11),
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -3371,7 +3373,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                 overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.end,
                                 style: TextStyle(
-                                  color: AppColors.subhead,
+                                  color: context.tFg(AppColors.subhead),
                                   fontSize: context.fs(11),
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -3582,7 +3584,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 // ),
                 // ── Book button (ONE WAY only) ─────────────────────────────
                 if (widget.tripType == 'ON')
-                  Divider(height: 1, thickness: 0.8, color: _stroke),
+                  Divider(height: 1, thickness: 0.8, color: context.tLine(_stroke)),
                 if (widget.tripType == 'ON')
                   Padding(
                     padding: EdgeInsets.fromLTRB(
@@ -3595,9 +3597,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                       width: double.infinity,
                       height: context.h(44),
                       child: Material(
-                        color: (bookingReady && isSelected)
+                        color: context.tBg((bookingReady && isSelected)
                             ? AppColors.OrangeColor
-                            : _stroke,
+                            : _stroke),
                         borderRadius: BorderRadius.circular(context.r(12)),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(context.r(12)),
@@ -3618,7 +3620,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                   ? (bookingReady ? 'BOOK NOW' : 'LOADING…')
                                   : 'BOOK NOW',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                                 fontSize: context.fs(14),
                                 fontWeight: FontWeight.w600,
                               ),
@@ -3645,13 +3647,13 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 vertical: context.h(4),
               ),
               decoration: BoxDecoration(
-                color: AppColors.AppBlue,
+                color: context.tBg(AppColors.AppBlue),
                 borderRadius: BorderRadius.circular(context.r(9999)),
               ),
               child: Text(
                 'RECOMMENDED',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w700,
                 ),
@@ -3672,7 +3674,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: context.w(16), color: color),
+        Icon(icon, size: context.w(16), color: context.tFg(color)),
         SizedBox(width: context.w(12)),
         Expanded(
           child: Column(
@@ -3681,7 +3683,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               Text(
                 title,
                 style: TextStyle(
-                  color: _title900,
+                  color: context.tFg(_title900),
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w700,
                 ),
@@ -3691,7 +3693,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                   fontSize: context.fs(10),
                 ),
                 maxLines: 1,
@@ -3867,7 +3869,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                   vertical: context.h(12),
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.12),
@@ -3921,7 +3923,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                       style: TextStyle(
                                         fontSize: context.fs(24),
                                         fontWeight: FontWeight.w800,
-                                        color: AppColors.black,
+                                        color: context.tFg(AppColors.black),
                                         letterSpacing: -0.6,
                                         height: 1.33,
                                       ),
@@ -3931,7 +3933,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                   Icon(
                                     Icons.info,
                                     size: context.w(12),
-                                    color: AppColors.subhead,
+                                    color: context.tFg(AppColors.subhead),
                                   ),
                                 ],
                               ),
@@ -3940,7 +3942,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                 style: TextStyle(
                                   fontSize: context.fs(9),
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.subhead,
+                                  color: context.tFg(AppColors.subhead),
                                 ),
                               ),
                             ],
@@ -3964,7 +3966,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                               )
                             : null,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.OrangeColor,
+                          backgroundColor: context.tBg(AppColors.OrangeColor),
                           disabledBackgroundColor:
                               AppColors.OrangeColor.withValues(alpha: 0.6),
                           elevation: 0,
@@ -3977,9 +3979,9 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                             ? SizedBox(
                                 width: context.w(18),
                                 height: context.w(18),
-                                child: const CircularProgressIndicator(
+                                child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                 ),
                               )
                             : Text(
@@ -3987,7 +3989,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                                 style: TextStyle(
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                 ),
                               ),
                       ),
@@ -4176,7 +4178,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppColors.subhead,
+                    color: context.tFg(AppColors.subhead),
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w500,
                   ),
@@ -4186,7 +4188,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               Text(
                 context.money(tripTotal),
                 style: TextStyle(
-                  color: _title900,
+                  color: context.tFg(_title900),
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w800,
                 ),
@@ -4199,7 +4201,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           width: double.infinity,
           height: context.h(44),
           child: Material(
-            color: bookingReady ? AppColors.OrangeColor : _stroke,
+            color: context.tBg(bookingReady ? AppColors.OrangeColor : _stroke),
             borderRadius: BorderRadius.circular(context.r(12)),
             child: InkWell(
               borderRadius: BorderRadius.circular(context.r(12)),
@@ -4216,7 +4218,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 child: Text(
                   bookingReady ? 'BOOK NOW' : 'LOADING…',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
                   ),
@@ -4242,18 +4244,18 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         vertical: context.h(4),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xffF1F5F9),
+        color: context.tBg(Color(0xffF1F5F9)),
         borderRadius: BorderRadius.circular(context.r(8)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: size, color: const Color(0xff64748B)),
+          Icon(icon, size: size, color: context.tFg(Color(0xff64748B))),
           SizedBox(width: context.w(4)),
           Text(
             label,
             style: TextStyle(
-              color: const Color(0xff475569),
+              color: context.tFg(Color(0xff475569)),
               fontSize: context.fs(10),
               fontWeight: FontWeight.w600,
             ),
@@ -4271,15 +4273,15 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
         vertical: context.h(10),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF3C7),
+        color: context.tBg(Color(0xffFEF3C7)),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xffFCD34D)),
+        border: Border.all(color: context.tLine(Color(0xffFCD34D))),
       ),
       child: Row(
         children: [
           Icon(
             Icons.info_outline,
-            color: const Color(0xff92400E),
+            color: context.tFg(Color(0xff92400E)),
             size: context.w(16),
           ),
           SizedBox(width: context.w(8)),
@@ -4287,7 +4289,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             child: Text(
               'Fare has been updated. New price reflects latest fare.',
               style: TextStyle(
-                color: const Color(0xff92400E),
+                color: context.tFg(Color(0xff92400E)),
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
               ),
@@ -4306,12 +4308,12 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Container(
             padding: EdgeInsets.all(context.w(16)),
             decoration: BoxDecoration(
-              color: const Color(0xffFEF2F2),
+              color: context.tBg(Color(0xffFEF2F2)),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.error_outline,
-              color: const Color(0xffEF4444),
+              color: context.tFg(Color(0xffEF4444)),
               size: context.w(32),
             ),
           ),
@@ -4320,7 +4322,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             message,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: const Color(0xff1E293B),
+              color: context.tFg(Color(0xff1E293B)),
               fontSize: context.fs(14),
               fontWeight: FontWeight.w600,
             ),
@@ -4329,7 +4331,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           Text(
             'Please try again',
             style: TextStyle(
-              color: const Color(0xff64748B),
+              color: context.tFg(Color(0xff64748B)),
               fontSize: context.fs(12),
               fontWeight: FontWeight.w400,
             ),
@@ -4338,8 +4340,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ElevatedButton(
             onPressed: _load,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xff3B82F6),
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(Color(0xff3B82F6)),
+              foregroundColor: context.tFg(Colors.white),
               padding: EdgeInsets.symmetric(
                 horizontal: context.w(32),
                 vertical: context.h(12),
@@ -4362,12 +4364,12 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
   }
 
   Widget _emptyState(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(20)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: const Color(0xffE2E8F0)),
+        border: Border.all(color: context.tLine(Color(0xffE2E8F0))),
       ),
       child: Center(
         child: Column(
@@ -4375,13 +4377,13 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
             Icon(
               Icons.flight_land,
               size: context.w(40),
-              color: const Color(0xff94A3B8),
+              color: context.tFg(Color(0xff94A3B8)),
             ),
             SizedBox(height: context.h(8)),
             Text(
               'No flight details available',
               style: TextStyle(
-                color: const Color(0xff64748B),
+                color: context.tFg(Color(0xff64748B)),
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
               ),
@@ -4389,7 +4391,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ],
         ),
       ),
-    );
+    ));
   }
 
   // ==================== HELPER FUNCTIONS ====================
@@ -4546,26 +4548,26 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
     final initials = _displayAirlineCode(logoCode.isNotEmpty ? logoCode : name);
 
     Widget initialsTile() => Container(
-      color: _airlineColor(initials),
+      color: context.tBg(_airlineColor(initials)),
       alignment: Alignment.center,
       child: Text(
         initials,
         style: TextStyle(
-          color: Colors.white,
+          color: context.tFg(Colors.white),
           fontSize: context.fs(11),
           fontWeight: FontWeight.w900,
         ),
       ),
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: size,
       height: size,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xffE2E8F0), width: 1),
+        border: Border.all(color: context.tLine(Color(0xffE2E8F0)), width: 1),
         boxShadow: [
           BoxShadow(
             color: const Color(0xff0F172A).withValues(alpha: 0.04),
@@ -4584,7 +4586,7 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
                 errorWidget: (_, __, ___) => initialsTile(),
               ),
             ),
-    );
+    ));
   }
 
   String _displayAirlineCode(String value) {
@@ -4881,8 +4883,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xff3B82F6),
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(Color(0xff3B82F6)),
+              foregroundColor: context.tFg(Colors.white),
             ),
             child: const Text('Back to Results'),
           ),
@@ -4912,8 +4914,8 @@ class _FlightDetailsPopupState extends State<FlightDetailsPopup>
           ElevatedButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xff3B82F6),
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(Color(0xff3B82F6)),
+              foregroundColor: context.tFg(Colors.white),
             ),
             child: const Text('Accept & Continue'),
           ),
@@ -5284,7 +5286,7 @@ class _ShimmerBoxState extends State<_ShimmerBox>
         width: widget.width,
         height: widget.height,
         decoration: BoxDecoration(
-          color: Colors.grey.shade300.withValues(alpha: _anim.value),
+          color: context.tBg(Colors.grey.shade300.withValues(alpha: _anim.value)),
           borderRadius: BorderRadius.circular(widget.radius),
         ),
       ),

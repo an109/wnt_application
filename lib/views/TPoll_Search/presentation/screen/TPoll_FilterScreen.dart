@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../UI_helper/currency_converter.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -198,7 +200,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       appBar: _buildAppBar(context),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
@@ -229,7 +231,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       surfaceTintColor: Colors.transparent,
       elevation: 4,
       shadowColor: Colors.black.withValues(alpha: 0.12),
@@ -237,7 +239,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
       centerTitle: false,
       titleSpacing: 0,
       leading: IconButton(
-        icon: Icon(Icons.close, color: AppColors.black, size: context.w(22)),
+        icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(AppColors.black), size: context.w(22))),
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(
@@ -245,7 +247,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
         style: TextStyle(
           fontSize: context.fs(18),
           fontWeight: FontWeight.w500,
-          color: AppColors.black,
+          color: context.tFg(AppColors.black),
         ),
       ),
       actions: [
@@ -256,7 +258,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w500,
-              color: AppColors.AppBlue,
+              color: context.tFg(AppColors.AppBlue),
             ),
           ),
         ),
@@ -268,7 +270,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
   Widget _buildApplyBar(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
@@ -288,8 +290,8 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
             child: ElevatedButton(
               onPressed: _apply,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
+                foregroundColor: context.tFg(Colors.white),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(8)),
@@ -313,14 +315,14 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
   // ───────────────────────────────────────────────────────────── SECTIONS
   Widget _card(BuildContext context, String title, Widget child,
       {bool divider = false}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
           context.w(17), context.h(16), context.w(17), context.h(16)),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _cardBorder),
+        border: Border.all(color: context.tLine(_cardBorder)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -337,18 +339,18 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w400,
-              color: _sectionTitle,
+              color: context.tFg(_sectionTitle),
             ),
           ),
           if (divider) ...[
             SizedBox(height: context.h(12)),
-            const Divider(height: 1, thickness: 1, color: Color(0xffE9EBEE)),
+            Divider(height: 1, thickness: 1, color: context.tLine(Color(0xffE9EBEE))),
           ],
           SizedBox(height: context.h(divider ? 4 : 14)),
           child,
         ],
       ),
-    );
+    ));
   }
 
   // ── Sort By: 2-column grid of tiles ──
@@ -371,10 +373,10 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
                 width: tileW,
                 height: context.h(58),
                 decoration: BoxDecoration(
-                  color: selected ? _selectedFill : AppColors.white,
+                  color: context.tBg(selected ? _selectedFill : AppColors.white),
                   borderRadius: BorderRadius.circular(context.r(6)),
                   border: Border.all(
-                    color: selected ? AppColors.AppBlue : _cardBorder,
+                    color: context.tLine(selected ? AppColors.AppBlue : _cardBorder),
                   ),
                 ),
                 child: Column(
@@ -383,14 +385,14 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
                     Icon(
                       o.icon,
                       size: context.w(18),
-                      color: selected ? AppColors.AppBlue : _text,
+                      color: context.tFg(selected ? AppColors.AppBlue : _text),
                     ),
                     SizedBox(height: context.h(4)),
                     Text(
                       o.label,
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: selected ? AppColors.AppBlue : _text,
+                        color: context.tFg(selected ? AppColors.AppBlue : _text),
                       ),
                     ),
                   ],
@@ -434,7 +436,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
   }
 
   TextStyle _priceEndStyle(BuildContext context) =>
-      TextStyle(fontSize: context.fs(11), color: _text);
+      TextStyle(fontSize: context.fs(11), color: context.tFg(_text));
 
   // ── Passengers: chips built from the real capacities in the results ──
   Widget _passengersCard(BuildContext context) {
@@ -446,10 +448,10 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
           height: context.h(26),
           padding: EdgeInsets.symmetric(horizontal: context.w(10)),
           decoration: BoxDecoration(
-            color: selected ? _selectedFill : AppColors.white,
+            color: context.tBg(selected ? _selectedFill : AppColors.white),
             borderRadius: BorderRadius.circular(context.r(4)),
             border: Border.all(
-              color: selected ? AppColors.AppBlue : const Color(0xff9AA0A6),
+              color: context.tLine(selected ? AppColors.AppBlue : const Color(0xff9AA0A6)),
             ),
           ),
           // widthFactor keeps the chip hugging its label inside the Wrap.
@@ -459,7 +461,7 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
               label,
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: selected ? AppColors.AppBlue : _text,
+                color: context.tFg(selected ? AppColors.AppBlue : _text),
               ),
             ),
           ),
@@ -554,22 +556,22 @@ class _TpollFilterScreenState extends State<TpollFilterScreen> {
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(fontSize: context.fs(15), color: _text),
+                style: TextStyle(fontSize: context.fs(15), color: context.tFg(_text)),
               ),
             ),
             Container(
               width: context.w(20),
               height: context.w(20),
               decoration: BoxDecoration(
-                color: checked ? AppColors.AppBlue : AppColors.white,
+                color: context.tBg(checked ? AppColors.AppBlue : AppColors.white),
                 borderRadius: BorderRadius.circular(context.r(4)),
                 border: Border.all(
-                  color: checked ? AppColors.AppBlue : const Color(0xffB8BDC3),
+                  color: context.tLine(checked ? AppColors.AppBlue : const Color(0xffB8BDC3)),
                   width: 1.2,
                 ),
               ),
               child: checked
-                  ? Icon(Icons.check, size: context.w(15), color: Colors.white)
+                  ? Icon(Icons.check, size: context.w(15), color: context.tFg(Colors.white))
                   : null,
             ),
           ],
@@ -637,7 +639,7 @@ class _PriceSlider extends StatelessWidget {
                 height: trackH,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: const Color(0xffE2E4E7),
+                    color: context.tBg(const Color(0xffE2E4E7)),
                     borderRadius: BorderRadius.circular(trackH),
                   ),
                 ),
@@ -650,7 +652,7 @@ class _PriceSlider extends StatelessWidget {
                 height: trackH,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppColors.AppBlue,
+                    color: context.tBg(AppColors.AppBlue),
                     borderRadius: BorderRadius.circular(trackH),
                   ),
                 ),
@@ -663,9 +665,9 @@ class _PriceSlider extends StatelessWidget {
                 height: thumb,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: context.tBg(AppColors.white),
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.AppBlue, width: 2),
+                    border: Border.all(color: context.tLine(AppColors.AppBlue), width: 2),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.12),
@@ -682,22 +684,22 @@ class _PriceSlider extends StatelessWidget {
                 top: 0,
                 width: bubbleW,
                 height: bubbleH,
-                child: Container(
+                child: GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: context.tBg(AppColors.white),
                     borderRadius: BorderRadius.circular(context.r(6)),
-                    border: Border.all(color: const Color(0xffE3E5E8)),
+                    border: Border.all(color: context.tLine(const Color(0xffE3E5E8))),
                   ),
                   child: Text(
                     label,
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: const Color(0xff1A1A1A),
+                      color: context.tFg(const Color(0xff1A1A1A)),
                     ),
                   ),
-                ),
+                )),
               ),
               // bubble pointer
               Positioned(
@@ -707,12 +709,12 @@ class _PriceSlider extends StatelessWidget {
                 height: pointer,
                 child: Transform.rotate(
                   angle: 0.785398,
-                  child: const DecoratedBox(
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: context.tBg(AppColors.white),
                       border: Border(
-                        right: BorderSide(color: Color(0xffE3E5E8)),
-                        bottom: BorderSide(color: Color(0xffE3E5E8)),
+                        right: BorderSide(color: context.tLine(Color(0xffE3E5E8))),
+                        bottom: BorderSide(color: context.tLine(Color(0xffE3E5E8))),
                       ),
                     ),
                   ),

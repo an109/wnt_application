@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/currency_converter.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -173,20 +175,20 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
             _buildHeader(),
             _buildSearchBar(),
-            const Divider(height: 1, color: Color(0xFFEDEDED)),
+            Divider(height: 1, color: context.tLine(Color(0xFFEDEDED))),
             Expanded(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _buildCategoryRail(),
-                  const VerticalDivider(width: 1, color: Color(0xFFEDEDED)),
+                  VerticalDivider(width: 1, color: context.tLine(Color(0xFFEDEDED))),
                   Expanded(child: _buildContent()),
                 ],
               ),
@@ -196,7 +198,7 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.08),
@@ -214,14 +216,14 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
             child: ElevatedButton(
               onPressed: _apply,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
                 elevation: 0,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
               ),
               child: Text(
                 'APPLY FILTER',
                 style: TextStyle(
-                  color: AppColors.white,
+                  color: context.tFg(AppColors.white),
                   fontWeight: FontWeight.w600,
                   fontSize: context.fs(14),
                   letterSpacing: 0,
@@ -240,19 +242,19 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
       child: Row(
         children: [
           IconButton(
-            icon: Icon(Icons.close, color: AppColors.navy, size: context.iconMedium),
+            icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(AppColors.navy), size: context.iconMedium)),
             onPressed: () => Navigator.pop(context),
           ),
           Text(
             'Filters',
-            style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: AppColors.black),
+            style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(AppColors.black)),
           ),
           const Spacer(),
           TextButton(
             onPressed: _resetAll,
             child: Text(
               'Reset',
-              style: TextStyle(color: AppColors.AppBlue, fontWeight: FontWeight.w600, fontSize: context.fs(14)),
+              style: TextStyle(color: context.tFg(AppColors.AppBlue), fontWeight: FontWeight.w600, fontSize: context.fs(14)),
             ),
           ),
         ],
@@ -268,19 +270,19 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
         padding: EdgeInsets.symmetric(horizontal: context.gapMedium),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: const Color(0xFFE2E7F0)),
+          border: Border.all(color: context.tLine(const Color(0xFFE2E7F0))),
         ),
         child: Row(
           children: [
-            Icon(Icons.search, size: 20, color: Colors.grey.shade300),
+            Icon(Icons.search, size: 20, color: context.tFg(Colors.grey.shade300)),
             SizedBox(width: context.gapSmall),
             Expanded(
               child: TextField(
                 controller: _searchController,
-                style: TextStyle(fontSize: context.bodyMedium, color: AppColors.navy),
+                style: TextStyle(fontSize: context.bodyMedium, color: context.tFg(AppColors.navy)),
                 decoration: InputDecoration(
                   hintText: 'Search for locality / hotel name',
-                  hintStyle: TextStyle(fontSize: context.fs(10), color: AppColors.subhead, fontWeight: FontWeight.w500),
+                  hintStyle: TextStyle(fontSize: context.fs(10), color: context.tFg(AppColors.subhead), fontWeight: FontWeight.w500),
                   border: InputBorder.none,
                   isDense: true,
                 ),
@@ -305,9 +307,9 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: context.gapMedium, vertical: context.h(16)),
               decoration: BoxDecoration(
-                color: selected ? const Color(0xFFEAF6FF) : Colors.white,
+                color: context.tBg(selected ? const Color(0xFFEAF6FF) : Colors.white),
                 border: Border(
-                  left: BorderSide(color: selected ? AppColors.AppBlue : Colors.transparent, width: 3),
+                  left: BorderSide(color: context.tLine(selected ? AppColors.AppBlue : Colors.transparent), width: 3),
                 ),
               ),
               child: Text(
@@ -315,7 +317,7 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12.5),
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? AppColors.AppBlue : AppColors.navy,
+                  color: context.tFg(selected ? AppColors.AppBlue : AppColors.navy),
                 ),
               ),
             ),
@@ -372,7 +374,7 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
   Widget _buildSectionHeader(String title, {required Key key}) {
     return Container(
       key: key,
-      color: const Color(0xFFF6F9FC),
+      color: context.tBg(const Color(0xFFF6F9FC)),
       padding: EdgeInsets.symmetric(vertical: context.h(8)),
       margin: EdgeInsets.only(top: context.gapSmall, bottom: context.gapSmall),
       child: Row(
@@ -380,7 +382,7 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
           SizedBox(width: context.w(10),),
           Text(
             title,
-            style: TextStyle(fontSize: context.fs(8), fontWeight: FontWeight.w500, color: AppColors.black),
+            style: TextStyle(fontSize: context.fs(8), fontWeight: FontWeight.w500, color: context.tFg(AppColors.black)),
           ),
         ],
       ),
@@ -410,7 +412,7 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
           children: [
             Text(
               'Price Per Night',
-              style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: AppColors.subhead),
+              style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: context.tFg(AppColors.subhead)),
             ),
             SizedBox(height: context.gapSmall),
             Row(
@@ -465,8 +467,8 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
     return Column(
       crossAxisAlignment: alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontSize: context.fs(10.5), color: Colors.grey.shade500)),
-        Text(value, style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: AppColors.navy)),
+        Text(label, style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(Colors.grey.shade500))),
+        Text(value, style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: context.tFg(AppColors.navy))),
       ],
     );
   }
@@ -487,18 +489,18 @@ class _AkHotelFilterScreenState extends State<AkHotelFilterScreen> {
             Icon(
               selected ? Icons.check_box : Icons.check_box_outline_blank,
               size: 16,
-              color: selected ? AppColors.AppBlue : Colors.grey.shade400,
+              color: context.tFg(selected ? AppColors.AppBlue : Colors.grey.shade400),
             ),
             SizedBox(width: context.gapSmall),
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(fontSize: context.bodyMedium, color: AppColors.navy, fontWeight: FontWeight.w500),
+                style: TextStyle(fontSize: context.bodyMedium, color: context.tFg(AppColors.navy), fontWeight: FontWeight.w500),
               ),
             ),
             Text(
               '$count',
-              style: TextStyle(fontSize: context.fs(12), color: Colors.grey.shade500),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(Colors.grey.shade500)),
             ),
           ],
         ),

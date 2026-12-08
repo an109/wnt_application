@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../state/ins_plan_filter.dart';
@@ -61,11 +63,11 @@ class _InsSortSheetState extends State<InsSortSheet> {
             children: [_closeButton(context)],
           ),
         ),
-        Container(
+        GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
           width: double.infinity,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius:
                 BorderRadius.vertical(top: Radius.circular(context.r(20))),
           ),
@@ -89,7 +91,7 @@ class _InsSortSheetState extends State<InsSortSheet> {
                         'Sort by',
                         style: TextStyle(
                           fontSize: context.fs(14),
-                          color: InsTokens.subGrey,
+                          color: context.tFg(InsTokens.subGrey),
                         ),
                       ),
                       SizedBox(height: context.h(12)),
@@ -104,7 +106,7 @@ class _InsSortSheetState extends State<InsSortSheet> {
                                 onPressed: () => setState(
                                     () => _value = InsSortBy.popularity),
                                 style: OutlinedButton.styleFrom(
-                                  side: const BorderSide(color: InsTokens.line),
+                                  side: BorderSide(color: context.tLine(InsTokens.line)),
                                   shape: RoundedRectangleBorder(
                                     borderRadius:
                                         BorderRadius.circular(context.r(12)),
@@ -115,7 +117,7 @@ class _InsSortSheetState extends State<InsSortSheet> {
                                   style: TextStyle(
                                     fontSize: context.fs(14.5),
                                     fontWeight: FontWeight.w600,
-                                    color: InsTokens.subGrey,
+                                    color: context.tFg(InsTokens.subGrey),
                                   ),
                                 ),
                               ),
@@ -137,7 +139,7 @@ class _InsSortSheetState extends State<InsSortSheet> {
               ],
             ),
           ),
-        ),
+        )),
       ],
     );
   }
@@ -151,12 +153,12 @@ class _InsSortSheetState extends State<InsSortSheet> {
         width: context.w(34),
         height: context.w(34),
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.close_rounded,
-            size: context.w(20), color: InsTokens.navy),
+        child: GlassClose(child: Icon(Icons.close_rounded,
+            size: context.w(20), color: context.tFg(InsTokens.navy))),
       ),
     );
   }
@@ -174,7 +176,7 @@ class _InsSortSheetState extends State<InsSortSheet> {
                 option.label,
                 style: TextStyle(
                   fontSize: context.fs(16),
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
             ),

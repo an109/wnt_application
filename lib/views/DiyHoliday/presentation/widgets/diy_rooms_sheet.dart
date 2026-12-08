@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../data/diy_search_query.dart';
@@ -17,7 +19,7 @@ Future<DiySearchQuery?> showDiyRoomsSheet(
 }) {
   return showModalBottomSheet<DiySearchQuery>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: context.tBg(Colors.white),
     isScrollControlled: true,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
@@ -56,20 +58,20 @@ class _RoomsSheetState extends State<_RoomsSheet> {
       Widget step(IconData icon, bool enabled, VoidCallback onTap) {
         return GestureDetector(
           onTap: enabled ? onTap : null,
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
             width: context.w(36),
             height: context.w(36),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(8)),
-              border: Border.all(color: DiyTripStyle.divider),
+              border: Border.all(color: context.tLine(DiyTripStyle.divider)),
             ),
             child: Icon(
               icon,
               size: context.w(20),
-              color: enabled ? DiyTokens.blue : const Color(0xFFC7CCD6),
+              color: context.tFg(enabled ? DiyTokens.blue : const Color(0xFFC7CCD6)),
             ),
-          ),
+          )),
         );
       }
 
@@ -81,7 +83,7 @@ class _RoomsSheetState extends State<_RoomsSheet> {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: DiyTripStyle.divider),
+          border: Border.all(color: context.tLine(DiyTripStyle.divider)),
         ),
         child: Row(
           children: [
@@ -93,7 +95,7 @@ class _RoomsSheetState extends State<_RoomsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(16),
                       fontWeight: FontWeight.w700,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                   if (subtitle.isNotEmpty) ...[
@@ -104,14 +106,14 @@ class _RoomsSheetState extends State<_RoomsSheet> {
                         vertical: context.h(2),
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F4F9),
+                        color: context.tBg(const Color(0xFFF1F4F9)),
                         borderRadius: BorderRadius.circular(context.r(8)),
                       ),
                       child: Text(
                         subtitle,
                         style: TextStyle(
                           fontSize: context.fs(10),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ),
@@ -155,7 +157,7 @@ class _RoomsSheetState extends State<_RoomsSheet> {
                   width: context.w(48),
                   height: context.h(4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD9DDE4),
+                    color: context.tBg(const Color(0xFFD9DDE4)),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -163,7 +165,7 @@ class _RoomsSheetState extends State<_RoomsSheet> {
               SizedBox(height: context.h(16)),
               Text(
                 'Select Rooms and Guests',
-                style: TextStyle(fontSize: context.fs(13), color: Colors.black),
+                style: TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.black)),
               ),
               SizedBox(height: context.h(14)),
               row('Rooms', '', _rooms, 1, 9, (v) => setState(() => _rooms = v)),
@@ -199,7 +201,7 @@ class _RoomsSheetState extends State<_RoomsSheet> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: DiyTripStyle.orange,
+                    backgroundColor: context.tBg(DiyTripStyle.orange),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(10)),
@@ -210,7 +212,7 @@ class _RoomsSheetState extends State<_RoomsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(15),
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ),

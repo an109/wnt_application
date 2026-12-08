@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -28,7 +29,7 @@ class VisaFreeSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               SizedBox(height: context.gapXXSmall),
@@ -36,7 +37,7 @@ class VisaFreeSection extends StatelessWidget {
                 'Dream Destinations, Zero Paperwork!',
                 style: TextStyle(
                   fontSize: context.bodySmall,
-                  color: AppColors.textSecondary,
+                  color: context.tFg(AppColors.textSecondary),
                 ),
               ),
             ],
@@ -81,10 +82,10 @@ class VisaFreeSection extends StatelessWidget {
               dest['image']!,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.lightBg,
+                color: context.tBg(AppColors.lightBg),
                 child: Icon(
                   Icons.landscape,
-                  color: AppColors.textLight,
+                  color: context.tFg(AppColors.textLight),
                   size: context.iconLarge,
                 ),
               ),
@@ -100,7 +101,7 @@ class VisaFreeSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.bodyMedium,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: context.tFg(AppColors.textPrimary),
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

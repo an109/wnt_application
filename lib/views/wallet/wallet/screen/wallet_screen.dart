@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -101,10 +103,10 @@ class _WalletScreenState extends State<WalletScreen> {
         padding: EdgeInsets.all(context.w(14)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: const LinearGradient(
-            colors: [Color(0xFFFFF4EC), Color(0xFFFFE7CC)],
+          gradient: LinearGradient(
+            colors: [context.tBg(Color(0xFFFFF4EC)), context.tBg(Color(0xFFFFE7CC))],
           ),
-          border: Border.all(color: const Color(0xFFFFC98A)),
+          border: Border.all(color: context.tLine(const Color(0xFFFFC98A))),
         ),
         child: Row(
           children: [
@@ -119,13 +121,13 @@ class _WalletScreenState extends State<WalletScreen> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF7A4A12),
+                      color: context.tFg(const Color(0xFF7A4A12)),
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Use on flights, hotels & holidays at checkout',
-                    style: TextStyle(fontSize: context.fs(11), color: const Color(0xFF9A6B3A)),
+                    style: TextStyle(fontSize: context.fs(11), color: context.tFg(const Color(0xFF9A6B3A))),
                   ),
                 ],
               ),
@@ -135,7 +137,7 @@ class _WalletScreenState extends State<WalletScreen> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF7A4A12),
+                color: context.tFg(const Color(0xFF7A4A12)),
               ),
             ),
           ],
@@ -242,9 +244,9 @@ class _WalletScreenState extends State<WalletScreen> {
     if (!sl<PreferencesManager>().isLoggedIn()) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please log in to add money to your wallet.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -313,14 +315,14 @@ class _WalletScreenState extends State<WalletScreen> {
                   content: Text(
                     _friendlyError(state.error),
                   ),
-                  backgroundColor: Colors.red,
+                  backgroundColor: context.tBg(Colors.red),
                 ),
               );
             }
           }
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.tPage(Colors.white),
           body: SafeArea(
             child: Column(
               children: [
@@ -355,7 +357,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(16),
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.navy,
+                                    color: context.tFg(AppColors.navy),
                                   ),
                                 ),
                                 const Spacer(),
@@ -462,7 +464,7 @@ class _WalletScreenState extends State<WalletScreen> {
               child: Icon(
                 Icons.arrow_back_rounded,
                 size: context.w(21),
-                color: AppColors.navy,
+                color: context.tFg(AppColors.navy),
               ),
             ),
           ),
@@ -472,7 +474,7 @@ class _WalletScreenState extends State<WalletScreen> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w600,
-              color: AppColors.navy,
+              color: context.tFg(AppColors.navy),
             ),
           ),
         ],
@@ -527,19 +529,19 @@ class _WalletScreenState extends State<WalletScreen> {
   Widget _bookingNote(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: context.w(16)),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: const Color(0xFFE8ECF1)),
+          border: Border.all(color: context.tLine(const Color(0xFFE8ECF1))),
         ),
         child: Row(
           children: [
             Icon(
               Icons.credit_card,
               size: context.w(20),
-              color: Colors.grey.shade600,
+              color: context.tFg(Colors.grey.shade600),
             ),
             SizedBox(width: context.w(12)),
             Expanded(
@@ -548,14 +550,14 @@ class _WalletScreenState extends State<WalletScreen> {
                 'page when booking flights, hotels, or holidays.',
                 style: TextStyle(
                   fontSize: context.fs(12),
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                   height: 1.4,
                 ),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

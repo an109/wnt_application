@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -92,11 +94,14 @@ class _InsEditSearchDrawerState extends State<_InsEditSearchDrawer> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
+              GlassCard(borderRadius: BorderRadius.only(
+                    bottomLeft: radius,
+                    bottomRight: radius,
+                  ), child: Container(
                 width: double.infinity,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.only(
                     bottomLeft: radius,
                     bottomRight: radius,
@@ -123,7 +128,7 @@ class _InsEditSearchDrawerState extends State<_InsEditSearchDrawer> {
                           style: TextStyle(
                             fontSize: context.fs(18),
                             fontWeight: FontWeight.w600,
-                            color: InsTokens.navy,
+                            color: context.tFg(InsTokens.navy),
                           ),
                         ),
                       ),
@@ -131,7 +136,7 @@ class _InsEditSearchDrawerState extends State<_InsEditSearchDrawer> {
                     ],
                   ),
                 ),
-              ),
+              )),
               SizedBox(height: context.h(14)),
               // Close — floats outside the drawer, bottom centre.
               _closeButton(context),
@@ -184,15 +189,15 @@ class _InsEditSearchDrawerState extends State<_InsEditSearchDrawer> {
         width: context.w(38),
         height: context.w(38),
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
         ),
-        child: Icon(
+        child: GlassClose(child: Icon(
           Icons.close_rounded,
           size: context.w(21),
-          color: InsTokens.navy,
-        ),
+          color: context.tFg(InsTokens.navy),
+        )),
       ),
     );
   }

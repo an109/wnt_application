@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Flight-search loading state, shown while results are being fetched.
 ///
 /// It stays up for as long as the search is actually running — the caller
@@ -27,7 +28,7 @@ class ProfessionalLoadingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: AppLoadingView(
         messages: [
           _route() ?? 'Searching flights…',

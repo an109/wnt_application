@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/views/travel_stories/presentation/screen/travel_stories_detail_screen.dart';
@@ -7,6 +8,7 @@ import '../bloc/travel_stories_bloc.dart';
 import '../bloc/travel_stories_event.dart';
 import '../bloc/travel_stories_state.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
+import 'package:wander_nova/views/home/presentation/widgets/home_sections.dart';
 
 class AllTravelStoriesScreen extends StatefulWidget {
   const AllTravelStoriesScreen({super.key});
@@ -46,7 +48,7 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: context.tPage(const Color(0xFFF5F5F5)),
       appBar: _buildAppBar(context),
       body: BlocBuilder<TravelStoriesBloc, TravelStoriesState>(
         builder: (context, state) {
@@ -73,12 +75,12 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       elevation: 0,
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back_ios,
-          color: Colors.black87,
+          color: context.tFg(Colors.black87),
           size: context.iconMedium,
         ),
         onPressed: () => Navigator.pop(context),
@@ -88,7 +90,7 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
         style: TextStyle(
           fontSize: context.titleLarge,
           fontWeight: FontWeight.bold,
-          color: Colors.black87,
+          color: context.tFg(Colors.black87),
         ),
       ),
       centerTitle: false,
@@ -107,14 +109,14 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
           Icon(
             Icons.article_outlined,
             size: context.iconXLarge,
-            color: Colors.grey.shade400,
+            color: context.tFg(Colors.grey.shade400),
           ),
           SizedBox(height: context.hp(2)),
           Text(
             'No travel stories available',
             style: TextStyle(
               fontSize: context.bodyLarge,
-              color: Colors.grey.shade600,
+              color: context.tFg(Colors.grey.shade600),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -131,21 +133,21 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
           Icon(
             Icons.error_outline,
             size: context.iconXLarge,
-            color: Colors.red.shade400,
+            color: context.tFg(Colors.red.shade400),
           ),
           SizedBox(height: context.hp(2)),
           Text(
             'Failed to load stories',
             style: TextStyle(
               fontSize: context.bodyLarge,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
             ),
           ),
           Text(
             message,
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: Colors.grey.shade600,
+              color: context.tFg(Colors.grey.shade600),
             ),
             textAlign: TextAlign.center,
           ),
@@ -171,7 +173,7 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
               'Retry',
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),
@@ -181,30 +183,12 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
   }
 
   Widget _buildStoriesGrid(BuildContext context, List<TravelStoryEntity> stories) {
-    final crossAxisCount = context.isMobile ? 2 : (context.isTablet ? 3 : 4);
-    final childAspectRatio = context.isMobile ? 0.75 : 0.8;
-
     return SingleChildScrollView(
       controller: _scrollController,
       physics: const BouncingScrollPhysics(),
       padding: EdgeInsets.all(context.wp(3)),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: crossAxisCount,
-          crossAxisSpacing: context.wp(3),
-          mainAxisSpacing: context.hp(2.5),
-          childAspectRatio: childAspectRatio,
-        ),
-        itemCount: stories.length,
-        itemBuilder: (context, index) {
-          return _StoryGridCard(
-            story: stories[index],
-            onTap: () => _onStoryTap(context, stories[index]),
-          );
-        },
-      ),
+      // Same framed, staggered two-column grid as the home screen.
+      child: StoryPairGrid(stories: stories),
     );
   }
 
@@ -255,8 +239,8 @@ class _StoryGridCard extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withOpacity(0.3),
-                      Colors.black.withOpacity(0.75),
+                      context.tBg(Colors.black.withOpacity(0.3)),
+                      context.tBg(Colors.black.withOpacity(0.75)),
                     ],
                     stops: const [0.3, 1.0],
                   ),
@@ -275,7 +259,7 @@ class _StoryGridCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.titleSmall,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         height: 1.3,
                       ),
                     ),
@@ -287,7 +271,7 @@ class _StoryGridCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.bodySmall,
-                          color: Colors.white.withOpacity(0.9),
+                          color: context.tFg(Colors.white.withOpacity(0.9)),
                           height: 1.2,
                         ),
                       ),
@@ -297,7 +281,7 @@ class _StoryGridCard extends StatelessWidget {
                         Icon(
                           Icons.arrow_forward,
                           size: context.iconSmall,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ],
                     ),
@@ -316,22 +300,22 @@ class _StoryGridCard extends StatelessWidget {
 
     if (imageUrl == null || imageUrl.isEmpty) {
       return Container(
-        color: Colors.grey.shade700,
+        color: context.tBg(Colors.grey.shade700),
         child: Icon(
           Icons.image_not_supported,
-          color: Colors.grey.shade500,
+          color: context.tFg(Colors.grey.shade500),
           size: context.iconXLarge,
         ),
       );
     }
 
     return Image.network(
-      imageUrl,
+      imageUrl, cacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
       fit: BoxFit.cover,
       loadingBuilder: (context, child, loadingProgress) {
         if (loadingProgress == null) return child;
         return Container(
-          color: Colors.grey.shade800,
+          color: context.tBg(Colors.grey.shade800),
           child: Center(
             child: CircularProgressIndicator(
               value: loadingProgress.expectedTotalBytes != null
@@ -346,10 +330,10 @@ class _StoryGridCard extends StatelessWidget {
       },
       errorBuilder: (context, error, stackTrace) {
         return Container(
-          color: Colors.grey.shade700,
+          color: context.tBg(Colors.grey.shade700),
           child: Icon(
             Icons.broken_image,
-            color: Colors.grey.shade500,
+            color: context.tFg(Colors.grey.shade500),
             size: context.iconXLarge,
           ),
         );

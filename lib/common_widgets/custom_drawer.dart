@@ -1,9 +1,14 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:wander_nova/views/splash/splash_screen.dart';
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/views/wishlist/wishlist_screen.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
+import 'package:wander_nova/core/services/theme_controller.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -231,7 +236,7 @@ class _CustomDrawerState extends State<CustomDrawer>
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('Cannot open $platform. Please try again later.'),
-                backgroundColor: Colors.red.shade400,
+                backgroundColor: context.tBg(Colors.red.shade400),
               ),
             );
           }
@@ -243,7 +248,7 @@ class _CustomDrawerState extends State<CustomDrawer>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error opening $platform: ${e.toString()}'),
-            backgroundColor: Colors.red.shade400,
+            backgroundColor: context.tBg(Colors.red.shade400),
           ),
         );
       }
@@ -254,9 +259,11 @@ class _CustomDrawerState extends State<CustomDrawer>
   // UI — Figma "menu" (node 1839:8497, 412px frame, hence `context.fx`).
   // ======================================================================
 
-  static const Color _ink = Color(0xFF111527);
-  static const Color _muted = Color(0xFF757575);
-  static const Color _line = Color(0xFFE6E9EF);
+  AppPalette get _p => context.palette;
+  Color get _ink => _p.pick(const Color(0xFF111527), _p.text);
+  Color get _muted => _p.pick(const Color(0xFF757575), _p.textMuted);
+  Color get _line => _p.pick(const Color(0xFFE6E9EF), _p.border);
+  Color get _card => _p.isDark ? _p.glass : Colors.white;
 
   @override
   Widget build(BuildContext context) {
@@ -288,16 +295,24 @@ class _CustomDrawerState extends State<CustomDrawer>
   }
 
   Widget _buildPanel(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.horizontal(right: Radius.circular(context.fx(20))),
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
+    final radius = BorderRadius.horizontal(right: Radius.circular(context.fx(20)));
+    final panel = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFD7EEFE), Color(0xFFF4F7FB), Color(0xFFF4F7FB)],
-            stops: [0.0, 0.22, 1.0],
+            // Dark: translucent glass tint over a frosted backdrop, so the
+            // page shows softly through the drawer.
+            colors: _p.isDark
+                ? const [Color(0x8C0E1A27), Color(0x8C0A0A0B), Color(0x990A0A0B)]
+                : const [Color(0xFFD7EEFE), Color(0xFFF4F7FB), Color(0xFFF4F7FB)],
+            stops: const [0.0, 0.22, 1.0],
           ),
+          // Dark: lit glass rim along the open edge.
+          border: _p.isDark
+              ? const Border(right: BorderSide(color: Color(0x40FFFFFF), width: 1))
+              : null,
         ),
         child: SafeArea(
           right: false,
@@ -327,7 +342,12 @@ class _CustomDrawerState extends State<CustomDrawer>
             ),
           ),
         ),
-      ),
+      );
+    return ClipRRect(
+      borderRadius: radius,
+      child: _p.isDark
+          ? BackdropFilter(filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24), child: panel)
+          : panel,
     );
   }
 
@@ -397,7 +417,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                                 style: TextStyle(
                                   fontSize: context.ffs(18),
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                 ),
                               ),
                             ),
@@ -437,7 +457,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                               vertical: context.fx(3),
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: context.tBg(Colors.white),
                               borderRadius: BorderRadius.circular(context.fx(12)),
                             ),
                             child: Text(
@@ -445,7 +465,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                               style: TextStyle(
                                 fontSize: context.ffs(11),
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.AppBlue,
+                                color: context.tFg(AppColors.AppBlue),
                               ),
                             ),
                           ),
@@ -552,7 +572,7 @@ class _CustomDrawerState extends State<CustomDrawer>
           child: _quickTile(
             context,
             icon: Icons.luggage_rounded,
-            iconColor: AppColors.AppBlue,
+            iconColor: context.tFg(AppColors.AppBlue),
             tint: const Color(0xFFEAF4FF),
             label: 'My Trip',
             // My Bookings links on to the Dashboard and Upcoming Trips, so
@@ -580,7 +600,7 @@ class _CustomDrawerState extends State<CustomDrawer>
           child: _quickTile(
             context,
             icon: Icons.favorite_border_rounded,
-            iconColor: const Color(0xFFE5484D),
+            iconColor: context.tFg(Color(0xFFE5484D)),
             tint: const Color(0xFFFDECEF),
             label: 'Wishlists',
             onTap: () {
@@ -605,9 +625,14 @@ class _CustomDrawerState extends State<CustomDrawer>
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(context.fx(12)),
-      elevation: 1,
+      color: _card,
+      elevation: _p.isDark ? 0 : 1,
+      // Material can't take both `shape` and `borderRadius`, so the radius
+      // lives in the shape; the hairline border shows only in dark mode.
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(context.fx(12)),
+        side: _p.isDark ? BorderSide(color: _line) : BorderSide.none,
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.fx(12)),
         onTap: onTap,
@@ -624,7 +649,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                 width: context.fx(40),
                 height: context.fx(40),
                 decoration: BoxDecoration(
-                  color: tint,
+                  color: _p.isDark ? iconColor.withValues(alpha: 0.16) : tint,
                   borderRadius: BorderRadius.circular(context.fx(8)),
                 ),
                 child: Icon(icon, size: context.fx(22), color: iconColor),
@@ -666,7 +691,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                       vertical: context.fx(2),
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEE7330),
+                      color: context.tBg(Color(0xFFEE7330)),
                       borderRadius: BorderRadius.circular(context.fx(10)),
                     ),
                     child: Text(
@@ -674,7 +699,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                       style: TextStyle(
                         fontSize: context.ffs(11),
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
                   )
@@ -698,7 +723,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                   style: TextStyle(
                     fontSize: context.ffs(12),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF1E9E5A),
+                    color: context.tFg(Color(0xFF1E9E5A)),
                   ),
                 );
               },
@@ -777,8 +802,10 @@ class _CustomDrawerState extends State<CustomDrawer>
               ? '$_currentCurrency (Auto)'
               : _currentCurrency,
           onTap: () => _showCurrencyPicker(context),
-          showDivider: false,
+          showDivider: ThemeController.showToggle,
+          // showDivider: false,
         ),
+        if (ThemeController.showToggle) _buildDarkModeToggle(context),
         // _buildMenuItem(
         //   context,
         //   icon: Icons.translate_rounded,
@@ -809,7 +836,7 @@ class _CustomDrawerState extends State<CustomDrawer>
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: _card,
         borderRadius: BorderRadius.circular(context.fx(12)),
         border: Border.all(color: _line),
       ),
@@ -860,7 +887,7 @@ class _CustomDrawerState extends State<CustomDrawer>
           padding: EdgeInsets.symmetric(vertical: context.fx(12)),
           decoration: BoxDecoration(
             border: showDivider
-                ? const Border(bottom: BorderSide(color: _line))
+                ? Border(bottom: BorderSide(color: _line))
                 : null,
           ),
           child: Row(
@@ -868,7 +895,9 @@ class _CustomDrawerState extends State<CustomDrawer>
               Icon(
                 icon,
                 size: context.fx(18),
-                color: isDestructive ? color : const Color(0xFF4B5563),
+                color: isDestructive
+                    ? color
+                    : _p.pick(const Color(0xFF4B5563), _p.textSecondary),
               ),
               SizedBox(width: context.fx(10)),
               Expanded(
@@ -903,12 +932,68 @@ class _CustomDrawerState extends State<CustomDrawer>
               Icon(
                 Icons.chevron_right_rounded,
                 size: context.fx(22),
-                color: isDestructive ? color : AppColors.AppBlue,
+                color: isDestructive ? color : context.tFg(AppColors.AppBlue),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  /// Light / dark switch. Saved, and applied app-wide at once.
+  Widget _buildDarkModeToggle(BuildContext context) {
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.mode,
+      builder: (context, mode, _) {
+        final dark = mode == ThemeMode.dark;
+        return InkWell(
+          onTap: () => ThemeController.setDark(!dark),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: context.fx(12),
+              vertical: context.fx(4),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  dark ? Icons.dark_mode_rounded : Icons.dark_mode_outlined,
+                  size: context.fx(18),
+                  color: _p.pick(const Color(0xFF4B5563), _p.textSecondary),
+                ),
+                SizedBox(width: context.fx(10)),
+                Expanded(
+                  child: Text(
+                    'Dark mode',
+                    style: TextStyle(
+                      fontSize: context.ffs(14),
+                      fontWeight: FontWeight.w500,
+                      color: _ink,
+                    ),
+                  ),
+                ),
+                Transform.scale(
+                  scale: 0.8,
+                  child: Switch.adaptive(
+                    value: dark,
+                    onChanged: (v) => ThemeController.setDark(v),
+                    // Explicit colours: the defaults blend into the dark
+                    // glass card, making the switch look missing.
+                    activeThumbColor: Colors.white,
+                    activeTrackColor: AppColors.AppBlue,
+                    inactiveThumbColor: Colors.white,
+                    inactiveTrackColor: _p.isDark
+                        ? const Color(0xFF48484A)
+                        : const Color(0xFFD1D5DB),
+                    trackOutlineColor:
+                        const WidgetStatePropertyAll(Colors.transparent),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -918,7 +1003,7 @@ class _CustomDrawerState extends State<CustomDrawer>
     return _actionCard(
       context,
       icon: Icons.logout_rounded,
-      iconColor: const Color(0xFFE5484D),
+      iconColor: context.tFg(Color(0xFFE5484D)),
       label: 'Log out',
       onTap: () => _showLogoutDialog(context),
     );
@@ -928,7 +1013,7 @@ class _CustomDrawerState extends State<CustomDrawer>
     return _actionCard(
       context,
       icon: Icons.login_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       label: 'Login / Sign Up',
       onTap: () => _openLogin(context),
     );
@@ -942,7 +1027,7 @@ class _CustomDrawerState extends State<CustomDrawer>
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white,
+      color: _card,
       borderRadius: BorderRadius.circular(context.fx(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.fx(12)),
@@ -1019,10 +1104,10 @@ class _CustomDrawerState extends State<CustomDrawer>
             _buildSocialIcon(
               context,
               icon: FontAwesomeIcons.instagram.data,
-              background: const LinearGradient(
+              background:  LinearGradient(
                 begin: Alignment.bottomLeft,
                 end: Alignment.topRight,
-                colors: [Color(0xFFFEDA75), Color(0xFFD62976), Color(0xFF4F5BD5)],
+                colors: [context.tBg(Color(0xFFFEDA75)), context.tBg(Color(0xFFD62976)), context.tBg(Color(0xFF4F5BD5))],
               ),
               url: socialLinks['instagram']!,
               label: 'Instagram',
@@ -1078,7 +1163,7 @@ class _CustomDrawerState extends State<CustomDrawer>
               gradient: background,
               borderRadius: BorderRadius.circular(context.fx(6)),
             ),
-            child: Icon(icon, size: context.fx(15), color: Colors.white),
+            child: Icon(icon, size: context.fx(15), color: context.tFg(Colors.white)),
           ),
         ),
       ),
@@ -1094,7 +1179,7 @@ class _CustomDrawerState extends State<CustomDrawer>
             style: TextStyle(
               fontSize: context.ffs(11),
               fontWeight: FontWeight.w500,
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
               letterSpacing: 0.5,
             ),
           ),
@@ -1228,19 +1313,56 @@ class _CustomDrawerState extends State<CustomDrawer>
     }
   }
 
+  /// Dark: the logout card is a frosted liquid-glass lens (it floats over
+  /// the page, so real refraction is safe here). Light: unchanged.
+  Widget _logoutGlass(BuildContext ctx, Widget child) {
+    if (!ctx.isDarkMode) return child;
+    return LiquidGlass(
+      refract: true,
+      frost: 2,
+      borderRadius: BorderRadius.circular(ctx.w(18)),
+      // Nearly clear glass: the drawer/page shows through.
+      color: const Color(0x1A1C1C1F),
+      child: child,
+    );
+  }
+
+  /// Blurs the screen behind the logout popup. Tapping the blurred area
+  /// still closes the popup, as tapping outside did before.
+  Widget _blurBehind(BuildContext ctx, Widget dialog) {
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.pop(ctx),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+        dialog,
+      ],
+    );
+  }
+
   void _showLogoutDialog(BuildContext context) {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     final rootNavigator = Navigator.of(context, rootNavigator: true);
     Navigator.pop(context);
     showDialog(
       context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: Colors.white,
+      // The page behind is blurred (see _blurBehind), so only a light dim.
+      barrierColor: context.isDarkMode ? const Color(0x26000000) : const Color(0x33000000),
+      builder: (ctx) => _blurBehind(ctx, Dialog(
+        backgroundColor: ctx.palette.isDark ? Colors.transparent : Colors.white,
+        elevation: ctx.palette.isDark ? 0 : null,
         insetPadding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(24)),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.w(12)),
         ),
-        child: Padding(
+        child: _logoutGlass(ctx, Padding(
           padding: EdgeInsets.fromLTRB(
             context.w(22),
             context.w(30),
@@ -1253,13 +1375,17 @@ class _CustomDrawerState extends State<CustomDrawer>
               Container(
                 height: context.w(64),
                 width: context.w(64),
-                decoration: const BoxDecoration(
-                  color: AppColors.accent,
+                decoration:  BoxDecoration(
+                  color: context.tBg(AppColors.accent),
                   shape: BoxShape.circle,
+                  // Dark: soft orange glow under the glass.
+                  boxShadow: context.isDarkMode
+                      ? [BoxShadow(color: AppColors.OrangeColor.withValues(alpha: 0.45), blurRadius: 18)]
+                      : null,
                 ),
                 child: Icon(
                   Icons.logout_rounded,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   size: context.w(34),
                 ),
               ),
@@ -1269,7 +1395,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                 style: TextStyle(
                   fontSize: context.fs(20),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.authInk,
+                  color: ctx.palette.pick(AppColors.authInk, ctx.palette.text),
                 ),
               ),
               SizedBox(height: context.w(8)),
@@ -1279,7 +1405,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.authSubtle,
+                  color: ctx.palette.pick(AppColors.authSubtle, ctx.palette.textSecondary),
                 ),
               ),
               SizedBox(height: context.w(26)),
@@ -1291,9 +1417,9 @@ class _CustomDrawerState extends State<CustomDrawer>
                       child: OutlinedButton(
                         onPressed: () => Navigator.pop(ctx),
                         style: OutlinedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          side: const BorderSide(
-                            color: AppColors.OrangeColor,
+                          backgroundColor: ctx.palette.isDark ? const Color(0x14FFFFFF) : Colors.white,
+                          side:  BorderSide(
+                            color: context.tLine(AppColors.OrangeColor),
                             width: 1,
                           ),
                           shape: RoundedRectangleBorder(
@@ -1306,7 +1432,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                             fontSize: context.fs(14),
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.4,
-                            color: AppColors.OrangeColor,
+                            color: context.tFg(AppColors.OrangeColor),
                           ),
                         ),
                       ),
@@ -1318,7 +1444,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                       height: context.w(46),
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.OrangeColor,
+                          backgroundColor: context.tBg(AppColors.OrangeColor),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(context.w(12)),
@@ -1371,7 +1497,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                                   scaffoldMessenger.showSnackBar(
                                     SnackBar(
                                       content: Text('Logged Out Successfully'),
-                                      backgroundColor: Colors.red,
+                                      backgroundColor: context.tBg(Colors.red),
                                     ),
                                   );
                                 } else if (state is LogoutFailed) {
@@ -1383,7 +1509,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                                       content: Text(
                                         'Logout failed Please try again',
                                       ),
-                                      backgroundColor: Colors.red,
+                                      backgroundColor: context.tBg(Colors.red),
                                     ),
                                   );
                                 }
@@ -1397,7 +1523,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                             fontSize: context.fs(15),
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.4,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       ),
@@ -1407,8 +1533,8 @@ class _CustomDrawerState extends State<CustomDrawer>
               ),
             ],
           ),
-        ),
-      ),
+        )),
+      )),
     );
   }
 }

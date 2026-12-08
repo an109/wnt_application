@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
@@ -279,24 +281,24 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                 width: 26,
                 height: 26,
                 margin: const EdgeInsets.only(bottom: 8),
-                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                child: const Icon(Icons.close, size: 16),
+                decoration: BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
+                child: GlassClose(child: const Icon(Icons.close, size: 16)),
               ),
             ),
-            Container(
+            GlassCard(borderRadius: BorderRadius.circular(12), child: Container(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(12)),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
                     width: 40,
                     height: 40,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: LinearGradient(colors: [VisaColors.primaryLight, VisaColors.primary]),
+                      gradient: LinearGradient(colors: [context.tBg(VisaColors.primaryLight), context.tBg(VisaColors.primary)]),
                     ),
-                    child: const Icon(Icons.person, color: Colors.white, size: 22),
+                    child: Icon(Icons.person, color: context.tFg(Colors.white), size: 22),
                   ),
                   const SizedBox(height: 12),
                   Text('Are you sure you want to\nremove this co-traveller?',
@@ -308,7 +310,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                         child: OutlinedButton(
                           onPressed: () => Navigator.pop(ctx, true),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: VisaColors.cta),
+                            side: BorderSide(color: context.tLine(VisaColors.cta)),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                           ),
                           child: Text('DELETE', style: visaText(10, weight: FontWeight.w700, color: VisaColors.cta)),
@@ -319,7 +321,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                         child: ElevatedButton(
                           onPressed: () => Navigator.pop(ctx, false),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: VisaColors.cta,
+                            backgroundColor: context.tBg(VisaColors.cta),
                             elevation: 0,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                           ),
@@ -331,7 +333,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                   ),
                 ],
               ),
-            ),
+            )),
           ],
         ),
       ),
@@ -490,7 +492,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
         if (!didPop) _back();
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
@@ -524,8 +526,8 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       top: false,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, -2))],
         ),
         child: VisaPrimaryButton(label: label, onPressed: action),
@@ -554,8 +556,8 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
     final cutoff = DateFormat('MMM d,yyyy').format(_cutoff);
     final title = Text.rich(
       TextSpan(children: [
-        TextSpan(text: 'When are you ', style: GoogleFonts.goblinOne(fontSize: 15, color: VisaColors.primary)),
-        TextSpan(text: 'travelling ?', style: GoogleFonts.goblinOne(fontSize: 15, color: VisaColors.cta)),
+        TextSpan(text: 'When are you ', style: GoogleFonts.goblinOne(fontSize: 15, color: context.tFg(VisaColors.primary))),
+        TextSpan(text: 'travelling ?', style: GoogleFonts.goblinOne(fontSize: 15, color: context.tFg(VisaColors.cta))),
       ]),
     );
     return Center(
@@ -593,7 +595,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: VisaColors.primary),
+          side: BorderSide(color: context.tLine(VisaColors.primary)),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
         child: Text(label, style: visaText(10.5, weight: FontWeight.w500, color: VisaColors.primary)),
@@ -607,10 +609,12 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
         const SizedBox(height: 22),
         Text('What is your departure date?', style: visaText(13, weight: FontWeight.w600, color: VisaColors.title)),
         const SizedBox(height: 12),
-        Container(
+        _fixedFlexShell(Container(
           width: 290,
           padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(color: const Color(0xFFF1F2F4), borderRadius: BorderRadius.circular(20)),
+          decoration: context.isDarkMode
+              ? null
+              : BoxDecoration(color: const Color(0xFFF1F2F4), borderRadius: BorderRadius.circular(20)),
           child: Row(
             children: [
               for (final fixed in [true, false])
@@ -620,24 +624,35 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 7),
                       decoration: BoxDecoration(
-                        color: _fixed == fixed ? Colors.white : Colors.transparent,
+                        color: context.isDarkMode
+                            ? (_fixed == fixed ? const Color(0xFF0E0E14) : Colors.transparent)
+                            : (_fixed == fixed ? Colors.white : Colors.transparent),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Text(fixed ? 'Fixed Date' : 'Flexible Date',
                           textAlign: TextAlign.center,
-                          style: visaText(10.5,
-                              weight: FontWeight.w500,
-                              color: _fixed == fixed ? VisaColors.primary : VisaColors.text)),
+                          style: context.isDarkMode
+                              ? visaText(10.5, weight: FontWeight.w500, color: Colors.white)
+                                  .copyWith(color: _fixed == fixed ? Colors.white : const Color(0xFFB5B5BA))
+                              : visaText(10.5,
+                                  weight: FontWeight.w500,
+                                  color: _fixed == fixed ? VisaColors.primary : VisaColors.text)),
                     ),
                   ),
                 ),
             ],
           ),
-        ),
+        )),
         const SizedBox(height: 14),
         Expanded(child: _fixed ? _fixedCalendar() : _flexibleDial()),
       ],
     );
+  }
+
+  /// Dark: the Fixed/Flexible switch sits in a glass track.
+  Widget _fixedFlexShell(Widget child) {
+    if (!context.isDarkMode) return child;
+    return GlassTrack(borderRadius: BorderRadius.circular(22), child: child);
   }
 
   Widget _fixedCalendar() {
@@ -659,10 +674,10 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
             ],
           ),
         ),
-        const Divider(height: 16, color: VisaColors.divider),
+        Divider(height: 16, color: context.tLine(VisaColors.divider)),
         Expanded(
           child: Container(
-            color: const Color(0xFFF7F8FA),
+            color: context.tBg(const Color(0xFFF7F8FA)),
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
@@ -693,11 +708,21 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
   Widget _flexibleDial() {
     final range = _flexRange;
     final f = DateFormat('MMM d, yyyy');
+    final dark = context.isDarkMode;
     Widget chip(String text) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(color: VisaColors.primarySoft, borderRadius: BorderRadius.circular(6)),
+          padding: EdgeInsets.symmetric(horizontal: dark ? 12 : 10, vertical: dark ? 6 : 5),
+          decoration: dark
+              ? BoxDecoration(
+                  color: const Color(0xFF1C2A33),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0x33FFFFFF)),
+                )
+              : BoxDecoration(color: VisaColors.primarySoft, borderRadius: BorderRadius.circular(6)),
           child: Text(text, style: visaText(10, weight: FontWeight.w500, color: VisaColors.title)),
         );
+    Widget rail() => dark
+        ? const _DashedLine()
+        : Container(height: 1, color: VisaColors.stroke);
     return Column(
       children: [
         Padding(
@@ -708,14 +733,20 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    Expanded(child: Container(height: 1, color: VisaColors.stroke)),
+                    Expanded(child: rail()),
                     Container(
-                      width: 22,
-                      height: 22,
-                      decoration: const BoxDecoration(color: VisaColors.primary, shape: BoxShape.circle),
-                      child: const Icon(Icons.add, size: 14, color: Colors.white),
+                      width: dark ? 30 : 22,
+                      height: dark ? 30 : 22,
+                      decoration: BoxDecoration(
+                        color: dark ? const Color(0xFF1F4E79) : VisaColors.primary,
+                        shape: BoxShape.circle,
+                        border: dark ? Border.all(color: const Color(0x33FFFFFF)) : null,
+                      ),
+                      child: dark
+                          ? const Icon(Icons.flight, size: 16, color: Colors.white)
+                          : const Icon(Icons.add, size: 14, color: Colors.white),
                     ),
-                    Expanded(child: Container(height: 1, color: VisaColors.stroke)),
+                    Expanded(child: rail()),
                   ],
                 ),
               ),
@@ -741,7 +772,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -749,8 +780,8 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
               Container(
                 width: 30,
                 height: 30,
-                decoration: BoxDecoration(color: color.withOpacity(0.12), borderRadius: BorderRadius.circular(6)),
-                child: Icon(icon, size: 17, color: color),
+                decoration: BoxDecoration(color: context.tBg(color.withOpacity(0.12)), borderRadius: BorderRadius.circular(6)),
+                child: Icon(icon, size: 17, color: context.tFg(color)),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -775,16 +806,16 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               shape: BoxShape.circle,
               boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 8)],
             ),
-            child: const Icon(Icons.add_a_photo_outlined, size: 20, color: VisaColors.primary),
+            child: Icon(Icons.add_a_photo_outlined, size: 20, color: context.tFg(VisaColors.primary)),
           ),
         ),
         const SizedBox(height: 12),
         Text('Camera Permission Required',
-            style: GoogleFonts.playfairDisplay(fontSize: 16, fontWeight: FontWeight.w700, color: VisaColors.title)),
+            style: GoogleFonts.playfairDisplay(fontSize: 16, fontWeight: FontWeight.w700, color: context.tFg(VisaColors.title))),
         const SizedBox(height: 4),
         Text(
           'To auto-capture your official selfie and passport, please allow camera access in the system prompt on the next screen.',
@@ -811,12 +842,12 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: VisaColors.primarySoft,
+            color: context.tBg(VisaColors.primarySoft),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             children: [
-              Icon(done ? Icons.check_circle : Icons.document_scanner_outlined, size: 18, color: VisaColors.primary),
+              Icon(done ? Icons.check_circle : Icons.document_scanner_outlined, size: 18, color: context.tFg(VisaColors.primary)),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -826,7 +857,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                   style: visaText(10.5, weight: FontWeight.w600, color: VisaColors.primary),
                 ),
               ),
-              const Icon(Icons.chevron_right, size: 18, color: VisaColors.primary),
+              Icon(Icons.chevron_right, size: 18, color: context.tFg(VisaColors.primary)),
             ],
           ),
         ),
@@ -849,11 +880,11 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       scan = await Navigator.of(context).push<VisaPassportBackScan>(
         MaterialPageRoute(
           builder: (ctx) => Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: context.tPage(Colors.white),
             appBar: AppBar(
-              backgroundColor: Colors.white,
+              backgroundColor: context.tPage(Colors.white),
               elevation: 0,
-              iconTheme: const IconThemeData(color: VisaColors.title),
+              iconTheme: IconThemeData(color: context.tFg(VisaColors.title)),
               title: Text('Passport back page', style: visaText(15, weight: FontWeight.w700, color: VisaColors.title)),
               actions: [
                 TextButton(
@@ -898,7 +929,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       children: [
         VisaDetailCard(
           icon: Icons.calendar_month,
-          iconColor: VisaColors.cta,
+          iconColor: context.tFg(VisaColors.cta),
           title: 'Visa Validity',
           onEdit: _editValidity,
           child: Row(
@@ -907,14 +938,14 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    Expanded(child: Container(height: 1, color: const Color(0xFFF5C9A8))),
+                    Expanded(child: Container(height: 1, color: context.tBg(const Color(0xFFF5C9A8)))),
                     Container(
                       width: 22,
                       height: 22,
-                      decoration: const BoxDecoration(color: VisaColors.cta, shape: BoxShape.circle),
-                      child: const Icon(Icons.flight, size: 13, color: Colors.white),
+                      decoration: BoxDecoration(color: context.tBg(VisaColors.cta), shape: BoxShape.circle),
+                      child: Icon(Icons.flight, size: 13, color: context.tFg(Colors.white)),
                     ),
-                    Expanded(child: Container(height: 1, color: const Color(0xFFF5C9A8))),
+                    Expanded(child: Container(height: 1, color: context.tBg(const Color(0xFFF5C9A8)))),
                   ],
                 ),
               ),
@@ -932,7 +963,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(
                     children: [
-                      const Icon(Icons.verified, size: 13, color: VisaColors.green),
+                      Icon(Icons.verified, size: 13, color: context.tFg(VisaColors.green)),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
@@ -959,7 +990,15 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                 capitalization: TextCapitalization.characters,
                 onChanged: (v) => t.passportNo = v.toUpperCase(),
               ),
-              VisaTapInput(label: 'Passport from', value: t.passportFrom, locked: locked, onTap: () {}),
+              VisaTapInput(
+                label: 'Passport from',
+                value: t.passportFrom,
+                locked: locked,
+                onTap: () async {
+                  final c = await pickVisaCountry(context, selected: t.passportFrom);
+                  if (c != null) setState(() => t.passportFrom = c);
+                },
+              ),
               VisaTapInput(
                 label: 'Passport issued on',
                 value: t.passportIssued == null ? '' : f.format(t.passportIssued!),
@@ -974,13 +1013,19 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                 value: t.passportExpiry == null ? '' : f.format(t.passportExpiry!),
                 locked: locked,
                 error: _errors.contains('passportExpiry'),
-                onTap: () {},
+                onTap: () async {
+                  final d = await _pickDate(t.passportExpiry, now, DateTime(now.year + 20));
+                  if (d != null) setState(() => t.passportExpiry = d);
+                },
               ),
               VisaTapInput(
                 label: 'Date of birth',
                 value: t.dob == null ? '' : f.format(t.dob!),
                 locked: locked,
-                onTap: () {},
+                onTap: () async {
+                  final d = await _pickDate(t.dob ?? DateTime(now.year - 30), DateTime(now.year - 110), now);
+                  if (d != null) setState(() => t.dob = d);
+                },
               ),
               VisaTextInput(
                 label: 'Place of birth',
@@ -988,7 +1033,18 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                 error: _errors.contains('placeOfBirth'),
                 onChanged: (v) => t.placeOfBirth = v,
               ),
-              VisaTapInput(label: 'Gender', value: t.gender, locked: locked, onTap: () {}),
+              VisaTapInput(
+                label: 'Gender',
+                value: t.gender,
+                locked: locked,
+                onTap: () async {
+                  final g = await showVisaSheet<String>(
+                    context,
+                    VisaOptionList<String>(options: const ['Male', 'Female', 'Others'], labelOf: (g) => g, selected: t.gender),
+                  );
+                  if (g != null) setState(() => t.gender = g);
+                },
+              ),
               // Indian passports print the parents' names on the back page;
               // the photo page does not carry them.
               if (t.passportFrom == 'India') _scanBackRow(t),
@@ -1087,8 +1143,8 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
           child: t.selfiePath != null
               ? Image.file(File(t.selfiePath!), fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox())
               : Container(
-                  color: VisaColors.primarySoft,
-                  child: const Icon(Icons.person, size: 16, color: VisaColors.primary),
+                  color: context.tBg(VisaColors.primarySoft),
+                  child: Icon(Icons.person, size: 16, color: context.tFg(VisaColors.primary)),
                 ),
         ),
       );
@@ -1113,14 +1169,14 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
         ),
         for (var i = 1; i < _travellers.length; i++)
           _travellerRow(
-            leading: _complete(i) ? _avatar(_travellers[i]) : const Icon(Icons.person, size: 18, color: VisaColors.text),
+            leading: _complete(i) ? _avatar(_travellers[i]) : Icon(Icons.person, size: 18, color: context.tFg(VisaColors.text)),
             title: _complete(i)
                 ? Text(_fullName(_travellers[i]), style: visaText(11, weight: FontWeight.w600, color: VisaColors.title))
                 : Align(
                     alignment: Alignment.centerLeft,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(color: const Color(0xFFFCD34D), borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: context.tBg(const Color(0xFFFCD34D)), borderRadius: BorderRadius.circular(10)),
                       child: Text('Application Pending',
                           style: visaText(8.5, weight: FontWeight.w600, color: VisaColors.title)),
                     ),
@@ -1129,12 +1185,12 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _editTraveller(i),
-                icon: const Icon(Icons.edit, size: 16, color: VisaColors.primary),
+                icon: Icon(Icons.edit, size: 16, color: context.tFg(VisaColors.primary)),
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _confirmDelete(i),
-                icon: const Icon(Icons.delete, size: 16, color: VisaColors.red),
+                icon: Icon(Icons.delete, size: 16, color: context.tFg(VisaColors.red)),
               ),
             ],
           ),
@@ -1143,7 +1199,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
           ),
           child: Column(
             children: [
@@ -1157,13 +1213,13 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                     height: 38,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF2FAFE),
+                      color: context.tBg(const Color(0xFFF2FAFE)),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.add_circle, size: 16, color: VisaColors.primary),
+                        Icon(Icons.add_circle, size: 16, color: context.tFg(VisaColors.primary)),
                         const SizedBox(width: 6),
                         Text('Add New Co- Traveller',
                             style: visaText(10, weight: FontWeight.w600, color: VisaColors.primary)),
@@ -1185,7 +1241,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       padding: EdgeInsets.fromLTRB(10, 8, actions.isEmpty ? 10 : 2, 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: Row(
         children: [leading, const SizedBox(width: 10), Expanded(child: title), ...actions],
@@ -1200,7 +1256,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       final filled = 5 - index < taken;
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 3),
-        child: Icon(Icons.event_seat, size: 30, color: filled ? VisaColors.primary : const Color(0xFFD6ECF7)),
+        child: Icon(Icons.event_seat, size: 30, color: context.tFg(filled ? VisaColors.primary : const Color(0xFFD6ECF7))),
       );
     }
 
@@ -1253,7 +1309,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFFE5E7EB)),
+                  border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1279,15 +1335,15 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                         ),
                       ],
                     ),
-                    const Divider(height: 18, color: VisaColors.divider),
+                    Divider(height: 18, color: context.tLine(VisaColors.divider)),
                     Text('Travel Dates', style: visaText(8.5, color: VisaColors.text)),
                     const SizedBox(height: 2),
                     Row(
                       children: [
                         Text(f.format(from), style: visaText(10, weight: FontWeight.w600)),
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.symmetric(horizontal: 6),
-                          child: Icon(Icons.flight, size: 12, color: VisaColors.primary),
+                          child: Icon(Icons.flight, size: 12, color: context.tFg(VisaColors.primary)),
                         ),
                         Text(f.format(until), style: visaText(10, weight: FontWeight.w600)),
                       ],
@@ -1302,15 +1358,15 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFE5E7EB)),
+                    border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
                   ),
                   child: Row(
                     children: [
                       Container(
                         width: 32,
                         height: 32,
-                        decoration: BoxDecoration(color: VisaColors.primarySoft, borderRadius: BorderRadius.circular(6)),
-                        child: Icon(icon, size: 17, color: VisaColors.primary),
+                        decoration: BoxDecoration(color: context.tBg(VisaColors.primarySoft), borderRadius: BorderRadius.circular(6)),
+                        child: Icon(icon, size: 17, color: context.tFg(VisaColors.primary)),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -1343,7 +1399,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                   child: OutlinedButton(
                     onPressed: () => _toCheckout(insurance: false),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: VisaColors.cta),
+                      side: BorderSide(color: context.tLine(VisaColors.cta)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
                     child: Text("I'LL GET IT ON MY OWN",
@@ -1363,8 +1419,8 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
         child: Container(
           width: 18,
           height: 18,
-          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: const Color(0xFFE5E7EB))),
-          child: Icon(icon, size: 11, color: onTap == null ? VisaColors.stroke : VisaColors.title),
+          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: context.tLine(const Color(0xFFE5E7EB)))),
+          child: Icon(icon, size: 11, color: context.tFg(onTap == null ? VisaColors.stroke : VisaColors.title)),
         ),
       );
 
@@ -1393,9 +1449,9 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
       width: 130,
       margin: const EdgeInsets.only(right: 10),
       decoration: BoxDecoration(
-        color: VisaColors.surface,
+        color: context.tBg(VisaColors.surface),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -1405,7 +1461,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
             child: Row(
               children: [
                 Icon(path == null ? Icons.error_outline : Icons.check_circle,
-                    size: 12, color: path == null ? VisaColors.red : VisaColors.green),
+                    size: 12, color: context.tFg(path == null ? VisaColors.red : VisaColors.green)),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(label,
@@ -1413,7 +1469,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: visaText(9.5, weight: FontWeight.w500, color: VisaColors.title)),
                 ),
-                GestureDetector(onTap: onEdit, child: const Icon(Icons.edit, size: 13, color: VisaColors.primary)),
+                GestureDetector(onTap: onEdit, child: Icon(Icons.edit, size: 13, color: context.tFg(VisaColors.primary))),
               ],
             ),
           ),
@@ -1446,4 +1502,22 @@ class _DashedRectPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Thin dashed connector between the flexible-date chips (dark mode).
+class _DashedLine extends StatelessWidget {
+  const _DashedLine();
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (_, c) {
+      final n = (c.maxWidth / 6).floor();
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          for (var i = 0; i < n; i++) Container(width: 3, height: 1, color: const Color(0xB3FFFFFF)),
+        ],
+      );
+    });
+  }
 }

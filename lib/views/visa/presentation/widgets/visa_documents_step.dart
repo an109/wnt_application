@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../Visa_popularDestinaton/domain/entities/visa_destination_entity.dart';
 import '../../data/visa_form_data.dart';
@@ -114,7 +115,7 @@ class _VisaDocumentsStepState extends State<VisaDocumentsStep> {
     final name = t.firstName.trim();
     return VisaDetailCard(
       icon: Icons.folder_open_outlined,
-      iconColor: VisaColors.cta,
+      iconColor: context.tFg(VisaColors.cta),
       title: widget.travellers.length == 1
           ? 'Your documents'
           : 'Traveller ${i + 1}${name.isEmpty ? '' : ' · $name'}',
@@ -151,14 +152,14 @@ class _VisaDocumentsStepState extends State<VisaDocumentsStep> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: attached ? VisaColors.greenSoft : Colors.white,
-        border: Border.all(color: attached ? VisaColors.green : const Color(0xFFE2E8F0)),
+        color: context.tBg(attached ? VisaColors.greenSoft : Colors.white),
+        border: Border.all(color: context.tLine(attached ? VisaColors.green : const Color(0xFFE2E8F0))),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
           Icon(attached ? Icons.check_circle : Icons.insert_drive_file_outlined,
-              size: 17, color: attached ? VisaColors.green : const Color(0xFF9BA3AF)),
+              size: 17, color: context.tFg(attached ? VisaColors.green : const Color(0xFF9BA3AF))),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -187,7 +188,7 @@ class _VisaDocumentsStepState extends State<VisaDocumentsStep> {
           if (attached)
             IconButton(
               visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.delete_outline, size: 17, color: Color(0xFFE53935)),
+              icon: Icon(Icons.delete_outline, size: 17, color: context.tFg(Color(0xFFE53935))),
               onPressed: () => _remove(traveller, doc),
             ),
           TextButton(

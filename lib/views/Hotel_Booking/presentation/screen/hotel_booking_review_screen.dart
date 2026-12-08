@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
@@ -121,7 +123,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
           child: Container(
             padding: EdgeInsets.all(16), // Using fixed padding for simplicity
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
@@ -153,7 +155,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
-                    color: _darkNavy,
+                    color: context.tFg(_darkNavy),
                   ),
                 ),
 
@@ -164,7 +166,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: _successGreen,
+                    color: context.tFg(_successGreen),
                   ),
                 ),
 
@@ -174,7 +176,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                   'Code: $_appliedPromoCode',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
 
@@ -187,8 +189,8 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _primaryBlue,
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(_primaryBlue),
+                      foregroundColor: context.tFg(Colors.white),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -313,9 +315,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     if (phone.isEmpty) {
       _scrollToSection(_contactKey);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please enter your phone number'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -330,9 +332,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     if (title.isEmpty) {
       _scrollToSection(_travellerKey);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please select a title for the traveller'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -341,9 +343,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     if (firstName.isEmpty) {
       _scrollToSection(_travellerKey);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please enter the first name for the traveller'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -352,9 +354,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     if (lastName.isEmpty) {
       _scrollToSection(_travellerKey);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please enter the last name for the traveller'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -365,9 +367,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     if (dobController == null || dobController.text.isEmpty) {
       _scrollToSection(_travellerKey);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please enter the date of birth for the traveller'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -464,9 +466,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                 .toList()
             : <PromoCodeEntity>[];
 
-        return Container(
+        return GlassCard(borderRadius: BorderRadius.circular(12), child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
@@ -483,15 +485,15 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
                 child: Row(
                   children: [
-                    const Icon(Icons.local_offer_rounded,
-                        size: 20, color: _primaryBlue),
+                    Icon(Icons.local_offer_rounded,
+                        size: 20, color: context.tFg(_primaryBlue)),
                     const SizedBox(width: 8),
-                    const Text(
+                    Text(
                       'Coupons & Offers',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: _darkNavy,
+                        color: context.tFg(_darkNavy),
                       ),
                     ),
                     if (filtered.isNotEmpty && !_promoCodeApplied) ...[
@@ -500,7 +502,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: Colors.orange.shade50,
+                          color: context.tBg(Colors.orange.shade50),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
@@ -508,7 +510,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: Colors.orange.shade700,
+                            color: context.tFg(Colors.orange.shade700),
                           ),
                         ),
                       ),
@@ -525,7 +527,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
               ),
               if (!_promoCodeApplied && filtered.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                Divider(height: 1, thickness: 1, color: Colors.grey.shade100),
+                Divider(height: 1, thickness: 1, color: context.tLine(Colors.grey.shade100)),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                   child: Text(
@@ -533,7 +535,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: Colors.grey.shade500,
+                      color: context.tFg(Colors.grey.shade500),
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -547,7 +549,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
               const SizedBox(height: 12),
             ],
           ),
-        );
+        ));
       },
     );
   }
@@ -556,14 +558,14 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: _successGreen.withOpacity(0.1),
+        color: context.tBg(_successGreen.withOpacity(0.1)),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: _successGreen.withOpacity(0.3)),
+        border: Border.all(color: context.tLine(_successGreen.withOpacity(0.3))),
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle_rounded,
-              color: _successGreen, size: 20),
+          Icon(Icons.check_circle_rounded,
+              color: context.tFg(_successGreen), size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -571,27 +573,27 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
               children: [
                 Text(
                   '$_appliedPromoCode applied',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: _successGreen,
+                    color: context.tFg(_successGreen),
                   ),
                 ),
                 Text(
                   'You saved ${_getDisplayCurrencySymbol()}${_promoDiscountAmount.toStringAsFixed(2)}',
-                  style: const TextStyle(fontSize: 12, color: _successGreen),
+                  style: TextStyle(fontSize: 12, color: context.tFg(_successGreen)),
                 ),
               ],
             ),
           ),
           InkWell(
             onTap: _removePromoCode,
-            child: const Text(
+            child: Text(
               'Remove',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: _errorRed,
+                color: context.tFg(_errorRed),
               ),
             ),
           ),
@@ -611,16 +613,16 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
             decoration: InputDecoration(
               hintText: 'ENTER COUPON CODE',
               hintStyle:
-                  TextStyle(fontSize: 12, color: Colors.grey.shade400),
+                  TextStyle(fontSize: 12, color: context.tFg(Colors.grey.shade400)),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300)),
+                  borderSide: BorderSide(color: context.tLine(Colors.grey.shade300))),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300)),
-              focusedBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: context.tLine(Colors.grey.shade300))),
+              focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8)),
-                  borderSide: BorderSide(color: _primaryBlue, width: 2)),
+                  borderSide: BorderSide(color: context.tLine(_primaryBlue), width: 2)),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             ),
@@ -632,8 +634,8 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
           child: ElevatedButton(
             onPressed: () => _applyPromoCode(room, currency),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _primaryBlue,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(_primaryBlue),
+              foregroundColor: context.tFg(Colors.white),
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
@@ -671,7 +673,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
           Divider(
               height: 1,
               thickness: 1,
-              color: Colors.grey.shade100,
+              color: context.tLine(Colors.grey.shade100),
               indent: 16,
               endIndent: 16),
         InkWell(
@@ -685,11 +687,11 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: _primaryBlue.withOpacity(0.08),
+                    color: context.tBg(_primaryBlue.withOpacity(0.08)),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.confirmation_number_outlined,
-                      color: _primaryBlue, size: 20),
+                  child: Icon(Icons.confirmation_number_outlined,
+                      color: context.tFg(_primaryBlue), size: 20),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -700,17 +702,17 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: _primaryBlue.withOpacity(0.06),
+                          color: context.tBg(_primaryBlue.withOpacity(0.06)),
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
-                              color: _primaryBlue.withOpacity(0.2)),
+                              color: context.tLine(_primaryBlue.withOpacity(0.2))),
                         ),
                         child: Text(
                           promo.code,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            color: _primaryBlue,
+                            color: context.tFg(_primaryBlue),
                             letterSpacing: 1,
                           ),
                         ),
@@ -718,23 +720,23 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                       const SizedBox(height: 4),
                       Text(
                         discountLabel,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: _darkNavy,
+                          color: context.tFg(_darkNavy),
                         ),
                       ),
                       if (!eligible)
                         Text(
                           promo.minPurchaseHint,
                           style: TextStyle(
-                              fontSize: 11, color: _errorRed),
+                              fontSize: 11, color: context.tFg(_errorRed)),
                         )
                       else if (promo.description.isNotEmpty)
                         Text(
                           promo.description,
                           style: TextStyle(
-                              fontSize: 11, color: Colors.grey.shade600),
+                              fontSize: 11, color: context.tFg(Colors.grey.shade600)),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -745,9 +747,9 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
                 OutlinedButton(
                   onPressed: onApply,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: eligible ? _primaryBlue : Colors.grey,
+                    foregroundColor: context.tFg(eligible ? _primaryBlue : Colors.grey),
                     side: BorderSide(
-                        color: eligible ? _primaryBlue : Colors.grey.shade400,
+                        color: context.tLine(eligible ? _primaryBlue : Colors.grey.shade400),
                         width: 1.5),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 6),
@@ -773,7 +775,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: _errorRed,
+        backgroundColor: context.tBg(_errorRed),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -919,10 +921,10 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: context.tPage(_pageBg),
       appBar: AppBar(
         title: const WanderNovaLogo(scaleFactor: 0.6),
-        backgroundColor: _pageBg,
+        backgroundColor: context.tPage(_pageBg),
         elevation: 0,
         actions: [
           Padding(
@@ -951,7 +953,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage),
-                backgroundColor: Colors.red,
+                backgroundColor: context.tBg(Colors.red),
               ),
             );
           }
@@ -964,7 +966,7 @@ class _HotelBookingReviewScreenState extends State<HotelBookingReviewScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.error_outline, size: context.w(64), color: Colors.red),
+                  Icon(Icons.error_outline, size: context.w(64), color: context.tFg(Colors.red)),
                   SizedBox(height: context.h(16)),
                   Text(
                     'Error: ${state.errorMessage}',

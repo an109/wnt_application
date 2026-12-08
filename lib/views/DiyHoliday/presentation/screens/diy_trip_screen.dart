@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -571,7 +573,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
   Widget build(BuildContext context) {
     final days = _trip.days;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Stack(
         children: [
           SafeArea(
@@ -685,7 +687,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
           if (_busy)
             Positioned.fill(
               child: ColoredBox(
-                color: Colors.black.withValues(alpha: 0.06),
+                color: context.tBg(Colors.black.withValues(alpha: 0.06)),
                 child: const Center(child: AppLoadingCard(message: 'Updating your trip…')),
               ),
             ),
@@ -717,6 +719,9 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                 DiyTripStyle.back,
                 width: context.w(24),
                 height: context.w(24),
+                colorFilter: context.isDarkMode
+                    ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
+                    : null,
               ),
             ),
           ),
@@ -729,7 +734,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -741,6 +746,9 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               DiyTripStyle.share,
               width: context.w(20),
               height: context.w(20),
+              colorFilter: context.isDarkMode
+                  ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
+                  : null,
             ),
           ),
         ],
@@ -771,7 +779,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: radius,
-                    color: Colors.black.withValues(alpha: 0.35),
+                    color: context.tBg(Colors.black.withValues(alpha: 0.35)),
                   ),
                   alignment: Alignment.center,
                   child: Column(
@@ -788,7 +796,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ],
@@ -841,7 +849,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
             top: MediaQuery.of(dialogContext).padding.top + 8,
             right: 8,
             child: IconButton(
-              icon: const Icon(Icons.close_rounded, color: Colors.white),
+              icon: GlassClose(size: context.w(36), child: Icon(Icons.close_rounded, color: context.tFg(Colors.white))),
               onPressed: () => Navigator.of(dialogContext).pop(),
             ),
           ),
@@ -859,7 +867,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
         vertical: context.h(4),
       ),
       decoration: BoxDecoration(
-        color: color,
+        color: context.tBg(color),
         borderRadius: BorderRadius.circular(context.r(4)),
       ),
       child: Text(
@@ -867,7 +875,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
         style: TextStyle(
           fontSize: context.fs(12),
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: context.tFg(Colors.white),
         ),
       ),
     );
@@ -892,15 +900,15 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
     final end = start?.add(Duration(days: days > 0 ? days - 1 : 0));
     String fmt(DateTime d) => DateFormat('d MMM').format(d);
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(12.5),
         vertical: context.h(8.5),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: DiyTripStyle.border, width: 0.5),
+        border: Border.all(color: context.tLine(DiyTripStyle.border), width: 0.5),
       ),
       child: Row(
         children: [
@@ -908,6 +916,9 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
             DiyTripStyle.people,
             width: context.w(16),
             height: context.w(16),
+            colorFilter: context.isDarkMode
+                ? const ColorFilter.mode(Colors.white70, BlendMode.srcIn)
+                : null,
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -921,7 +932,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 if (start != null && end != null)
@@ -930,7 +941,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w500,
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
               ],
@@ -945,7 +956,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(context.r(4)),
-                border: Border.all(color: DiyTokens.blue),
+                border: Border.all(color: context.tLine(DiyTokens.blue)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -955,14 +966,14 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                     ),
                   ),
                   SizedBox(width: context.w(4)),
                   Icon(
                     Icons.edit_rounded,
                     size: context.w(14),
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ],
               ),
@@ -970,7 +981,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ------------------------------------------------------------- itinerary
@@ -984,7 +995,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w700,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         Text(
@@ -992,7 +1003,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
           style: TextStyle(
             fontSize: context.fs(11),
             fontWeight: FontWeight.w500,
-            color: DiyTripStyle.grey,
+            color: context.tFg(DiyTripStyle.grey),
           ),
         ),
       ],
@@ -1015,10 +1026,10 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               vertical: context.h(5),
             ),
             decoration: BoxDecoration(
-              color: selected ? DiyTokens.blue : Colors.white,
+              color: context.tBg(selected ? DiyTokens.blue : Colors.white),
               borderRadius: BorderRadius.circular(context.r(20)),
               border: Border.all(
-                color: selected ? DiyTokens.blue : DiyTripStyle.border,
+                color: context.tLine(selected ? DiyTokens.blue : DiyTripStyle.border),
               ),
             ),
             child: Text(
@@ -1026,7 +1037,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : DiyTripStyle.grey,
+                color: context.tFg(selected ? Colors.white : DiyTripStyle.grey),
               ),
             ),
           ),
@@ -1046,10 +1057,10 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
             width: context.w(62),
             padding: EdgeInsets.symmetric(vertical: context.h(9)),
             decoration: BoxDecoration(
-              color: selected ? DiyTripStyle.orange : Colors.white,
+              color: context.tBg(selected ? DiyTripStyle.orange : Colors.white),
               borderRadius: BorderRadius.circular(context.r(8)),
               border: Border.all(
-                color: selected ? DiyTripStyle.orange : DiyTripStyle.border,
+                color: context.tLine(selected ? DiyTripStyle.orange : DiyTripStyle.border),
                 width: 0.5,
               ),
             ),
@@ -1057,14 +1068,14 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               children: [
                 Text(
                   d == null ? '' : DateFormat('EEE, MMM').format(d),
-                  style: TextStyle(fontSize: context.fs(10), color: fg),
+                  style: TextStyle(fontSize: context.fs(10), color: context.tFg(fg)),
                 ),
                 Text(
                   d == null ? '${day.day}' : '${d.day}',
                   style: TextStyle(
                     fontSize: context.fs(18),
                     fontWeight: FontWeight.w700,
-                    color: fg,
+                    color: context.tFg(fg),
                   ),
                 ),
                 Text(
@@ -1072,7 +1083,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                   style: TextStyle(
                     fontSize: context.fs(8),
                     fontWeight: FontWeight.w600,
-                    color: selected ? Colors.white : DiyTripStyle.grey,
+                    color: context.tFg(selected ? Colors.white : DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -1083,7 +1094,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
     }
 
     return Container(
-      color: const Color(0xFFE6F6FD),
+      color: context.tBg(const Color(0xFFE6F6FD)),
       padding: EdgeInsets.symmetric(vertical: context.h(12)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1266,8 +1277,8 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
       ).push(MaterialPageRoute(builder: (_) => DiyPoliciesScreen(page: page))),
       child: Container(
         padding: EdgeInsets.symmetric(vertical: context.h(10)),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: DiyTripStyle.divider)),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: context.tLine(DiyTripStyle.divider))),
         ),
         child: Row(
           children: [
@@ -1277,14 +1288,14 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ),
             Icon(
               Icons.keyboard_arrow_right_rounded,
               size: context.w(18),
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
           ],
         ),
@@ -1295,7 +1306,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
   Widget _customizationPill() {
     final n = _changes.length;
     return Material(
-      color: DiyTokens.blue,
+      color: context.tBg(DiyTokens.blue),
       elevation: 4,
       shadowColor: Colors.black.withValues(alpha: 0.25),
       borderRadius: BorderRadius.circular(context.r(20)),
@@ -1313,7 +1324,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               Icon(
                 Icons.tune_rounded,
                 size: context.w(14),
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
               SizedBox(width: context.w(6)),
               Text(
@@ -1321,7 +1332,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ],
@@ -1357,19 +1368,22 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                     child: Container(
                       width: context.w(34),
                       height: context.w(34),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      decoration: BoxDecoration(
+                        color: context.tBg(Colors.white),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
+                      child: GlassClose(child: Icon(
                         Icons.close_rounded,
                         size: context.w(19),
-                        color: Colors.black87,
-                      ),
+                        color: context.tFg(Colors.black87),
+                      )),
                     ),
                   ),
                 ),
-                Container(
+                GlassCard(borderRadius: BorderRadius.only(
+                      topLeft: radius,
+                      topRight: radius,
+                    ), child: Container(
                   width: double.infinity,
                   padding: EdgeInsets.fromLTRB(
                     context.w(16),
@@ -1378,7 +1392,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                     context.h(24),
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.only(
                       topLeft: radius,
                       topRight: radius,
@@ -1393,7 +1407,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                           width: context.w(64),
                           height: context.h(5),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFD9DDE4),
+                            color: context.tBg(const Color(0xFFD9DDE4)),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -1405,7 +1419,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                         style: TextStyle(
                           fontSize: context.fs(18),
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       SizedBox(height: context.h(16)),
@@ -1419,7 +1433,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                               Icon(
                                 change.icon,
                                 size: context.w(26),
-                                color: Colors.black,
+                                color: context.tFg(Colors.black),
                               ),
                               SizedBox(width: context.w(14)),
                               Expanded(
@@ -1432,7 +1446,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize: context.fs(14),
-                                        color: Colors.black,
+                                        color: context.tFg(Colors.black),
                                       ),
                                     ),
                                     if (change.perPerson != null)
@@ -1446,16 +1460,16 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                                               ),
                                               style: TextStyle(
                                                 fontSize: context.fs(13),
-                                                color: change.perPerson! <= 0
+                                                color: context.tFg(change.perPerson! <= 0
                                                     ? DiyTripStyle.green
-                                                    : DiyTripStyle.orange,
+                                                    : DiyTripStyle.orange),
                                               ),
                                             ),
                                             TextSpan(
                                               text: ' /person',
                                               style: TextStyle(
                                                 fontSize: context.fs(13),
-                                                color: DiyTripStyle.grey,
+                                                color: context.tFg(DiyTripStyle.grey),
                                               ),
                                             ),
                                           ],
@@ -1470,7 +1484,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                                   icon: Icon(
                                     Icons.refresh_rounded,
                                     size: context.w(24),
-                                    color: DiyTokens.blue,
+                                    color: context.tFg(DiyTokens.blue),
                                   ),
                                   onPressed: () async {
                                     await _restore(change);
@@ -1486,7 +1500,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                         ),
                     ],
                   ),
-                ),
+                )),
               ],
             ),
           );
@@ -1520,9 +1534,9 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF4E5),
+        color: context.tBg(const Color(0xFFFFF4E5)),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xFFFFD9A8)),
+        border: Border.all(color: context.tLine(const Color(0xFFFFD9A8))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1530,7 +1544,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
           Icon(
             Icons.warning_amber_rounded,
             size: context.w(18),
-            color: DiyTokens.orange,
+            color: context.tFg(DiyTokens.orange),
           ),
           SizedBox(width: context.w(10)),
           Expanded(
@@ -1538,7 +1552,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
               'Still to confirm: ${_trip.incomplete.join(', ')}',
               style: TextStyle(
                 fontSize: context.fs(11.5),
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ),
@@ -1553,21 +1567,21 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFEAF4FD),
+        color: context.tBg(const Color(0xFFEAF4FD)),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xFFBBDCF7)),
+        border: Border.all(color: context.tLine(const Color(0xFFBBDCF7))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.hotel_rounded, size: context.w(18), color: DiyTokens.blue),
+          Icon(Icons.hotel_rounded, size: context.w(18), color: context.tFg(DiyTokens.blue)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Text(
               _trip.notes.join('\n'),
               style: TextStyle(
                 fontSize: context.fs(11.5),
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ),
@@ -1583,7 +1597,9 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
     final perAdult = _trip.adults > 0
         ? _trip.grandTotal / _trip.adults
         : _trip.grandTotal;
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(
+          top: Radius.circular(context.r(24)),
+        ), child: Container(
       padding: EdgeInsets.fromLTRB(
         context.w(19),
         context.h(17),
@@ -1591,7 +1607,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
         context.h(17) + MediaQuery.of(context).padding.bottom,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(24)),
         ),
@@ -1616,7 +1632,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                       : 'Package price',
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
                 if (_isPriced) ...[
@@ -1631,7 +1647,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                           style: TextStyle(
                             fontSize: context.fs(24),
                             fontWeight: FontWeight.w700,
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                           ),
                         ),
                         TextSpan(
@@ -1639,7 +1655,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w500,
-                            color: DiyTripStyle.grey,
+                            color: context.tFg(DiyTripStyle.grey),
                           ),
                         ),
                       ],
@@ -1649,7 +1665,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                     'Total ${diyMoney(_trip.grandTotal, currency: _trip.currency)}',
                     style: TextStyle(
                       fontSize: context.fs(10),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                 ] else
@@ -1658,7 +1674,7 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                     style: TextStyle(
                       fontSize: context.fs(15),
                       fontWeight: FontWeight.w700,
-                      color: DiyTokens.orange,
+                      color: context.tFg(DiyTokens.orange),
                     ),
                   ),
               ],
@@ -1670,9 +1686,9 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
             child: ElevatedButton(
               onPressed: _isPriced ? _proceed : null,
               style: ElevatedButton.styleFrom(
-                backgroundColor: DiyTripStyle.orange,
+                backgroundColor: context.tBg(DiyTripStyle.orange),
                 disabledBackgroundColor: const Color(0xFFFFC299),
-                foregroundColor: Colors.white,
+                foregroundColor: context.tFg(Colors.white),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(8)),
@@ -1683,14 +1699,14 @@ class _DiyTripScreenState extends State<DiyTripScreen> {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }
 

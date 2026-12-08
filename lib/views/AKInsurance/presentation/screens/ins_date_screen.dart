@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -127,7 +128,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: insAppBar(
         context,
         title: _pickingEnd ? 'Select End Date' : 'Select Start Date',
@@ -139,7 +140,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w600,
-                color: InsTokens.blue,
+                color: context.tFg(InsTokens.blue),
               ),
             ),
           ),
@@ -161,7 +162,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           // Shadow cast UP onto the calendar above.
           boxShadow: [
             BoxShadow(
@@ -252,13 +253,13 @@ class _InsDateScreenState extends State<InsDateScreen> {
             fontSize: context.fs(11),
             fontWeight: FontWeight.w600,
             letterSpacing: 0.3,
-            color: labelColor,
+            color: context.tFg(labelColor),
           ),
           floatingLabelStyle: TextStyle(
             fontSize: context.fs(11),
             fontWeight: FontWeight.w600,
             letterSpacing: 0.3,
-            color: labelColor,
+            color: context.tFg(labelColor),
           ),
 
           // ---- Border ----
@@ -270,17 +271,17 @@ class _InsDateScreenState extends State<InsDateScreen> {
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.r(8)),
             borderSide: BorderSide(
-              color: borderColor,
+              color: context.tLine(borderColor),
               width: 0.5,
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.r(8)),
-            borderSide: const BorderSide(color: InsTokens.blue, width: 0.5),
+            borderSide: BorderSide(color: context.tLine(InsTokens.blue), width: 0.5),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.r(10)),
-            borderSide: BorderSide(color: borderColor),
+            borderSide: BorderSide(color: context.tLine(borderColor)),
           ),
         ),
 
@@ -291,9 +292,9 @@ class _InsDateScreenState extends State<InsDateScreen> {
               'assets/NewIcons/calender.png',
               width: context.w(14),
               height: context.w(14),
-              color: active
+              color: context.tFg(active
                   ? InsTokens.blue
-                  : (enabled ? InsTokens.subGrey : InsTokens.labelGrey),
+                  : (enabled ? InsTokens.subGrey : InsTokens.labelGrey)),
             ),
             SizedBox(width: context.w(9)),
             Expanded(
@@ -302,7 +303,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
                 'Select',
                 style: TextStyle(
                   fontSize: context.fs(12),
-                  color: InsTokens.labelGrey,
+                  color: context.tFg(InsTokens.labelGrey),
                 ),
               )
                   : RichText(
@@ -313,7 +314,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w600,
-                    color: InsTokens.navy,
+                    color: context.tFg(InsTokens.navy),
                   ),
                   children: [
                     TextSpan(
@@ -321,7 +322,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
                       style: TextStyle(
                         fontSize: context.fs(8),
                         fontWeight: FontWeight.w600,
-                        color: InsTokens.subGrey,
+                        color: context.tFg(InsTokens.subGrey),
                       ),
                     ),
                   ],
@@ -341,10 +342,10 @@ class _InsDateScreenState extends State<InsDateScreen> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white, // ← needed, otherwise the shadow shows through
-        border: const Border(
+        color: context.tBg(Colors.white), // ← needed, otherwise the shadow shows through
+        border: Border(
           // top: BorderSide(color: InsTokens.line),
-          bottom: BorderSide(color: AppColors.white),
+          bottom: BorderSide(color: context.tLine(AppColors.white)),
         ),
         // Shadow cast DOWN onto the calendar below.
         boxShadow: [
@@ -365,7 +366,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w400,
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
             ),
@@ -397,7 +398,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w500,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
               children: [
                 TextSpan(
@@ -405,7 +406,7 @@ class _InsDateScreenState extends State<InsDateScreen> {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w400,
-                    color: InsTokens.subGrey,
+                    color: context.tFg(InsTokens.subGrey),
                   ),
                 ),
               ],
@@ -456,11 +457,11 @@ class _InsDateScreenState extends State<InsDateScreen> {
             width: double.infinity,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: selected
+              color: context.tBg(selected
                   ? InsTokens.blue
                   : inRange
                       ? InsTokens.blue.withOpacity(0.92)
-                      : Colors.transparent,
+                      : Colors.transparent),
               borderRadius: radius,
             ),
             child: Text(
@@ -468,11 +469,11 @@ class _InsDateScreenState extends State<InsDateScreen> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w500,
-                color: selected || inRange
+                color: context.tFg(selected || inRange
                     ? Colors.white
                     : past
                         ? const Color(0xFFD6DAE1)
-                        : InsTokens.subGrey,
+                        : InsTokens.subGrey),
               ),
             ),
           ),

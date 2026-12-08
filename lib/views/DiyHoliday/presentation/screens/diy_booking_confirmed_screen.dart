@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -50,7 +52,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
       // Back must not return to the payment screen — that money is spent.
       canPop: false,
       child: Scaffold(
-        backgroundColor: DiyTokens.pageBg,
+        backgroundColor: context.tPage(DiyTokens.pageBg),
         body: SafeArea(
           child: ListView(
             padding: EdgeInsets.fromLTRB(
@@ -64,14 +66,14 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
                 child: Container(
                   width: context.w(78),
                   height: context.w(78),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF17A46A),
+                  decoration: BoxDecoration(
+                    color: context.tBg(Color(0xFF17A46A)),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.check_rounded,
                     size: context.w(44),
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -82,7 +84,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(21),
                   fontWeight: FontWeight.w800,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
               SizedBox(height: context.h(7)),
@@ -96,7 +98,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(12.5),
                   height: 1.5,
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
               SizedBox(height: context.h(22)),
@@ -110,8 +112,8 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
                   onPressed: () =>
                       Navigator.of(context).popUntil((route) => route.isFirst),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: DiyTokens.orange,
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.tBg(DiyTokens.orange),
+                    foregroundColor: context.tFg(Colors.white),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(10)),
@@ -135,10 +137,10 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
   }
 
   Widget _summaryCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
@@ -149,7 +151,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(4)),
@@ -163,11 +165,11 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
             ].join(' · '),
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(14)),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           SizedBox(height: context.h(12)),
           Row(
             children: [
@@ -176,7 +178,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
                   'Amount paid',
                   style: TextStyle(
                     fontSize: context.fs(12.5),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ),
@@ -185,21 +187,21 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(17),
                   fontWeight: FontWeight.w800,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ],
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _referenceCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
@@ -213,7 +215,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _referenceRow(BuildContext context, String label, String value) {
@@ -224,7 +226,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
         ),
@@ -236,7 +238,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(11.5),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
         ),
@@ -250,7 +252,7 @@ class DiyBookingConfirmedScreen extends StatelessWidget {
           child: Icon(
             Icons.copy_rounded,
             size: context.w(14),
-            color: DiyTokens.blue,
+            color: context.tFg(DiyTokens.blue),
           ),
         ),
       ],

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:wander_nova/views/home/presentation/widgets/home_top_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../injection_container.dart';
@@ -20,13 +21,13 @@ class InsuranceScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const CustomDrawer(),
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       extendBodyBehindAppBar: true,
       body: Stack(
         children: [
           // Main content
           Container(
-            color: const Color(0xFFFFFFFF),
+            color: context.tBg(const Color(0xFFFFFFFF)),
             child: CustomScrollView(
               physics: context.scrollPhysics,
               slivers: [
@@ -53,8 +54,8 @@ class InsuranceScreen extends StatelessWidget {
                           ),
                           child: Container(
                             height: context.h(40),
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                            decoration: BoxDecoration(
+                              color: context.tBg(Colors.white),
                             ),
                           ),
                         ),
@@ -104,8 +105,8 @@ class InsuranceScreen extends StatelessWidget {
               child: Container(
                 width: context.w(50),
                 height: context.h(50),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -116,9 +117,9 @@ class InsuranceScreen extends StatelessWidget {
                   ],
                 ),
                 child: Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFFD6E6F9),
+                    color: context.tBg(Color(0xFFD6E6F9)),
                   ),
                   child: Stack(
                     alignment: Alignment.center,

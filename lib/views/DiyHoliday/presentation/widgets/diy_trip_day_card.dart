@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -153,7 +155,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
     void add(_Section section, Widget? child) {
       if (child == null || !_shows(section)) return;
       if (sections.isNotEmpty) {
-        sections.add(const Divider(height: 1, color: DiyTripStyle.divider));
+        sections.add(Divider(height: 1, color: context.tLine(DiyTripStyle.divider)));
       }
       sections.add(child);
     }
@@ -180,8 +182,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
 
     if (sections.isEmpty && !showAddActivity) return const SizedBox.shrink();
 
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(24)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(24)), child: Container(
       padding: EdgeInsets.fromLTRB(
         context.w(12.5),
         context.h(12.5),
@@ -189,9 +190,9 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
         context.h(12.5),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTripStyle.border, width: 0.5),
+        border: Border.all(color: context.tLine(DiyTripStyle.border), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +206,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
           ],
         ],
       ),
-    );
+    ));
   }
 
   // ---------------------------------------------------------------- header
@@ -220,7 +221,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
             vertical: context.h(4),
           ),
           decoration: BoxDecoration(
-            color: DiyTripStyle.dayPill,
+            color: context.tBg(DiyTripStyle.dayPill),
             borderRadius: BorderRadius.circular(context.r(20)),
           ),
           child: Text(
@@ -228,7 +229,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
         ),
@@ -243,7 +244,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w700,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                   TextSpan(
@@ -251,7 +252,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                     style: TextStyle(
                       fontSize: context.fs(11),
                       fontWeight: FontWeight.w500,
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                 ],
@@ -293,7 +294,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                 Container(
                   width: 2,
                   height: context.h(15),
-                  color: DiyTokens.blue,
+                  color: context.tBg(DiyTokens.blue),
                 ),
                 SizedBox(width: context.w(10)),
                 SvgPicture.asset(
@@ -309,7 +310,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                         ? Icons.keyboard_arrow_up_rounded
                         : Icons.keyboard_arrow_down_rounded,
                     size: context.w(18),
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
               ],
             ),
@@ -332,7 +333,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                 text: '  •  ',
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: DiyTripStyle.grey,
+                  color: context.tFg(DiyTripStyle.grey),
                 ),
               ),
             TextSpan(
@@ -340,7 +341,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: i == 0 ? FontWeight.w600 : FontWeight.w500,
-                color: i == 0 ? Colors.black : DiyTripStyle.grey,
+                color: context.tFg(i == 0 ? Colors.black : DiyTripStyle.grey),
               ),
             ),
           ],
@@ -360,7 +361,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
         style: TextStyle(
           fontSize: context.fs(size),
           fontWeight: FontWeight.w600,
-          color: DiyTokens.blue,
+          color: context.tFg(DiyTokens.blue),
         ),
       ),
     );
@@ -420,7 +421,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w500,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(4)),
@@ -432,7 +433,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w700,
-                    color: DiyTripStyle.red,
+                    color: context.tFg(DiyTripStyle.red),
                   ),
                 ),
                 TextSpan(
@@ -442,7 +443,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w500,
-                    color: DiyTripStyle.red,
+                    color: context.tFg(DiyTripStyle.red),
                   ),
                 ),
               ],
@@ -454,9 +455,9 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
               width: double.infinity,
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: const Color(0xFFF2FAFE),
+                color: context.tBg(const Color(0xFFF2FAFE)),
                 borderRadius: BorderRadius.circular(context.r(10)),
-                border: Border.all(color: const Color(0xFFD6EEF9)),
+                border: Border.all(color: context.tLine(const Color(0xFFD6EEF9))),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -465,7 +466,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                     'There are multiple ways to reach your destination.',
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: DiyTripStyle.slate,
+                      color: context.tFg(DiyTripStyle.slate),
                     ),
                   ),
                   SizedBox(height: context.h(6)),
@@ -476,7 +477,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ),
                   ),
@@ -514,7 +515,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                 ),
@@ -532,7 +533,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                     width: 1,
                     height: context.h(20),
                     margin: EdgeInsets.symmetric(horizontal: context.w(10)),
-                    color: DiyTripStyle.border,
+                    color: context.tBg(DiyTripStyle.border),
                   ),
                 if (widget.onModifyTransfer != null)
                   _link(
@@ -572,8 +573,8 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                 borderRadius: BorderRadius.circular(60),
                 gradient: RadialGradient(
                   colors: [
-                    Colors.black.withValues(alpha: 0.12),
-                    Colors.transparent,
+                    context.tBg(Colors.black.withValues(alpha: 0.12)),
+                    context.tBg(Colors.transparent),
                   ],
                 ),
               ),
@@ -612,7 +613,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
               rows.map((r) => r.title).join('\n'),
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             )
           : SizedBox(
@@ -639,7 +640,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.fs(10),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ],
@@ -711,7 +712,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                 style: TextStyle(
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w500,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             SizedBox(height: context.h(2)),
@@ -720,7 +721,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w500,
-                color: DiyTripStyle.green,
+                color: context.tFg(DiyTripStyle.green),
               ),
             ),
           ],
@@ -772,7 +773,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w700,
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                           ),
                         ),
                         if (a.shortDescription.isNotEmpty)
@@ -782,7 +783,7 @@ class _DiyTripDayCardState extends State<DiyTripDayCard> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: context.fs(10),
-                              color: DiyTripStyle.grey,
+                              color: context.tFg(DiyTripStyle.grey),
                             ),
                           ),
                         if (widget.onRemoveActivity != null &&
@@ -897,14 +898,14 @@ class DiyFlightLegCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     Text(
                       f.flightNumber,
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -919,7 +920,7 @@ class DiyFlightLegCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ),
                   if (from.isNotEmpty && to.isNotEmpty)
@@ -928,7 +929,7 @@ class DiyFlightLegCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ),
                 ],
@@ -936,7 +937,7 @@ class DiyFlightLegCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: context.h(6)),
-          const Divider(height: 1, color: DiyTripStyle.border),
+          Divider(height: 1, color: context.tLine(DiyTripStyle.border)),
           SizedBox(height: context.h(8)),
           // ---- DEPART / RETURN
           Align(
@@ -947,9 +948,9 @@ class DiyFlightLegCard extends StatelessWidget {
                 vertical: context.h(2),
               ),
               decoration: BoxDecoration(
-                color: outbound
+                color: context.tBg(outbound
                     ? const Color(0xFFFDE7EA)
-                    : const Color(0xFFE6F6EA),
+                    : const Color(0xFFE6F6EA)),
                 borderRadius: BorderRadius.circular(context.r(10)),
               ),
               child: Text(
@@ -957,9 +958,9 @@ class DiyFlightLegCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(8),
                   fontWeight: FontWeight.w700,
-                  color: outbound
+                  color: context.tFg(outbound
                       ? const Color(0xFFE5484D)
-                      : DiyTripStyle.green,
+                      : DiyTripStyle.green),
                 ),
               ),
             ),
@@ -985,7 +986,7 @@ class DiyFlightLegCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w600,
-                        color: DiyTripStyle.slate,
+                        color: context.tFg(DiyTripStyle.slate),
                       ),
                     ),
                     Text(
@@ -994,7 +995,7 @@ class DiyFlightLegCard extends StatelessWidget {
                           : '${f.stops} stop${f.stops == 1 ? '' : 's'}',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -1020,7 +1021,7 @@ class DiyFlightLegCard extends StatelessWidget {
                     width: 1,
                     height: context.h(18),
                     margin: EdgeInsets.symmetric(horizontal: context.w(8)),
-                    color: DiyTripStyle.border,
+                    color: context.tBg(DiyTripStyle.border),
                   ),
                 if (onChange != null) _link(context, 'Change', onChange!),
                 const Spacer(),
@@ -1048,7 +1049,7 @@ class DiyFlightLegCard extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(size),
           fontWeight: FontWeight.w600,
-          color: DiyTokens.blue,
+          color: context.tFg(DiyTokens.blue),
         ),
       ),
     );
@@ -1071,7 +1072,7 @@ class DiyFlightLegCard extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(22),
               fontWeight: FontWeight.w800,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(4)),
@@ -1079,7 +1080,7 @@ class DiyFlightLegCard extends StatelessWidget {
             date,
             style: TextStyle(
               fontSize: context.fs(12),
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
           ),
           Text(
@@ -1091,7 +1092,7 @@ class DiyFlightLegCard extends StatelessWidget {
                 : TextAlign.left,
             style: TextStyle(
               fontSize: context.fs(12),
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
           ),
         ],
@@ -1163,7 +1164,7 @@ class DiyHotelStayCard extends StatelessWidget {
                           vertical: context.h(2),
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.55),
+                          color: context.tBg(Colors.black.withValues(alpha: 0.55)),
                           borderRadius: BorderRadius.circular(context.r(4)),
                         ),
                         child: Row(
@@ -1179,7 +1180,7 @@ class DiyHotelStayCard extends StatelessWidget {
                               '${h.images.length}',
                               style: TextStyle(
                                 fontSize: context.fs(8),
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                               ),
                             ),
                           ],
@@ -1211,7 +1212,7 @@ class DiyHotelStayCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w700,
-                              color: Colors.black,
+                              color: context.tFg(Colors.black),
                             ),
                           ),
                         ],
@@ -1225,7 +1226,7 @@ class DiyHotelStayCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(16),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     if (h.location.isNotEmpty)
@@ -1256,7 +1257,7 @@ class DiyHotelStayCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ),
                   ),
@@ -1269,7 +1270,7 @@ class DiyHotelStayCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w600,
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ),
                   ),
@@ -1314,7 +1315,7 @@ class DiyHotelStayCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w500,
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ),
@@ -1337,11 +1338,11 @@ class DiyAddActivityCard extends StatelessWidget {
       padding: EdgeInsets.all(context.w(17)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xFFCFE9F7)),
-        gradient: const LinearGradient(
+        border: Border.all(color: context.tLine(const Color(0xFFCFE9F7))),
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFBFE6F8), Color(0xFFEAF7FD)],
+          colors: [context.tBg(Color(0xFFBFE6F8)), context.tBg(Color(0xFFEAF7FD))],
         ),
         boxShadow: [
           BoxShadow(
@@ -1359,8 +1360,8 @@ class DiyAddActivityCard extends StatelessWidget {
               Container(
                 width: context.w(50),
                 height: context.w(50),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
@@ -1380,7 +1381,7 @@ class DiyAddActivityCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     SizedBox(height: context.h(4)),
@@ -1390,7 +1391,7 @@ class DiyAddActivityCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w500,
-                        color: DiyTripStyle.slate,
+                        color: context.tFg(DiyTripStyle.slate),
                       ),
                     ),
                   ],
@@ -1405,8 +1406,8 @@ class DiyAddActivityCard extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onAdd,
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: DiyTripStyle.orange),
-                foregroundColor: DiyTripStyle.orange,
+                side: BorderSide(color: context.tLine(DiyTripStyle.orange)),
+                foregroundColor: context.tFg(DiyTripStyle.orange),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(8)),
                 ),
@@ -1416,7 +1417,7 @@ class DiyAddActivityCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: DiyTripStyle.orange,
+                  color: context.tFg(DiyTripStyle.orange),
                 ),
               ),
             ),

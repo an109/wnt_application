@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -55,10 +57,10 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
       constraints: BoxConstraints(maxHeight: context.screenHeight * 0.85),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
       ),
       child: BlocBuilder<AkInsuranceBloc, AkInsuranceState>(
@@ -71,19 +73,19 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                 width: context.w(40),
                 height: context.h(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xffD8DEEA),
+                  color: context.tBg(const Color(0xffD8DEEA)),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
               ),
               _header(context, state),
-              Divider(height: context.h(1), color: _border),
+              Divider(height: context.h(1), color: context.tLine(_border)),
               Flexible(child: _body(context, state)),
               _footer(context, state),
             ],
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _header(BuildContext context, AkInsuranceState state) {
@@ -96,7 +98,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.verified_user_outlined, color: _blue, size: context.w(22)),
+          Icon(Icons.verified_user_outlined, color: context.tFg(_blue), size: context.w(22)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Column(
@@ -107,7 +109,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w800,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
                 if (plan.provider.isNotEmpty) ...[
@@ -116,7 +118,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                     plan.provider,
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: const Color(0xff6B7280),
+                      color: context.tFg(const Color(0xff6B7280)),
                     ),
                   ),
                 ],
@@ -125,7 +127,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
           ),
           IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: Icon(Icons.close_rounded, size: context.w(20), color: const Color(0xff6B7280)),
+            icon: GlassClose(size: context.w(32), child: Icon(Icons.close_rounded, size: context.w(20), color: context.tFg(const Color(0xff6B7280)))),
           ),
         ],
       ),
@@ -146,7 +148,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
               ? state.errorMessage
               : 'Plan details are not available right now.',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: context.fs(12), color: const Color(0xff6B7280)),
+          style: TextStyle(fontSize: context.fs(12), color: context.tFg(const Color(0xff6B7280))),
         ),
       );
     }
@@ -174,8 +176,8 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                       child: Container(
                         width: context.w(5),
                         height: context.w(5),
-                        decoration: const BoxDecoration(
-                          color: Color(0xff9CA3AF),
+                        decoration: BoxDecoration(
+                          color: context.tBg(Color(0xff9CA3AF)),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -186,7 +188,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                         question.title,
                         style: TextStyle(
                           fontSize: context.fs(11.5),
-                          color: const Color(0xff4B5563),
+                          color: context.tFg(const Color(0xff4B5563)),
                           height: 1.4,
                         ),
                       ),
@@ -205,7 +207,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                   note,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: const Color(0xff6B7280),
+                    color: context.tFg(const Color(0xff6B7280)),
                     height: 1.5,
                   ),
                 ),
@@ -227,14 +229,14 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(Icons.picture_as_pdf_rounded,
-                          size: context.w(14), color: const Color(0xff6B7280)),
+                          size: context.w(14), color: context.tFg(const Color(0xff6B7280))),
                       SizedBox(width: context.w(6)),
                       Expanded(
                         child: Text(
                           'Policy wording & terms (PDF)',
                           style: TextStyle(
                             fontSize: context.fs(11),
-                            color: const Color(0xff2563EB),
+                            color: context.tFg(const Color(0xff2563EB)),
                             decoration: TextDecoration.underline,
                             height: 1.5,
                           ),
@@ -252,7 +254,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
               details.termsAndConditionUrls.isEmpty)
             Text(
               'The provider did not return any additional detail for this plan.',
-              style: TextStyle(fontSize: context.fs(12), color: const Color(0xff6B7280)),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(const Color(0xff6B7280))),
             ),
         ],
       ),
@@ -267,7 +269,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(13),
           fontWeight: FontWeight.w800,
-          color: _navy,
+          color: context.tFg(_navy),
         ),
       ),
     );
@@ -289,14 +291,14 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, size: context.w(15), color: _blue),
+                Icon(icon, size: context.w(15), color: context.tFg(_blue)),
                 SizedBox(width: context.w(8)),
                 Expanded(
                   child: Text(
                     row.title,
                     style: TextStyle(
                       fontSize: context.fs(11.5),
-                      color: const Color(0xff374151),
+                      color: context.tFg(const Color(0xff374151)),
                       height: 1.35,
                     ),
                   ),
@@ -308,7 +310,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(11.5),
                       fontWeight: FontWeight.w700,
-                      color: _navy,
+                      color: context.tFg(_navy),
                     ),
                   ),
                 ],
@@ -333,8 +335,8 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
       top: false,
       child: Container(
         padding: EdgeInsets.fromLTRB(context.w(16), context.h(10), context.w(16), context.h(10)),
-        decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: _border)),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: context.tLine(_border))),
         ),
         child: Row(
           children: [
@@ -344,14 +346,14 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
               children: [
                 Text(
                   'Premium',
-                  style: TextStyle(fontSize: context.fs(10), color: const Color(0xff6B7280)),
+                  style: TextStyle(fontSize: context.fs(10), color: context.tFg(const Color(0xff6B7280))),
                 ),
                 Text(
                   formatAmount(premium, currency),
                   style: TextStyle(
                     fontSize: context.fs(17),
                     fontWeight: FontWeight.w900,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
               ],
@@ -366,7 +368,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                     Navigator.pop(context);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _blue,
+                    backgroundColor: context.tBg(_blue),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(14)),
@@ -375,7 +377,7 @@ class TripSecurePlanDetailsSheet extends StatelessWidget {
                   child: Text(
                     isSelected ? 'Keep this plan' : 'Add this plan',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       fontWeight: FontWeight.bold,
                       fontSize: context.fs(13),
                     ),

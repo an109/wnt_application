@@ -1,4 +1,6 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 // import 'package:wander_nova/UI_helper/responsive_layout.dart';
 //
 // class HotelFacilitiesSection extends StatelessWidget {
@@ -229,9 +231,9 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
         ? widget.facilities
         : widget.facilities.take(_previewItemCount).toList();
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
         boxShadow: [
           BoxShadow(
@@ -251,7 +253,7 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
                 Icon(
                   Icons.hotel_class,
                   size: context.sp(20),
-                  color: Colors.blue.shade700,
+                  color: context.tFg(Colors.blue.shade700),
                 ),
                 SizedBox(width: context.gapSmall),
                 Text(
@@ -259,7 +261,7 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
                   style: TextStyle(
                     fontSize: context.titleSmall,
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey[800],
+                    color: context.tFg(Colors.grey[800]!),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -285,14 +287,14 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
                       style: TextStyle(
                         fontSize: context.sp(13),
                         fontWeight: FontWeight.w600,
-                        color: Colors.redAccent,
+                        color: context.tFg(Colors.redAccent),
                       ),
                     ),
                     SizedBox(width: context.gapSmall),
                     Icon(
                       _isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                       size: context.iconSmall,
-                      color: Colors.redAccent,
+                      color: context.tFg(Colors.redAccent),
                     ),
                   ],
                 ),
@@ -301,7 +303,7 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildFacilitiesGrid(BuildContext context, List<String> facilities) {
@@ -322,7 +324,7 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
                   style: TextStyle(
                     fontSize: context.sp(13),
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey[700],
+                    color: context.tFg(Colors.grey[700]!),
                   ),
                 ),
                 SizedBox(height: context.gapSmall),
@@ -402,10 +404,10 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
         vertical: context.gapSmall / 2,
       ),
       decoration: BoxDecoration(
-        color: Colors.blue[50],
+        color: context.tBg(Colors.blue[50]!),
         borderRadius: BorderRadius.circular(6),
         border: Border.all(
-          color: Colors.blue[100]!,
+          color: context.tLine(Colors.blue[100]!),
           width: 1,
         ),
       ),
@@ -423,7 +425,7 @@ class _HotelFacilitiesSectionState extends State<HotelFacilitiesSection> {
               facility,
               style: TextStyle(
                 fontSize: context.sp(12),
-                color: Colors.grey[700],
+                color: context.tFg(Colors.grey[700]!),
                 fontWeight: FontWeight.w500,
               ),
               maxLines: 2,

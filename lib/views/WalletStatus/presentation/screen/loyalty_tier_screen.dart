@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -37,7 +39,7 @@ class _LoyaltyTierScreenState extends State<LoyaltyTierScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: BlocBuilder<LoyaltyBloc, LoyaltyState>(
             bloc: _bloc,
@@ -177,19 +179,19 @@ class _StatusCard extends StatelessWidget {
     final needed = loyalty.bookingsNeeded ??
         (next == null ? 0 : (next.threshold - loyalty.completedBookings).clamp(0, 1 << 30));
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(Icons.auto_awesome_rounded, size: context.fx(18), color: const Color(0xFFF5B91E)),
+              Icon(Icons.auto_awesome_rounded, size: context.fx(18), color: context.tFg(const Color(0xFFF5B91E))),
               SizedBox(width: context.fx(6)),
               Expanded(
                 child: Text(
@@ -197,27 +199,27 @@ class _StatusCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(15),
                     fontWeight: FontWeight.w500,
-                    color: kAccountInk,
+                    color: context.tFg(kAccountInk),
                   ),
                 ),
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(4)),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [Color(0xFF7ACCF5), Color(0xFF3FA6E6)]),
+                  gradient: LinearGradient(colors: [context.tBg(Color(0xFF7ACCF5)), context.tBg(Color(0xFF3FA6E6))]),
                   borderRadius: BorderRadius.circular(context.fx(12)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.workspace_premium_rounded, size: context.fx(12), color: Colors.white),
+                    Icon(Icons.workspace_premium_rounded, size: context.fx(12), color: context.tFg(Colors.white)),
                     SizedBox(width: context.fx(4)),
                     Text(
                       'Tier Status',
                       style: TextStyle(
                         fontSize: context.ffs(10),
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
                   ],
@@ -236,7 +238,7 @@ class _StatusCard extends StatelessWidget {
           SizedBox(height: context.fx(12)),
           Row(
             children: [
-              Icon(Icons.check_circle_rounded, size: context.fx(16), color: const Color(0xFF34C759)),
+              Icon(Icons.check_circle_rounded, size: context.fx(16), color: context.tFg(const Color(0xFF34C759))),
               SizedBox(width: context.fx(8)),
               Expanded(
                 child: Text(
@@ -245,14 +247,14 @@ class _StatusCard extends StatelessWidget {
                       : needed == 0
                           ? 'Your next booking unlocks ${next.label} benefits'
                           : '$needed booking${needed == 1 ? '' : 's'} away from ${next.label} benefits',
-                  style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+                  style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted)),
                 ),
               ),
             ],
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -293,7 +295,7 @@ class _ProgressTrack extends StatelessWidget {
                     child: Container(
                       height: context.fx(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE3F2FB),
+                        color: context.tBg(const Color(0xFFE3F2FB)),
                         borderRadius: BorderRadius.circular(context.fx(3)),
                       ),
                     ),
@@ -304,7 +306,7 @@ class _ProgressTrack extends StatelessWidget {
                     child: Container(
                       height: context.fx(6),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(colors: [Color(0xFF7ACCF5), AppColors.AppBlue]),
+                        gradient: LinearGradient(colors: [context.tBg(Color(0xFF7ACCF5)), context.tBg(AppColors.AppBlue)]),
                         borderRadius: BorderRadius.circular(context.fx(3)),
                       ),
                     ),
@@ -339,9 +341,9 @@ class _ProgressTrack extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.ffs(12),
                         fontWeight: FontWeight.w500,
-                        color: s.tier == currentTier
+                        color: context.tFg(s.tier == currentTier
                             ? AppColors.AppBlue
-                            : _ink(s.tier, s.color),
+                            : _ink(s.tier, s.color)),
                       ),
                     ),
                     Text(
@@ -349,7 +351,7 @@ class _ProgressTrack extends StatelessWidget {
                           ? '$completed booking${completed == 1 ? '' : 's'}'
                           : '${s.threshold} booking${s.threshold == 1 ? '' : 's'}',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: context.ffs(10), color: kAccountMuted),
+                      style: TextStyle(fontSize: context.ffs(10), color: context.tFg(kAccountMuted)),
                     ),
                   ],
                 ),
@@ -376,8 +378,8 @@ class _StopDot extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white,
-        border: Border.all(color: color.withValues(alpha: 0.35), width: 3),
+        color: context.tBg(Colors.white),
+        border: Border.all(color: context.tLine(color.withValues(alpha: 0.35)), width: 3),
         boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 4)],
       ),
       alignment: Alignment.center,
@@ -385,16 +387,16 @@ class _StopDot extends StatelessWidget {
           ? Container(
               width: size * 0.42,
               height: size * 0.42,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(color), shape: BoxShape.circle),
             )
           : reached
-              ? Icon(Icons.check_rounded, size: size * 0.55, color: color)
+              ? Icon(Icons.check_rounded, size: size * 0.55, color: context.tFg(color))
               : Container(
                   width: size * 0.5,
                   height: size * 0.5,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: RadialGradient(colors: [color.withValues(alpha: 0.6), color]),
+                    gradient: RadialGradient(colors: [context.tBg(color.withValues(alpha: 0.6)), context.tBg(color)]),
                   ),
                 ),
     );
@@ -416,7 +418,7 @@ class _DashedDivider extends StatelessWidget {
                 width: 4,
                 height: 1,
                 margin: const EdgeInsets.only(right: 3),
-                color: kAccountLine,
+                color: context.tBg(kAccountLine),
               ),
           ],
         );
@@ -467,19 +469,19 @@ class _BenefitsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink = _ink(tier.tier, tier.color);
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(Icons.workspace_premium_rounded, size: context.fx(20), color: ink),
+              Icon(Icons.workspace_premium_rounded, size: context.fx(20), color: context.tFg(ink)),
               SizedBox(width: context.fx(6)),
               Expanded(
                 child: Text(
@@ -487,7 +489,7 @@ class _BenefitsCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(15),
                     fontWeight: FontWeight.w500,
-                    color: kAccountInk,
+                    color: context.tFg(kAccountInk),
                   ),
                 ),
               ),
@@ -495,11 +497,11 @@ class _BenefitsCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.lock_rounded, size: context.fx(12), color: kAccountMuted),
+                    Icon(Icons.lock_rounded, size: context.fx(12), color: context.tFg(kAccountMuted)),
                     SizedBox(width: context.fx(3)),
                     Text(
                       'at ${tier.threshold} bookings',
-                      style: TextStyle(fontSize: context.ffs(10), color: kAccountMuted),
+                      style: TextStyle(fontSize: context.ffs(10), color: context.tFg(kAccountMuted)),
                     ),
                   ],
                 )
@@ -509,7 +511,7 @@ class _BenefitsCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(11),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF2EAD5B),
+                    color: context.tFg(const Color(0xFF2EAD5B)),
                   ),
                 ),
             ],
@@ -518,9 +520,9 @@ class _BenefitsCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(context.fx(10)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.tBg(const Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.circular(context.fx(10)),
-              border: Border.all(color: const Color(0xFFEEF1F5)),
+              border: Border.all(color: context.tLine(const Color(0xFFEEF1F5))),
             ),
             child: Column(
               children: [
@@ -533,7 +535,7 @@ class _BenefitsCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -545,31 +547,31 @@ class _BenefitRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color, tint) = _benefitStyle(text);
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(8)), child: Container(
       padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(9)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(8)),
-        border: Border.all(color: tint),
+        border: Border.all(color: context.tLine(tint)),
       ),
       child: Row(
         children: [
           Container(
             width: context.fx(24),
             height: context.fx(24),
-            decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(context.fx(6))),
-            child: Icon(icon, size: context.fx(15), color: color),
+            decoration: BoxDecoration(color: context.tBg(tint), borderRadius: BorderRadius.circular(context.fx(6))),
+            child: Icon(icon, size: context.fx(15), color: context.tFg(color)),
           ),
           SizedBox(width: context.fx(10)),
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: context.ffs(12.5), color: kAccountInk),
+              style: TextStyle(fontSize: context.ffs(12.5), color: context.tFg(kAccountInk)),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -600,28 +602,28 @@ class _CompareTable extends StatelessWidget {
         style: TextStyle(
           fontSize: context.ffs(12),
           fontWeight: FontWeight.w600,
-          color: _ink(t.tier, t.color),
+          color: context.tFg(_ink(t.tier, t.color)),
         ),
       ),
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       child: Column(
         children: [
           Text(
             'Benefits you can’t let go of',
-            style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: kAccountInk),
+            style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: context.tFg(kAccountInk)),
           ),
           SizedBox(height: context.fx(2)),
           Text(
             'See what each tier unlocks',
-            style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted),
+            style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kAccountMuted)),
           ),
           SizedBox(height: context.fx(8)),
           const _StarsRule(),
@@ -629,15 +631,15 @@ class _CompareTable extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.fx(10)),
-              border: Border.all(color: kAccountLine),
+              border: Border.all(color: context.tLine(kAccountLine)),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(12)),
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(colors: [Color(0xFFD7EEFE), Color(0xFFF5FAFF)]),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: [context.tBg(Color(0xFFD7EEFE)), context.tBg(Color(0xFFF5FAFF))]),
                   ),
                   child: Row(
                     children: [
@@ -647,7 +649,7 @@ class _CompareTable extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.ffs(12),
                             fontWeight: FontWeight.w600,
-                            color: kAccountInk,
+                            color: context.tFg(kAccountInk),
                           ),
                         ),
                       ),
@@ -659,14 +661,14 @@ class _CompareTable extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(10)),
                     decoration: BoxDecoration(
-                      border: r == 0 ? null : const Border(top: BorderSide(color: kAccountLine)),
+                      border: r == 0 ? null : Border(top: BorderSide(color: context.tLine(kAccountLine))),
                     ),
                     child: Row(
                       children: [
                         Expanded(
                           child: Text(
                             rows[r],
-                            style: TextStyle(fontSize: context.ffs(11.5), color: kAccountInk),
+                            style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(kAccountInk)),
                           ),
                         ),
                         for (final t in tiers)
@@ -677,9 +679,9 @@ class _CompareTable extends StatelessWidget {
                                   ? Icons.check_circle_rounded
                                   : Icons.remove_rounded,
                               size: context.fx(16),
-                              color: t.benefits.contains(rows[r])
+                              color: context.tFg(t.benefits.contains(rows[r])
                                   ? const Color(0xFF2EAD5B)
-                                  : const Color(0xFFC5CAD1),
+                                  : const Color(0xFFC5CAD1)),
                             ),
                           ),
                       ],
@@ -692,7 +694,7 @@ class _CompareTable extends StatelessWidget {
           const _StarsRule(),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -706,7 +708,7 @@ class _StarsRule extends StatelessWidget {
       child: Container(
         height: 1.5,
         decoration: BoxDecoration(
-          gradient: LinearGradient(begin: from, end: -from, colors: [gold.withValues(alpha: 0), gold]),
+          gradient: LinearGradient(begin: from, end: -from, colors: [context.tBg(gold.withValues(alpha: 0)), context.tBg(gold)]),
         ),
       ),
     );
@@ -715,7 +717,7 @@ class _StarsRule extends StatelessWidget {
       child: Row(
         children: [
           line(Alignment.centerLeft),
-          for (final s in const [7.0, 10.0, 7.0]) Icon(Icons.star_rounded, size: context.fx(s), color: gold),
+          for (final s in const [7.0, 10.0, 7.0]) Icon(Icons.star_rounded, size: context.fx(s), color: context.tFg(gold)),
           line(Alignment.centerRight),
         ],
       ),
@@ -736,7 +738,7 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.wifi_off_rounded, size: context.fx(40), color: kAccountMuted),
+            Icon(Icons.wifi_off_rounded, size: context.fx(40), color: context.tFg(kAccountMuted)),
             SizedBox(height: context.fx(12)),
             Text(
               'Couldn’t load your membership',

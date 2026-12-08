@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -64,7 +65,7 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
                 _getBackgroundImage(),
 
                 Container(
-                  color: Colors.black.withOpacity(0.25),
+                  color: context.tBg(Colors.black.withOpacity(0.25)),
                 ),
 
                 Padding(
@@ -82,7 +83,7 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
                       Text(
                         "Choose Destination.",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           fontWeight: FontWeight.w800,
                           fontSize: context.sp(25),
                           height: 1,
@@ -94,7 +95,7 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
                       Text(
                         "We'll Handle the Visa",
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.9),
+                          color: context.tFg(Colors.white.withOpacity(0.9)),
                           fontSize: context.bodyLarge,
                           fontWeight: FontWeight.w500,
                         ),
@@ -128,14 +129,14 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
         loadingBuilder: (context, child, loadingProgress) {
           if (loadingProgress == null) return child;
           return Container(
-            color: const Color(0xFFE0E0E0),
+            color: context.tBg(const Color(0xFFE0E0E0)),
             child: Center(
               child: CircularProgressIndicator(
                 value: loadingProgress.expectedTotalBytes != null
                     ? loadingProgress.cumulativeBytesLoaded /
                     loadingProgress.expectedTotalBytes!
                     : null,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           );
@@ -143,7 +144,7 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
         errorBuilder: (context, error, stackTrace) {
           print('Error loading visa hero image: $error');
           // Fallback to default image if API image fails
-          return Container(color: const Color(0xFFE0E0E0));
+          return Container(color: context.tBg(const Color(0xFFE0E0E0)));
         },
       );
     }
@@ -151,12 +152,12 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
     // Show loading or default image
     return _isLoadingImage
         ? Container(
-      color: const Color(0xFFE0E0E0),
-      child: const Center(
-        child: CircularProgressIndicator(color: Colors.white),
+      color: context.tBg(const Color(0xFFE0E0E0)),
+      child: Center(
+        child: CircularProgressIndicator(color: context.tFg(Colors.white)),
       ),
     )
-        :  Container(color: const Color(0xFFE0E0E0));
+        :  Container(color: context.tBg(const Color(0xFFE0E0E0)));
   }
 
 }

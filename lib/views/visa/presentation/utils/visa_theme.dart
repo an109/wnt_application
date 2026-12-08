@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:wander_nova/core/services/theme_controller.dart';
 
 /// Design tokens of the Visa section (Figma "Wander Nova App – Visa").
 class VisaColors {
@@ -29,6 +32,9 @@ TextStyle visaText(
   double? letterSpacing,
   TextDecoration? decoration,
 }) {
+  // No BuildContext here, so follow the app theme directly: in dark mode
+  // dark inks are lifted to light (white / brand colours stay as they are).
+  if (ThemeController.isDark) color = DarkRemap.fg(color);
   return GoogleFonts.manrope(
     fontSize: size,
     fontWeight: weight,
@@ -57,7 +63,7 @@ class VisaSectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: iconColor),
+        Icon(icon, size: 16, color: context.tFg(iconColor)),
         const SizedBox(width: 6),
         Text(
           text.toUpperCase(),
@@ -89,16 +95,16 @@ class VisaPrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: VisaColors.cta,
+          backgroundColor: context.tBg(VisaColors.cta),
           disabledBackgroundColor: VisaColors.cta.withOpacity(0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
               )
             : Text(
                 label.toUpperCase(),
@@ -130,16 +136,16 @@ class VisaSheet extends StatelessWidget {
             child: Container(
               width: 28,
               height: 28,
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-              child: const Icon(Icons.close, size: 18, color: VisaColors.title),
+              decoration: BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
+              child: GlassClose(child: Icon(Icons.close, size: 18, color: context.tFg(VisaColors.title))),
             ),
           ),
         ),
         Flexible(
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(20)), child: Container(
             width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: SafeArea(
@@ -153,7 +159,7 @@ class VisaSheet extends StatelessWidget {
                       width: 48,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: VisaColors.stroke,
+                        color: context.tBg(VisaColors.stroke),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -161,7 +167,7 @@ class VisaSheet extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          )),
         ),
       ],
     );

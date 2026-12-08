@@ -13,6 +13,7 @@ import '../../../Profile/presentation/bloc/profile_state.dart';
 import '../../../../injection_container.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class EditProfileScreen extends StatefulWidget {
   final Map<String, dynamic>? userData;
 
@@ -261,7 +262,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           builder: (context, state) {
             final isUpdating = state is ProfileUpdateLoading;
             return Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: context.tPage(Colors.white),
               bottomNavigationBar: state is ProfileLoading
                   ? null
                   : SafeArea(
@@ -332,9 +333,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   clipBehavior: Clip.none,
                   children: [
                     Container(
-                      decoration: const BoxDecoration(
+                      decoration:  BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                       ),
                       padding: EdgeInsets.all(context.fx(4)),
                       child: AccountAvatar(name: name, size: avatar - context.fx(8)),
@@ -351,12 +352,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             width: context.fx(26),
                             height: context.fx(26),
                             decoration: BoxDecoration(
-                              color: kAccountOrange,
+                              color: context.tBg(kAccountOrange),
                               borderRadius: BorderRadius.circular(context.fx(7)),
-                              border: Border.all(color: Colors.white, width: 2),
+                              border: Border.all(color: context.tLine(Colors.white), width: 2),
                             ),
                             child: Icon(Icons.photo_camera_rounded,
-                                size: context.fx(14), color: Colors.white),
+                                size: context.fx(14), color: context.tFg(Colors.white)),
                           ),
                         ),
                       ),
@@ -464,7 +465,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               'Change Password',
               style: TextStyle(
                 fontSize: context.ffs(12),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
                 decoration: TextDecoration.underline,
                 decorationColor: AppColors.AppBlue,
               ),
@@ -498,7 +499,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             icon: Icon(
               visible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
               size: context.fx(18),
-              color: kAccountMuted,
+              color: context.tFg(kAccountMuted),
             ),
           ),
         ),
@@ -510,7 +511,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -523,7 +524,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 context,
                 label: 'PASSWORD',
                 suffix: Icon(Icons.keyboard_arrow_up_rounded,
-                    size: context.fx(22), color: kAccountMuted),
+                    size: context.fx(22), color: context.tFg(kAccountMuted)),
               ),
               child: Text('••••••••••', style: accountValueStyle(context)),
             ),
@@ -532,9 +533,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           Container(
             padding: EdgeInsets.all(context.fx(12)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF4FBFE),
+              color: context.tBg(Color(0xFFF4FBFE)),
               borderRadius: BorderRadius.circular(context.fx(12)),
-              border: Border.all(color: const Color(0xFFE6F1F7)),
+              border: Border.all(color: context.tLine(Color(0xFFE6F1F7))),
             ),
             child: Form(
               key: _passwordFormKey,

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../injection_container.dart';
@@ -163,14 +165,16 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                   child: Material(
                     elevation: 8,
                     borderRadius: BorderRadius.circular(context.borderRadius),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(
+                          context.borderRadius,
+                        ), child: Container(
                       constraints: BoxConstraints(maxHeight: context.hp(25)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(
                           context.borderRadius,
                         ),
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: context.tLine(Colors.grey.shade300)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.08),
@@ -180,7 +184,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                         ],
                       ),
                       child: _buildDropdownContent(),
-                    ),
+                    )),
                   ),
                 ),
               ),
@@ -220,7 +224,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                 child: Text(
                   'No locations found',
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                     fontSize: context.bodyMedium,
                   ),
                 ),
@@ -242,21 +246,21 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                 leading: Icon(
                   _getIconForType(location.type),
                   size: context.iconMedium,
-                  color: const Color(0xff0D1B3D),
+                  color: context.tFg(const Color(0xff0D1B3D)),
                 ),
                 title: Text(
                   location.name,
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xff0D1B3D),
+                    color: context.tFg(const Color(0xff0D1B3D)),
                   ),
                 ),
                 subtitle: Text(
                   location.label,
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -268,7 +272,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xffF5F6FA),
+                          color: context.tBg(const Color(0xffF5F6FA)),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -276,7 +280,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                           style: TextStyle(
                             fontSize: context.labelSmall,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xff0D1B3D),
+                            color: context.tFg(const Color(0xff0D1B3D)),
                           ),
                         ),
                       )
@@ -294,7 +298,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
               child: Text(
                 state.message,
                 style: TextStyle(
-                  color: Colors.red.shade700,
+                  color: context.tFg(Colors.red.shade700),
                   fontSize: context.bodySmall,
                 ),
                 textAlign: TextAlign.center,
@@ -309,7 +313,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
             child: Text(
               'Type to search locations...',
               style: TextStyle(
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
                 fontSize: context.bodyMedium,
               ),
             ),
@@ -349,7 +353,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
               vertical: context.h(10),
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFC),
+              color: context.tBg(const Color(0xFFF9FAFC)),
               borderRadius: BorderRadius.circular(context.r(16)),
               // border: Border.all(color: const Color(0xFFE1E6EF)),
             ),
@@ -385,7 +389,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                               hintStyle: TextStyle(
                                 fontSize: context.fs(15),
                                 fontWeight: FontWeight.w800,
-                                color: textDark,
+                                color: context.tFg(textDark),
                               ),
                               border: InputBorder.none,
                               isDense: true,
@@ -395,7 +399,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                                       icon: Icon(
                                         Icons.clear,
                                         size: context.w(16),
-                                        color: mutedText,
+                                        color: context.tFg(mutedText),
                                       ),
                                       onPressed: _clearSelection,
                                       padding: EdgeInsets.zero,
@@ -409,7 +413,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                             style: TextStyle(
                               fontSize: context.fs(15),
                               fontWeight: FontWeight.w800,
-                              color: textDark,
+                              color: context.tFg(textDark),
                             ),
                             onChanged: _onSearchChanged,
                           ),
@@ -423,7 +427,7 @@ class _T_locationSearchTileState extends State<T_locationSearchTile> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: mutedText,
+                          color: context.tFg(mutedText),
                           fontWeight: FontWeight.w500,
                         ),
                       ),

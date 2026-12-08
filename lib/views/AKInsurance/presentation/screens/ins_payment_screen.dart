@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -534,7 +536,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: Stack(
           children: [
             SafeArea(
@@ -603,7 +605,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
 
   Widget _header(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.fromLTRB(
         context.w(16),
         context.h(8),
@@ -618,7 +620,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
             child: Padding(
               padding: EdgeInsets.all(context.w(4)),
               child: Icon(Icons.arrow_back_rounded,
-                  size: context.w(21), color: InsTokens.navy),
+                  size: context.w(21), color: context.tFg(InsTokens.navy)),
             ),
           ),
           SizedBox(width: context.w(14)),
@@ -628,21 +630,21 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w600,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
             ),
           ),
           // The quote is only held for so long; the design counts it down.
           Icon(Icons.timer_rounded,
               size: context.w(14),
-              color: _expired ? InsTokens.errorFg : InsTokens.blue),
+              color: context.tFg(_expired ? InsTokens.errorFg : InsTokens.blue)),
           SizedBox(width: context.w(4)),
           Text(
             _expired ? 'Expired' : _clock,
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w500,
-              color: _expired ? InsTokens.errorFg : InsTokens.blue,
+              color: context.tFg(_expired ? InsTokens.errorFg : InsTokens.blue),
             ),
           ),
         ],
@@ -676,7 +678,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                     style: TextStyle(
                       fontSize: context.fs(20),
                       fontWeight: FontWeight.w700,
-                      color: InsTokens.navy,
+                      color: context.tFg(InsTokens.navy),
                     ),
                   ),
                 ),
@@ -689,24 +691,24 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w700,
-                        color: InsTokens.navy,
+                        color: context.tFg(InsTokens.navy),
                       ),
                     ),
                     if (context.moneyHint(widget.amount).isNotEmpty)
                       Text(context.moneyHint(widget.amount),
-                          style: TextStyle(fontSize: context.fs(11), color: InsTokens.subGrey)),
+                          style: TextStyle(fontSize: context.fs(11), color: context.tFg(InsTokens.subGrey))),
                   ],
                 ),
                 SizedBox(width: context.w(8)),
                 Icon(Icons.keyboard_arrow_down_rounded,
-                    size: context.w(22), color: InsTokens.blue),
+                    size: context.w(22), color: context.tFg(InsTokens.blue)),
               ],
             ),
           ),
           SizedBox(height: context.h(22)),
           _planLine(context),
           SizedBox(height: context.h(12)),
-          const Divider(height: 1, color: InsTokens.line),
+          Divider(height: 1, color: context.tLine(InsTokens.line)),
           SizedBox(height: context.h(12)),
           Text(
             _travellerSummary,
@@ -715,7 +717,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w600,
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
         ],
@@ -729,7 +731,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => setState(() => _summaryOpen = false),
-          child: ColoredBox(color: Colors.black.withValues(alpha: 0.35)),
+          child: ColoredBox(color: context.tBg(Colors.black.withValues(alpha: 0.35))),
         ),
       ),
       Positioned(
@@ -744,11 +746,11 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
               ),
               child: Container(
                 width: double.infinity,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xFFF2FAFE), Color(0xFFCFECFB)],
+                    colors: [context.tBg(Color(0xFFF2FAFE)), context.tBg(Color(0xFFCFECFB))],
                   ),
                 ),
                 child: Column(
@@ -775,7 +777,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                                     style: TextStyle(
                                       fontSize: context.fs(20),
                                       fontWeight: FontWeight.w700,
-                                      color: InsTokens.navy,
+                                      color: context.tFg(InsTokens.navy),
                                     ),
                                   ),
                                 ),
@@ -784,12 +786,12 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(20),
                                     fontWeight: FontWeight.w700,
-                                    color: InsTokens.navy,
+                                    color: context.tFg(InsTokens.navy),
                                   ),
                                 ),
                                 SizedBox(width: context.w(8)),
                                 Icon(Icons.keyboard_arrow_up_rounded,
-                                    size: context.w(24), color: InsTokens.blue),
+                                    size: context.w(24), color: context.tFg(InsTokens.blue)),
                               ],
                             ),
                           ),
@@ -798,7 +800,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                           SizedBox(height: context.h(16)),
                           _planLine(context),
                           SizedBox(height: context.h(12)),
-                          const Divider(height: 1, color: Color(0x33000000)),
+                          Divider(height: 1, color: context.tLine(Color(0x33000000))),
                           SizedBox(height: context.h(12)),
                           Text(
                             _travellerSummary,
@@ -807,7 +809,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                             style: TextStyle(
                               fontSize: context.fs(13),
                               fontWeight: FontWeight.w600,
-                              color: InsTokens.navy,
+                              color: context.tFg(InsTokens.navy),
                             ),
                           ),
                           SizedBox(height: context.h(3)),
@@ -819,7 +821,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: context.fs(12),
-                              color: InsTokens.subGrey,
+                              color: context.tFg(InsTokens.subGrey),
                             ),
                           ),
                         ],
@@ -838,12 +840,12 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                 width: context.w(40),
                 height: context.w(40),
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.close_rounded,
-                    size: context.w(21), color: InsTokens.navy),
+                child: GlassClose(child: Icon(Icons.close_rounded,
+                    size: context.w(21), color: context.tFg(InsTokens.navy))),
               ),
             ),
           ],
@@ -861,7 +863,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
           'Insurance Premium',
           style: TextStyle(
             fontSize: context.fs(14),
-            color: InsTokens.subGrey,
+            color: context.tFg(InsTokens.subGrey),
           ),
         ),
         SizedBox(width: context.w(8)),
@@ -877,7 +879,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w500,
-            color: InsTokens.navy,
+            color: context.tFg(InsTokens.navy),
           ),
         ),
       ],
@@ -912,7 +914,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
                   height: 1.25,
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
               SizedBox(height: context.h(3)),
@@ -923,7 +925,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w400,
-                  color: InsTokens.subGrey,
+                  color: context.tFg(InsTokens.subGrey),
                 ),
               ),
             ],
@@ -979,7 +981,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
         style: TextStyle(
           fontSize: context.fs(17),
           fontWeight: FontWeight.w600,
-          color: InsTokens.navy,
+          color: context.tFg(InsTokens.navy),
         ),
       ),
     );
@@ -996,14 +998,14 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
         vertical: context.h(12),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F9F3),
+        color: context.tBg(const Color(0xFFF1F9F3)),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.verified_rounded,
-              size: context.w(18), color: const Color(0xFF16A34A)),
+              size: context.w(18), color: context.tFg(const Color(0xFF16A34A))),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Text(
@@ -1011,7 +1013,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 height: 1.35,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
             ),
           ),
@@ -1023,12 +1025,11 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
   /// The one-tap Google Pay row. A shortcut into the same UPI intent charge
   /// the UPI panel offers, so it is a plain row rather than an accordion.
   Widget _googlePayRow(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(12)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: CheckoutColors.stroke),
+        border: Border.all(color: context.tLine(CheckoutColors.stroke)),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1052,7 +1053,7 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                       style: TextStyle(
                         fontSize: context.fs(15),
                         fontWeight: FontWeight.w700,
-                        color: CheckoutColors.ink,
+                        color: context.tFg(CheckoutColors.ink),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -1060,19 +1061,19 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
                       'Pay with GooglePay',
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: CheckoutColors.muted,
+                        color: context.tFg(CheckoutColors.muted),
                       ),
                     ),
                   ],
                 ),
               ),
               Icon(Icons.chevron_right_rounded,
-                  size: context.w(22), color: CheckoutColors.primary),
+                  size: context.w(22), color: context.tFg(CheckoutColors.primary)),
             ],
           ),
         ),
       ),
-    );
+    ));
   }
 
   /// Suggested methods, then the rest — each one expanding in place, the way
@@ -1190,20 +1191,19 @@ class _InsPaymentScreenState extends State<InsPaymentScreen> {
   Widget _processingOverlay(BuildContext context) {
     return Positioned.fill(
       child: ColoredBox(
-        color: Colors.black.withValues(alpha: 0.45),
+        color: context.tBg(Colors.black.withValues(alpha: 0.45)),
         child: Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(horizontal: context.w(16)),
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(16)), margin: EdgeInsets.symmetric(horizontal: context.w(16)), child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: context.w(24),
               vertical: context.h(26),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(16)),
             ),
             child: BookingProgressLoader(message: _status),
-          ),
+          )),
         ),
       ),
     );
@@ -1225,10 +1225,10 @@ class _DottedLeader extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
             count < 0 ? 0 : count,
-            (_) => const SizedBox(
+            (_) => SizedBox(
               width: dash,
               height: 1,
-              child: ColoredBox(color: Color(0xFFBFC8D4)),
+              child: ColoredBox(color: context.tBg(Color(0xFFBFC8D4))),
             ),
           ),
         );

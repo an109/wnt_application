@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
@@ -45,14 +46,14 @@ class DiyPackageCard extends StatelessWidget {
     final total = package.totalForParty > 0 ? package.totalForParty : saved;
 
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: DiyTokens.line), // <-- add this
+            border: Border.all(color: context.tLine(DiyTokens.line)), // <-- add this
             borderRadius: BorderRadius.circular(context.r(14)),
           ),
           child: Column(
@@ -162,7 +163,7 @@ class DiyPackageCard extends StatelessWidget {
         vertical: context.h(5),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFE23744),
+        color: context.tBg(const Color(0xFFE23744)),
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(context.r(20)),
           bottomRight: Radius.circular(context.r(20)),
@@ -171,14 +172,14 @@ class DiyPackageCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.bolt_rounded, size: context.w(13), color: Colors.white),
+          Icon(Icons.bolt_rounded, size: context.w(13), color: context.tFg(Colors.white)),
           SizedBox(width: context.w(4)),
           Text(
             'DEAL OF THE DAY${package.dealEndsInLabel.isEmpty ? '' : ' • Ends in ${package.dealEndsInLabel}'}',
             style: TextStyle(
               fontSize: context.fs(9.5),
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
         ],
@@ -192,14 +193,14 @@ class DiyPackageCard extends StatelessWidget {
       child: Container(
         width: context.w(28),
         height: context.w(28),
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           shape: BoxShape.circle,
         ),
         child: Icon(
           isWishlisted ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           size: context.w(16),
-          color: const Color(0xFFE23744),
+          color: context.tFg(const Color(0xFFE23744)),
         ),
       ),
     );
@@ -219,7 +220,7 @@ class DiyPackageCard extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
         ),
@@ -231,7 +232,7 @@ class DiyPackageCard extends StatelessWidget {
             child: Icon(
               Icons.share_outlined,
               size: context.w(17),
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
         ],
@@ -242,7 +243,7 @@ class DiyPackageCard extends StatelessWidget {
   Widget _locationRow(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.location_on, size: context.w(13), color: DiyTokens.subGrey),
+        Icon(Icons.location_on, size: context.w(13), color: context.tFg(DiyTokens.subGrey)),
         SizedBox(width: context.w(4)),
         Expanded(
           child: Text(
@@ -253,7 +254,7 @@ class DiyPackageCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
         ),
@@ -275,7 +276,7 @@ class DiyPackageCard extends StatelessWidget {
       style: TextStyle(
         fontSize: context.fs(11.5),
         fontWeight: FontWeight.w700,
-        color: DiyTokens.blue,
+        color: context.tFg(DiyTokens.blue),
       ),
     );
 
@@ -291,7 +292,7 @@ class DiyPackageCard extends StatelessWidget {
                 ? Icons.star_rounded
                 : Icons.star_border_rounded,
             size: context.w(14),
-            color: const Color(0xFFF2B01E),
+            color: context.tFg(const Color(0xFFF2B01E)),
           ),
         SizedBox(width: context.w(5)),
         Text(
@@ -299,7 +300,7 @@ class DiyPackageCard extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(11.5),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
         if (package.reviewCount > 0) ...[
@@ -308,7 +309,7 @@ class DiyPackageCard extends StatelessWidget {
             '(${package.reviewCount})',
             style: TextStyle(
               fontSize: context.fs(9),
-              color: DiyTokens.labelGrey,
+              color: context.tFg(DiyTokens.labelGrey),
             ),
           ),
         ],
@@ -348,7 +349,7 @@ class DiyPackageCard extends StatelessWidget {
               vertical: context.h(4),
             ),
             decoration: BoxDecoration(
-              border: Border.all(color: DiyTokens.line),
+              border: Border.all(color: context.tLine(DiyTokens.line)),
               borderRadius: BorderRadius.circular(context.r(6)),
             ),
             child: Text(
@@ -356,7 +357,7 @@ class DiyPackageCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w600,
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
           ),
@@ -377,7 +378,7 @@ class DiyPackageCard extends StatelessWidget {
         vertical: context.h(10),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F8FA),
+        color: context.tBg(const Color(0xFFF7F8FA)),
         borderRadius: BorderRadius.circular(context.r(8)),
       ),
       child: Row(
@@ -390,7 +391,7 @@ class DiyPackageCard extends StatelessWidget {
                     'Book this now by paying\nonly ${diyMoney(package.partPaymentAmount, currency: package.currency)}',
                     style: TextStyle(
                       fontSize: context.fs(10.5),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                       height: 1.35,
                     ),
                   )
@@ -402,7 +403,7 @@ class DiyPackageCard extends StatelessWidget {
                         : 'Land package price',
                     style: TextStyle(
                       fontSize: context.fs(10.5),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
           ),
@@ -421,7 +422,7 @@ class DiyPackageCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(17),
                         fontWeight: FontWeight.w800,
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ),
                     TextSpan(
@@ -429,7 +430,7 @@ class DiyPackageCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w600,
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ],
@@ -440,7 +441,7 @@ class DiyPackageCard extends StatelessWidget {
                 'Total Price ${diyMoney(total, currency: package.currency)}',
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
             ],
@@ -456,13 +457,13 @@ class DiyPackageCard extends StatelessWidget {
         Icon(
           Icons.info_outline_rounded,
           size: context.w(13),
-          color: DiyTokens.orange,
+          color: context.tFg(DiyTokens.orange),
         ),
         SizedBox(width: context.w(5)),
         Expanded(
           child: Text(
             'Indicative price — we will reprice it for your dates.',
-            style: TextStyle(fontSize: context.fs(10), color: DiyTokens.orange),
+            style: TextStyle(fontSize: context.fs(10), color: context.tFg(DiyTokens.orange)),
           ),
         ),
       ],
@@ -480,7 +481,7 @@ class DiyPackageCard extends StatelessWidget {
         vertical: context.h(4),
       ),
       decoration: BoxDecoration(
-        color: background,
+        color: context.tBg(background),
         borderRadius: BorderRadius.circular(context.r(20)),
       ),
       child: Text(
@@ -488,7 +489,7 @@ class DiyPackageCard extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(10),
           fontWeight: FontWeight.w700,
-          color: Colors.white,
+          color: context.tFg(Colors.white),
         ),
       ),
     );

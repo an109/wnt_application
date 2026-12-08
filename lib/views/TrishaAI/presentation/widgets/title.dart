@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'trisha_style.dart';
@@ -36,7 +37,7 @@ class TrishaTitle extends StatelessWidget {
           ],
         ),
         style: TrishaStyle.display(context, size, weight: FontWeight.w400)
-            .copyWith(color: Colors.white), // color is required; ShaderMask overrides it
+            .copyWith(color: context.tFg(Colors.white)), // color is required; ShaderMask overrides it
       ),
     );
   }

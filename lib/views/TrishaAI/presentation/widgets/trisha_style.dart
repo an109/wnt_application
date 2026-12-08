@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 
@@ -74,14 +76,14 @@ class TrishaStyle {
   // static TextStyle display(BuildContext context, double size, {FontWeight weight = FontWeight.w700}) =>
   //     GoogleFonts.gelasio(fontSize: context.ffs(size), fontWeight: weight, color: brandBlue);
   static TextStyle display(BuildContext context, double size, {FontWeight weight = FontWeight.w700}) =>
-      GoogleFonts.sora(fontSize: context.ffs(size), fontWeight: weight, color: brandBlue);
+      GoogleFonts.sora(fontSize: context.ffs(size), fontWeight: weight, color: context.tFg(brandBlue));
 
   // static TextStyle body(BuildContext context, double size,
   //         {Color color = text, FontWeight weight = FontWeight.w400, double height = 1.45}) =>
   //     TextStyle(fontSize: context.ffs(size), color: color, fontWeight: weight, height: height);
   static TextStyle body(BuildContext context, double size,
           {Color color = text, FontWeight weight = FontWeight.w400, double height = 1.5}) =>
-      GoogleFonts.plusJakartaSans(fontSize: context.ffs(size), color: color, fontWeight: weight, height: height);
+      GoogleFonts.plusJakartaSans(fontSize: context.ffs(size), color: context.tFg(color), fontWeight: weight, height: height);
 
   /// User-bubble fill: brand blue gradient instead of a flat colour.
   static const LinearGradient userBubbleGradient = LinearGradient(
@@ -129,8 +131,8 @@ class TrishaOrb extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
         shape: BoxShape.circle,
       ),
       child: AiScanIcon(size: size * 0.7, animate: animate),
@@ -147,7 +149,7 @@ class TrishaOrb extends StatelessWidget {
           Container(
             width: size * 1.4,
             height: size * 1.4,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
               // gradient: RadialGradient(
               //   colors: [
@@ -170,11 +172,11 @@ class TrishaOrb extends StatelessWidget {
 class _OrbFallback extends StatelessWidget {
   const _OrbFallback();
   @override
-  Widget build(BuildContext context) => const DecoratedBox(
+  Widget build(BuildContext context) => DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
-            colors: [Color(0xFFFFF3C4), Color(0xFFF97316), Color(0xFF2F6FE0), Colors.white],
+            colors: [context.tBg(Color(0xFFFFF3C4)), context.tBg(Color(0xFFF97316)), context.tBg(Color(0xFF2F6FE0)), context.tBg(Colors.white)],
             stops: [0.0, 0.25, 0.6, 1.0],
           ),
         ),
@@ -194,7 +196,7 @@ class TrishaAssetImage extends StatelessWidget {
         asset,
         width: size,
         height: size,
-        errorBuilder: (_, __, ___) => Icon(fallback, size: size, color: TrishaStyle.brandBlue),
+        errorBuilder: (_, __, ___) => Icon(fallback, size: size, color: context.tFg(TrishaStyle.brandBlue)),
       );
 }
 
@@ -211,7 +213,7 @@ class TrishaMicIcon extends StatelessWidget {
       height: size,
       fit: BoxFit.contain,
       errorBuilder: (_, __, ___) =>
-          Icon(Icons.mic_rounded, size: size, color: TrishaStyle.brandBlue),
+          Icon(Icons.mic_rounded, size: size, color: context.tFg(TrishaStyle.brandBlue)),
     );
   }
 }
@@ -231,11 +233,12 @@ class TrishaCircleButton extends StatelessWidget {
           width: context.fx(32),
           height: context.fx(32),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.isDarkMode ? Colors.transparent : Colors.white,
             shape: BoxShape.circle,
-            boxShadow: TrishaStyle.softShadow,
+            boxShadow: context.isDarkMode ? null : TrishaStyle.softShadow,
           ),
-          child: Icon(icon, size: iconSize, color: TrishaStyle.text),
+          // Dark: liquid-glass bubble with a white glyph.
+          child: GlassClose(child: Icon(icon, size: iconSize, color: context.tFg(TrishaStyle.text))),
         ),
       );
 }

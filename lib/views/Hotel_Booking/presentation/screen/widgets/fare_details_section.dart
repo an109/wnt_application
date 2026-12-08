@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../../UI_helper/currency_converter.dart';
 
@@ -64,7 +65,7 @@ class FareDetailsSection extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.1),
@@ -121,9 +122,9 @@ class FareDetailsSection extends StatelessWidget {
                         vertical: context.h(6),
                       ),
                       decoration: BoxDecoration(
-                        color: successGreen.withOpacity(0.1),
+                        color: context.tBg(successGreen.withOpacity(0.1)),
                         borderRadius: BorderRadius.circular(context.r(6)),
-                        border: Border.all(color: successGreen.withOpacity(0.3)),
+                        border: Border.all(color: context.tLine(successGreen.withOpacity(0.3))),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -133,7 +134,7 @@ class FareDetailsSection extends StatelessWidget {
                               Icon(
                                 Icons.local_offer,
                                 size: context.w(14),
-                                color: successGreen,
+                                color: context.tFg(successGreen),
                               ),
                               SizedBox(width: context.w(4)),
                               Text(
@@ -141,7 +142,7 @@ class FareDetailsSection extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: context.fs(13),
                                   fontWeight: FontWeight.w600,
-                                  color: successGreen,
+                                  color: context.tFg(successGreen),
                                 ),
                               ),
                             ],
@@ -151,7 +152,7 @@ class FareDetailsSection extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(13),
                               fontWeight: FontWeight.w700,
-                              color: successGreen,
+                              color: context.tFg(successGreen),
                             ),
                           ),
                         ],
@@ -160,7 +161,7 @@ class FareDetailsSection extends StatelessWidget {
                     SizedBox(height: context.h(8)),
                   ],
 
-                  Divider(height: context.h(24), color: Colors.grey.shade200),
+                  Divider(height: context.h(24), color: context.tLine(Colors.grey.shade200)),
 
                   // Total Amount
                   _buildTotalRow(
@@ -179,7 +180,7 @@ class FareDetailsSection extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w500,
-                          color: successGreen,
+                          color: context.tFg(successGreen),
                         ),
                       ),
                     ),
@@ -210,11 +211,11 @@ class FareDetailsSection extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(fontSize: context.fs(13), color: Colors.grey[700]),
+          style: TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.grey[700]!)),
         ),
         Text(
           amount,
-          style: TextStyle(fontSize: context.fs(13), color: Colors.grey[700]),
+          style: TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.grey[700]!)),
         ),
       ],
     );
@@ -230,7 +231,7 @@ class FareDetailsSection extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.bold,
-            color: isDiscounted ? const Color(0xff10B981) : Colors.black87,
+            color: context.tFg(isDiscounted ? const Color(0xff10B981) : Colors.black87),
           ),
         ),
         Text(
@@ -238,7 +239,7 @@ class FareDetailsSection extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.bold,
-            color: isDiscounted ? const Color(0xff10B981) : Colors.black87,
+            color: context.tFg(isDiscounted ? const Color(0xff10B981) : Colors.black87),
           ),
         ),
       ],
@@ -250,7 +251,7 @@ class FareDetailsSection extends StatelessWidget {
     return ElevatedButton(
       onPressed: onContinueToPayment,
       style: ElevatedButton.styleFrom(
-        backgroundColor: hasDiscount ? const Color(0xff10B981) : const Color(0xffF97316), // Green if discounted, Orange otherwise
+        backgroundColor: context.tBg(hasDiscount ? const Color(0xff10B981) : const Color(0xffF97316)), // Green if discounted, Orange otherwise
         padding: EdgeInsets.symmetric(vertical: context.h(16)),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(8))),
         minimumSize: Size(double.infinity, context.h(50)),
@@ -260,7 +261,7 @@ class FareDetailsSection extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (hasDiscount) ...[
-            const Icon(Icons.savings, color: Colors.white, size: 20),
+            Icon(Icons.savings, color: context.tFg(Colors.white), size: 20),
             SizedBox(width: context.w(8)),
           ],
           Text(
@@ -268,11 +269,11 @@ class FareDetailsSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
           SizedBox(width: context.w(10)),
-          const Icon(Icons.arrow_forward, color: Colors.white),
+          Icon(Icons.arrow_forward, color: context.tFg(Colors.white)),
         ],
       ),
     );

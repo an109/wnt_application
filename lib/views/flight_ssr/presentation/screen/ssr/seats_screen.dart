@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../UI_helper/responsive_layout.dart';
@@ -48,7 +50,7 @@ class _SeatScreenState extends State<SeatScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: BlocConsumer<SsrBloc, SsrState>(
         listener: (context, state) {
           if (state is SsrError) {
@@ -88,7 +90,7 @@ class _SeatScreenState extends State<SeatScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, size: 60, color: Colors.red),
+            Icon(Icons.error_outline, size: 60, color: context.tFg(Colors.red)),
 
             const SizedBox(height: 12),
 
@@ -154,7 +156,7 @@ class _SeatScreenState extends State<SeatScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w500,
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
             ),
           ),
         ),
@@ -201,7 +203,7 @@ class _SeatScreenState extends State<SeatScreen> {
 
   Widget _colLabel(BuildContext context, String label) => Text(
         label,
-        style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: AppColors.subhead),
+        style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(AppColors.subhead)),
       );
 
   // =========================
@@ -244,7 +246,7 @@ class _SeatScreenState extends State<SeatScreen> {
                 style: TextStyle(
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w700,
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                 ),
               ),
             ),
@@ -289,19 +291,19 @@ class _SeatScreenState extends State<SeatScreen> {
       height: context.h(40),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: isSelected ? AppColors.AppBlue : bands.fillColor(seat),
+        color: context.tBg(isSelected ? AppColors.AppBlue : bands.fillColor(seat)),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: isBooked || isSelected
             ? null
-            : Border.all(color: const Color(0xFFF1F5F9)),
+            : Border.all(color: context.tLine(const Color(0xFFF1F5F9))),
         boxShadow: isSelected
             ? [BoxShadow(color: AppColors.AppBlue.withValues(alpha: 0.3), blurRadius: 1, offset: const Offset(0, 1))]
             : null,
       ),
       child: isSelected
-          ? const Icon(Icons.check, color: Colors.white, size: 16)
+          ? Icon(Icons.check, color: context.tFg(Colors.white), size: 16)
           : isBooked
-              ? Icon(Icons.close, size: context.w(10), color: AppColors.subhead.withValues(alpha: 0.6))
+              ? Icon(Icons.close, size: context.w(10), color: context.tFg(AppColors.subhead.withValues(alpha: 0.6)))
               : null,
     );
 
@@ -323,19 +325,19 @@ class _SeatScreenState extends State<SeatScreen> {
   }
 
   Widget _seatBubble(BuildContext context, SeatOptionEntity seat) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(4)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: AppColors.AppBlue),
+        border: Border.all(color: context.tLine(AppColors.AppBlue)),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))],
       ),
       child: Text(
         '${seat.seatLabel} | ${SsrPriceFormatter.format(seat.price, seat.currency)}',
-        style: TextStyle(color: AppColors.AppBlue, fontSize: context.fs(11), fontWeight: FontWeight.w700),
+        style: TextStyle(color: context.tFg(AppColors.AppBlue), fontSize: context.fs(11), fontWeight: FontWeight.w700),
       ),
-    );
+    ));
   }
 
   // =========================
@@ -350,17 +352,17 @@ class _SeatScreenState extends State<SeatScreen> {
               Container(
                 width: context.w(12),
                 height: context.w(12),
-                decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2), border: border),
+                decoration: BoxDecoration(color: context.tBg(color), borderRadius: BorderRadius.circular(2), border: border),
               ),
               SizedBox(width: context.w(4)),
-              Text(label, style: TextStyle(color: AppColors.subhead, fontSize: context.fs(8))),
+              Text(label, style: TextStyle(color: context.tFg(AppColors.subhead), fontSize: context.fs(8))),
             ],
           ),
         );
 
     return Container(
       width: double.infinity,
-      color: const Color(0xFFF1F5F9),
+      color: context.tBg(const Color(0xFFF1F5F9)),
       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(8)),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -369,7 +371,7 @@ class _SeatScreenState extends State<SeatScreen> {
             swatch(_freeColor, 'Free'),
             if (bands.hasLow) swatch(bands.lowColor, bands.lowLabel(context)),
             if (bands.hasHigh) swatch(bands.highColor, bands.highLabel(context)),
-            swatch(Colors.grey.shade300, 'Booked', border: Border.all(color: _stroke)),
+            swatch(Colors.grey.shade300, 'Booked', border: Border.all(color: context.tLine(_stroke))),
           ],
         ),
       ),

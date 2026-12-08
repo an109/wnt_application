@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../UI_helper/responsive_layout.dart';
 import '../../../../UI_helper/currency_converter.dart';
@@ -88,9 +89,9 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
         if (_currentStep == 2) {
           _updateStep(3);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text('Application created successfully! Proceed to payment.'),
-              backgroundColor: Color(0xff10B981),
+              backgroundColor: context.tBg(Color(0xff10B981)),
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -100,7 +101,7 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error: ${state.message}'),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -217,7 +218,7 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
     final isDesktop = context.screenWidth > 1024;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: context.tPage(const Color(0xFFFFFFFF)),
       body: SafeArea(
         child: Column(
           children: [
@@ -241,13 +242,13 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
   Widget _buildHeader() {
     return Container(
       padding: EdgeInsets.all(context.w(16)),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'APPLYING FOR',
-            style: TextStyle(fontSize: context.fs(11), color: Colors.grey.shade600, fontWeight: FontWeight.w600),
+            style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.grey.shade600), fontWeight: FontWeight.w600),
           ),
           SizedBox(height: context.h(4)),
           Row(
@@ -255,18 +256,18 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
             children: [
               Text(
                 widget.destinationName,
-                style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w700, color: const Color(0xff0D1B3D)),
+                style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w700, color: context.tFg(const Color(0xff0D1B3D))),
               ),
               SizedBox(width: context.w(8)),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(4)),
                 decoration: BoxDecoration(
-                  color: const Color(0xff00BFA5),
+                  color: context.tBg(const Color(0xff00BFA5)),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
                 child: Text(
                   '99.8% Visa Approval Rate',
-                  style: TextStyle(fontSize: context.fs(10), color: Colors.white, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: context.fs(10), color: context.tFg(Colors.white), fontWeight: FontWeight.w600),
                 ),
               ),
             ],
@@ -279,7 +280,7 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
   Widget _buildProgressBar() {
     return Container(
       padding: EdgeInsets.symmetric(vertical: context.h(16), horizontal: context.w(16)),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: AnimatedBuilder(
         animation: _progressAnimation,
         builder: (context, child) {
@@ -310,13 +311,13 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
             width: context.w(32),
             height: context.w(32),
             decoration: BoxDecoration(
-              color: isCompleted || isCurrent ? const Color(0xff0D47A1) : Colors.grey.shade200,
+              color: context.tBg(isCompleted || isCurrent ? const Color(0xff0D47A1) : Colors.grey.shade200),
               shape: BoxShape.circle,
             ),
             child: Center(
               child: isCompleted
-                  ? Icon(Icons.check, size: context.iconSmall, color: Colors.white)
-                  : Text('$step', style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: Colors.white)),
+                  ? Icon(Icons.check, size: context.iconSmall, color: context.tFg(Colors.white))
+                  : Text('$step', style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(Colors.white))),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -326,7 +327,7 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
             style: TextStyle(
               fontSize: context.fs(11),
               fontWeight: isCurrent ? FontWeight.w600 : FontWeight.w400,
-              color: isCompleted || isCurrent ? const Color(0xff0D47A1) : Colors.grey.shade500,
+              color: context.tFg(isCompleted || isCurrent ? const Color(0xff0D47A1) : Colors.grey.shade500),
             ),
           ),
         ],
@@ -340,7 +341,7 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
       child: Container(
         height: context.h(2),
         margin: EdgeInsets.only(bottom: context.h(24)),
-        color: isCompleted ? const Color(0xff0D47A1) : Colors.grey.shade200,
+        color: context.tBg(isCompleted ? const Color(0xff0D47A1) : Colors.grey.shade200),
       ),
     );
   }
@@ -407,9 +408,9 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
               onSubmit: () {
                 _updateStep(4);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text('Documents uploaded! Please complete the payment.'),
-                    backgroundColor: Color(0xff10B981),
+                    backgroundColor: context.tBg(Color(0xff10B981)),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
@@ -523,14 +524,14 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
           children: [
             Container(
               padding: EdgeInsets.all(context.w(12)),
-              decoration: const BoxDecoration(color: Colors.green, shape: BoxShape.circle),
-              child: Icon(Icons.check, size: context.iconXLarge, color: Colors.white),
+              decoration: BoxDecoration(color: context.tBg(Colors.green), shape: BoxShape.circle),
+              child: Icon(Icons.check, size: context.iconXLarge, color: context.tFg(Colors.white)),
             ),
             SizedBox(height: context.h(12)),
             Text('Application Submitted!', style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700)),
             SizedBox(height: context.h(8)),
             Text('Your ${widget.destinationName} visa application submitted successfully.',
-                textAlign: TextAlign.center, style: TextStyle(fontSize: context.fs(11), color: Colors.grey.shade600)),
+                textAlign: TextAlign.center, style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.grey.shade600))),
             SizedBox(height: context.h(16)),
             SizedBox(
               width: double.infinity,
@@ -540,11 +541,11 @@ class _VisaApplicationScreenState extends State<VisaApplicationScreen> with Tick
                   Navigator.of(context).pop();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff0D47A1),
+                  backgroundColor: context.tBg(const Color(0xff0D47A1)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(8))),
                   padding: EdgeInsets.symmetric(vertical: context.h(10)),
                 ),
-                child: Text('Done', style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: Colors.white)),
+                child: Text('Done', style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(Colors.white))),
               ),
             ),
           ],

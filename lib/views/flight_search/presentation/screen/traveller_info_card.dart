@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
@@ -12,6 +13,7 @@ import 'package:wander_nova/injection_container.dart' as di;
 import 'package:wander_nova/views/AKTravelCheckList/domain/entity/AKTravelCheckList_entity.dart';
 import 'package:wander_nova/views/Dashboard/Section/data/traveller_api_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // ---------------------------------------------------------------------------
 // Figma tokens (Traveller Details card — booking screen nodes 450:2393 /
 // 563:1256 / 563:1257 / 563:1619, plus the Add-Traveller sheet)
@@ -776,8 +778,8 @@ class TravellerFormState extends State<TravellerInformationSection> {
               width: context.w(44),
               height: context.w(44),
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: kind.tint, shape: BoxShape.circle),
-              child: Icon(kind.icon, size: context.w(20), color: kind.iconColor),
+              decoration: BoxDecoration(color: context.tBg(kind.tint), shape: BoxShape.circle),
+              child: Icon(kind.icon, size: context.w(20), color: context.tFg(kind.iconColor)),
             ),
             SizedBox(width: context.w(16)),
             Expanded(
@@ -785,11 +787,11 @@ class TravellerFormState extends State<TravellerInformationSection> {
                 TextSpan(children: [
                   TextSpan(
                     text: '${kind.label} ',
-                    style: TextStyle(fontSize: context.fs(16), color: _slate900),
+                    style: TextStyle(fontSize: context.fs(16), color: context.tFg(_slate900)),
                   ),
                   TextSpan(
                     text: kind.ageHint,
-                    style: TextStyle(fontSize: context.fs(12), color: _muted),
+                    style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
                   ),
                 ]),
                 style: TextStyle(fontWeight: FontWeight.w700, height: 1.5),
@@ -801,7 +803,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: _muted,
+                color: context.tFg(_muted),
                 height: 1.33,
               ),
             ),
@@ -823,12 +825,12 @@ class TravellerFormState extends State<TravellerInformationSection> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.error_outline_rounded, size: context.w(13), color: _danger),
+              Icon(Icons.error_outline_rounded, size: context.w(13), color: context.tFg(_danger)),
               SizedBox(width: context.w(6)),
               Expanded(
                 child: Text(
                   error,
-                  style: TextStyle(fontSize: context.fs(11), color: _danger),
+                  style: TextStyle(fontSize: context.fs(11), color: context.tFg(_danger)),
                 ),
               ),
             ],
@@ -851,9 +853,9 @@ class TravellerFormState extends State<TravellerInformationSection> {
         width: double.infinity,
         padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(8)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: t.selected ? _pri : _stroke, width: t.selected ? 1 : 0.5),
+          border: Border.all(color: context.tLine(t.selected ? _pri : _stroke), width: t.selected ? 1 : 0.5),
         ),
         child: Row(
           children: [
@@ -871,7 +873,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                       height: 1.71,
                     ),
                   ),
@@ -880,12 +882,12 @@ class TravellerFormState extends State<TravellerInformationSection> {
                       t.phone.trim(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.fs(12), color: _stroke, height: 1.5),
+                      style: TextStyle(fontSize: context.fs(12), color: context.tFg(_stroke), height: 1.5),
                     )
                   else if (t.dob.trim().isNotEmpty)
                     Text(
                       t.dob.trim(),
-                      style: TextStyle(fontSize: context.fs(12), color: _stroke, height: 1.5),
+                      style: TextStyle(fontSize: context.fs(12), color: context.tFg(_stroke), height: 1.5),
                     ),
                 ],
               ),
@@ -900,7 +902,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
                   'assets/NewIcons/edit.png',  // Replace with your edit icon path
                   width: context.w(15),
                   height: context.w(15),
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
             ),
@@ -917,12 +919,12 @@ class TravellerFormState extends State<TravellerInformationSection> {
       height: context.w(20),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: checked ? _pri : Colors.white,
+        color: context.tBg(checked ? _pri : Colors.white),
         borderRadius: BorderRadius.circular(context.r(4)),
-        border: Border.all(color: checked ? _pri : _checkboxIdle, width: 1.5),
+        border: Border.all(color: context.tLine(checked ? _pri : _checkboxIdle), width: 1.5),
       ),
       child: checked
-          ? Icon(Icons.check_rounded, size: context.w(14), color: Colors.white)
+          ? Icon(Icons.check_rounded, size: context.w(14), color: context.tFg(Colors.white))
           : null,
     );
   }
@@ -934,7 +936,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
       onTap: () => _openSheet(ptc: kind.ptc),
       child: CustomPaint(
         painter: _DashedRRectPainter(
-          color: _pri.withValues(alpha: 0.3),
+          color: context.tLine(_pri.withValues(alpha: 0.3)),
           strokeWidth: 2,
           radius: context.r(12),
         ),
@@ -942,20 +944,20 @@ class TravellerFormState extends State<TravellerInformationSection> {
           width: double.infinity,
           padding: EdgeInsets.symmetric(horizontal: context.w(26), vertical: context.h(18)),
           decoration: BoxDecoration(
-            color: const Color(0xFFEFF6FF).withValues(alpha: 0.3),
+            color: context.tBg(const Color(0xFFEFF6FF).withValues(alpha: 0.3)),
             borderRadius: BorderRadius.circular(context.r(12)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.add_circle, size: context.w(20), color: _pri),
+              Icon(Icons.add_circle, size: context.w(20), color: context.tFg(_pri)),
               SizedBox(width: context.w(8)),
               Text(
                 kind.addLabel,
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w700,
-                  color: _pri,
+                  color: context.tFg(_pri),
                   height: 1.43,
                 ),
               ),
@@ -975,7 +977,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
         children: [
           Text(
             'Booking details will be sent to',
-            style: TextStyle(fontSize: context.fs(14), color: _muted),
+            style: TextStyle(fontSize: context.fs(14), color: context.tFg(_muted)),
           ),
           SizedBox(height: context.h(16)),
           _boxedField(
@@ -1002,7 +1004,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
                 padding: EdgeInsets.symmetric(horizontal: context.w(8)),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(context.r(8)),
-                  border: Border.all(color: _stroke, width: 0.5),
+                  border: Border.all(color: context.tLine(_stroke), width: 0.5),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1014,11 +1016,11 @@ class TravellerFormState extends State<TravellerInformationSection> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     SizedBox(width: context.w(4)),
-                    Icon(Icons.keyboard_arrow_down_rounded, size: context.w(16), color: Colors.black),
+                    Icon(Icons.keyboard_arrow_down_rounded, size: context.w(16), color: context.tFg(Colors.black)),
                   ],
                 ),
               ),
@@ -1048,9 +1050,9 @@ class TravellerFormState extends State<TravellerInformationSection> {
                 Text.rich(
                   TextSpan(children: [
                     const TextSpan(text: 'I have a GST number '),
-                    TextSpan(text: '(Optional)', style: TextStyle(color: _muted)),
+                    TextSpan(text: '(Optional)', style: TextStyle(color: context.tFg(_muted))),
                   ]),
-                  style: TextStyle(fontSize: context.fs(10), color: Colors.black),
+                  style: TextStyle(fontSize: context.fs(10), color: context.tFg(Colors.black)),
                 ),
               ],
             ),
@@ -1078,17 +1080,17 @@ class TravellerFormState extends State<TravellerInformationSection> {
       onChanged: onChanged,
       validator: validator,
       inputFormatters: formatters,
-      style: TextStyle(fontSize: context.fs(12), color: Colors.black),
+      style: TextStyle(fontSize: context.fs(12), color: context.tFg(Colors.black)),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(fontSize: context.fs(12), color: _stroke),
+        hintStyle: TextStyle(fontSize: context.fs(12), color: context.tFg(_stroke)),
         errorText: errorText,
-        errorStyle: TextStyle(fontSize: context.fs(10), color: _danger),
+        errorStyle: TextStyle(fontSize: context.fs(10), color: context.tFg(_danger)),
         prefixIcon: icon == null
             ? null
             : Padding(
                 padding: EdgeInsets.only(left: context.w(12), right: context.w(12)),
-                child: Icon(icon, size: context.w(16), color: _muted),
+                child: Icon(icon, size: context.w(16), color: context.tFg(_muted)),
               ),
         prefixIconConstraints: BoxConstraints(minWidth: context.w(40), minHeight: context.w(16)),
         isDense: true,
@@ -1105,7 +1107,7 @@ class TravellerFormState extends State<TravellerInformationSection> {
 
 OutlineInputBorder _fieldBorder(BuildContext context, Color color) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.r(8)),
-      borderSide: BorderSide(color: color, width: 0.5),
+      borderSide: BorderSide(color: context.tLine(color), width: 0.5),
     );
 
 // ---------------------------------------------------------------------------
@@ -1295,7 +1297,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
     final isAdult = widget.kind.ptc == 'ADT';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -1309,7 +1311,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                 vertical: context.h(12),
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.12),
@@ -1323,11 +1325,11 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => Navigator.pop(context),
-                    child: Icon(
+                    child: GlassClose(size: context.w(34), child: Icon(
                       Icons.close_rounded,
                       size: context.w(24),
-                      color: Colors.black,
-                    ),
+                      color: context.tFg(Colors.black),
+                    )),
                   ),
                   SizedBox(width: context.w(12)),
                   Text(
@@ -1335,7 +1337,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                     style: TextStyle(
                       fontSize: context.fs(20),
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0F172A), // Color(0xFF0F172A)
+                      color: context.tFg(Color(0xFF0F172A)), // Color(0xFF0F172A)
                     ),
                   ),
                   const Spacer(),
@@ -1383,16 +1385,16 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                         width: double.infinity,
                         padding: EdgeInsets.all(context.w(16)),
                         decoration: BoxDecoration(
-                          color: _pri.withValues(alpha: 0.05),
+                          color: context.tBg(_pri.withValues(alpha: 0.05)),
                           borderRadius: BorderRadius.circular(context.r(12)),
-                          border: Border.all(color: _pri.withValues(alpha: 0.4)),
+                          border: Border.all(color: context.tLine(_pri.withValues(alpha: 0.4))),
                         ),
                         child: Text(
                           'Ensure the name matches your official ID, otherwise '
                           'points and booking may not be updated by the airline.',
                           style: TextStyle(
                             fontSize: context.fs(12),
-                            color: _pri,
+                            color: context.tFg(_pri),
                             height: 1.2,
                           ),
                         ),
@@ -1405,7 +1407,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: _muted,
+                          color: context.tFg(_muted),
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -1484,7 +1486,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                             padding: EdgeInsets.symmetric(horizontal: context.w(12)),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(context.r(10)),
-                              border: Border.all(color: _stroke),
+                              border: Border.all(color: context.tLine(_stroke)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -1496,11 +1498,11 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(14),
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.black,
+                                    color: context.tFg(Colors.black),
                                   ),
                                 ),
                                 Icon(Icons.keyboard_arrow_down_rounded,
-                                    size: context.w(18), color: _muted),
+                                    size: context.w(18), color: context.tFg(_muted)),
                               ],
                             ),
                           ),
@@ -1513,7 +1515,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                                 FilteringTextInputFormatter.digitsOnly,
                                 LengthLimitingTextInputFormatter(15),
                               ],
-                              style: TextStyle(fontSize: context.fs(15), color: Colors.black),
+                              style: TextStyle(fontSize: context.fs(15), color: context.tFg(Colors.black)),
                               validator: (v) {
                                 final digits =
                                     (v ?? '').replaceAll(RegExp(r'[^0-9]'), '');
@@ -1525,12 +1527,12 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                               decoration: InputDecoration(
                                 hintText: 'Mobile number',
                                 hintStyle:
-                                    TextStyle(fontSize: context.fs(15), color: _stroke),
+                                    TextStyle(fontSize: context.fs(15), color: context.tFg(_stroke)),
                                 isDense: true,
                                 contentPadding: EdgeInsets.symmetric(
                                     horizontal: context.w(14), vertical: context.h(16)),
                                 errorStyle:
-                                    TextStyle(fontSize: context.fs(10), color: _danger),
+                                    TextStyle(fontSize: context.fs(10), color: context.tFg(_danger)),
                                 border: _fieldBorder(context, _stroke),
                                 enabledBorder: _fieldBorder(context, _stroke),
                                 focusedBorder: _fieldBorder(context, _pri),
@@ -1557,10 +1559,10 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                                 const TextSpan(text: 'I require wheelchair '),
                                 TextSpan(
                                     text: '(Optional)',
-                                    style: TextStyle(color: _muted)),
+                                    style: TextStyle(color: context.tFg(_muted))),
                               ]),
                               style:
-                                  TextStyle(fontSize: context.fs(13), color: Colors.black),
+                                  TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.black)),
                             ),
                           ],
                         ),
@@ -1581,7 +1583,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w700,
-                            color: _muted,
+                            color: context.tFg(_muted),
                             letterSpacing: 0.6,
                           ),
                         ),
@@ -1703,7 +1705,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                   child: ElevatedButton(
                     onPressed: _save,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _sec,
+                      backgroundColor: context.tBg(_sec),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(10)),
@@ -1714,7 +1716,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                       style: TextStyle(
                         fontSize: context.fs(15),
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         letterSpacing: 0.3,
                       ),
                     ),
@@ -1738,16 +1740,16 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
         height: context.h(44),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: active ? _pri.withValues(alpha: 0.06) : Colors.white,
+          color: context.tBg(active ? _pri.withValues(alpha: 0.06) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: active ? _pri : _stroke, width: 1),
+          border: Border.all(color: context.tLine(active ? _pri : _stroke), width: 1),
         ),
         child: Text(
           value,
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w700,
-            color: active ? _pri : _muted,
+            color: context.tFg(active ? _pri : _muted),
           ),
         ),
       ),
@@ -1761,12 +1763,12 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
       height: context.w(20),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: checked ? _pri : Colors.white,
+        color: context.tBg(checked ? _pri : Colors.white),
         borderRadius: BorderRadius.circular(context.r(4)),
-        border: Border.all(color: checked ? _pri : _checkboxIdle, width: 1),
+        border: Border.all(color: context.tLine(checked ? _pri : _checkboxIdle), width: 1),
       ),
       child: checked
-          ? Icon(Icons.check_rounded, size: context.w(14), color: Colors.white)
+          ? Icon(Icons.check_rounded, size: context.w(14), color: context.tFg(Colors.white))
           : null,
     );
   }
@@ -1788,11 +1790,11 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
       keyboardType: keyboardType,
       inputFormatters: formatters,
       validator: validator,
-      style: TextStyle(fontSize: context.fs(15), color: Colors.black),
+      style: TextStyle(fontSize: context.fs(15), color: context.tFg(Colors.black)),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(fontSize: context.fs(13), color: _muted),
-        floatingLabelStyle: TextStyle(fontSize: context.fs(12), color: _muted),
+        labelStyle: TextStyle(fontSize: context.fs(13), color: context.tFg(_muted)),
+        floatingLabelStyle: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
         prefixIcon: Padding(
           padding: EdgeInsets.only(left: context.w(12), right: context.w(8)),
           child: iconAsset != null
@@ -1800,16 +1802,16 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
             iconAsset,
             width: context.w(14),
             height: context.h(11),
-            color: AppColors.lightsubhead,
+            color: context.tFg(AppColors.lightsubhead),
           )
-              : Icon(icon, size: context.w(16), color: AppColors.lightsubhead),
+              : Icon(icon, size: context.w(16), color: context.tFg(AppColors.lightsubhead)),
         ),
         prefixIconConstraints:
             BoxConstraints(minWidth: context.w(38), minHeight: context.w(18)),
         isDense: true,
         contentPadding:
             EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(16)),
-        errorStyle: TextStyle(fontSize: context.fs(10), color: _danger),
+        errorStyle: TextStyle(fontSize: context.fs(10), color: context.tFg(_danger)),
         border: _fieldBorder(context, _stroke),
         enabledBorder: _fieldBorder(context, _stroke),
         focusedBorder: _fieldBorder(context, _pri),
@@ -1822,7 +1824,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
 
   Widget _label(BuildContext context, String text) => Text(
         text,
-        style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w500, color: _muted),
+        style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w500, color: context.tFg(_muted)),
       );
 
   Widget _sheetField(
@@ -1849,16 +1851,16 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
             onTap: onTap,
             inputFormatters: formatters,
             validator: validator,
-            style: TextStyle(fontSize: context.fs(13), color: Colors.black),
+            style: TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.black)),
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: TextStyle(fontSize: context.fs(13), color: _stroke),
+              hintStyle: TextStyle(fontSize: context.fs(13), color: context.tFg(_stroke)),
               suffixIcon:
-                  suffix == null ? null : Icon(suffix, size: context.w(16), color: _muted),
+                  suffix == null ? null : Icon(suffix, size: context.w(16), color: context.tFg(_muted)),
               isDense: true,
               contentPadding:
                   EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(14)),
-              errorStyle: TextStyle(fontSize: context.fs(10), color: _danger),
+              errorStyle: TextStyle(fontSize: context.fs(10), color: context.tFg(_danger)),
               border: _fieldBorder(context, _stroke),
               enabledBorder: _fieldBorder(context, _stroke),
               focusedBorder: _fieldBorder(context, _pri),

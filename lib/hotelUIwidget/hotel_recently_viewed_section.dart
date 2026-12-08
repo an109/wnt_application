@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../core/error/data_state.dart';
@@ -185,7 +186,7 @@ class _HotelRecentlyViewedSectionState extends State<HotelRecentlyViewedSection>
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w700,
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
           SizedBox(height: context.h(12)),
@@ -232,7 +233,7 @@ class _HotelRecentlyViewedSectionState extends State<HotelRecentlyViewedSection>
                       Positioned.fill(
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.6),
+                            color: context.tBg(Colors.white.withValues(alpha: 0.6)),
                             borderRadius: BorderRadius.circular(context.r(14)),
                           ),
                           child: const Center(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class HotelInfoSection extends StatefulWidget {
@@ -36,9 +38,9 @@ class _HotelInfoSectionState extends State<HotelInfoSection> {
         horizontal: context.wp(4),
         vertical: context.hp(2),
       ),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.borderRadius),
           boxShadow: [
             BoxShadow(
@@ -62,7 +64,7 @@ class _HotelInfoSectionState extends State<HotelInfoSection> {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -76,12 +78,12 @@ class _HotelInfoSectionState extends State<HotelInfoSection> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       decoration: BoxDecoration(
-        color: isExpanded
+        color: context.tBg(isExpanded
             ? Colors.white
-            : const Color(0xFF1F3EA3),
+            : const Color(0xFF1F3EA3)),
         border: Border(
           bottom: BorderSide(
-            color: Colors.grey.shade200,
+            color: context.tLine(Colors.grey.shade200),
             width: 1,
           ),
         ),
@@ -112,9 +114,9 @@ class _HotelInfoSectionState extends State<HotelInfoSection> {
                     child: Text(
                       item["title"]!,
                       style: TextStyle(
-                        color: isExpanded
+                        color: context.tFg(isExpanded
                             ? Colors.black87
-                            : Colors.white,
+                            : Colors.white),
                         fontSize: context.titleMedium,
                         fontWeight: FontWeight.w700,
                         height: 1.4,
@@ -130,9 +132,9 @@ class _HotelInfoSectionState extends State<HotelInfoSection> {
                     duration: const Duration(milliseconds: 250),
                     child: Icon(
                       Icons.keyboard_arrow_down_rounded,
-                      color: isExpanded
+                      color: context.tFg(isExpanded
                           ? Colors.black87
-                          : Colors.white,
+                          : Colors.white),
                       size: context.iconLarge,
                     ),
                   ),
@@ -156,7 +158,7 @@ class _HotelInfoSectionState extends State<HotelInfoSection> {
               child: Text(
                 item["content"]!,
                 style: TextStyle(
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                   fontSize: context.bodyMedium,
                   height: 1.7,
                 ),

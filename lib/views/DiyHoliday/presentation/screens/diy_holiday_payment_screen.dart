@@ -2,6 +2,8 @@ import 'package:wander_nova/views/flight_payment/data/nomod_checkout_service.dar
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -481,7 +483,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
     return PopScope(
       canPop: !_processing,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
@@ -533,7 +535,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
               'assets/NewIcons/arrowBack.png',
               width: context.w(15),
               height: context.h(15),
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(width: context.w(15)),
@@ -543,18 +545,18 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(18),
                 fontWeight: FontWeight.w500,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
-          Icon(Icons.timer_rounded, size: context.w(15), color: timerColor),
+          Icon(Icons.timer_rounded, size: context.w(15), color: context.tFg(timerColor)),
           SizedBox(width: context.w(4)),
           Text(
             '$minutes:$seconds',
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w500,
-              color: timerColor,
+              color: context.tFg(timerColor),
             ),
           ),
         ],
@@ -582,7 +584,9 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
               '${lead.age == null ? '' : ' ${lead.age}yrs'}'
               '${others > 0 ? ', +$others traveller${others == 1 ? '' : 's'}' : ''}';
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(context.r(22)),
+        ), child: Container(
       padding: EdgeInsets.fromLTRB(
         context.w(14),
         context.h(8),
@@ -590,7 +594,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
         context.h(16),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(
           bottom: Radius.circular(context.r(22)),
         ),
@@ -620,7 +624,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                         style: TextStyle(
                           fontSize: context.fs(17),
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       Text(
@@ -629,7 +633,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: _muted,
+                          color: context.tFg(_muted),
                         ),
                       ),
                     ],
@@ -640,14 +644,14 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                   style: TextStyle(
                     fontSize: context.fs(19),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 SizedBox(width: context.w(4)),
                 Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: context.w(20),
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ],
             ),
@@ -661,13 +665,13 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                   width: context.w(34),
                   height: context.w(34),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF4E5),
+                    color: context.tBg(const Color(0xFFFFF4E5)),
                     borderRadius: BorderRadius.circular(context.r(8)),
                   ),
                   child: Icon(
                     Icons.beach_access_rounded,
                     size: context.w(20),
-                    color: const Color(0xFFF59E0B),
+                    color: context.tFg(const Color(0xFFF59E0B)),
                   ),
                 ),
                 SizedBox(width: context.w(10)),
@@ -682,7 +686,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12.5),
                           fontWeight: FontWeight.w500,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       if (dates.isNotEmpty)
@@ -690,7 +694,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                           dates,
                           style: TextStyle(
                             fontSize: context.fs(10),
-                            color: _muted,
+                            color: context.tFg(_muted),
                           ),
                         ),
                     ],
@@ -705,19 +709,19 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                 horizontal: context.w(8),
                 vertical: context.h(10),
               ),
-              child: const Divider(height: 1, color: _stroke),
+              child: Divider(height: 1, color: context.tLine(_stroke)),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: context.w(8)),
               child: Text(
                 leadLine,
-                style: TextStyle(fontSize: context.fs(9.5), color: _muted),
+                style: TextStyle(fontSize: context.fs(9.5), color: context.tFg(_muted)),
               ),
             ),
           ],
         ],
       ),
-    );
+    ));
   }
 
   /// What this payment is: the share now, the total, the rest and its date.
@@ -734,7 +738,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(strong ? 14 : 12.5),
                 fontWeight: strong ? FontWeight.w600 : FontWeight.w400,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -743,7 +747,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
             style: TextStyle(
               fontSize: context.fs(strong ? 16 : 12.5),
               fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
-              color: strong ? AppColors.AppBlue : Colors.black,
+              color: context.tFg(strong ? AppColors.AppBlue : Colors.black),
             ),
           ),
         ],
@@ -751,7 +755,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
     );
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(20)),
@@ -780,7 +784,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                           'Discount (${widget.couponCode})',
                           style: TextStyle(
                             fontSize: context.fs(12.5),
-                            color: const Color(0xff10B981),
+                            color: context.tFg(const Color(0xff10B981)),
                           ),
                         ),
                       ),
@@ -790,7 +794,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12.5),
                           fontWeight: FontWeight.w500,
-                          color: const Color(0xff10B981),
+                          color: context.tFg(const Color(0xff10B981)),
                         ),
                       ),
                     ],
@@ -809,7 +813,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                       ? i.balance
                       : _discountedAmount(i.balance),
                 ),
-              const Divider(color: _stroke),
+              Divider(color: context.tLine(_stroke)),
               line(
                 i.balance > 0 ? 'Pay now (${i.percent}%)' : 'Pay now',
                 _amount,
@@ -967,11 +971,11 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.lock_rounded, size: context.w(13), color: _muted),
+            Icon(Icons.lock_rounded, size: context.w(13), color: context.tFg(_muted)),
             SizedBox(width: context.w(5)),
             Text(
               'Payments are secured by Razorpay',
-              style: TextStyle(fontSize: context.fs(10.5), color: _muted),
+              style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(_muted)),
             ),
           ],
         ),
@@ -984,7 +988,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
     style: TextStyle(
       fontSize: context.fs(14),
       fontWeight: FontWeight.w500,
-      color: Colors.black,
+      color: context.tFg(Colors.black),
     ),
   );
 
@@ -992,19 +996,19 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
     width: context.w(34),
     height: context.w(34),
     decoration: BoxDecoration(
-      color: const Color(0xFFFFF4E5),
+      color: context.tBg(const Color(0xFFFFF4E5)),
       borderRadius: BorderRadius.circular(context.r(8)),
     ),
     child: Icon(
       Icons.calendar_month_rounded,
       size: context.w(20),
-      color: const Color(0xFFF59E0B),
+      color: context.tFg(const Color(0xFFF59E0B)),
     ),
   );
 
   Widget _googlePayTile() {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
@@ -1016,7 +1020,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: context.tLine(const Color(0xFFE2E8F0))),
           ),
           child: Row(
             children: [
@@ -1031,14 +1035,14 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     Text(
                       'Pay with GooglePay',
                       style: TextStyle(
                         fontSize: context.fs(11.5),
-                        color: _muted,
+                        color: context.tFg(_muted),
                       ),
                     ),
                   ],
@@ -1047,7 +1051,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
               Icon(
                 Icons.chevron_right_rounded,
                 size: context.w(20),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
             ],
           ),
@@ -1062,7 +1066,7 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
       padding: EdgeInsets.symmetric(vertical: context.h(36)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: AppLoadingView(message: _status),
     );
@@ -1073,15 +1077,15 @@ class _DiyHolidayPaymentScreenState extends State<DiyHolidayPaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Text(
         message,
         style: TextStyle(
           fontSize: context.fs(12),
-          color: const Color(0xffB42318),
+          color: context.tFg(const Color(0xffB42318)),
         ),
       ),
     );

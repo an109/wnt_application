@@ -15,6 +15,7 @@ import '../bloc/auth_bloc.dart';
 import '../sdk/apple_sign_in_service.dart';
 import 'apple_otp_screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Shown after the native Apple sign-in sheet to collect the user's real
 /// email or phone number (Apple often returns a private relay address).
 /// After validation it sends an OTP and navigates to [AppleOtpScreen].
@@ -151,7 +152,7 @@ class _AppleVerifyContactScreenState extends State<AppleVerifyContactScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: AppColors.authSubtle,
+                color: context.tFg(AppColors.authSubtle),
               ),
             ),
           ),
@@ -166,7 +167,7 @@ class _AppleVerifyContactScreenState extends State<AppleVerifyContactScreen> {
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w600,
-              color: AppColors.authInk,
+              color: context.tFg(AppColors.authInk),
             ),
             decoration: authFieldDecoration(
               context,
@@ -180,7 +181,7 @@ class _AppleVerifyContactScreenState extends State<AppleVerifyContactScreen> {
             SizedBox(height: context.w(8)),
             Text(
               _error!,
-              style: TextStyle(fontSize: context.fs(11), color: Colors.red),
+              style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.red)),
             ),
           ],
           SizedBox(height: context.w(32)),

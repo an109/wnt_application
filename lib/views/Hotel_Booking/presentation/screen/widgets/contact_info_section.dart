@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/country_flag_image.dart';
 
@@ -37,9 +39,9 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Padding(
@@ -52,26 +54,26 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w700,
-                color: Colors.black87,
+                color: context.tFg(Colors.black87),
               ),
             ),
             SizedBox(height: context.h(12)),
             Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: Colors.grey[100],
+                color: context.tBg(Colors.grey[100]!),
                 borderRadius: BorderRadius.circular(context.r(8)),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.email, color: Colors.grey[600], size: context.w(18)),
+                  Icon(Icons.email, color: context.tFg(Colors.grey[600]!), size: context.w(18)),
                   SizedBox(width: context.w(12)),
                   Expanded(
                     child: Text(
                       'Your booking and hotel information will be sent here.',
                       style: TextStyle(
                         fontSize: context.fs(14),
-                        color: Colors.grey[700],
+                        color: context.tFg(Colors.grey[700]!),
                       ),
                     ),
                   ),
@@ -89,7 +91,7 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black87,
+                    color: context.tFg(Colors.black87),
                   ),
                 ),
                 SizedBox(height: context.h(8)),
@@ -101,7 +103,7 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
                           vertical: context.h(14)
                       ),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey[300]!),
+                        border: Border.all(color: context.tLine(Colors.grey[300]!)!),
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(context.r(8)),
                           bottomLeft: Radius.circular(context.r(8)),
@@ -141,21 +143,21 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
                               topRight: Radius.circular(context.r(8)),
                               bottomRight: Radius.circular(context.r(8)),
                             ),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)!),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.only(
                               topRight: Radius.circular(context.r(8)),
                               bottomRight: Radius.circular(context.r(8)),
                             ),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)!),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.only(
                               topRight: Radius.circular(context.r(8)),
                               bottomRight: Radius.circular(context.r(8)),
                             ),
-                            borderSide: const BorderSide(color: Colors.blue, width: 2),
+                            borderSide: BorderSide(color: context.tLine(Colors.blue), width: 2),
                           ),
                         ),
                         keyboardType: TextInputType.phone,
@@ -177,7 +179,7 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black87,
+                    color: context.tFg(Colors.black87),
                   ),
                 ),
                 SizedBox(height: context.h(8)),
@@ -191,15 +193,15 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(context.r(8)),
-                      borderSide: BorderSide(color: Colors.grey[300]!),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)!),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(context.r(8)),
-                      borderSide: BorderSide(color: Colors.grey[300]!),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)!),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(context.r(8)),
-                      borderSide: const BorderSide(color: Colors.blue, width: 2),
+                      borderSide: BorderSide(color: context.tLine(Colors.blue), width: 2),
                     ),
                   ),
                 ),
@@ -208,6 +210,6 @@ class ContactInfoSectionState extends State<ContactInfoSection> {
           ],
         ),
       ),
-    );
+    ));
   }
 }

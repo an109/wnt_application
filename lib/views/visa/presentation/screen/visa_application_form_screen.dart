@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../core/utils/storage/shared_preference.dart';
 import '../../../../injection_container.dart' as di;
@@ -241,7 +243,7 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
       ..showSnackBar(SnackBar(
         content: Text('${_errorText[field]}$who'),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: Colors.red.shade600,
+        backgroundColor: context.tBg(Colors.red.shade600),
       ));
   }
 
@@ -266,13 +268,13 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: VisaColors.title),
+          icon: Icon(Icons.arrow_back, color: context.tFg(VisaColors.title)),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
@@ -283,10 +285,10 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
                 onTap: _travellers.length >= _maxTravellers ? null : _addTraveller,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(color: VisaColors.primary, borderRadius: BorderRadius.circular(4)),
+                  decoration: BoxDecoration(color: context.tBg(VisaColors.primary), borderRadius: BorderRadius.circular(4)),
                   child: Row(
                     children: [
-                      const Icon(Icons.add, size: 14, color: Colors.white),
+                      Icon(Icons.add, size: 14, color: context.tFg(Colors.white)),
                       const SizedBox(width: 4),
                       Text('ADD TRAVELLER', style: visaText(9, weight: FontWeight.w700, color: Colors.white)),
                     ],
@@ -309,7 +311,7 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
           const SizedBox(height: 12),
           KeyedSubtree(key: ValueKey('traveller$_current'), child: _passportFields()),
           const SizedBox(height: 18),
-          const VisaSectionLabel(icon: Icons.flight_land, text: 'Travel details', iconColor: VisaColors.primary),
+          VisaSectionLabel(icon: Icons.flight_land, text: 'Travel details', iconColor: context.tFg(VisaColors.primary)),
           const SizedBox(height: 12),
           _tripFields(),
           KeyedSubtree(
@@ -318,7 +320,7 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
                 capitalization: TextCapitalization.words),
           ),
           const SizedBox(height: 18),
-          const VisaSectionLabel(icon: Icons.mail_outline, text: 'Contact details', iconColor: VisaColors.primary),
+          VisaSectionLabel(icon: Icons.mail_outline, text: 'Contact details', iconColor: context.tFg(VisaColors.primary)),
           const SizedBox(height: 12),
           _textField('email', 'Email (for visa updates)', _trip.email, (v) => _trip.email = v,
               keyboard: TextInputType.emailAddress),
@@ -329,8 +331,8 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
         top: false,
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, -2))],
           ),
           child: VisaPrimaryButton(label: 'Submit application', onPressed: _submit),
@@ -351,26 +353,26 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        gradient: const LinearGradient(colors: [Color(0xFFDDF1FB), Color(0xFFF4FAFE)]),
+        gradient: LinearGradient(colors: [context.tBg(Color(0xFFDDF1FB)), context.tBg(Color(0xFFF4FAFE))]),
         boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, 2))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (processing != null)
-            Container(
+            GlassCard(borderRadius: BorderRadius.circular(12), child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(12)),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.verified, size: 11, color: VisaColors.green),
+                  Icon(Icons.verified, size: 11, color: context.tFg(VisaColors.green)),
                   const SizedBox(width: 4),
                   Text('Approved in ~${processing.humanized}',
                       style: visaText(8, weight: FontWeight.w600, color: VisaColors.green)),
                 ],
               ),
-            ),
+            )),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -413,7 +415,7 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
                   padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: i == _current ? VisaColors.primary : Colors.transparent, width: 2),
+                    border: Border.all(color: context.tLine(i == _current ? VisaColors.primary : Colors.transparent), width: 2),
                   ),
                   child: CircleAvatar(
                     radius: 17,
@@ -431,8 +433,8 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
                 width: 38,
                 height: 38,
                 margin: const EdgeInsets.all(3),
-                decoration: const BoxDecoration(color: VisaColors.primary, shape: BoxShape.circle),
-                child: const Icon(Icons.person_add_alt_1, size: 18, color: Colors.white),
+                decoration: BoxDecoration(color: context.tBg(VisaColors.primary), shape: BoxShape.circle),
+                child: Icon(Icons.person_add_alt_1, size: 18, color: context.tFg(Colors.white)),
               ),
             ),
         ],
@@ -463,20 +465,20 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
         painter: _DashedBorderPainter(),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: const Color(0xFFF2FAFE), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(color: context.tBg(const Color(0xFFF2FAFE)), borderRadius: BorderRadius.circular(8)),
           child: Row(
             children: [
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(4), child: Container(
                 width: 40,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: VisaColors.primary.withOpacity(0.4)),
+                  border: Border.all(color: context.tLine(VisaColors.primary.withOpacity(0.4))),
                 ),
                 child: Icon(attached ? Icons.check : Icons.document_scanner_outlined,
-                    size: 18, color: attached ? VisaColors.green : VisaColors.primary),
-              ),
+                    size: 18, color: context.tFg(attached ? VisaColors.green : VisaColors.primary)),
+              )),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -592,13 +594,12 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
 
   Widget _box({required String field, required String label, required Widget child}) {
     final error = _errors.contains(field);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+    return GlassCard(borderRadius: BorderRadius.circular(4), margin: const EdgeInsets.only(bottom: 10), child: Container(
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: error ? Colors.red : const Color(0xFFE5E7EB), width: error ? 1 : 0.8),
+        border: Border.all(color: context.tLine(error ? Colors.red : const Color(0xFFE5E7EB)), width: error ? 1 : 0.8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -611,7 +612,7 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
           child,
         ],
       ),
-    );
+    ));
   }
 
   Widget _textField(
@@ -661,7 +662,7 @@ class _VisaApplicationFormScreenState extends State<VisaApplicationFormScreen> {
                       weight: FontWeight.w500, color: value.isEmpty ? const Color(0xFFBDBDBD) : VisaColors.title),
                 ),
               ),
-              if (dropdown) const Icon(Icons.keyboard_arrow_down, size: 18, color: VisaColors.primary),
+              if (dropdown) Icon(Icons.keyboard_arrow_down, size: 18, color: context.tFg(VisaColors.primary)),
             ],
           ),
         ),

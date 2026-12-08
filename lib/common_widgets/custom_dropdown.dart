@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class CustomDropdownSearch<T extends Object> extends StatefulWidget {
   final List<T> options;
   final String label;
@@ -96,7 +97,7 @@ class _CustomDropdownSearchState<T extends Object> extends State<CustomDropdownS
               width: size.width,
               child: Material(
                 elevation: 8,
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(12)),
                 clipBehavior: Clip.antiAlias,
                 child: SizedBox(
@@ -164,7 +165,7 @@ class _CustomDropdownSearchState<T extends Object> extends State<CustomDropdownS
                 ),
                 Icon(
                   _isDropdownOpen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                  color: const Color(0xffBCC1CA),
+                  color: context.tFg(Color(0xffBCC1CA)),
                   size: context.iconMedium,
                 ),
               ],
@@ -247,12 +248,12 @@ class _DropdownContentState<T> extends State<_DropdownContent<T>> {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: context.w(12)),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
-              color: Colors.grey.shade50,
+              border: Border(bottom: BorderSide(color: context.tLine(Colors.grey.shade200))),
+              color: context.tBg(Colors.grey.shade50),
             ),
             child: Row(
               children: [
-                Icon(Icons.search, size: context.iconSmall, color: Colors.grey.shade500),
+                Icon(Icons.search, size: context.iconSmall, color: context.tFg(Colors.grey.shade500)),
                 SizedBox(width: context.w(8)),
                 Expanded(
                   child: TextField(

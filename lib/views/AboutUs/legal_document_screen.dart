@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
@@ -44,7 +45,7 @@ class LegalDocumentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sections = document.sections;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,9 +84,9 @@ class LegalDocumentScreen extends StatelessWidget {
 }
 
 BoxDecoration _cardDecoration(BuildContext context) => BoxDecoration(
-  color: Colors.white,
+  color: context.tBg(Colors.white),
   borderRadius: BorderRadius.circular(context.fx(12)),
-  border: Border.all(color: _kCardLine),
+  border: Border.all(color: context.tLine(_kCardLine)),
   boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 6, offset: Offset(0, 2))],
 );
 
@@ -112,34 +113,34 @@ class _SummaryCard extends StatelessWidget {
                 leading: Container(
                   width: context.fx(6),
                   height: context.fx(6),
-                  decoration: const BoxDecoration(color: Color(0xFF16A34A), shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: context.tBg(Color(0xFF16A34A)), shape: BoxShape.circle),
                 ),
                 label: 'Active Version',
               ),
               _Chip(
                 color: const Color(0xFFEA580C),
                 background: const Color(0xFFFFF7ED),
-                leading: Icon(Icons.schedule_rounded, size: context.fx(12), color: const Color(0xFFEA580C)),
+                leading: Icon(Icons.schedule_rounded, size: context.fx(12), color: context.tFg(const Color(0xFFEA580C))),
                 label: '${document.readMinutes} min read',
               ),
             ],
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-            child: const Divider(height: 1, color: _kCardLine),
+            child: Divider(height: 1, color: context.tLine(_kCardLine)),
           ),
           Container(
             width: double.infinity,
             padding: EdgeInsets.all(context.fx(12)),
             decoration: BoxDecoration(
-              color: const Color(0xFFE3F0FD),
+              color: context.tBg(const Color(0xFFE3F0FD)),
               borderRadius: BorderRadius.circular(context.fx(10)),
-              border: Border.all(color: const Color(0xFFBFDBFE)),
+              border: Border.all(color: context.tLine(const Color(0xFFBFDBFE))),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.verified_user_rounded, size: context.fx(18), color: const Color(0xFF2563EB)),
+                Icon(Icons.verified_user_rounded, size: context.fx(18), color: context.tFg(const Color(0xFF2563EB))),
                 SizedBox(width: context.fx(8)),
                 Expanded(
                   child: Column(
@@ -151,7 +152,7 @@ class _SummaryCard extends StatelessWidget {
                           fontSize: context.ffs(12),
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.4,
-                          color: const Color(0xFF1E3A8A),
+                          color: context.tFg(const Color(0xFF1E3A8A)),
                         ),
                       ),
                       SizedBox(height: context.fx(4)),
@@ -160,7 +161,7 @@ class _SummaryCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.ffs(12.5),
                           height: 1.45,
-                          color: const Color(0xFF1E40AF),
+                          color: context.tFg(const Color(0xFF1E40AF)),
                         ),
                       ),
                     ],
@@ -188,9 +189,9 @@ class _Chip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(3)),
       decoration: BoxDecoration(
-        color: background,
+        color: context.tBg(background),
         borderRadius: BorderRadius.circular(context.fx(20)),
-        border: Border.all(color: color.withValues(alpha: 0.45)),
+        border: Border.all(color: context.tLine(color.withValues(alpha: 0.45))),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -199,7 +200,7 @@ class _Chip extends StatelessWidget {
           SizedBox(width: context.fx(5)),
           Text(
             label,
-            style: TextStyle(fontSize: context.ffs(11), fontWeight: FontWeight.w500, color: color),
+            style: TextStyle(fontSize: context.ffs(11), fontWeight: FontWeight.w500, color: context.tFg(color)),
           ),
         ],
       ),
@@ -222,7 +223,7 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final body = TextStyle(fontSize: context.ffs(13), height: 1.5, color: _kBody);
+    final body = TextStyle(fontSize: context.ffs(13), height: 1.5, color: context.tFg(_kBody));
     final gap = SizedBox(height: context.fx(10));
     return Container(
       padding: EdgeInsets.all(context.fx(14)),
@@ -238,12 +239,12 @@ class _SectionCard extends StatelessWidget {
                 height: context.fx(24),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
+                  color: context.tBg(accent.withValues(alpha: 0.14)),
                   borderRadius: BorderRadius.circular(context.fx(6)),
                 ),
                 child: Text(
                   '$number',
-                  style: TextStyle(fontSize: context.ffs(12), fontWeight: FontWeight.w700, color: accent),
+                  style: TextStyle(fontSize: context.ffs(12), fontWeight: FontWeight.w700, color: context.tFg(accent)),
                 ),
               ),
               SizedBox(width: context.fx(10)),
@@ -256,7 +257,7 @@ class _SectionCard extends StatelessWidget {
                       fontSize: context.ffs(15),
                       fontWeight: FontWeight.w600,
                       height: 1.3,
-                      color: kAccountInk,
+                      color: context.tFg(kAccountInk),
                     ),
                   ),
                 ),
@@ -271,9 +272,9 @@ class _SectionCard extends StatelessWidget {
               margin: EdgeInsets.only(left: context.fx(12)),
               padding: EdgeInsets.all(context.fx(10)),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: context.tBg(const Color(0xFFF8FAFC)),
                 borderRadius: BorderRadius.circular(context.fx(8)),
-                border: Border.all(color: _kCardLine),
+                border: Border.all(color: context.tLine(_kCardLine)),
               ),
               child: Text(
                 '"${section.quote}"',
@@ -285,7 +286,7 @@ class _SectionCard extends StatelessWidget {
             gap,
             Text(
               section.itemsHeading!,
-              style: TextStyle(fontSize: context.ffs(12.5), fontWeight: FontWeight.w600, color: kAccountInk),
+              style: TextStyle(fontSize: context.ffs(12.5), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
             ),
           ],
           if (section.items.isNotEmpty) ...[
@@ -303,13 +304,13 @@ class _SectionCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(top: context.fx(1)),
-                  child: Icon(Icons.info_outline_rounded, size: context.fx(14), color: const Color(0xFF4F46E5)),
+                  child: Icon(Icons.info_outline_rounded, size: context.fx(14), color: context.tFg(const Color(0xFF4F46E5))),
                 ),
                 SizedBox(width: context.fx(6)),
                 Expanded(
                   child: Text(
                     section.note!,
-                    style: TextStyle(fontSize: context.ffs(12), height: 1.45, color: const Color(0xFF4338CA)),
+                    style: TextStyle(fontSize: context.ffs(12), height: 1.45, color: context.tFg(const Color(0xFF4338CA))),
                   ),
                 ),
               ],
@@ -331,11 +332,11 @@ class _SectionCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.ffs(13),
                           fontWeight: FontWeight.w600,
-                          color: AppColors.AppBlue,
+                          color: context.tFg(AppColors.AppBlue),
                         ),
                       ),
                       SizedBox(width: context.fx(4)),
-                      Icon(Icons.arrow_forward_rounded, size: context.fx(14), color: AppColors.AppBlue),
+                      Icon(Icons.arrow_forward_rounded, size: context.fx(14), color: context.tFg(AppColors.AppBlue)),
                     ],
                   ),
                 ),
@@ -356,22 +357,22 @@ class _ItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = TextStyle(fontSize: context.ffs(12.5), height: 1.45, color: _kBody);
+    final text = TextStyle(fontSize: context.ffs(12.5), height: 1.45, color: context.tFg(_kBody));
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(left: context.fx(12)),
       padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(9)),
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.05),
+        color: context.tBg(accent.withValues(alpha: 0.05)),
         borderRadius: BorderRadius.circular(context.fx(8)),
-        border: Border.all(color: accent.withValues(alpha: 0.18)),
+        border: Border.all(color: context.tLine(accent.withValues(alpha: 0.18))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
             padding: EdgeInsets.only(top: context.fx(1)),
-            child: Icon(item.icon, size: context.fx(15), color: accent),
+            child: Icon(item.icon, size: context.fx(15), color: context.tFg(accent)),
           ),
           SizedBox(width: context.fx(8)),
           Expanded(
@@ -381,7 +382,7 @@ class _ItemTile extends StatelessWidget {
                   if (item.label != null)
                     TextSpan(
                       text: '${item.label}: ',
-                      style: const TextStyle(fontWeight: FontWeight.w600, color: kAccountInk),
+                      style: TextStyle(fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
                     ),
                   TextSpan(text: item.text),
                 ],

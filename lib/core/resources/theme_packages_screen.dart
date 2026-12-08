@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../views/MMT_Holiday/data/dummy.dart';
 import '../../views/MMT_Holiday/widget/holiday_package_card.dart';
@@ -20,12 +22,12 @@ class ThemePackagesScreen extends StatelessWidget {
     final packages = DummyData.packages.take(6).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.lightBg,
+      backgroundColor: context.tPage(AppColors.lightBg),
       appBar: AppBar(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          icon: Icon(Icons.arrow_back, color: context.tFg(AppColors.textPrimary)),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -36,21 +38,21 @@ class ThemePackagesScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.titleMedium,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
             ),
             Text(
               'Theme Packages',
               style: TextStyle(
                 fontSize: context.labelSmall,
-                color: AppColors.textSecondary,
+                color: context.tFg(AppColors.textSecondary),
               ),
             ),
           ],
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.filter_list, color: AppColors.textPrimary),
+            icon: Icon(Icons.filter_list, color: context.tFg(AppColors.textPrimary)),
             onPressed: () {
               _showFilterBottomSheet(context);
             },
@@ -80,7 +82,7 @@ class ThemePackagesScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.titleMedium,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.white,
+                              color: context.tFg(AppColors.white),
                             ),
                           ),
                           SizedBox(height: context.gapXXSmall),
@@ -88,7 +90,7 @@ class ThemePackagesScreen extends StatelessWidget {
                             'Explore our best ${themeName.toLowerCase()} packages',
                             style: TextStyle(
                               fontSize: context.bodySmall,
-                              color: AppColors.white.withOpacity(0.9),
+                              color: context.tFg(AppColors.white.withOpacity(0.9)),
                             ),
                           ),
                         ],
@@ -96,7 +98,7 @@ class ThemePackagesScreen extends StatelessWidget {
                     ),
                     Icon(
                       Icons.celebration,
-                      color: AppColors.white,
+                      color: context.tFg(AppColors.white),
                       size: context.iconLarge,
                     ),
                   ],
@@ -140,9 +142,11 @@ class ThemePackagesScreen extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
+      builder: (context) => GlassCard(borderRadius: BorderRadius.vertical(
+            top: Radius.circular(context.borderRadiusLarge),
+          ), child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.tBg(AppColors.white),
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(context.borderRadiusLarge),
           ),
@@ -155,7 +159,7 @@ class ThemePackagesScreen extends StatelessWidget {
               width: context.wp(10),
               height: context.hp(0.5),
               decoration: BoxDecoration(
-                color: AppColors.divider,
+                color: context.tBg(AppColors.divider),
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -164,7 +168,7 @@ class ThemePackagesScreen extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton(
-                    icon: Icon(Icons.close, color: AppColors.textPrimary),
+                    icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(AppColors.textPrimary))),
                     onPressed: () => Navigator.pop(context),
                   ),
                   Text(
@@ -172,18 +176,18 @@ class ThemePackagesScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.titleMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                      color: context.tFg(AppColors.textPrimary),
                     ),
                   ),
                 ],
               ),
             ),
-            Divider(color: AppColors.divider, height: 1),
+            Divider(color: context.tLine(AppColors.divider), height: 1),
             // Add filter options here
             SizedBox(height: context.gapMedium),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -195,7 +199,7 @@ class ThemePackagesScreen extends StatelessWidget {
         builder: (context) => Scaffold(
           appBar: AppBar(
             title: Text(package.title),
-            backgroundColor: AppColors.white,
+            backgroundColor: context.tPage(AppColors.white),
           ),
           body: Center(
             child: Text(

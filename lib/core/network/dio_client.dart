@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 import 'dart:developer' as developer;
 
@@ -23,15 +24,20 @@ class DioClient {
       },
     ),
   ) {
-    _dio.interceptors.add(
-      LogInterceptor(
-        requestBody: true,
-        responseBody: true,
-        error: true,
-        requestHeader: true,
-        responseHeader: false,
-      ),
-    );
+    // Logging every request/response body stringifies large JSON (flight
+    // and hotel searches) on the UI thread and leaks auth headers to the
+    // device log — debug builds only.
+    if (kDebugMode) {
+      _dio.interceptors.add(
+        LogInterceptor(
+          requestBody: true,
+          responseBody: true,
+          error: true,
+          requestHeader: true,
+          responseHeader: false,
+        ),
+      );
+    }
 
     _dio.interceptors.add(
       InterceptorsWrapper(
@@ -54,69 +60,102 @@ class DioClient {
               return handler.next(e);
             }
 
+            // A request that was already retried with a fresh token and is
+            // still 401 is not a session problem (e.g. an endpoint the user
+            // can't access): pass the error on, don't refresh/log out again.
+            if (e.requestOptions.extra['_authRetried'] == true) {
+              return handler.next(e);
+            }
+
             if (_isRefreshing) {
               _pendingRequests.add((handler: handler, error: e));
               return;
             }
 
             _isRefreshing = true;
+            final prefs = sl<PreferencesManager>();
+            final refreshToken = prefs.getRefreshToken();
+            final storedUserId = prefs.getUserId();
+
+            if (refreshToken == null || refreshToken.isEmpty) {
+              _isRefreshing = false;
+              _rejectPending();
+              return handler.next(e);
+            }
+
+            // 1) Refresh the access token.
+            String? newAccessToken;
             try {
-              final prefs = sl<PreferencesManager>();
-              final refreshToken = prefs.getRefreshToken();
-              final storedUserId = prefs.getUserId();
-
-              if (refreshToken == null || refreshToken.isEmpty) {
-                _isRefreshing = false;
-                _rejectPending();
-                return handler.next(e);
-              }
-
               final refreshDio = Dio();
               final refreshResponse = await refreshDio.post(
                 Urls.tokenRefresh,
                 data: {'refresh': refreshToken},
                 options: Options(headers: {'Content-Type': 'application/json'}),
               );
-
-              final newAccessToken = refreshResponse.data['access'] as String?;
-              if (newAccessToken == null) {
-                _isRefreshing = false;
-                _rejectPending();
-                return handler.next(e);
+              newAccessToken = refreshResponse.data['access'] as String?;
+              // Simple JWT with ROTATE_REFRESH_TOKENS returns a new refresh
+              // token and blacklists the old one. It must be stored, or the
+              // next refresh is rejected and the user gets signed out.
+              final rotated = refreshResponse.data['refresh'];
+              if (rotated is String && rotated.isNotEmpty) {
+                await prefs.saveRefreshToken(rotated);
               }
-
-              // Verify the refreshed token belongs to the same user.
-              final newTokenUserId = _userIdFromJwt(newAccessToken);
-              if (storedUserId != null && newTokenUserId != null && newTokenUserId != storedUserId) {
-                developer.log(
-                  'Token refresh returned a different user '
-                  '(stored=$storedUserId, token=$newTokenUserId). Forcing logout.',
-                  name: 'auth',
-                );
-                _isRefreshing = false;
-                _rejectPending();
+            } on DioException catch (re) {
+              _isRefreshing = false;
+              _rejectPending();
+              // Only a definite rejection of the refresh token ends the
+              // session. Timeouts, no network, 5xx… keep the user signed in.
+              final code = re.response?.statusCode;
+              if (code == 400 || code == 401) {
+                developer.log('Refresh token rejected ($code). Logging out.', name: 'auth');
                 await prefs.clearToken();
                 await prefs.clearUserData();
                 await prefs.clearAuth();
-                return handler.next(e);
               }
-
-              await prefs.saveToken(newAccessToken, isNewSession: false);
-              _isRefreshing = false;
-
-              _retryPending(newAccessToken);
-
-              final retryOptions = e.requestOptions;
-              retryOptions.headers['Authorization'] = 'Bearer $newAccessToken';
-              final retryResponse = await _dio.fetch(retryOptions);
-              return handler.resolve(retryResponse);
+              return handler.next(e);
             } catch (_) {
               _isRefreshing = false;
               _rejectPending();
-              final prefs = sl<PreferencesManager>();
+              return handler.next(e);
+            }
+
+            if (newAccessToken == null) {
+              _isRefreshing = false;
+              _rejectPending();
+              return handler.next(e);
+            }
+
+            // Verify the refreshed token belongs to the same user.
+            final newTokenUserId = _userIdFromJwt(newAccessToken);
+            if (storedUserId != null && newTokenUserId != null && newTokenUserId != storedUserId) {
+              developer.log(
+                'Token refresh returned a different user '
+                '(stored=$storedUserId, token=$newTokenUserId). Forcing logout.',
+                name: 'auth',
+              );
+              _isRefreshing = false;
+              _rejectPending();
               await prefs.clearToken();
               await prefs.clearUserData();
               await prefs.clearAuth();
+              return handler.next(e);
+            }
+
+            await prefs.saveToken(newAccessToken, isNewSession: false);
+            _isRefreshing = false;
+            _retryPending(newAccessToken);
+
+            // 2) Retry the original request. Its failure is that request's
+            // own error, never a reason to sign the user out.
+            final retryOptions = e.requestOptions;
+            retryOptions.headers['Authorization'] = 'Bearer $newAccessToken';
+            retryOptions.extra['_authRetried'] = true;
+            try {
+              final retryResponse = await _dio.fetch(retryOptions);
+              return handler.resolve(retryResponse);
+            } on DioException catch (retryError) {
+              return handler.next(retryError);
+            } catch (_) {
               return handler.next(e);
             }
           }
@@ -152,6 +191,7 @@ class DioClient {
     for (final p in pending) {
       final opts = p.error.requestOptions;
       opts.headers['Authorization'] = 'Bearer $newToken';
+      opts.extra['_authRetried'] = true;
       _dio.fetch(opts).then(
         (r) => p.handler.resolve(r),
         onError: (e) => p.handler.next(e is DioException ? e : p.error),

@@ -5,6 +5,8 @@ import 'dart:ui';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -292,7 +294,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                   onTap: () => Navigator.of(context).maybePop(),
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: context.fx(6)),
-                    child: Icon(Icons.arrow_back, size: context.fx(24), color: Colors.black),
+                    child: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(Colors.black)),
                   ),
                 ),
               ),
@@ -302,16 +304,23 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                 style: TextStyle(
                   fontSize: context.ffs(20),
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               const Spacer(),
               const CurrencyChip(),
               SizedBox(width: context.fx(16)),
-              SvgPicture.asset(
+              context.isDarkMode
+                // Dark: dedicated dark-mode bell (orange dot built in).
+                ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(24), height: context.fx(24))
+                : SvgPicture.asset(
                 'assets/home/notification.svg',
                 width: context.fx(24),
                 height: context.fx(24),
+                // Dark mode: black bell → white, orange dot kept.
+                colorMapper: context.isDarkMode
+                    ? const _InkColorMapper(Colors.white)
+                    : null,
               ),
             ],
           ),
@@ -333,7 +342,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
               'assets/NewIcons/arrowBack.png',
               width: context.w(17),
               height: context.w(17),
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
           SizedBox(width: context.w(14)),
@@ -342,7 +351,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w600,
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
         ],
@@ -384,21 +393,21 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
       return Container(
         padding: EdgeInsets.all(context.w(4)),
         decoration: BoxDecoration(
-          color: const Color(0xFFF3F3F4),
+          color: context.tBg(const Color(0xFFF3F3F4)),
           borderRadius: radius,
         ),
         child: row,
       );
     }
 
-    return Container(
+    return GlassTrack(borderRadius: BorderRadius.circular(context.fx(26)), child: Container(
       padding: EdgeInsets.all(context.fx(8)),
       decoration: BoxDecoration(
-        color: _kTrackBg,
+        color: context.isDarkMode ? Colors.transparent : _kTrackBg,
         borderRadius: BorderRadius.circular(context.fx(26)),
       ),
       child: row,
-    );
+    ));
   }
 
   Widget _serviceButton(
@@ -414,13 +423,13 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
+      child: GlassPill(selected: selected, borderRadius: BorderRadius.circular(context.r(24)), child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.symmetric(vertical: context.h(10)),
         decoration: BoxDecoration(
-          color: selected ? Colors.white : Colors.transparent,
+          color: context.isDarkMode ? Colors.transparent : (selected ? Colors.white : Colors.transparent),
           borderRadius: BorderRadius.circular(context.r(24)),
-          boxShadow: selected
+          boxShadow: selected && !context.isDarkMode
               ? [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.10),
@@ -438,23 +447,23 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                 iconAsset,
                 width: context.w(11),
                 height: context.w(11),
-                color: tint,
+                color: context.tFg(tint),
                 fit: BoxFit.contain,
               )
             else if (icon != null)
-              Icon(icon, size: context.w(14), color: tint),
+              Icon(icon, size: context.w(14), color: context.tFg(tint)),
             SizedBox(width: context.w(6)),
             Text(
               label,
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w600,
-                color: selected ? AppColors.AppBlue : idle,
+                color: context.tFg(selected ? AppColors.AppBlue : idle),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -502,19 +511,19 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(
               horizontal: context.w(12),
               vertical: context.h(12),
             ),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.tBg(AppColors.white),
               borderRadius: BorderRadius.circular(context.fx(12)),
               border: selected
-                  ? Border.all(color: AppColors.AppBlue.withValues(alpha: 0.5))
+                  ? Border.all(color: context.tLine(AppColors.AppBlue.withValues(alpha: 0.5)))
                   : null,
-              boxShadow: kRaisedCardShadow,
+              boxShadow: context.isDarkMode ? kRaisedCardShadowDark : kRaisedCardShadow,
               // boxShadow: [
               //   BoxShadow(
               //     color: Colors.black.withValues(alpha: 0.06),
@@ -530,7 +539,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       ? Icons.radio_button_checked_rounded
                       : Icons.radio_button_off_rounded,
                   size: context.w(16),
-                  color: selected ? AppColors.AppBlue : const Color(0xFFB0B6C0),
+                  color: context.tFg(selected ? AppColors.AppBlue : const Color(0xFFB0B6C0)),
                 ),
                 SizedBox(width: context.w(12)),
                 Expanded(
@@ -548,7 +557,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                               style: TextStyle(
                                 fontSize: context.fs(12),
                                 fontWeight: FontWeight.w600,
-                                color: selected ? AppColors.AppBlue : _ink,
+                                color: context.tFg(selected ? AppColors.AppBlue : _ink),
                               ),
                             ),
                           ),
@@ -560,7 +569,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                                 vertical: context.h(2),
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.orange,
+                                color: context.tBg(AppColors.orange),
                                 borderRadius: BorderRadius.circular(
                                   context.r(8),
                                 ),
@@ -568,7 +577,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                               child: Text(
                                 badge,
                                 style: TextStyle(
-                                  color: AppColors.white,
+                                  color: context.tFg(AppColors.white),
                                   fontSize: context.fs(7),
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -585,7 +594,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                         style: TextStyle(
                           fontSize: context.fs(8),
                           fontWeight: FontWeight.w600,
-                          color: _muted,
+                          color: context.tFg(_muted),
                         ),
                       ),
                     ],
@@ -593,7 +602,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                 ),
               ],
             ),
-          ),
+          )),
         ],
       ),
     );
@@ -602,9 +611,9 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
   // -------------------------------------------------------- FROM/TO CARD
 
   BoxDecoration get _cardDecoration => BoxDecoration(
-    color: AppColors.white,
+    color: context.tBg(AppColors.white),
     borderRadius: BorderRadius.circular(context.fx(12)),
-    boxShadow: kRaisedCardShadow,
+    boxShadow: context.isDarkMode ? kRaisedCardShadowDark : kRaisedCardShadow,
   );
 
   Widget _buildLocationsCard(BuildContext context) {
@@ -613,7 +622,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
         _locationRow(
           context,
           icon: null,
-          iconColor: AppColors.AppBlue,
+          iconColor: context.tFg(AppColors.AppBlue),
           label: 'FROM',
           value: _selectedPickup?.label,
           placeholder: 'Enter your current location',
@@ -622,22 +631,22 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
         SizedBox(height: context.h(7)),
         Divider(
           height: 0.2,
-          color: _stroke.withValues(alpha: 0.3),
+          color: context.tLine(_stroke.withValues(alpha: 0.3)),
           indent: context.w(1),
         ),
         SizedBox(height: context.h(7)),
         _locationRow(
           context,
           icon: null,
-          iconColor: AppColors.orange,
+          iconColor: context.tFg(AppColors.orange),
           label: 'TO',
           value: _selectedDropoff?.label,
           placeholder: 'Enter drop address',
           onTap: () => _openLocationSearch(startWithPickup: false),
-          trailing: _addStopButton(context),
+          // trailing: _addStopButton(context),
         ),
         if (!widget.isOneWay) ...[
-          Divider(height: 0.7, color: _stroke.withValues(alpha: 0.3), indent: context.w(1)),
+          Divider(height: 0.7, color: context.tLine(_stroke.withValues(alpha: 0.3)), indent: context.w(1)),
           SizedBox(height: context.h(4)),
           _returnToPickupRow(context),
         ],
@@ -649,7 +658,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
     final connectorAsset =
     widget.isOneWay ? 'assets/Newimage/locate.png' : 'assets/Newimage/Rlocate.png';
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       decoration: _cardDecoration,
       padding: EdgeInsets.symmetric(horizontal: context.w(14)),
       child: Stack(
@@ -686,7 +695,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                 height: context.w(28),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -702,7 +711,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                     'assets/NewIcons/flip.png',
                     width: context.w(11),
                     height: context.w(11),
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ),
@@ -710,7 +719,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
           ),
         ],
       ),
-    );
+    ));
   }
   Widget _locationRow(
     BuildContext context, {
@@ -730,10 +739,10 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
             iconAsset,
             width: context.w(18),
             height: context.w(18),
-            color: iconColor,
+            color: context.tFg(iconColor),
           )
         : icon != null
-        ? Icon(icon, size: context.w(18), color: iconColor)
+        ? Icon(icon, size: context.w(18), color: context.tFg(iconColor))
         : null;
     return InkWell(
       onTap: onTap,
@@ -752,7 +761,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                     style: TextStyle(
                       fontSize: context.fs(9),
                       fontWeight: FontWeight.w800,
-                      color: _muted,
+                      color: context.tFg(_muted),
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -764,7 +773,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: value != null ? _ink : Colors.grey.shade400,
+                      color: context.tFg(value != null ? _ink : Colors.grey.shade400),
                     ),
                   ),
                 ],
@@ -797,10 +806,10 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
               height: context.w(14),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.AppBlue,
+                color: context.tBg(AppColors.AppBlue),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.add, size: context.w(10), color: Colors.white),
+              child: Icon(Icons.add, size: context.w(10), color: context.tFg(Colors.white)),
             ),
             SizedBox(width: context.w(5)),
             Text(
@@ -808,7 +817,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w400,
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
                 decoration: TextDecoration.underline,
                 decorationColor: AppColors.AppBlue,
               ),
@@ -844,7 +853,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       style: TextStyle(
                         fontSize: context.fs(9),
                         fontWeight: FontWeight.w800,
-                        color: _muted,
+                        color: context.tFg(_muted),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -859,12 +868,12 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       //   borderRadius: BorderRadius.circular(context.r(6)),
                       // ),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
                           colors: [
-                            Color(0xFF80DAFF),
-                            Color(0xFF00A1E4),
+                            context.tBg(Color(0xFF80DAFF)),
+                            context.tBg(Color(0xFF00A1E4)),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(context.r(8)),
@@ -872,7 +881,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       child: Text(
                         'Round Trip',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           fontSize: context.fs(8),
                           fontWeight: FontWeight.w700,
                         ),
@@ -888,7 +897,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
-                    color: _ink,
+                    color: context.tFg(_ink),
                   ),
                 ),
               ],
@@ -971,7 +980,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
     columns.add(_columnDivider(context));
     columns.add(Expanded(child: _travellersColumn(context)));
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       decoration: _cardDecoration,
       padding: EdgeInsets.symmetric(
         horizontal: context.w(12),
@@ -983,7 +992,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
           children: columns,
         ),
       ),
-    );
+    ));
   }
 
   Widget _travellersColumn(BuildContext context) {
@@ -999,7 +1008,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
             style: TextStyle(
               fontSize: context.fs(9),
               fontWeight: FontWeight.w800,
-              color: _muted,
+              color: context.tFg(_muted),
               letterSpacing: 0.5,
             ),
           ),
@@ -1009,7 +1018,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
               Icon(
                 Icons.person_rounded,
                 size: context.w(24),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
               SizedBox(width: context.w(8)),
               Text(
@@ -1017,7 +1026,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: _ink,
+                  color: context.tFg(_ink),
                 ),
               ),
             ],
@@ -1029,7 +1038,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
 
   Widget _columnDivider(BuildContext context) => Container(
     width: 1,
-    color: _stroke,
+    color: context.tBg(_stroke),
     margin: EdgeInsets.symmetric(horizontal: context.w(8)),
   );
 
@@ -1057,7 +1066,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                   style: TextStyle(
                     fontSize: context.fs(9),
                     fontWeight: FontWeight.w800,
-                    color: _muted,
+                    color: context.tFg(_muted),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -1071,7 +1080,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                   'assets/NewIcons/departureCalendar.png',
                 width: context.w(24),
                 height: context.h(24),
-              color: AppColors.AppBlue,
+              color: context.tFg(AppColors.AppBlue),
               ),
               SizedBox(width: context.w(10),),
               Flexible(
@@ -1086,7 +1095,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w700,
-                      color: _ink,
+                      color: context.tFg(_ink),
                     ),
                   ),
                   SizedBox(height: context.h(2),),
@@ -1094,7 +1103,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                     _formatTime(time),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(11), color: _muted),
+                    style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
                   ),
                 ],
               ),
@@ -1190,8 +1199,8 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
           height: context.fx(42) - (shineWidth * 2),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.orange,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(AppColors.orange),
+              foregroundColor: context.tFg(Colors.white),
               elevation: 6,
               shadowColor: AppColors.orange.withValues(alpha: 0.45),
               disabledBackgroundColor: AppColors.orange.withValues(alpha: 0.85),
@@ -1221,11 +1230,11 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                           style: TextStyle(
                             fontSize: context.ffs(14),
                             fontWeight: FontWeight.w500,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                         SizedBox(width: context.fx(10)),
-                        Icon(Icons.arrow_forward, size: context.fx(18), color: Colors.white),
+                        Icon(Icons.arrow_forward, size: context.fx(18), color: context.tFg(Colors.white)),
                       ],
                     ),
                   ),
@@ -1245,8 +1254,8 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
         child: ElevatedButton(
           onPressed: _isSearching ? null : _performSearch,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.OrangeColor,
-            foregroundColor: Colors.white,
+            backgroundColor: context.tBg(AppColors.OrangeColor),
+            foregroundColor: context.tFg(Colors.white),
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(context.r(8)),
@@ -1277,7 +1286,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       'assets/NewIcons/arrowForward.png',
                       width: context.w(9.54),
                       height: context.w(13),
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ],
                 ),
@@ -1289,9 +1298,9 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
   void _performSearch() async {
     if (_selectedPickup == null || _selectedDropoff == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please select pickup and drop-off locations'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -1369,7 +1378,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(_friendlySearchError(state.dataState.error)),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
           ),
         );
       }
@@ -1423,7 +1432,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       width: context.w(83),
                       height: context.h(6),
                       decoration: BoxDecoration(
-                        color: _stroke.withValues(alpha: 0.5),
+                        color: context.tBg(_stroke.withValues(alpha: 0.5)),
                         borderRadius: BorderRadius.circular(context.r(24)),
                       ),
                     ),
@@ -1431,14 +1440,14 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                   SizedBox(height: context.h(12)),
                   Text(
                     "Select",
-                    style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: _ink),
+                    style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(_ink)),
                   ),
                   SizedBox(height: context.h(12)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       "Travellers",
-                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w800, color: _ink),
+                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w800, color: context.tFg(_ink)),
                     ),
                   ),
                   SizedBox(height: context.h(16)),
@@ -1452,7 +1461,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                             height: context.h(44),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF3F4F6),
+                              color: context.tBg(const Color(0xFFF3F4F6)),
                               borderRadius: BorderRadius.circular(context.r(10)),
                             ),
 
@@ -1471,7 +1480,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                                 ),
                                 Text(
                                   '$tempPassengerCount',
-                                  style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w700, color: _ink),
+                                  style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w700, color: context.tFg(_ink)),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(4.0),
@@ -1494,7 +1503,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                     height: context.h(44),
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.orange,
+                        backgroundColor: context.tBg(AppColors.orange),
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
                       ),
@@ -1504,7 +1513,7 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
                       },
                       child: Text(
                         "DONE",
-                        style: TextStyle(color: Colors.white, fontSize: context.fs(14), fontWeight: FontWeight.w600, letterSpacing: 0.5),
+                        style: TextStyle(color: context.tFg(Colors.white), fontSize: context.fs(14), fontWeight: FontWeight.w600, letterSpacing: 0.5),
                       ),
                     ),
                   ),
@@ -1520,12 +1529,12 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
   Widget _counterBox(BuildContext context, {required IconData icon, required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         width: context.w(80),
         height: context.h(40),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
           boxShadow: [
             BoxShadow(
@@ -1535,8 +1544,8 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
             ),
           ],
         ),
-        child: Icon(icon, size: context.w(15), color: AppColors.AppBlue),
-      ),
+        child: Icon(icon, size: context.w(15), color: context.tFg(AppColors.AppBlue)),
+      )),
     );
   }
 
@@ -1544,5 +1553,24 @@ class _TransportBookingCardState extends State<TransportBookingCard> {
     final hour = time.hour.toString().padLeft(2, '0');
     final minute = time.minute.toString().padLeft(2, '0');
     return "$hour:$minute";
+  }
+}
+
+
+/// Recolours the black parts of an SVG (keeps accent colours).
+class _InkColorMapper extends ColorMapper {
+  const _InkColorMapper(this.ink);
+
+  final Color ink;
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final isBlack = color.r < 0.1 && color.g < 0.1 && color.b < 0.1;
+    return isBlack ? ink.withValues(alpha: color.a) : color;
   }
 }

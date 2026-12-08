@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -232,7 +234,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
               result.error?.message ?? 'Failed to search flights',
               style: TextStyle(fontSize: context.bodyMedium),
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
           ),
         );
       }
@@ -244,7 +246,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
             'Error: $e',
             style: TextStyle(fontSize: context.bodyMedium),
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
     } finally {
@@ -267,7 +269,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
             style: TextStyle(
               fontSize: context.ffs(20),
               fontWeight: FontWeight.w500,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
         ),
@@ -306,14 +308,14 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
     return GestureDetector(
       onTap: () => _repeatSearch(index),
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         width: context.fx(213),
         padding: EdgeInsets.symmetric(
           horizontal: context.fx(12),
           vertical: context.fx(10),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.fx(12)),
           boxShadow: const [
             BoxShadow(
@@ -333,7 +335,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
               style: TextStyle(
                 fontSize: context.fs(9.5),
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF74777E),
+                color: context.tFg(Color(0xFF74777E)),
                 letterSpacing: 0.4,
               ),
             ),
@@ -344,13 +346,13 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
 
                 SizedBox(width: context.fx(16)),
                 Expanded(
-                  child: Container(height: 1, color: AppColors.OrangeColor),
+                  child: Container(height: 1, color: context.tBg(AppColors.OrangeColor)),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: context.fx(4)),
@@ -362,7 +364,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
                   ),
                 ),
                 Expanded(
-                  child: Container(height: 1, color: AppColors.OrangeColor),
+                  child: Container(height: 1, color: context.tBg(AppColors.OrangeColor)),
                 ),
                 SizedBox(width: context.fx(16)),
 
@@ -371,7 +373,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ],
@@ -388,7 +390,7 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF44474E),
+                      color: context.tFg(Color(0xFF44474E)),
                     ),
                   ),
                 ),
@@ -406,21 +408,21 @@ class _RecentSearchesSectionState extends State<RecentSearchesSection>
                   Container(
                     width: context.fx(20),
                     height: context.fx(20),
-                    decoration: const BoxDecoration(
-                      color: AppColors.textPrimary,
+                    decoration: BoxDecoration(
+                      color: context.tBg(AppColors.textPrimary),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.arrow_forward,
                       size: context.w(12),
-                      color: AppColors.white,
+                      color: context.tFg(AppColors.white),
                     ),
                   ),
               ],
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

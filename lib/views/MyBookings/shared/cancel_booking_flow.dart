@@ -5,6 +5,7 @@ import '../../../core/resources/app_colours.dart';
 import 'cancellation_service.dart';
 import 'trip_detail_widgets.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// All info needed to cancel + refund a booking.
 class CancelBookingParams {
   final String bookingType;
@@ -71,7 +72,7 @@ Future<bool?> showCancelAndRefundSheet(
   return showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.white,
+    backgroundColor: context.tBg(Colors.white),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -109,7 +110,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
                 width: context.fx(40),
                 height: context.fx(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE0E0E0),
+                  color: context.tBg(Color(0xFFE0E0E0)),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -146,7 +147,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           style: TextStyle(
             fontSize: context.ffs(18),
             fontWeight: FontWeight.w700,
-            color: kInk,
+            color: context.tFg(kInk),
           ),
         ),
         SizedBox(height: context.fx(6)),
@@ -154,7 +155,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           'Are you sure you want to cancel your booking for ${p.route}?',
           style: TextStyle(
             fontSize: context.ffs(14),
-            color: const Color(0xFF4B5563),
+            color: context.tFg(Color(0xFF4B5563)),
           ),
         ),
         SizedBox(height: context.fx(4)),
@@ -162,14 +163,14 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           'Ref: ${p.bookingId} · ${p.detail}',
           style: TextStyle(
             fontSize: context.ffs(13),
-            color: kMuted,
+            color: context.tFg(kMuted),
           ),
         ),
         if (p.apiBookingType == 'flight') ...[
           SizedBox(height: context.fx(6)),
           Text(
             'Cancellation charges as per airline policy will apply.',
-            style: TextStyle(fontSize: context.ffs(12), color: const Color(0xFF9CA3AF)),
+            style: TextStyle(fontSize: context.ffs(12), color: context.tFg(Color(0xFF9CA3AF))),
           ),
         ],
         if (p.amount > 0) ...[
@@ -177,9 +178,9 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           Container(
             padding: EdgeInsets.all(context.fx(12)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFB),
+              color: context.tBg(Color(0xFFF9FAFB)),
               borderRadius: BorderRadius.circular(context.fx(8)),
-              border: Border.all(color: const Color(0xFFE5E7EB)),
+              border: Border.all(color: context.tLine(Color(0xFFE5E7EB))),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,7 +190,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
                   style: TextStyle(
                     fontSize: context.ffs(13),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF374151),
+                    color: context.tFg(Color(0xFF374151)),
                   ),
                 ),
                 SizedBox(height: context.fx(8)),
@@ -205,7 +206,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
                   value: 'original_payment',
                   label: 'Refund to Original Payment Method',
                   hint: 'Platform fee applies',
-                  hintColor: const Color(0xFF9CA3AF),
+                  hintColor: context.tFg(Color(0xFF9CA3AF)),
                 ),
               ],
             ),
@@ -218,8 +219,8 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context, false),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF374151),
-                  side: const BorderSide(color: Color(0xFFD1D5DB)),
+                  foregroundColor: context.tFg(Color(0xFF374151)),
+                  side:  BorderSide(color: context.tLine(Color(0xFFD1D5DB))),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.fx(8))),
                   minimumSize: Size.fromHeight(context.fx(46)),
@@ -238,7 +239,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
               child: FilledButton(
                 onPressed: _handleCancelAndRefund,
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFDC2626),
+                  backgroundColor: context.tBg(Color(0xFFDC2626)),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.fx(8))),
                   minimumSize: Size.fromHeight(context.fx(46)),
@@ -276,7 +277,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
                   ? Icons.radio_button_checked
                   : Icons.radio_button_off,
               size: context.fx(20),
-              color: _refundMethod == value ? AppColors.AppBlue : kMuted,
+              color: context.tFg(_refundMethod == value ? AppColors.AppBlue : kMuted),
             ),
             SizedBox(width: context.fx(8)),
             Expanded(
@@ -285,7 +286,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
                   text: label,
                   style: TextStyle(
                     fontSize: context.ffs(14),
-                    color: kInk,
+                    color: context.tFg(kInk),
                   ),
                   children: [
                     TextSpan(
@@ -293,7 +294,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
                       style: TextStyle(
                         fontSize: context.ffs(12),
                         fontWeight: FontWeight.w500,
-                        color: hintColor,
+                        color: context.tFg(hintColor),
                       ),
                     ),
                   ],
@@ -324,7 +325,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
             style: TextStyle(
               fontSize: context.ffs(14),
               fontWeight: FontWeight.w500,
-              color: kMuted,
+              color: context.tFg(kMuted),
             ),
           ),
         ],
@@ -353,7 +354,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           style: TextStyle(
             fontSize: context.ffs(18),
             fontWeight: FontWeight.w700,
-            color: ok ? kGreen : const Color(0xFFDC2626),
+            color: context.tFg(ok ? kGreen : const Color(0xFFDC2626)),
           ),
         ),
         SizedBox(height: context.fx(8)),
@@ -361,7 +362,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           message,
           style: TextStyle(
             fontSize: context.ffs(14),
-            color: const Color(0xFF374151),
+            color: context.tFg(Color(0xFF374151)),
           ),
         ),
         if (ok && refundAmt > 0) ...[
@@ -369,9 +370,9 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           Container(
             padding: EdgeInsets.all(context.fx(12)),
             decoration: BoxDecoration(
-              color: const Color(0xFFF0FDF4),
+              color: context.tBg(Color(0xFFF0FDF4)),
               borderRadius: BorderRadius.circular(context.fx(8)),
-              border: Border.all(color: const Color(0xFFBBF7D0)),
+              border: Border.all(color: context.tLine(Color(0xFFBBF7D0))),
             ),
             child: Column(
               children: [
@@ -396,7 +397,7 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           child: FilledButton(
             onPressed: () => Navigator.pop(context, ok),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.AppBlue,
+              backgroundColor: context.tBg(AppColors.AppBlue),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.fx(8))),
               padding: EdgeInsets.symmetric(
@@ -425,13 +426,13 @@ class _CancelRefundSheetState extends State<_CancelRefundSheet> {
           Text(label,
               style: TextStyle(
                 fontSize: context.ffs(13),
-                color: muted ? kMuted : kInk,
+                color: context.tFg(muted ? kMuted : kInk),
               )),
           Text(value,
               style: TextStyle(
                 fontSize: context.ffs(13),
                 fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-                color: muted ? kMuted : kInk,
+                color: context.tFg(muted ? kMuted : kInk),
               )),
         ],
       ),

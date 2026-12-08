@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -146,14 +148,14 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
     final numberFormat = NumberFormat('#,##0');
     final df = DateFormat('dd MMM yyyy');
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
+      backgroundColor: context.tPage(const Color(0xFFF5F6FA)),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        leading: BackButton(color: _brandBlue),
+        leading: BackButton(color: context.tFg(_brandBlue)),
         title: Text(
           'Review & Pay',
-          style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w700, color: Colors.black87),
+          style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w700, color: context.tFg(Colors.black87)),
         ),
       ),
       body: SafeArea(
@@ -169,11 +171,11 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(widget.policy.planName,
-                        style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: Colors.black87)),
+                        style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: context.tFg(Colors.black87))),
                     SizedBox(height: context.h(4)),
                     Text(
                       '${df.format(widget.request.startDate)} - ${df.format(widget.request.endDate)} · ${widget.request.destination}',
-                      style: TextStyle(fontSize: context.fs(11), color: Colors.grey.shade700),
+                      style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.grey.shade700)),
                     ),
                   ],
                 ),
@@ -233,16 +235,16 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                 child: Row(
                   children: [
                     Text('Total Premium',
-                        style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: Colors.black87)),
+                        style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: context.tFg(Colors.black87))),
                     const Spacer(),
                     Text(PaymentGatewayService.aedDisplay(widget.totalAmount.toDouble()) ?? '₹${numberFormat.format(widget.totalAmount)}',
-                        style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _accentOrange)),
+                        style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(_accentOrange))),
                   ],
                 ),
               ),
               SizedBox(height: context.h(16)),
               Text('Choose Payment Method',
-                  style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: Colors.black87)),
+                  style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: context.tFg(Colors.black87))),
               SizedBox(height: context.h(10)),
               _paymentMethodTile(
                 context,
@@ -298,9 +300,9 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
                 child: ElevatedButton(
                   onPressed: (_isProcessing || _selectedMethod == null) ? null : _pay,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _accentOrange,
+                    backgroundColor: context.tBg(_accentOrange),
                     disabledBackgroundColor: Colors.grey.shade300,
-                    foregroundColor: Colors.white,
+                    foregroundColor: context.tFg(Colors.white),
                     padding: EdgeInsets.symmetric(vertical: context.h(14)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
                     elevation: 0,
@@ -326,23 +328,23 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
   }
 
   Widget _card(BuildContext context, {required String title, required Widget child}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: _brandBlue)),
+          Text(title, style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(_brandBlue))),
           SizedBox(height: context.h(8)),
           child,
         ],
       ),
-    );
+    ));
   }
 
   Widget _kv(BuildContext context, String label, String value) {
@@ -353,11 +355,11 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
         children: [
           SizedBox(
             width: context.w(90),
-            child: Text(label, style: TextStyle(fontSize: context.fs(11), color: Colors.grey.shade600)),
+            child: Text(label, style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.grey.shade600))),
           ),
           Expanded(
             child: Text(value.isEmpty ? '—' : value,
-                style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: Colors.black87)),
+                style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(Colors.black87))),
           ),
         ],
       ),
@@ -377,24 +379,24 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
       child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: isSelected ? _brandBlue.withOpacity(0.05) : Colors.white,
+          color: context.tBg(isSelected ? _brandBlue.withOpacity(0.05) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: isSelected ? _brandBlue : Colors.grey.shade200, width: isSelected ? 1.5 : 1),
+          border: Border.all(color: context.tLine(isSelected ? _brandBlue : Colors.grey.shade200), width: isSelected ? 1.5 : 1),
         ),
         child: Row(
           children: [
-            Icon(icon, size: context.iconMedium, color: isSelected ? _brandBlue : Colors.grey.shade600),
+            Icon(icon, size: context.iconMedium, color: context.tFg(isSelected ? _brandBlue : Colors.grey.shade600)),
             SizedBox(width: context.w(10)),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: Colors.black87)),
-                  Text(subtitle, style: TextStyle(fontSize: context.fs(10.5), color: Colors.grey.shade600)),
+                  Text(title, style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: context.tFg(Colors.black87))),
+                  Text(subtitle, style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(Colors.grey.shade600))),
                 ],
               ),
             ),
-            if (isSelected) Icon(Icons.check_circle, size: context.iconMedium, color: _brandBlue),
+            if (isSelected) Icon(Icons.check_circle, size: context.iconMedium, color: context.tFg(_brandBlue)),
           ],
         ),
       ),
@@ -735,27 +737,27 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
       barrierDismissible: false,
       builder: (dialogCtx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(16))),
-        icon: Icon(Icons.check_circle_rounded, color: Colors.green.shade600, size: context.w(48)),
+        icon: Icon(Icons.check_circle_rounded, color: context.tFg(Colors.green.shade600), size: context.w(48)),
         title: Text('Policy Issued',
             textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, fontSize: context.fs(18))),
         content: Text(
           'Your travel insurance policy has been booked.\nReference: $transactionId',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: context.fs(13), color: Colors.grey.shade700),
+          style: TextStyle(fontSize: context.fs(13), color: context.tFg(Colors.grey.shade700)),
         ),
         actions: [
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: _brandBlue,
+                backgroundColor: context.tBg(_brandBlue),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(10))),
               ),
               onPressed: () {
                 Navigator.of(dialogCtx).pop();
                 Navigator.of(context).popUntil((route) => route.isFirst);
               },
-              child: const Text('DONE', style: TextStyle(color: Colors.white)),
+              child: Text('DONE', style: TextStyle(color: context.tFg(Colors.white))),
             ),
           ),
         ],
@@ -768,7 +770,7 @@ class _InsurancePaymentScreenState extends State<InsurancePaymentScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red,
+        backgroundColor: context.tBg(Colors.red),
         behavior: SnackBarBehavior.floating,
       ),
     );

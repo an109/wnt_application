@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -142,7 +143,7 @@ class _InsTravellerFormState extends State<InsTravellerForm> {
             fontSize: context.fs(10),
             fontWeight: FontWeight.w500,
             letterSpacing: 0.2,
-            color: InsTokens.subGrey,
+            color: context.tFg(InsTokens.subGrey),
           ),
         ),
         SizedBox(height: context.h(14)),
@@ -213,7 +214,7 @@ class _InsTravellerFormState extends State<InsTravellerForm> {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w600,
-              color: InsTokens.navy,
+              color: context.tFg(InsTokens.navy),
             ),
           ),
           SizedBox(height: context.h(12)),
@@ -239,7 +240,7 @@ class _InsTravellerFormState extends State<InsTravellerForm> {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w500,
-                  color: InsTokens.blue,
+                  color: context.tFg(InsTokens.blue),
                   decoration: TextDecoration.underline,
                   decorationColor: InsTokens.blue,
                 ),
@@ -259,7 +260,7 @@ class _InsTravellerFormState extends State<InsTravellerForm> {
           'Gender',
           style: TextStyle(
             fontSize: context.fs(11),
-            color: InsTokens.subGrey,
+            color: context.tFg(InsTokens.subGrey),
           ),
         ),
         SizedBox(height: context.h(8)),
@@ -281,9 +282,9 @@ class _InsTravellerFormState extends State<InsTravellerForm> {
                       g,
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: _gender == g
+                        color: context.tFg(_gender == g
                             ? InsTokens.navy
-                            : InsTokens.labelGrey,
+                            : InsTokens.labelGrey),
                       ),
                     ),
                   ],
@@ -300,7 +301,7 @@ class _InsTravellerFormState extends State<InsTravellerForm> {
   Widget _prefixIcon(BuildContext context, IconData icon) {
     return Padding(
       padding: EdgeInsets.only(left: context.w(12), right: context.w(6)),
-      child: Icon(icon, size: context.w(17), color: InsTokens.subGrey),
+      child: Icon(icon, size: context.w(17), color: context.tFg(InsTokens.subGrey)),
     );
   }
 }

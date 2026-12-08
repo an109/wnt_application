@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ProfileDropdownField extends StatelessWidget {
   final String label;
   final String value;
@@ -36,12 +37,12 @@ class ProfileDropdownField extends StatelessWidget {
 
           style: TextStyle(
             fontSize: context.bodyMedium,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
 
           decoration: InputDecoration(
             filled: true,
-            fillColor: Colors.white,
+            fillColor: context.tBg(Colors.white),
 
             contentPadding: EdgeInsets.symmetric(
               horizontal: context.gapMedium,
@@ -59,7 +60,7 @@ class ProfileDropdownField extends StatelessWidget {
                 context.borderRadiusMedium,
               ),
               borderSide: BorderSide(
-                color: Colors.grey.shade300,
+                color: context.tLine(Colors.grey.shade300),
               ),
             ),
 
@@ -67,8 +68,8 @@ class ProfileDropdownField extends StatelessWidget {
               borderRadius: BorderRadius.circular(
                 context.borderRadiusMedium,
               ),
-              borderSide: const BorderSide(
-                color: Color(0xFF0054A0),
+              borderSide:  BorderSide(
+                color: context.tLine(Color(0xFF0054A0)),
               ),
             ),
           ),

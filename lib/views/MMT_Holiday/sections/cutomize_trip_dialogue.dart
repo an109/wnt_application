@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class CustomTripDialog extends StatelessWidget {
@@ -7,7 +9,7 @@ class CustomTripDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.black.withOpacity(0.55),
+      color: context.tBg(Colors.black.withOpacity(0.55)),
       child: Stack(
         children: [
           /// Bottom Dialog
@@ -15,13 +17,13 @@ class CustomTripDialog extends StatelessWidget {
             bottom: context.hp(12),
             left: context.wp(4),
             right: context.wp(4),
-            child: Container(
+            child: GlassCard(borderRadius: BorderRadius.circular(28), child: Container(
               constraints: BoxConstraints(
                 maxWidth:
                 context.isDesktop ? context.wp(50) : context.wp(92),
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(28),
                 boxShadow: [
                   BoxShadow(
@@ -72,7 +74,7 @@ class CustomTripDialog extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
+            )),
           ),
 
           /// Floating Close Button
@@ -84,20 +86,20 @@ class CustomTripDialog extends StatelessWidget {
               child: Container(
                 width: 57,
                 height: 57,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      Color(0xFFB44CFF),
-                      Color(0xFF5B2EFF),
+                      context.tBg(Color(0xFFB44CFF)),
+                      context.tBg(Color(0xFF5B2EFF)),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.close,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   size: 32,
                 ),
               ),
@@ -141,10 +143,10 @@ class CustomTripDialog extends StatelessWidget {
                   height: 54,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: [
-                        Color(0xFFA855F7),
-                        Color(0xFF7C3AED),
+                        context.tBg(Color(0xFFA855F7)),
+                        context.tBg(Color(0xFF7C3AED)),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -160,7 +162,7 @@ class CustomTripDialog extends StatelessWidget {
                   ),
                   child: Icon(
                     icon,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     size: 28,
                   ),
                 ),
@@ -178,7 +180,7 @@ class CustomTripDialog extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.titleSmall,
                           fontWeight: FontWeight.w700,
-                          color: Colors.black87,
+                          color: context.tFg(Colors.black87),
                         ),
                       ),
                       SizedBox(height: context.hp(0.4)),
@@ -186,7 +188,7 @@ class CustomTripDialog extends StatelessWidget {
                         subtitle,
                         style: TextStyle(
                           fontSize: context.bodySmall,
-                          color: Colors.grey[600],
+                          color: context.tFg(Colors.grey[600]!),
                           height: 1.3,
                         ),
                       ),
@@ -197,7 +199,7 @@ class CustomTripDialog extends StatelessWidget {
                 /// Arrow
                 Icon(
                   Icons.chevron_right_rounded,
-                  color: Colors.blue[400],
+                  color: context.tFg(Colors.blue[400]!),
                   size: 34,
                 ),
               ],
@@ -209,7 +211,7 @@ class CustomTripDialog extends StatelessWidget {
           Divider(
             height: 1,
             thickness: 1,
-            color: Colors.grey[200],
+            color: context.tLine(Colors.grey[200]!),
             indent: 90,
             endIndent: 0,
           ),

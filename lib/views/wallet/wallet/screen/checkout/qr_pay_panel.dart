@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/constants/urls.dart';
 import 'package:wander_nova/core/network/dio_client.dart';
@@ -317,7 +319,7 @@ class _QrPayPanelState extends State<QrPayPanel> {
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w700,
-            color: CheckoutColors.ink,
+            color: context.tFg(CheckoutColors.ink),
           ),
         ),
         SizedBox(height: context.h(4)),
@@ -326,16 +328,17 @@ class _QrPayPanelState extends State<QrPayPanel> {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: context.fs(12),
-            color: CheckoutColors.muted,
+            color: context.tFg(CheckoutColors.muted),
           ),
         ),
         SizedBox(height: context.h(14)),
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
           padding: EdgeInsets.all(context.w(10)),
           decoration: BoxDecoration(
+            // keep-light: stays white in dark mode; the QR must be dark-on-white to scan.
             color: Colors.white,
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: CheckoutColors.stroke),
+            border: Border.all(color: context.tLine(CheckoutColors.stroke)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.05),
@@ -364,7 +367,7 @@ class _QrPayPanelState extends State<QrPayPanel> {
                     ),
                   ),
           ),
-        ),
+        )),
         SizedBox(height: context.h(12)),
         _statusRow(context),
         if (_qr.error != null) ...[
@@ -413,15 +416,15 @@ class _QrPayPanelState extends State<QrPayPanel> {
           Icon(
             Icons.check_circle_rounded,
             size: context.w(14),
-            color: CheckoutColors.offer,
+            color: context.tFg(CheckoutColors.offer),
           )
         else
           SizedBox(
             width: context.w(12),
             height: context.w(12),
-            child: const CircularProgressIndicator(
+            child: CircularProgressIndicator(
               strokeWidth: 1.6,
-              color: CheckoutColors.primary,
+              color: context.tFg(CheckoutColors.primary),
             ),
           ),
         SizedBox(width: context.w(8)),
@@ -430,7 +433,7 @@ class _QrPayPanelState extends State<QrPayPanel> {
             text,
             style: TextStyle(
               fontSize: context.fs(12),
-              color: CheckoutColors.muted,
+              color: context.tFg(CheckoutColors.muted),
             ),
           ),
         ),
@@ -448,12 +451,12 @@ class _QrPayPanelState extends State<QrPayPanel> {
               width: context.w(44),
               height: context.w(44),
               decoration: BoxDecoration(
-                color: CheckoutColors.error.withValues(alpha: 0.08),
+                color: context.tBg(CheckoutColors.error.withValues(alpha: 0.08)),
                 borderRadius: BorderRadius.circular(context.r(10)),
               ),
               child: Icon(
                 Icons.timer_off_rounded,
-                color: CheckoutColors.error,
+                color: context.tFg(CheckoutColors.error),
                 size: context.w(24),
               ),
             ),
@@ -463,7 +466,7 @@ class _QrPayPanelState extends State<QrPayPanel> {
                 'This QR has expired. Generate a new one to pay.',
                 style: TextStyle(
                   fontSize: context.fs(12.5),
-                  color: CheckoutColors.ink,
+                  color: context.tFg(CheckoutColors.ink),
                   height: 1.35,
                 ),
               ),
@@ -498,12 +501,12 @@ class _QrPayPanelState extends State<QrPayPanel> {
               width: context.w(44),
               height: context.w(44),
               decoration: BoxDecoration(
-                color: CheckoutColors.primary.withValues(alpha: 0.08),
+                color: context.tBg(CheckoutColors.primary.withValues(alpha: 0.08)),
                 borderRadius: BorderRadius.circular(context.r(10)),
               ),
               child: Icon(
                 Icons.qr_code_2_rounded,
-                color: CheckoutColors.primary,
+                color: context.tFg(CheckoutColors.primary),
                 size: context.w(28),
               ),
             ),
@@ -513,7 +516,7 @@ class _QrPayPanelState extends State<QrPayPanel> {
                 'Generate a QR and scan it with any UPI app on another phone — or screenshot it and scan from your gallery.',
                 style: TextStyle(
                   fontSize: context.fs(12.5),
-                  color: CheckoutColors.ink,
+                  color: context.tFg(CheckoutColors.ink),
                   height: 1.35,
                 ),
               ),

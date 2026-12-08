@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -153,12 +154,12 @@ class CheckoutAccordion extends StatelessWidget {
       duration: const Duration(milliseconds: 220),
       margin: EdgeInsets.only(bottom: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
         border: Border.all(
-          color: expanded
+          color: context.tLine(expanded
               ? CheckoutColors.primary.withValues(alpha: 0.5)
-              : CheckoutColors.stroke,
+              : CheckoutColors.stroke),
           width: expanded ? 1.2 : 1,
         ),
         boxShadow: expanded
@@ -200,9 +201,9 @@ class CheckoutAccordion extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: context.fs(15),
                                   fontWeight: FontWeight.w700,
-                                  color: enabled
+                                  color: context.tFg(enabled
                                       ? CheckoutColors.ink
-                                      : CheckoutColors.muted,
+                                      : CheckoutColors.muted),
                                 ),
                               ),
                             ),
@@ -219,7 +220,7 @@ class CheckoutAccordion extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: context.fs(12),
-                            color: CheckoutColors.muted,
+                            color: context.tFg(CheckoutColors.muted),
                           ),
                         ),
                       ],
@@ -232,7 +233,7 @@ class CheckoutAccordion extends StatelessWidget {
                       child: Icon(
                         Icons.keyboard_arrow_down_rounded,
                         size: context.w(24),
-                        color: CheckoutColors.primary,
+                        color: context.tFg(CheckoutColors.primary),
                       ),
                     ),
                 ],
@@ -246,7 +247,7 @@ class CheckoutAccordion extends StatelessWidget {
             child: expanded && child != null
                 ? Column(
                     children: [
-                      const Divider(height: 1, color: CheckoutColors.stroke),
+                      Divider(height: 1, color: context.tLine(CheckoutColors.stroke)),
                       Padding(
                         padding: EdgeInsets.fromLTRB(
                           context.w(14),
@@ -284,7 +285,7 @@ class CheckoutBadge extends StatelessWidget {
         vertical: context.h(2),
       ),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        color: context.tBg(color.withValues(alpha: 0.12)),
         borderRadius: BorderRadius.circular(context.r(4)),
       ),
       child: Text(
@@ -294,7 +295,7 @@ class CheckoutBadge extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(9),
           fontWeight: FontWeight.w800,
-          color: color,
+          color: context.tFg(color),
           letterSpacing: 0.3,
         ),
       ),
@@ -336,7 +337,7 @@ class LogoAvatar extends StatelessWidget {
       height: s,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: CheckoutColors.primary.withValues(alpha: 0.1),
+        color: context.tBg(CheckoutColors.primary.withValues(alpha: 0.1)),
         shape: BoxShape.circle,
       ),
       child: Text(
@@ -344,7 +345,7 @@ class LogoAvatar extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(size * 0.42),
           fontWeight: FontWeight.w800,
-          color: CheckoutColors.primary,
+          color: context.tFg(CheckoutColors.primary),
         ),
       ),
     );
@@ -452,23 +453,23 @@ class CheckoutPayButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: CheckoutColors.primary,
+          backgroundColor: context.tBg(CheckoutColors.primary),
           disabledBackgroundColor: CheckoutColors.primary.withValues(
             alpha: 0.35,
           ),
-          foregroundColor: Colors.white,
+          foregroundColor: context.tFg(Colors.white),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.r(10)),
           ),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               )
             : FittedBox(
@@ -495,7 +496,7 @@ InputDecoration checkoutInput(
 }) {
   OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(context.r(10)),
-    borderSide: BorderSide(color: c, width: w),
+    borderSide: BorderSide(color: context.tLine(c), width: w),
   );
   return InputDecoration(
     labelText: label,
@@ -510,11 +511,11 @@ InputDecoration checkoutInput(
     ),
     labelStyle: TextStyle(
       fontSize: context.fs(13),
-      color: CheckoutColors.muted,
+      color: context.tFg(CheckoutColors.muted),
     ),
     hintStyle: TextStyle(
       fontSize: context.fs(13),
-      color: CheckoutColors.muted.withValues(alpha: 0.6),
+      color: context.tFg(CheckoutColors.muted.withValues(alpha: 0.6)),
     ),
     border: border(CheckoutColors.stroke),
     enabledBorder: border(CheckoutColors.stroke),
@@ -541,14 +542,14 @@ class InlineNote extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: context.w(14), color: color),
+        Icon(icon, size: context.w(14), color: context.tFg(color)),
         SizedBox(width: context.w(6)),
         Expanded(
           child: Text(
             text,
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: color,
+              color: context.tFg(color),
               height: 1.35,
             ),
           ),
@@ -576,7 +577,7 @@ class CheckoutTabs extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.w(3)),
       decoration: BoxDecoration(
-        color: CheckoutColors.chip,
+        color: context.tBg(CheckoutColors.chip),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Row(
@@ -591,7 +592,7 @@ class CheckoutTabs extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: context.h(9)),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: i == index ? Colors.white : Colors.transparent,
+                    color: context.tBg(i == index ? Colors.white : Colors.transparent),
                     borderRadius: BorderRadius.circular(context.r(8)),
                     boxShadow: i == index
                         ? [
@@ -611,9 +612,9 @@ class CheckoutTabs extends StatelessWidget {
                         fontWeight: i == index
                             ? FontWeight.w700
                             : FontWeight.w500,
-                        color: i == index
+                        color: context.tFg(i == index
                             ? CheckoutColors.primary
-                            : CheckoutColors.muted,
+                            : CheckoutColors.muted),
                       ),
                     ),
                   ),

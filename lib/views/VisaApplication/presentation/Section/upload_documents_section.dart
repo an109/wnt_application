@@ -1,5 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../injection_container.dart';
@@ -70,9 +72,9 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
       if (state is DocumentUploadSuccess) {
         setState(() => _isUploading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text('Documents uploaded successfully!'),
-            backgroundColor: Colors.green,
+            backgroundColor: context.tBg(Colors.green),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -83,7 +85,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error: ${state.message}'),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -147,7 +149,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Could not pick file: $e'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -157,9 +159,9 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
   void _submitDocuments() {
     if (widget.applicationId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Application ID is required. Please complete previous steps.'),
-          backgroundColor: Colors.orange,
+          backgroundColor: context.tBg(Colors.orange),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -176,9 +178,9 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
 
     if (userEmail.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('User email is required. Please login again.'),
-          backgroundColor: Colors.orange,
+          backgroundColor: context.tBg(Colors.orange),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -205,9 +207,9 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         boxShadow: [
           BoxShadow(
@@ -227,11 +229,11 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
             child: Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: widget.isActive
+                color: context.tBg(widget.isActive
                     ? const Color(0xffE3F2FD)
                     : widget.isCompleted
                     ? Colors.green.shade50
-                    : Colors.white,
+                    : Colors.white),
                 borderRadius:
                 const BorderRadius.vertical(top: Radius.circular(8)),
               ),
@@ -241,22 +243,22 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                     width: context.w(24),
                     height: context.w(24),
                     decoration: BoxDecoration(
-                      color: widget.isCompleted
+                      color: context.tBg(widget.isCompleted
                           ? Colors.green
                           : widget.isActive
                           ? _navy
-                          : Colors.grey.shade300,
+                          : Colors.grey.shade300),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
                       child: widget.isCompleted
-                          ? Icon(Icons.check, size: context.iconXSmall, color: Colors.white)
+                          ? Icon(Icons.check, size: context.iconXSmall, color: context.tFg(Colors.white))
                           : Text(
                         '${widget.stepNumber}',
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ),
@@ -273,7 +275,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeInOut,
                     child: Icon(Icons.keyboard_arrow_down,
-                        size: context.iconMedium, color: Colors.grey.shade600),
+                        size: context.iconMedium, color: context.tFg(Colors.grey.shade600)),
                   ),
                 ],
               ),
@@ -286,7 +288,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildBody() {
@@ -301,7 +303,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
         children: [
           Text(
             'Upload clear scans (PDF/JPG/PNG) of the documents below.',
-            style: TextStyle(fontSize: context.fs(10), color: Colors.grey.shade600),
+            style: TextStyle(fontSize: context.fs(10), color: context.tFg(Colors.grey.shade600)),
           ),
           SizedBox(height: context.h(10)),
           Row(
@@ -312,7 +314,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                   child: LinearProgressIndicator(
                     value: mandatoryTotal == 0 ? 0 : mandatoryDone / mandatoryTotal,
                     minHeight: context.h(6),
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: context.tBg(Colors.grey.shade200),
                     valueColor: const AlwaysStoppedAnimation<Color>(_navy),
                   ),
                 ),
@@ -323,7 +325,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                 style: TextStyle(
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
             ],
@@ -337,7 +339,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                 child: OutlinedButton(
                   onPressed: widget.onBack,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: _navy),
+                    side: BorderSide(color: context.tLine(_navy)),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6))),
                     padding: EdgeInsets.symmetric(vertical: context.h(10)),
@@ -346,7 +348,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                       style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: _navy)),
+                          color: context.tFg(_navy))),
                 ),
               ),
               SizedBox(width: context.w(8)),
@@ -354,7 +356,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                 child: ElevatedButton(
                   onPressed: _allUploaded && !_isUploading ? _submitDocuments : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _navy,
+                    backgroundColor: context.tBg(_navy),
                     disabledBackgroundColor: Colors.grey.shade300,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6))),
@@ -373,7 +375,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                       style: TextStyle(
                           fontSize: context.labelSmall,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white)),
+                          color: context.tFg(Colors.white))),
                 ),
               ),
             ],
@@ -397,10 +399,10 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
       margin: EdgeInsets.only(bottom: context.h(8)),
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
-        color: isDone ? Colors.green.shade50 : Colors.grey.shade50,
+        color: context.tBg(isDone ? Colors.green.shade50 : Colors.grey.shade50),
         borderRadius: BorderRadius.circular(context.r(8)),
         border: Border.all(
-          color: isDone ? Colors.green.shade300 : Colors.grey.shade200,
+          color: context.tLine(isDone ? Colors.green.shade300 : Colors.grey.shade200),
         ),
       ),
       child: Row(
@@ -409,13 +411,13 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
             width: context.w(34),
             height: context.w(34),
             decoration: BoxDecoration(
-              color: isDone ? Colors.green.shade100 : Colors.white,
+              color: context.tBg(isDone ? Colors.green.shade100 : Colors.white),
               shape: BoxShape.circle,
             ),
             child: Icon(
               isDone ? _iconFor(file) : Icons.description_outlined,
               size: context.iconSmall,
-              color: isDone ? Colors.green.shade700 : Colors.grey.shade500,
+              color: context.tFg(isDone ? Colors.green.shade700 : Colors.grey.shade500),
             ),
           ),
           SizedBox(width: context.w(10)),
@@ -437,7 +439,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                         padding: EdgeInsets.symmetric(
                             horizontal: context.w(6), vertical: context.h(2)),
                         decoration: BoxDecoration(
-                          color: Colors.blueGrey.shade50,
+                          color: context.tBg(Colors.blueGrey.shade50),
                           borderRadius: BorderRadius.circular(context.r(4)),
                         ),
                         child: Text(
@@ -445,7 +447,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                           style: TextStyle(
                               fontSize: context.fs(9),
                               fontWeight: FontWeight.w600,
-                              color: Colors.blueGrey.shade400),
+                              color: context.tFg(Colors.blueGrey.shade400)),
                         ),
                       ),
                     ],
@@ -458,7 +460,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: isDone ? Colors.green.shade700 : Colors.grey.shade500,
+                    color: context.tFg(isDone ? Colors.green.shade700 : Colors.grey.shade500),
                   ),
                 ),
               ],
@@ -467,7 +469,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
           if (isDone && !_isUploading)
             IconButton(
               onPressed: () => setState(() => _uploaded.remove(doc.name)),
-              icon: Icon(Icons.close, size: context.iconXSmall, color: Colors.grey.shade500),
+              icon: Icon(Icons.close, size: context.iconXSmall, color: context.tFg(Colors.grey.shade500)),
               padding: EdgeInsets.zero,
               constraints: BoxConstraints(minWidth: context.w(28), minHeight: context.w(28)),
             ),
@@ -480,7 +482,7 @@ class _UploadDocumentsSectionState extends State<UploadDocumentsSection>
             child: Text(
               isDone ? 'Replace' : 'Upload',
               style: TextStyle(
-                  fontSize: context.fs(11), fontWeight: FontWeight.w700, color: _navy),
+                  fontSize: context.fs(11), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
             ),
           ),
         ],

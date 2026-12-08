@@ -1,5 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:wander_nova/UI_helper/currency_converter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -805,7 +807,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: _pageBg,
+      backgroundColor: context.tPage(_pageBg),
       body: Column(
         children: [
           AkHotelTopBar(
@@ -829,9 +831,9 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
     if (!_isFilterApplied) return null;
     return FloatingActionButton.small(
       onPressed: _onClearFilters,
-      backgroundColor: _blue,
+      backgroundColor: context.tBg(_blue),
       tooltip: 'Clear filters',
-      child: Icon(Icons.filter_alt, size: context.iconSmall, color: Colors.white),
+      child: Icon(Icons.filter_alt, size: context.iconSmall, color: context.tFg(Colors.white)),
     );
   }
 
@@ -849,7 +851,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.error_outline, size: context.iconLarge * 2, color: Colors.grey.shade400),
+              Icon(Icons.error_outline, size: context.iconLarge * 2, color: context.tFg(Colors.grey.shade400)),
               SizedBox(height: context.gapLarge),
               Text(_error!, textAlign: TextAlign.center),
               SizedBox(height: context.gapLarge),
@@ -870,12 +872,12 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.hourglass_disabled_outlined, size: context.iconLarge * 2, color: Colors.grey.shade400),
+                Icon(Icons.hourglass_disabled_outlined, size: context.iconLarge * 2, color: context.tFg(Colors.grey.shade400)),
                 SizedBox(height: context.gapLarge),
                 Text(
                   'This search is taking longer than usual to price any hotels.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade700, fontSize: context.bodyMedium),
+                  style: TextStyle(color: context.tFg(Colors.grey.shade700), fontSize: context.bodyMedium),
                 ),
                 SizedBox(height: context.gapLarge),
                 ElevatedButton(onPressed: _retrySearch, child: const Text('Retry')),
@@ -894,11 +896,11 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.filter_alt_off_outlined, size: context.iconLarge * 2, color: Colors.grey.shade400),
+              Icon(Icons.filter_alt_off_outlined, size: context.iconLarge * 2, color: context.tFg(Colors.grey.shade400)),
               SizedBox(height: context.gapLarge),
               Text(
                 'No hotels match your filters',
-                style: TextStyle(fontSize: context.titleLarge, fontWeight: FontWeight.w600, color: Colors.grey.shade800),
+                style: TextStyle(fontSize: context.titleLarge, fontWeight: FontWeight.w600, color: context.tFg(Colors.grey.shade800)),
               ),
               SizedBox(height: context.gapLarge),
               ElevatedButton(onPressed: _onClearFilters, child: const Text('Clear Filters')),
@@ -1061,7 +1063,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: AppColors.navy),
+                    style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: context.tFg(AppColors.navy)),
                   ),
                 ),
                 if (viewAllVisible)
@@ -1073,9 +1075,9 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
                       children: [
                         Text(
                           viewAllLabel,
-                          style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: AppColors.AppBlue),
+                          style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: context.tFg(AppColors.AppBlue)),
                         ),
-                        Icon(Icons.chevron_right_rounded, size: context.w(15), color: AppColors.AppBlue),
+                        Icon(Icons.chevron_right_rounded, size: context.w(15), color: context.tFg(AppColors.AppBlue)),
                       ],
                     ),
                   ),
@@ -1124,7 +1126,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
             'All Near by Hotels',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: AppColors.navy),
+            style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: context.tFg(AppColors.navy)),
           ),
           SizedBox(height: context.gapLarge),
           for (final hotel in hotels) ...[
@@ -1163,7 +1165,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
           'All Near by Hotels',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: AppColors.navy),
+          style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: context.tFg(AppColors.navy)),
         ),
       ),
       for (final hotel in hotels)
@@ -1221,7 +1223,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
             padding: EdgeInsets.symmetric(horizontal: context.gapLarge),
             child: Text(
               'Match Result',
-              style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: AppColors.navy),
+              style: TextStyle(fontSize: context.fs(18), fontWeight: FontWeight.w600, color: context.tFg(AppColors.navy)),
             ),
           ),
           SizedBox(height: context.gapLarge),
@@ -1374,7 +1376,7 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
         style: TextStyle(
           fontSize: fontSize,
           fontWeight: FontWeight.w700,
-          color: selected ? Colors.white : const Color(0xFF1E293B),
+          color: context.tFg(selected ? Colors.white : const Color(0xFF1E293B)),
           height: 1.0,
         ),
       ),
@@ -1462,25 +1464,25 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
                   padding: EdgeInsets.only(right: context.w(16), bottom: context.h(10)),
                   child: GestureDetector(
                     onTap: () => Navigator.of(context).pop(),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(context.r(20)), child: Container(
                       padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(8)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(context.r(20)),
                         boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3))],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.format_list_bulleted_rounded, size: context.w(16), color: AppColors.AppBlue),
+                          Icon(Icons.format_list_bulleted_rounded, size: context.w(16), color: context.tFg(AppColors.AppBlue)),
                           SizedBox(width: context.w(6)),
                           Text(
                             'View list',
-                            style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: AppColors.AppBlue),
+                            style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w700, color: context.tFg(AppColors.AppBlue)),
                           ),
                         ],
                       ),
-                    ),
+                    )),
                   ),
                 ),
                 SizedBox(
@@ -1511,7 +1513,7 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
                             top: selected ? 0 : context.h(6),
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: context.tBg(Colors.white),
                             borderRadius: BorderRadius.circular(context.r(12)),
                             boxShadow: [
                               BoxShadow(
@@ -1520,7 +1522,7 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
                                 offset: const Offset(0, 3),
                               ),
                             ],
-                            border: selected ? Border.all(color: AppColors.AppBlue, width: 1.5) : null,
+                            border: selected ? Border.all(color: context.tLine(AppColors.AppBlue), width: 1.5) : null,
                           ),
                           child: Row(
                             children: [
@@ -1537,14 +1539,14 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
                                         fit: BoxFit.cover,
                                         errorBuilder: (_, __, ___) => Container(
                                           width: context.w(110),
-                                          color: const Color(0xFFEFF3FB),
-                                          child: Icon(Icons.hotel, color: Colors.grey.shade400, size: context.w(32)),
+                                          color: context.tBg(const Color(0xFFEFF3FB)),
+                                          child: Icon(Icons.hotel, color: context.tFg(Colors.grey.shade400), size: context.w(32)),
                                         ),
                                       )
                                     : Container(
                                         width: context.w(110),
-                                        color: const Color(0xFFEFF3FB),
-                                        child: Icon(Icons.hotel, color: Colors.grey.shade400, size: context.w(32)),
+                                        color: context.tBg(const Color(0xFFEFF3FB)),
+                                        child: Icon(Icons.hotel, color: context.tFg(Colors.grey.shade400), size: context.w(32)),
                                       ),
                               ),
                               Expanded(
@@ -1558,27 +1560,27 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
                                         h.hotelName,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: const Color(0xFF1E293B)),
+                                        style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(const Color(0xFF1E293B))),
                                       ),
                                       Text(
                                         h.address,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(fontSize: context.fs(10), color: const Color(0xFF64748B)),
+                                        style: TextStyle(fontSize: context.fs(10), color: context.tFg(const Color(0xFF64748B))),
                                       ),
                                       Row(
                                         children: [
-                                          Icon(Icons.star_rounded, size: context.w(13), color: const Color(0xFFF59E0B)),
+                                          Icon(Icons.star_rounded, size: context.w(13), color: context.tFg(const Color(0xFFF59E0B))),
                                           SizedBox(width: context.w(2)),
                                           Text(
                                             h.reviewRating > 0 ? h.reviewRating.toStringAsFixed(1) : '${h.rating}.0',
-                                            style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: const Color(0xFF1E293B)),
+                                            style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: context.tFg(const Color(0xFF1E293B))),
                                           ),
                                         ],
                                       ),
                                       Text(
                                         h.price,
-                                        style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w800, color: AppColors.AppBlue),
+                                        style: TextStyle(fontSize: context.fs(13), fontWeight: FontWeight.w800, color: context.tFg(AppColors.AppBlue)),
                                       ),
                                     ],
                                   ),

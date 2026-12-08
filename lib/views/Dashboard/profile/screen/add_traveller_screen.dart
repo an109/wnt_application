@@ -10,6 +10,7 @@ import '../../../../injection_container.dart';
 import '../../Section/data/traveller_api_service.dart';
 import '../widgets/account_kit.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Full-screen "Add Travellers" form — Figma "Add Travellers". Saves through
 /// the same `/api/travellers/` endpoint the old bottom sheet used and pops
 /// the saved traveller back to the profile screen.
@@ -145,7 +146,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         bottomNavigationBar: AccountBottomActions(
           left: AccountSecondaryButton(
             label: 'CANCEL',
@@ -170,7 +171,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                 AccountSectionCard(
                   title: 'Personal Information',
                   icon: Icons.person_rounded,
-                  iconColor: kAccountOrange,
+                  iconColor: context.tFg(kAccountOrange),
                   child: Column(
                     children: [
                       SizedBox(height: context.fx(4)),
@@ -198,7 +199,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                         initialValue: _gender,
                         isExpanded: true,
                         style: accountValueStyle(context),
-                        icon: Icon(Icons.keyboard_arrow_down_rounded, color: Colors.grey.shade500),
+                        icon: Icon(Icons.keyboard_arrow_down_rounded, color: context.tFg(Colors.grey.shade500)),
                         decoration: accountInputDecoration(context, label: 'GENDER', required: true),
                         items: [
                           for (final g in _genders) DropdownMenuItem(value: g, child: Text(g)),
@@ -214,7 +215,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                 AccountSectionCard(
                   title: 'Passport Details',
                   icon: Icons.menu_book_rounded,
-                  iconColor: AppColors.AppBlue,
+                  iconColor: context.tFg(AppColors.AppBlue),
                   child: Column(
                     children: [
                       SizedBox(height: context.fx(4)),
@@ -242,7 +243,7 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           'Needed for international trips only.',
-                          style: TextStyle(fontSize: context.ffs(10), color: kAccountMuted),
+                          style: TextStyle(fontSize: context.ffs(10), color: context.tFg(kAccountMuted)),
                         ),
                       ),
                     ],
@@ -286,12 +287,12 @@ class _AddTravellerScreenState extends State<AddTravellerScreen> {
           context,
           label: label,
           required: required,
-          suffix: Icon(Icons.calendar_month_rounded, size: context.fx(18), color: AppColors.AppBlue),
+          suffix: Icon(Icons.calendar_month_rounded, size: context.fx(18), color: context.tFg(AppColors.AppBlue)),
         ),
         child: Text(
           value == null ? 'Select date' : DateFormat('dd MMM, yyyy').format(value),
           style: value == null
-              ? TextStyle(fontSize: context.ffs(12), color: Colors.grey.shade400)
+              ? TextStyle(fontSize: context.ffs(12), color: context.tFg(Colors.grey.shade400))
               : accountValueStyle(context),
         ),
       ),

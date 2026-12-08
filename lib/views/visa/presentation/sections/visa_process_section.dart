@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class VisaProcessSection extends StatelessWidget {
@@ -31,7 +33,7 @@ class VisaProcessSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: const Color(0xFFF3F6FC),
+      color: context.tBg(const Color(0xFFF3F6FC)),
 
       padding: EdgeInsets.symmetric(
         horizontal: context.w(18),
@@ -49,7 +51,7 @@ class VisaProcessSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.isMobile ? context.fs(20) : context.fs(24),
               fontWeight: FontWeight.w800,
-              color: textDark,
+              color: context.tFg(textDark),
               height: 1.18,
             ),
           ),
@@ -58,12 +60,12 @@ class VisaProcessSection extends StatelessWidget {
 
           /// MOBILE
           if (context.isMobile)
-            Container(
+            GlassCard(borderRadius: BorderRadius.circular(context.r(22)), child: Container(
               padding: EdgeInsets.all(context.w(14)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 borderRadius: BorderRadius.circular(context.r(22)),
-                border: Border.all(color: const Color(0xFFE6EAF2)),
+                border: Border.all(color: context.tLine(const Color(0xFFE6EAF2))),
                 boxShadow: [
                   BoxShadow(
                     color: textDark.withValues(alpha: 0.06),
@@ -89,13 +91,13 @@ class VisaProcessSection extends StatelessWidget {
                           height: context.h(20),
                           width: 1,
                           margin: EdgeInsets.symmetric(vertical: context.h(4)),
-                          color: const Color(0xFFDCE7F8),
+                          color: context.tBg(const Color(0xFFDCE7F8)),
                         ),
                     ],
                   );
                 }),
               ),
-            ),
+            )),
 
           /// DESKTOP / TABLET
           if (!context.isMobile)
@@ -111,7 +113,7 @@ class VisaProcessSection extends StatelessWidget {
                     left: context.wp(12),
                     right: context.wp(12),
 
-                    child: Container(height: 2, color: const Color(0xFFDCE7F8)),
+                    child: Container(height: 2, color: context.tBg(const Color(0xFFDCE7F8))),
                   ),
 
                   /// STEPS
@@ -160,10 +162,10 @@ class VisaProcessSection extends StatelessWidget {
           width: context.w(58),
 
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             shape: BoxShape.circle,
 
-            border: Border.all(color: Colors.white, width: 5),
+            border: Border.all(color: context.tLine(Colors.white), width: 5),
 
             boxShadow: [
               BoxShadow(
@@ -174,7 +176,7 @@ class VisaProcessSection extends StatelessWidget {
             ],
           ),
 
-          child: Icon(icon, size: context.w(27), color: color),
+          child: Icon(icon, size: context.w(27), color: context.tFg(color)),
         ),
 
         SizedBox(height: context.hp(0)),
@@ -185,10 +187,10 @@ class VisaProcessSection extends StatelessWidget {
           width: context.w(10),
 
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             shape: BoxShape.circle,
 
-            border: Border.all(color: Colors.grey.shade300),
+            border: Border.all(color: context.tLine(Colors.grey.shade300)),
           ),
         ),
 
@@ -206,7 +208,7 @@ class VisaProcessSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w600,
-              color: const Color(0xff111827),
+              color: context.tFg(const Color(0xff111827)),
             ),
           ),
         ),
@@ -231,10 +233,10 @@ class VisaProcessSection extends StatelessWidget {
           width: context.w(54),
 
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             shape: BoxShape.circle,
 
-            border: Border.all(color: Colors.white, width: 4),
+            border: Border.all(color: context.tLine(Colors.white), width: 4),
 
             boxShadow: [
               BoxShadow(
@@ -245,7 +247,7 @@ class VisaProcessSection extends StatelessWidget {
             ],
           ),
 
-          child: Icon(icon, size: context.w(25), color: color),
+          child: Icon(icon, size: context.w(25), color: context.tFg(color)),
         ),
 
         SizedBox(height: context.hp(0)),
@@ -255,10 +257,10 @@ class VisaProcessSection extends StatelessWidget {
           width: context.w(9),
 
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             shape: BoxShape.circle,
 
-            border: Border.all(color: Colors.grey.shade300),
+            border: Border.all(color: context.tLine(Colors.grey.shade300)),
           ),
         ),
 
@@ -275,7 +277,7 @@ class VisaProcessSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w600,
-              color: const Color(0xff111827),
+              color: context.tFg(const Color(0xff111827)),
             ),
           ),
         ),

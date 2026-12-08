@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -248,7 +250,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: DiyTokens.pageBg,
+      backgroundColor: context.tPage(DiyTokens.pageBg),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -296,17 +298,17 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
         horizontal: context.w(16),
         vertical: context.h(14),
       ),
-      decoration: const BoxDecoration(color: Colors.white),
+      decoration: BoxDecoration(color: context.tBg(Colors.white)),
       child: Row(
         children: [
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.of(context).pop(),
-            child: Icon(
+            child: GlassClose(size: context.w(34), child: Icon(
               Icons.close,
               size: context.w(22),
-              color: DiyTokens.navy,
-            ),
+              color: context.tFg(DiyTokens.navy),
+            )),
           ),
           SizedBox(width: context.w(14)),
           Text(
@@ -314,7 +316,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           const Spacer(),
@@ -326,7 +328,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w600,
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
             ),
           ),
@@ -336,12 +338,12 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
   }
 
   Widget _section({required String title, required Widget child}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTokens.line),
+        border: Border.all(color: context.tLine(DiyTokens.line)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -350,14 +352,14 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
             title,
             style: TextStyle(
               fontSize: context.fs(15),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(10)),
           child,
         ],
       ),
-    );
+    ));
   }
 
   SliderThemeData _sliderTheme() => SliderTheme.of(context).copyWith(
@@ -375,30 +377,30 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
   Widget _valueTag(String text) {
     return Align(
       alignment: Alignment.center,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: context.w(10),
           vertical: context.h(4),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(6)),
-          border: Border.all(color: DiyTokens.line),
+          border: Border.all(color: context.tLine(DiyTokens.line)),
         ),
         child: Text(
           text,
           style: TextStyle(
             fontSize: context.fs(13),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
-      ),
+      )),
     );
   }
 
   Widget _rangeLabels(String low, String high) {
-    final style = TextStyle(fontSize: context.fs(12), color: DiyTokens.subGrey);
+    final style = TextStyle(fontSize: context.fs(12), color: context.tFg(DiyTokens.subGrey));
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -479,10 +481,10 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
           child: Container(
             padding: EdgeInsets.symmetric(vertical: context.h(12)),
             decoration: BoxDecoration(
-              color: selected ? Colors.white : const Color(0xFFF1F4F9),
+              color: context.tBg(selected ? Colors.white : const Color(0xFFF1F4F9)),
               borderRadius: BorderRadius.circular(context.r(8)),
               border: Border.all(
-                color: selected ? DiyTokens.line : Colors.transparent,
+                color: context.tLine(selected ? DiyTokens.line : Colors.transparent),
               ),
               boxShadow: selected
                   ? [
@@ -499,7 +501,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
                 Icon(
                   icon,
                   size: context.w(16),
-                  color: selected ? DiyTokens.blue : DiyTokens.subGrey,
+                  color: context.tFg(selected ? DiyTokens.blue : DiyTokens.subGrey),
                 ),
                 SizedBox(width: context.w(8)),
                 Flexible(
@@ -510,7 +512,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w600,
-                      color: selected ? DiyTokens.blue : DiyTokens.subGrey,
+                      color: context.tFg(selected ? DiyTokens.blue : DiyTokens.subGrey),
                     ),
                   ),
                 ),
@@ -526,7 +528,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
       child: Container(
         padding: EdgeInsets.all(context.w(4)),
         decoration: BoxDecoration(
-          color: const Color(0xFFF1F4F9),
+          color: context.tBg(const Color(0xFFF1F4F9)),
           borderRadius: BorderRadius.circular(context.r(10)),
         ),
         child: Row(
@@ -568,7 +570,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
         title: 'Duration in Nights',
         child: Text(
           'All packages are $floor night${floor == 1 ? '' : 's'}',
-          style: TextStyle(fontSize: context.fs(13), color: DiyTokens.navy),
+          style: TextStyle(fontSize: context.fs(13), color: context.tFg(DiyTokens.navy)),
         ),
       );
     }
@@ -620,7 +622,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
               leading: Icon(
                 Icons.star_rounded,
                 size: context.w(15),
-                color: const Color(0xFFFFC107),
+                color: context.tFg(const Color(0xFFFFC107)),
               ),
               selected: _f.stars.contains(entry.key),
               onTap: () {
@@ -649,7 +651,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
               leading: Icon(
                 Icons.location_city_rounded,
                 size: context.w(15),
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
               selected: _f.cities.contains(city.value),
               onTap: () {
@@ -675,10 +677,10 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
           child: Container(
             padding: EdgeInsets.symmetric(vertical: context.h(10)),
             decoration: BoxDecoration(
-              color: selected ? const Color(0xFFE8F4FC) : Colors.white,
+              color: context.tBg(selected ? const Color(0xFFE8F4FC) : Colors.white),
               borderRadius: BorderRadius.circular(context.r(8)),
               border: Border.all(
-                color: selected ? DiyTokens.blue : DiyTokens.line,
+                color: context.tLine(selected ? DiyTokens.blue : DiyTokens.line),
               ),
             ),
             child: Column(
@@ -686,7 +688,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
                 Icon(
                   option.icon,
                   size: context.w(18),
-                  color: selected ? DiyTokens.blue : DiyTokens.navy,
+                  color: context.tFg(selected ? DiyTokens.blue : DiyTokens.navy),
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
@@ -694,14 +696,14 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12.5),
                     fontWeight: FontWeight.w600,
-                    color: selected ? DiyTokens.blue : DiyTokens.navy,
+                    color: context.tFg(selected ? DiyTokens.blue : DiyTokens.navy),
                   ),
                 ),
                 Text(
                   option.caption,
                   style: TextStyle(
                     fontSize: context.fs(9.5),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
@@ -738,7 +740,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
               leading: Icon(
                 Icons.local_fire_department_rounded,
                 size: context.w(15),
-                color: DiyTokens.orange,
+                color: context.tFg(DiyTokens.orange),
               ),
               selected: _f.trending,
               onTap: () => _update(_f.copyWith(trending: !_f.trending)),
@@ -773,9 +775,9 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
           vertical: context.h(9),
         ),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFE8F4FC) : Colors.white,
+          color: context.tBg(selected ? const Color(0xFFE8F4FC) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: selected ? DiyTokens.blue : DiyTokens.line),
+          border: Border.all(color: context.tLine(selected ? DiyTokens.blue : DiyTokens.line)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -786,7 +788,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w500,
-                color: selected ? DiyTokens.blue : DiyTokens.navy,
+                color: context.tFg(selected ? DiyTokens.blue : DiyTokens.navy),
               ),
             ),
           ],
@@ -806,9 +808,9 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
         context.w(16),
         context.h(12) + MediaQuery.of(context).padding.bottom,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: DiyTokens.line)),
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
+        border: Border(top: BorderSide(color: context.tLine(DiyTokens.line))),
       ),
       child: Row(
         children: [
@@ -821,7 +823,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
                   'Found',
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
                 SizedBox(height: context.h(2)),
@@ -840,7 +842,7 @@ class _DiyFilterScreenState extends State<DiyFilterScreen> {
                         style: TextStyle(
                           fontSize: context.fs(19),
                           fontWeight: FontWeight.w700,
-                          color: DiyTokens.navy,
+                          color: context.tFg(DiyTokens.navy),
                         ),
                       ),
               ],

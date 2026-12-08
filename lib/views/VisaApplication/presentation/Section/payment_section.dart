@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -101,9 +103,9 @@ class _PaymentSectionState extends State<PaymentSection>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         boxShadow: [
           BoxShadow(
@@ -123,11 +125,11 @@ class _PaymentSectionState extends State<PaymentSection>
             child: Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: widget.isActive
+                color: context.tBg(widget.isActive
                     ? const Color(0xffE3F2FD)
                     : widget.isCompleted
                     ? Colors.green.shade50
-                    : Colors.white,
+                    : Colors.white),
                 borderRadius:
                 const BorderRadius.vertical(top: Radius.circular(8)),
               ),
@@ -137,22 +139,22 @@ class _PaymentSectionState extends State<PaymentSection>
                     width: context.w(24),
                     height: context.w(24),
                     decoration: BoxDecoration(
-                      color: widget.isCompleted
+                      color: context.tBg(widget.isCompleted
                           ? Colors.green
                           : widget.isActive
                           ? _navy
-                          : Colors.grey.shade300,
+                          : Colors.grey.shade300),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
                       child: widget.isCompleted
-                          ? Icon(Icons.check, size: context.iconXSmall, color: Colors.white)
+                          ? Icon(Icons.check, size: context.iconXSmall, color: context.tFg(Colors.white))
                           : Text(
                         '${widget.stepNumber}',
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ),
@@ -169,7 +171,7 @@ class _PaymentSectionState extends State<PaymentSection>
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeInOut,
                     child: Icon(Icons.keyboard_arrow_down,
-                        size: context.iconMedium, color: Colors.grey.shade600),
+                        size: context.iconMedium, color: context.tFg(Colors.grey.shade600)),
                   ),
                 ],
               ),
@@ -182,7 +184,7 @@ class _PaymentSectionState extends State<PaymentSection>
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildBody() {
@@ -213,7 +215,7 @@ class _PaymentSectionState extends State<PaymentSection>
           Container(
             padding: EdgeInsets.all(context.w(10)),
             decoration: BoxDecoration(
-              color: const Color(0xffF1F5FF),
+              color: context.tBg(const Color(0xffF1F5FF)),
               borderRadius: BorderRadius.circular(context.r(6)),
             ),
             child: Row(
@@ -226,7 +228,7 @@ class _PaymentSectionState extends State<PaymentSection>
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xffFF6B00),
+                    color: context.tFg(const Color(0xffFF6B00)),
                   ),
                 ),
               ],
@@ -239,7 +241,7 @@ class _PaymentSectionState extends State<PaymentSection>
                 child: OutlinedButton(
                   onPressed: _isProcessing ? null : widget.onBack,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: _navy),
+                    side: BorderSide(color: context.tLine(_navy)),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6))),
                     padding: EdgeInsets.symmetric(vertical: context.h(10)),
@@ -248,7 +250,7 @@ class _PaymentSectionState extends State<PaymentSection>
                       style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: _navy)),
+                          color: context.tFg(_navy))),
                 ),
               ),
               SizedBox(width: context.w(8)),
@@ -256,7 +258,7 @@ class _PaymentSectionState extends State<PaymentSection>
                 child: ElevatedButton(
                   onPressed: _isProcessing ? null : _pay,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _navy,
+                    backgroundColor: context.tBg(_navy),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6))),
                     padding: EdgeInsets.symmetric(vertical: context.h(10)),
@@ -276,7 +278,7 @@ class _PaymentSectionState extends State<PaymentSection>
                     style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w700,
-                        color: Colors.white),
+                        color: context.tFg(Colors.white)),
                   ),
                 ),
               ),
@@ -299,16 +301,16 @@ class _PaymentSectionState extends State<PaymentSection>
       child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: isSelected ? _navy.withOpacity(0.05) : Colors.grey.shade50,
+          color: context.tBg(isSelected ? _navy.withOpacity(0.05) : Colors.grey.shade50),
           borderRadius: BorderRadius.circular(context.r(6)),
           border: Border.all(
-            color: isSelected ? _navy : Colors.grey.shade200,
+            color: context.tLine(isSelected ? _navy : Colors.grey.shade200),
             width: isSelected ? 1.5 : 1,
           ),
         ),
         child: Row(
           children: [
-            Icon(icon, size: context.iconMedium, color: isSelected ? _navy : Colors.grey.shade600),
+            Icon(icon, size: context.iconMedium, color: context.tFg(isSelected ? _navy : Colors.grey.shade600)),
             SizedBox(width: context.w(10)),
             Expanded(
               child: Column(
@@ -319,12 +321,12 @@ class _PaymentSectionState extends State<PaymentSection>
                           fontSize: context.fs(12), fontWeight: FontWeight.w600)),
                   Text(subtitle,
                       style: TextStyle(
-                          fontSize: context.fs(10), color: Colors.grey.shade600)),
+                          fontSize: context.fs(10), color: context.tFg(Colors.grey.shade600))),
                 ],
               ),
             ),
             if (isSelected)
-              Icon(Icons.check_circle, size: context.iconMedium, color: _navy),
+              Icon(Icons.check_circle, size: context.iconMedium, color: context.tFg(_navy)),
           ],
         ),
       ),
@@ -336,7 +338,7 @@ class _PaymentSectionState extends State<PaymentSection>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: color,
+        backgroundColor: context.tBg(color),
         behavior: SnackBarBehavior.floating,
       ),
     );

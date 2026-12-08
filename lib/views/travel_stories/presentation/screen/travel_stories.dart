@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/views/travel_stories/presentation/screen/travel_stories_detail_screen.dart';
@@ -60,7 +62,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                     style: TextStyle(
                       fontSize: context.fs(24),
                       fontWeight: FontWeight.w700,
-                      color: Colors.black87,
+                      color: context.tFg(Colors.black87),
                     ),
                   ),
                   SizedBox(height: context.h(4)),
@@ -68,7 +70,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                     'Stories from the road, memories for a lifetime',
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                     ),
                   ),
                 ],
@@ -89,14 +91,14 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w400,
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ),
                     SizedBox(width: context.w(4)),
                     Icon(
                       Icons.arrow_forward,
                       size: context.iconSmall,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ],
                 ),
@@ -150,14 +152,14 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
       height: context.h(280),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(16)),
-        color: Colors.grey.shade300,
+        color: context.tBg(Colors.grey.shade300),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(context.r(16)),
         child: Stack(
           children: [
             Positioned.fill(
-              child: Container(color: Colors.grey.shade400),
+              child: Container(color: context.tBg(Colors.grey.shade400)),
             ),
             Positioned(
               left: context.w(16),
@@ -170,7 +172,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                     height: context.h(20),
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade500,
+                      color: context.tBg(Colors.grey.shade500),
                       borderRadius: BorderRadius.circular(context.r(4)),
                     ),
                   ),
@@ -179,7 +181,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                     height: context.h(14),
                     width: context.w(150),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade500,
+                      color: context.tBg(Colors.grey.shade500),
                       borderRadius: BorderRadius.circular(context.r(4)),
                     ),
                   ),
@@ -220,7 +222,8 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
         height: context.h(280),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(16)),
-          boxShadow: [
+          // Dark: the glass frame replaces the drop shadow.
+          boxShadow: context.isDarkMode ? null : [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
               blurRadius: 10,
@@ -228,7 +231,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
             ),
           ],
         ),
-        child: Stack(
+        child: GlassFrame.dark(context, radius: 16, child: Stack(
           children: [
             // Full Image
             ClipRRect(
@@ -247,9 +250,9 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.transparent,
-                    Colors.transparent,
-                    Colors.black.withOpacity(0.7),
+                    context.tBg(Colors.transparent),
+                    context.tBg(Colors.transparent),
+                    context.tBg(Colors.black.withOpacity(0.7)),
                   ],
                   stops: const [0.0, 0.5, 1.0],
                 ),
@@ -272,7 +275,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       height: 1.3,
                     ),
                     maxLines: 2,
@@ -285,7 +288,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                       story.excerpt!,
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: Colors.white.withOpacity(0.9),
+                        color: context.tFg(Colors.white.withOpacity(0.9)),
                         height: 1.4,
                       ),
                       maxLines: 2,
@@ -300,13 +303,13 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                         width: context.w(32),
                         height: context.h(32),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.tBg(Colors.white),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           Icons.arrow_forward,
                           size: context.iconSmall,
-                          color: Colors.black87,
+                          color: context.tFg(Colors.black87),
                         ),
                       ),
                     ],
@@ -315,7 +318,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
               ),
             ),
           ],
-        ),
+        )),
       ),
     );
   }
@@ -325,22 +328,22 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
 
     if (imageUrl == null || imageUrl.isEmpty) {
       return Container(
-        color: Colors.grey.shade300,
+        color: context.tBg(Colors.grey.shade300),
         child: Icon(
           Icons.image,
           size: 48,
-          color: Colors.grey.shade600,
+          color: context.tFg(Colors.grey.shade600),
         ),
       );
     }
 
     return Image.network(
-      imageUrl,
+      imageUrl, cacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
       fit: BoxFit.cover,
       loadingBuilder: (context, child, loadingProgress) {
         if (loadingProgress == null) return child;
         return Container(
-          color: Colors.grey.shade200,
+          color: context.tBg(Colors.grey.shade200),
           child: Center(
             child: CircularProgressIndicator(
               value: loadingProgress.expectedTotalBytes != null
@@ -348,18 +351,18 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                   loadingProgress.expectedTotalBytes!
                   : null,
               strokeWidth: 2,
-              color: const Color(0xff005B7F),
+              color: context.tFg(const Color(0xff005B7F)),
             ),
           ),
         );
       },
       errorBuilder: (context, error, stackTrace) {
         return Container(
-          color: Colors.grey.shade300,
+          color: context.tBg(Colors.grey.shade300),
           child: Icon(
             Icons.broken_image,
             size: 48,
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
         );
       },
@@ -376,14 +379,14 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
             Icon(
               Icons.error_outline,
               size: context.w(48),
-              color: Colors.red.shade400,
+              color: context.tFg(Colors.red.shade400),
             ),
             SizedBox(height: context.h(12)),
             Text(
               'Failed to load stories',
               style: TextStyle(
                 fontSize: context.fs(14),
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
             SizedBox(height: context.h(16)),
@@ -398,7 +401,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff005B7F),
+                backgroundColor: context.tBg(const Color(0xff005B7F)),
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(24),
                   vertical: context.h(12),
@@ -426,7 +429,7 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
           'No travel stories available',
           style: TextStyle(
             fontSize: context.fs(14),
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
         ),
       ),

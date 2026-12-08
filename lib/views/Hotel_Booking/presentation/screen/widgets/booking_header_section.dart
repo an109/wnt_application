@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class BookingHeaderSection extends StatelessWidget {
@@ -34,8 +35,8 @@ class BookingHeaderSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: _border),
+        color: context.tBg(Colors.white),
+        border: Border.all(color: context.tLine(_border)),
         boxShadow: [
           BoxShadow(
             color: _navy.withValues(alpha: 0.06),
@@ -48,7 +49,7 @@ class BookingHeaderSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHotelInfo(context),
-          Divider(height: context.h(1), color: _border),
+          Divider(height: context.h(1), color: context.tLine(_border)),
           _buildBookingDetails(context),
         ],
       ),
@@ -78,7 +79,7 @@ class BookingHeaderSection extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(22),
                     fontWeight: FontWeight.w800,
-                    color: _navy,
+                    color: context.tFg(_navy),
                     height: 1.18,
                   ),
                   maxLines: 3,
@@ -93,7 +94,7 @@ class BookingHeaderSection extends StatelessWidget {
                   child: Text(
                     'Non-Refundable',
                     style: TextStyle(
-                      color: const Color(0xFFD92D20),
+                      color: context.tFg(const Color(0xFFD92D20)),
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w800,
                     ),
@@ -111,14 +112,14 @@ class BookingHeaderSection extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.location_on, size: context.w(18), color: _muted),
+              Icon(Icons.location_on, size: context.w(18), color: context.tFg(_muted)),
               SizedBox(width: context.w(8)),
               Expanded(
                 child: Text(
                   address,
                   style: TextStyle(
                     fontSize: context.fs(15),
-                    color: _muted,
+                    color: context.tFg(_muted),
                     height: 1.35,
                     fontWeight: FontWeight.w600,
                   ),
@@ -139,15 +140,15 @@ class BookingHeaderSection extends StatelessWidget {
               errorBuilder: (context, error, stackTrace) {
                 return Container(
                   height: context.h(150),
-                  color: Colors.grey[200],
-                  child: Icon(Icons.hotel, size: context.w(64), color: Colors.grey),
+                  color: context.tBg(Colors.grey[200]!),
+                  child: Icon(Icons.hotel, size: context.w(64), color: context.tFg(Colors.grey)),
                 );
               },
               loadingBuilder: (context, child, loadingProgress) {
                 if (loadingProgress == null) return child;
                 return Container(
                   height: context.h(150),
-                  color: Colors.grey[200],
+                  color: context.tBg(Colors.grey[200]!),
                   child: Center(
                     child: CircularProgressIndicator(
                       value: loadingProgress.expectedTotalBytes != null
@@ -170,7 +171,7 @@ class BookingHeaderSection extends StatelessWidget {
       children: List.generate(5, (index) {
         return Icon(
           index < rating ? Icons.star : Icons.star_border,
-          color: Colors.amber,
+          color: context.tFg(Colors.amber),
           size: context.w(17),
         );
       }),
@@ -188,9 +189,9 @@ class BookingHeaderSection extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8FAFE),
+          color: context.tBg(const Color(0xFFF8FAFE)),
           // borderRadius: BorderRadius.circular(context.r(18)),
-          border: Border.all(color: _border),
+          border: Border.all(color: context.tLine(_border)),
           boxShadow: [
             BoxShadow(
               color: _navy.withValues(alpha: 0.06),
@@ -250,7 +251,7 @@ class _InfoItem extends StatelessWidget {
           label.toUpperCase(),
           style: TextStyle(
             fontSize: context.fs(11),
-            color: BookingHeaderSection._muted,
+            color: context.tFg(BookingHeaderSection._muted),
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -261,7 +262,7 @@ class _InfoItem extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: context.fs(15),
-            color: BookingHeaderSection._navy,
+            color: context.tFg(BookingHeaderSection._navy),
             fontWeight: FontWeight.w800,
             height: 1.2,
           ),

@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Airline logo fetched from the CloudFront CDN (same source as the web
 /// frontend), with pics.avs.io as fallback, and coloured initials tile as
 /// the last resort.
@@ -72,12 +73,12 @@ class AirlineLogo extends StatelessWidget {
     final radius = borderRadius ?? BorderRadius.circular(size * 0.18);
 
     Widget initialsTile() => Container(
-          color: _colorFor(initials),
+          color: context.tBg(_colorFor(initials)),
           alignment: Alignment.center,
           child: Text(
             initials,
             style: TextStyle(
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               fontSize: size * 0.28,
               fontWeight: FontWeight.w900,
             ),
@@ -89,9 +90,9 @@ class AirlineLogo extends StatelessWidget {
       height: size,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: radius,
-        border: Border.all(color: const Color(0xffE6ECFF)),
+        border: Border.all(color: context.tLine(Color(0xffE6ECFF))),
       ),
       child: logoCode.isEmpty
           ? initialsTile()

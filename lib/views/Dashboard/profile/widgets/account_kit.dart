@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // Shared building blocks for the account screens (Profile, Edit Profile,
 // Delete Account, Add Travellers) — Figma "profile" frames, 412px wide,
 // hence `context.fx`.
@@ -33,7 +35,7 @@ class AccountTopBar extends StatelessWidget {
               onTap: () => Navigator.of(context).maybePop(),
               child: Padding(
                 padding: EdgeInsets.all(context.fx(4)),
-                child: Icon(Icons.arrow_back, size: context.fx(24), color: color),
+                child: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(color)),
               ),
             ),
           ),
@@ -43,7 +45,7 @@ class AccountTopBar extends StatelessWidget {
             style: TextStyle(
               fontSize: context.ffs(20),
               fontWeight: FontWeight.w600,
-              color: color,
+              color: context.tFg(color),
             ),
           ),
         ],
@@ -72,16 +74,16 @@ class AccountAvatar extends StatelessWidget {
     final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
     final initials = words.take(2).map((w) => w[0]).join().toUpperCase();
     final placeholder = Container(
-      color: const Color(0xFFEAF4FF),
+      color: context.tBg(Color(0xFFEAF4FF)),
       alignment: Alignment.center,
       child: initials.isEmpty
-          ? Icon(Icons.person_rounded, size: size * 0.5, color: AppColors.AppBlue)
+          ? Icon(Icons.person_rounded, size: size * 0.5, color: context.tFg(AppColors.AppBlue))
           : Text(
               initials,
               style: TextStyle(
                 fontSize: size * 0.32,
                 fontWeight: FontWeight.w700,
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
             ),
     );
@@ -96,9 +98,9 @@ class AccountAvatar extends StatelessWidget {
             width: size,
             height: size,
             padding: EdgeInsets.all(size * 0.045),
-            decoration: const BoxDecoration(
+            decoration:  BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(colors: [Color(0xFFE0A548), Color(0xFFB8741E)]),
+              gradient: LinearGradient(colors: [context.tBg(Color(0xFFE0A548)), context.tBg(Color(0xFFB8741E))]),
             ),
             child: ClipOval(
               child: imageUrl != null && imageUrl!.isNotEmpty
@@ -119,7 +121,7 @@ class AccountAvatar extends StatelessWidget {
                 child: Icon(
                   FontAwesomeIcons.crown.data,
                   size: size * 0.25,
-                  color: const Color(0xFFE39B3B),
+                  color: context.tFg(Color(0xFFE39B3B)),
                 ),
               ),
             ),
@@ -151,20 +153,20 @@ class AccountHeaderCard extends StatelessWidget {
       height: context.fx(s),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: 0.16),
+        color: context.tBg(Colors.white.withValues(alpha: 0.16)),
       ),
     );
     Widget contact(IconData icon, String text) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.fx(12), color: Colors.white),
+        Icon(icon, size: context.fx(12), color: context.tFg(Colors.white)),
         SizedBox(width: context.fx(4)),
         Flexible(
           child: Text(
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: context.ffs(11), color: Colors.white),
+            style: TextStyle(fontSize: context.ffs(11), color: context.tFg(Colors.white)),
           ),
         ),
       ],
@@ -174,8 +176,8 @@ class AccountHeaderCard extends StatelessWidget {
       height: context.fx(86),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(12)),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF8FD0FF), Color(0xFF5DB4F5)],
+        gradient:  LinearGradient(
+          colors: [context.tBg(Color(0xFF8FD0FF)), context.tBg(Color(0xFF5DB4F5))],
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -201,7 +203,7 @@ class AccountHeaderCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.ffs(18),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                       SizedBox(height: context.fx(4)),
@@ -255,12 +257,12 @@ class AccountSectionCard extends StatelessWidget {
         vertical: context.fx(10),
       ),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFF5FAFF), Color(0xFFDDF0FD)],
+        gradient:  LinearGradient(
+          colors: [context.tBg(Color(0xFFF5FAFF)), context.tBg(Color(0xFFDDF0FD))],
         ),
         border: child == null
             ? null
-            : const Border(bottom: BorderSide(color: kAccountLine)),
+            : Border(bottom: BorderSide(color: context.tLine(kAccountLine))),
       ),
       child: Row(
         children: [
@@ -268,10 +270,10 @@ class AccountSectionCard extends StatelessWidget {
             width: context.fx(20),
             height: context.fx(20),
             decoration: BoxDecoration(
-              color: iconColor,
+              color: context.tBg(iconColor),
               borderRadius: BorderRadius.circular(context.fx(5)),
             ),
-            child: Icon(icon, size: context.fx(14), color: Colors.white),
+            child: Icon(icon, size: context.fx(14), color: context.tFg(Colors.white)),
           ),
           SizedBox(width: context.fx(8)),
           Expanded(
@@ -280,7 +282,7 @@ class AccountSectionCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.ffs(13),
                 fontWeight: FontWeight.w500,
-                color: kAccountInk,
+                color: context.tFg(kAccountInk),
               ),
             ),
           ),
@@ -289,11 +291,11 @@ class AccountSectionCard extends StatelessWidget {
       ),
     );
 
-    final card = Container(
+    final card = GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -304,7 +306,7 @@ class AccountSectionCard extends StatelessWidget {
             Padding(padding: EdgeInsets.all(context.fx(12)), child: child),
         ],
       ),
-    );
+    ));
 
     return onTap == null
         ? card
@@ -323,7 +325,7 @@ InputDecoration accountInputDecoration(
 }) {
   OutlineInputBorder border(Color c) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(context.fx(8)),
-    borderSide: BorderSide(color: c),
+    borderSide: BorderSide(color: context.tLine(c)),
   );
   return InputDecoration(
     isDense: true,
@@ -333,17 +335,17 @@ InputDecoration accountInputDecoration(
         text: label,
         children: [
           if (required)
-            const TextSpan(text: '*', style: TextStyle(color: Color(0xFFE5484D))),
+             TextSpan(text: '*', style: TextStyle(color: context.tFg(Color(0xFFE5484D)))),
         ],
       ),
     ),
-    labelStyle: TextStyle(fontSize: context.ffs(10), color: kAccountMuted),
-    floatingLabelStyle: TextStyle(fontSize: context.ffs(10), color: kAccountMuted),
+    labelStyle: TextStyle(fontSize: context.ffs(10), color: context.tFg(kAccountMuted)),
+    floatingLabelStyle: TextStyle(fontSize: context.ffs(10), color: context.tFg(kAccountMuted)),
     hintText: hint,
-    hintStyle: TextStyle(fontSize: context.ffs(12), color: Colors.grey.shade400),
+    hintStyle: TextStyle(fontSize: context.ffs(12), color: context.tFg(Colors.grey.shade400)),
     prefixIcon: icon == null
         ? null
-        : Icon(icon, size: context.fx(16), color: const Color(0xFFB0B5BD)),
+        : Icon(icon, size: context.fx(16), color: context.tFg(Color(0xFFB0B5BD))),
     prefixIconConstraints: BoxConstraints(minWidth: context.fx(36)),
     suffixIcon: suffix,
     errorText: errorText,
@@ -352,7 +354,7 @@ InputDecoration accountInputDecoration(
       vertical: context.fx(14),
     ),
     filled: true,
-    fillColor: Colors.white,
+    fillColor: context.tBg(Colors.white),
     border: border(kAccountLine),
     enabledBorder: border(kAccountLine),
     focusedBorder: border(AppColors.AppBlue),
@@ -365,7 +367,7 @@ InputDecoration accountInputDecoration(
 TextStyle accountValueStyle(BuildContext context) => TextStyle(
   fontSize: context.ffs(12),
   fontWeight: FontWeight.w500,
-  color: kAccountInk,
+  color: context.tFg(kAccountInk),
 );
 
 /// Read-only display of a value in the outlined-field style.
@@ -406,13 +408,13 @@ class AccountPhoneCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final flag = code.replaceAll('+', '') == '91' ? '🇮🇳' : '🌐';
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(8)), child: Container(
       height: context.fx(46),
       padding: EdgeInsets.symmetric(horizontal: context.fx(8)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(8)),
-        border: Border.all(color: kAccountLine),
+        border: Border.all(color: context.tLine(kAccountLine)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -420,10 +422,10 @@ class AccountPhoneCode extends StatelessWidget {
           Text(flag, style: TextStyle(fontSize: context.ffs(16))),
           SizedBox(width: context.fx(6)),
           Text(code.startsWith('+') ? code : '+$code', style: accountValueStyle(context)),
-          Icon(Icons.keyboard_arrow_down_rounded, size: context.fx(18), color: Colors.grey.shade400),
+          Icon(Icons.keyboard_arrow_down_rounded, size: context.fx(18), color: context.tFg(Colors.grey.shade400)),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -447,8 +449,8 @@ class AccountPrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: kAccountOrange,
-          foregroundColor: Colors.white,
+          backgroundColor: context.tBg(kAccountOrange),
+          foregroundColor: context.tFg(Colors.white),
           disabledBackgroundColor: kAccountOrange.withValues(alpha: 0.5),
           disabledForegroundColor: Colors.white,
           elevation: 0,
@@ -460,9 +462,9 @@ class AccountPrimaryButton extends StatelessWidget {
             ? SizedBox(
                 width: context.fx(20),
                 height: context.fx(20),
-                child: const CircularProgressIndicator(
+                child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               )
             : Text(
@@ -492,8 +494,8 @@ class AccountSecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: kAccountMuted,
-          side: const BorderSide(color: Color(0xFFBFC4CC)),
+          foregroundColor: context.tFg(kAccountMuted),
+          side:  BorderSide(color: context.tLine(Color(0xFFBFC4CC))),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.fx(12)),
           ),
@@ -522,8 +524,8 @@ class AccountBottomActions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.fromLTRB(context.fx(16), context.fx(14), context.fx(16), context.fx(14)),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration:  BoxDecoration(
+        color: context.tBg(Colors.white),
         boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 12, offset: Offset(0, -2))],
       ),
       child: SafeArea(

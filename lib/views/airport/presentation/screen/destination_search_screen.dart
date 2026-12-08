@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -103,7 +105,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
             'Origin and destination cannot be the same airport',
             style: TextStyle(fontSize: context.bodyMedium),
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
       return;
@@ -150,7 +152,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -196,7 +198,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w600,
-                            color: AppColors.navy,
+                            color: context.tFg(AppColors.navy),
                           ),
                         ),
                         SizedBox(height: context.h(12)),
@@ -228,12 +230,12 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
   }) {
     return GestureDetector(
       onTap: () => _switchActive(field),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         height: context.h(42),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           border: Border.all(
-            color: const Color(0xFFCCCCCC),
+            color: context.tLine(const Color(0xFFCCCCCC)),
             // color: isActive ? AppColors.blue : const Color(0xFFCCCCCC),
             width: isActive ? 1.5 : 1,
           ),
@@ -259,9 +261,9 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                   height: field == _ActiveField.from
                       ? context.h(16)
                       : context.h(20),
-                  color: field == _ActiveField.from
+                  color: context.tFg(field == _ActiveField.from
                       ? AppColors.subhead
-                      : const Color(0xFFCCCCCC),
+                      : const Color(0xFFCCCCCC)),
                 ),
               ),
             ),
@@ -276,7 +278,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                         hintStyle: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w500,
-                          color: const Color(0xFF9CA3AF),
+                          color: context.tFg(const Color(0xFF9CA3AF)),
                         ),
                         border: InputBorder.none,
                         isDense: true,
@@ -285,7 +287,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.black,
+                        color: context.tFg(AppColors.black),
                       ),
                       onChanged: _onQueryChanged,
                     )
@@ -298,9 +300,9 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                           style: TextStyle(
                             fontSize: context.fs(14),
                             fontWeight: FontWeight.w700,
-                            color: airport != null
+                            color: context.tFg(airport != null
                                 ? AppColors.navy
-                                : const Color(0xFF9CA3AF),
+                                : const Color(0xFF9CA3AF)),
                           ),
                         ),
                         if (airport != null)
@@ -309,7 +311,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                             style: TextStyle(
                               fontSize: context.fs(11),
                               fontWeight: FontWeight.w400,
-                              color: const Color(0xFF6B7280),
+                              color: context.tFg(const Color(0xFF6B7280)),
                             ),
                           ),
                       ],
@@ -320,13 +322,13 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                 padding: EdgeInsets.only(right: context.w(14)),
                 child: Icon(
                   Icons.keyboard_arrow_down,
-                  color: const Color(0xFF9CA3AF),
+                  color: context.tFg(const Color(0xFF9CA3AF)),
                   size: context.w(20),
                 ),
               ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -341,7 +343,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
           child: Text(
             'Unable to load airports',
             style: TextStyle(
-              color: Colors.red.shade700,
+              color: context.tFg(Colors.red.shade700),
               fontSize: context.bodyMedium,
             ),
           ),
@@ -356,7 +358,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
             child: Text(
               'No airports found',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
                 fontSize: context.bodyMedium,
               ),
             ),
@@ -378,17 +380,17 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
                   ? context.h(16) // Blue for From/Departure
                   : context.h(20),
               // height: context.w(20),
-              color: _active == _ActiveField.from
+              color: context.tFg(_active == _ActiveField.from
                   ? AppColors
                         .subhead // Blue for From/Departure
-                  : Color(0xFFCCCCCC), // Orange for To/Arrival
+                  : Color(0xFFCCCCCC)), // Orange for To/Arrival
             ),
             title: Text(
               airport.cityName,
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w700,
-                color: AppColors.navy,
+                color: context.tFg(AppColors.navy),
               ),
             ),
             subtitle: Text(
@@ -397,7 +399,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: const Color(0xFF6B7280),
+                color: context.tFg(const Color(0xFF6B7280)),
               ),
             ),
             onTap: () => _selectAirport(airport),
@@ -418,7 +420,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
           vertical: context.h(8),
         ),
         decoration: BoxDecoration(
-          border: Border.all(color: const Color(0xFFCCCCCC)),
+          border: Border.all(color: context.tLine(const Color(0xFFCCCCCC))),
           borderRadius: BorderRadius.circular(context.r(8)),
         ),
         child: Text(
@@ -426,7 +428,7 @@ class _DestinationSearchScreenState extends State<DestinationSearchScreen> {
           style: TextStyle(
             fontSize: context.fs(13),
             fontWeight: FontWeight.w600,
-            color: AppColors.navy,
+            color: context.tFg(AppColors.navy),
           ),
         ),
       ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -274,7 +276,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           if (!didPop) _goHome(context);
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.tPage(Colors.white),
           body: SafeArea(
             bottom: false,
             child: SingleChildScrollView(
@@ -328,14 +330,14 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 width: context.w(74),
                 height: context.w(74),
                 decoration: BoxDecoration(
-                  color: _statusColor.withValues(alpha: 0.12),
+                  color: context.tBg(_statusColor.withValues(alpha: 0.12)),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   _isPending
                       ? Icons.hourglass_top_rounded
                       : Icons.check_circle_rounded,
-                  color: _statusColor,
+                  color: context.tFg(_statusColor),
                   size: context.w(44),
                 ),
               ),
@@ -353,7 +355,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
             style: GoogleFonts.pottaOne(
               fontSize: context.fs(24),
               fontWeight: FontWeight.w400,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               letterSpacing: -0.6,
             ),
           ),
@@ -367,7 +369,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w500,
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ),
       ],
@@ -387,7 +389,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
             vertical: context.h(10),
           ),
           decoration: BoxDecoration(
-            color: const Color(0xFF56B0FF).withValues(alpha: 0.08),
+            color: context.tBg(const Color(0xFF56B0FF).withValues(alpha: 0.08)),
             borderRadius: BorderRadius.circular(context.r(24)),
           ),
           child: Row(
@@ -401,7 +403,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                         text: 'Reference: ',
                         style: TextStyle(
                           fontSize: context.fs(12.5),
-                          color: _muted,
+                          color: context.tFg(_muted),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -409,7 +411,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                         text: _referenceCode,
                         style: TextStyle(
                           fontSize: context.fs(12.5),
-                          color: _pri,
+                          color: context.tFg(_pri),
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -442,11 +444,11 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
         _contactLine(context, Icons.call, r.phoneNumber),
     ];
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -463,7 +465,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w700,
-                    color: Colors.white.withValues(alpha: 0.85),
+                    color: context.tFg(Colors.white.withValues(alpha: 0.85)),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -473,7 +475,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   style: TextStyle(
                     fontSize: context.fs(20),
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ],
@@ -484,11 +486,11 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
               width: double.infinity,
               padding: EdgeInsets.all(context.w(16)),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.tBg(Colors.white),
                 border: Border(
-                  left: BorderSide(color: _stroke, width: 0.5),
-                  right: BorderSide(color: _stroke, width: 0.5),
-                  bottom: BorderSide(color: _stroke, width: 0.5),
+                  left: BorderSide(color: context.tLine(_stroke), width: 0.5),
+                  right: BorderSide(color: context.tLine(_stroke), width: 0.5),
+                  bottom: BorderSide(color: context.tLine(_stroke), width: 0.5),
                 ),
               ),
               child: Column(
@@ -499,7 +501,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w700,
-                      color: _muted,
+                      color: context.tFg(_muted),
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -512,7 +514,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                       style: TextStyle(
                         fontSize: context.fs(13.5),
                         fontWeight: FontWeight.w700,
-                        color: _ink,
+                        color: context.tFg(_ink),
                       ),
                     ),
                   ],
@@ -525,21 +527,21 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
             ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _contactLine(BuildContext context, IconData icon, String text) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: context.w(12), color: _muted),
+        Icon(icon, size: context.w(12), color: context.tFg(_muted)),
         SizedBox(width: context.w(6)),
         Expanded(
           child: Text(
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: context.fs(11.5), color: _muted),
+            style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(_muted)),
           ),
         ),
       ],
@@ -556,7 +558,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           label: 'From:',
           value: r.tripStartAddress,
           iconBg: AppColors.white,
-          iconColor: AppColors.OrangeColor,
+          iconColor: context.tFg(AppColors.OrangeColor),
           svgAsset: 'assets/NewIcons/location.svg',
         ),
       if (r.tripEndAddress.isNotEmpty)
@@ -565,7 +567,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           label: 'To:',
           value: r.tripEndAddress,
           iconBg: AppColors.white,
-          iconColor: _pri,
+          iconColor: context.tFg(_pri),
           svgAsset: 'assets/NewIcons/location_outline.svg',
         ),
       if (r.vehicleName.isNotEmpty)
@@ -574,7 +576,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           label: 'Vehicle',
           value: r.vehicleName,
           iconBg: AppColors.white,
-          iconColor: const Color(0xFF16A34A),
+          iconColor: context.tFg(const Color(0xFF16A34A)),
           pngAsset: 'assets/NewIcons/car.png',
         ),
       if (r.providerName.isNotEmpty)
@@ -583,18 +585,18 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           label: 'Provider',
           value: r.providerName,
           iconBg: AppColors.white,
-          iconColor: Colors.amber,
+          iconColor: context.tFg(Colors.amber),
           pngAsset: 'assets/NewIcons/provider.png',
         ),
     ];
     if (tiles.isEmpty) return const SizedBox.shrink();
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       child: LayoutBuilder(
         builder: (context, c) {
@@ -607,7 +609,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _iconStat(
@@ -627,7 +629,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           height: context.w(36),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: iconBg,
+            color: context.tBg(iconBg),
             borderRadius: BorderRadius.circular(context.r(8)),
             boxShadow: [
               BoxShadow(
@@ -648,7 +650,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   pngAsset!,
                   width: context.w(17),
                   height: context.w(17),
-                  color: iconColor,
+                  color: context.tFg(iconColor),
                 ),
         ),
         SizedBox(width: context.w(10)),
@@ -662,7 +664,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: _ink,
+                  color: context.tFg(_ink),
                 ),
               ),
               SizedBox(height: context.h(2)),
@@ -670,7 +672,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 value,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.fs(11.5), color: _muted),
+                style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(_muted)),
               ),
             ],
           ),
@@ -690,7 +692,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
       ],
       Padding(
         padding: EdgeInsets.symmetric(vertical: context.h(8)),
-        child: Divider(height: 1, color: _stroke.withValues(alpha: 0.7)),
+        child: Divider(height: 1, color: context.tLine(_stroke.withValues(alpha: 0.7))),
       ),
       _fareRow(context, 'Total Paid', _money(r.displayTotalPrice), big: true),
     ];
@@ -701,8 +703,8 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           // Gradient background
           gradient: LinearGradient(
             colors: [
-              AppColors.AppBlue,
-              const Color(0xFFF1F5F9),
+              context.tBg(AppColors.AppBlue),
+              context.tBg(Color(0xFFF1F5F9)),
             ],
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
@@ -734,7 +736,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w700,
-                        color: AppColors.white,
+                        color: context.tFg(AppColors.white),
                       ),
                     ),
                   ),
@@ -743,17 +745,17 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
             ),
             // Right white card
             Expanded(
-              child: Container(
+              child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
                 padding: EdgeInsets.all(context.w(14)),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.r(12)),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: rows,
                 ),
-              ),
+              )),
             ),
           ],
         ),
@@ -774,7 +776,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           style: TextStyle(
             fontSize: context.fs(big ? 13 : 12),
             fontWeight: big ? FontWeight.w700 : FontWeight.w500,
-            color: big ? _ink : _muted,
+            color: context.tFg(big ? _ink : _muted),
           ),
         ),
         Text(
@@ -782,7 +784,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           style: TextStyle(
             fontSize: context.fs(big ? 15 : 12.5),
             fontWeight: FontWeight.w800,
-            color: big ? _green : _ink,
+            color: context.tFg(big ? _green : _ink),
           ),
         ),
       ],
@@ -897,12 +899,12 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
         ),
     ];
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke, width: 0.5),
+        border: Border.all(color: context.tLine(_stroke), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -915,20 +917,20 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w700,
-                  color: _pri,
+                  color: context.tFg(_pri),
                   letterSpacing: 0.4,
                 ),
               ),
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(context.r(24)), child: Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(12),
                   vertical: context.h(5),
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.r(24)),
                   border: Border.all(
-                    color: _statusColor,
+                    color: context.tLine(_statusColor),
                     width: 1.2,
                   ),
                 ),
@@ -937,10 +939,10 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w600,
-                    color: _statusColor,
+                    color: context.tFg(_statusColor),
                   ),
                 ),
-              ),
+              )),
             ],
           ),
           SizedBox(height: context.h(12)),
@@ -951,7 +953,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
               vertical: context.h(12),
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: context.tBg(const Color(0xFFF1F5F9)),
               borderRadius: BorderRadius.circular(context.r(10)),
             ),
             // Wrap, not a fixed Row — up to 4 tiles now (payment method,
@@ -973,7 +975,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _tile(
@@ -1001,7 +1003,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           pngAsset!,
           width: context.w(18),
           height: context.w(18),
-          color: _muted.withValues(alpha: 0.6),
+          color: context.tFg(_muted.withValues(alpha: 0.6)),
         ),
         SizedBox(width: context.w(10)),
         Expanded(
@@ -1014,7 +1016,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w500,
-                  color: _muted,
+                  color: context.tFg(_muted),
                 ),
               ),
               SizedBox(height: context.h(2)),
@@ -1025,7 +1027,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: _ink,
+                  color: context.tFg(_ink),
                 ),
               ),
             ],
@@ -1056,7 +1058,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
               'Thank you for choosing',
               style: TextStyle(
                 fontSize: context.fs(10.5),
-                color: _ink,
+                color: context.tFg(_ink),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1071,7 +1073,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                         style: TextStyle(
                           fontSize: context.fs(15),
                           fontWeight: FontWeight.w800,
-                          color: AppColors.AppBlue,
+                          color: context.tFg(AppColors.AppBlue),
                         ),
                       ),
                       TextSpan(
@@ -1079,7 +1081,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                         style: TextStyle(
                           fontSize: context.fs(15),
                           fontWeight: FontWeight.w800,
-                          color: AppColors.OrangeColor,
+                          color: context.tFg(AppColors.OrangeColor),
                         ),
                       ),
                     ],
@@ -1090,7 +1092,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   'Have a great trip!',
                   style: TextStyle(
                     fontSize: context.fs(10.5),
-                    color: _green,
+                    color: context.tFg(_green),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -1113,9 +1115,11 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
 
   // ==================== BOTTOM BAR ====================
   Widget _bottomBar(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(
+          top: Radius.circular(context.r(24)),
+        ), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(24)),
         ),
@@ -1142,7 +1146,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   child: OutlinedButton(
                     onPressed: () => _goHome(context),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: _sec),
+                      side: BorderSide(color: context.tLine(_sec)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(12)),
                       ),
@@ -1151,7 +1155,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                       child: Text(
                         'GO TO HOME',
                         style: TextStyle(
-                          color: _sec,
+                          color: context.tFg(_sec),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
                         ),
@@ -1167,7 +1171,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   child: ElevatedButton(
                     onPressed: _downloading ? null : _downloadVoucher,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _sec,
+                      backgroundColor: context.tBg(_sec),
                       disabledBackgroundColor: _sec.withValues(alpha: 0.6),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -1181,16 +1185,16 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                           SizedBox(
                             width: context.w(16),
                             height: context.w(16),
-                            child: const CircularProgressIndicator(
+                            child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                             ),
                           )
                         else
                           Icon(
                             Icons.download_rounded,
                             size: context.w(18),
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         SizedBox(width: context.w(8)),
                         Flexible(
@@ -1198,7 +1202,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                             child: Text(
                               _downloading ? 'PREPARING…' : 'DOWNLOAD',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                                 fontSize: context.fs(14),
                                 fontWeight: FontWeight.w600,
                               ),
@@ -1214,6 +1218,6 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

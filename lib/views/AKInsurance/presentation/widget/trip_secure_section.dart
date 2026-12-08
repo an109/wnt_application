@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/currency_converter.dart';
@@ -249,12 +251,12 @@ class TripSecureSectionState extends State<TripSecureSection> {
             return const SizedBox.shrink();
           }
 
-          return Container(
+          return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(12)),
-              border: Border.all(color: _border),
+              border: Border.all(color: context.tLine(_border)),
               boxShadow: [
                 BoxShadow(
                   color: _navy.withValues(alpha: 0.05),
@@ -268,7 +270,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
               children: [
                 _header(context, state),
                 if (_expanded) ...[
-                  Divider(height: context.h(1), color: _border),
+                  Divider(height: context.h(1), color: context.tLine(_border)),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                         context.w(12), context.h(12), context.w(12), context.h(12)),
@@ -277,7 +279,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                 ],
               ],
             ),
-          );
+          ));
         },
       ),
     );
@@ -307,11 +309,11 @@ class TripSecureSectionState extends State<TripSecureSection> {
             Container(
               padding: EdgeInsets.all(context.w(7)),
               decoration: BoxDecoration(
-                color: _blue.withValues(alpha: 0.08),
+                color: context.tBg(_blue.withValues(alpha: 0.08)),
                 borderRadius: BorderRadius.circular(context.r(9)),
               ),
               child: Icon(Icons.health_and_safety_outlined,
-                  color: _blue, size: context.w(19)),
+                  color: context.tFg(_blue), size: context.w(19)),
             ),
             SizedBox(width: context.w(10)),
             Expanded(
@@ -325,7 +327,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w800,
-                          color: _navy,
+                          color: context.tFg(_navy),
                         ),
                       ),
                       SizedBox(width: context.w(6)),
@@ -333,7 +335,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                         padding: EdgeInsets.symmetric(
                             horizontal: context.w(6), vertical: context.h(2)),
                         decoration: BoxDecoration(
-                          color: const Color(0xffEAF7F1),
+                          color: context.tBg(const Color(0xffEAF7F1)),
                           borderRadius: BorderRadius.circular(context.r(4)),
                         ),
                         child: Text(
@@ -341,7 +343,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                           style: TextStyle(
                             fontSize: context.fs(8),
                             fontWeight: FontWeight.w900,
-                            color: _green,
+                            color: context.tFg(_green),
                             letterSpacing: 0.4,
                           ),
                         ),
@@ -357,7 +359,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                       fontSize: context.fs(10.5),
                       height: 1.35,
                       fontWeight: selected != null ? FontWeight.w700 : FontWeight.w500,
-                      color: selected != null ? _green : const Color(0xff6B7280),
+                      color: context.tFg(selected != null ? _green : const Color(0xff6B7280)),
                     ),
                   ),
                 ],
@@ -366,7 +368,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
             SizedBox(width: context.w(4)),
             Icon(
               _expanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
-              color: const Color(0xff6B7280),
+              color: context.tFg(const Color(0xff6B7280)),
               size: context.w(22),
             ),
           ],
@@ -400,14 +402,14 @@ class TripSecureSectionState extends State<TripSecureSection> {
         width: double.infinity,
         padding: EdgeInsets.symmetric(vertical: context.h(12)),
         decoration: BoxDecoration(
-          color: const Color(0xffF5F5F5),
+          color: context.tBg(const Color(0xffF5F5F5)),
           borderRadius: BorderRadius.circular(context.r(10)),
         ),
         child: Center(
           child: Text(
             label,
             style: TextStyle(
-              color: _blue,
+              color: context.tFg(_blue),
               fontWeight: FontWeight.bold,
               fontSize: context.fs(12.5),
             ),
@@ -437,10 +439,10 @@ class TripSecureSectionState extends State<TripSecureSection> {
   }
 
   Widget _plansSheet(BuildContext context, AkInsuranceState state) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
       constraints: BoxConstraints(maxHeight: context.screenHeight * 0.85),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
       ),
       child: Column(
@@ -451,7 +453,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
             width: context.w(40),
             height: context.h(4),
             decoration: BoxDecoration(
-              color: const Color(0xffD8DEEA),
+              color: context.tBg(const Color(0xffD8DEEA)),
               borderRadius: BorderRadius.circular(context.r(4)),
             ),
           ),
@@ -465,18 +467,18 @@ class TripSecureSectionState extends State<TripSecureSection> {
                     style: TextStyle(
                       fontSize: context.fs(14.5),
                       fontWeight: FontWeight.w800,
-                      color: _navy,
+                      color: context.tFg(_navy),
                     ),
                   ),
                 ),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: Icon(Icons.close_rounded, size: context.w(20), color: const Color(0xff6B7280)),
+                  icon: GlassClose(size: context.w(32), child: Icon(Icons.close_rounded, size: context.w(20), color: context.tFg(const Color(0xff6B7280)))),
                 ),
               ],
             ),
           ),
-          Divider(height: context.h(1), color: _border),
+          Divider(height: context.h(1), color: context.tLine(_border)),
           Flexible(
             child: SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(context.w(16), context.h(12), context.w(16), context.h(16)),
@@ -486,7 +488,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _plansSheetBody(BuildContext context, AkInsuranceState state) {
@@ -505,7 +507,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                   ? state.errorMessage
                   : 'Could not fetch travel insurance plans. Please try again.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.fs(12), color: const Color(0xffB45309)),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(const Color(0xffB45309))),
             ),
             SizedBox(height: context.h(10)),
             TextButton(
@@ -525,7 +527,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
               ? state.quotes!.message
               : 'No cover is available for this trip right now.',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: context.fs(12), color: const Color(0xff6B7280)),
+          style: TextStyle(fontSize: context.fs(12), color: context.tFg(const Color(0xff6B7280))),
         ),
       );
     }
@@ -536,7 +538,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
         if (_destination != null) ...[
           Row(
             children: [
-              Icon(Icons.place_outlined, size: context.w(13), color: const Color(0xff9CA3AF)),
+              Icon(Icons.place_outlined, size: context.w(13), color: context.tFg(const Color(0xff9CA3AF))),
               SizedBox(width: context.w(4)),
               Expanded(
                 child: Text(
@@ -544,7 +546,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                   '${widget.travellerCount} traveller${widget.travellerCount > 1 ? 's' : ''}',
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: const Color(0xff9CA3AF),
+                    color: context.tFg(const Color(0xff9CA3AF)),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -578,12 +580,12 @@ class TripSecureSectionState extends State<TripSecureSection> {
             SizedBox(
               width: context.w(14),
               height: context.w(14),
-              child: const CircularProgressIndicator(strokeWidth: 2, color: _blue),
+              child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(_blue)),
             ),
             SizedBox(width: context.w(8)),
             Text(
               'Loading providers…',
-              style: TextStyle(fontSize: context.fs(10.5), color: const Color(0xff6B7280)),
+              style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(const Color(0xff6B7280))),
             ),
           ],
         ),
@@ -620,7 +622,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
       width: context.w(90),
       padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(8)),
       decoration: BoxDecoration(
-        color: const Color(0xffF3F4F6),
+        color: context.tBg(const Color(0xffF3F4F6)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Column(
@@ -630,13 +632,13 @@ class TripSecureSectionState extends State<TripSecureSection> {
             width: context.w(30),
             height: context.w(30),
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: context.tBg(Colors.white),
               shape: BoxShape.circle,
             ),
             child: Text(
               initial,
-              style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w800, color: _blue),
+              style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w800, color: context.tFg(_blue)),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -645,7 +647,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: context.fs(9.5), fontWeight: FontWeight.w700, color: _navy),
+            style: TextStyle(fontSize: context.fs(9.5), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
           ),
         ],
       ),
@@ -659,19 +661,19 @@ class TripSecureSectionState extends State<TripSecureSection> {
     return Container(
       padding: EdgeInsets.all(context.w(9)),
       decoration: BoxDecoration(
-        color: const Color(0xffFFF7E6),
+        color: context.tBg(const Color(0xffFFF7E6)),
         borderRadius: BorderRadius.circular(context.r(9)),
-        border: Border.all(color: const Color(0xffFACC15)),
+        border: Border.all(color: context.tLine(const Color(0xffFACC15))),
       ),
       child: Row(
         children: [
-          Icon(Icons.info_outline, color: const Color(0xffB45309), size: context.w(14)),
+          Icon(Icons.info_outline, color: context.tFg(const Color(0xffB45309)), size: context.w(14)),
           SizedBox(width: context.w(6)),
           Expanded(
             child: Text(
               'Prices below were quoted before your traveller details.',
               style: TextStyle(
-                color: const Color(0xffB45309),
+                color: context.tFg(const Color(0xffB45309)),
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w700,
               ),
@@ -712,10 +714,10 @@ class TripSecureSectionState extends State<TripSecureSection> {
       child: Container(
         padding: EdgeInsets.all(context.w(10)),
         decoration: BoxDecoration(
-          color: isSelected ? _blue.withValues(alpha: 0.04) : Colors.white,
+          color: context.tBg(isSelected ? _blue.withValues(alpha: 0.04) : Colors.white),
           borderRadius: BorderRadius.circular(context.r(10)),
           border: Border.all(
-            color: isSelected ? _blue : _border,
+            color: context.tLine(isSelected ? _blue : _border),
             width: isSelected ? 1.6 : 1,
           ),
         ),
@@ -730,7 +732,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                       ? Icons.radio_button_checked_rounded
                       : Icons.radio_button_unchecked_rounded,
                   size: context.w(18),
-                  color: isSelected ? _blue : const Color(0xffC3CAD9),
+                  color: context.tFg(isSelected ? _blue : const Color(0xffC3CAD9)),
                 ),
                 SizedBox(width: context.w(9)),
                 Expanded(
@@ -742,7 +744,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                         style: TextStyle(
                           fontSize: context.fs(12.5),
                           fontWeight: FontWeight.w700,
-                          color: _navy,
+                          color: context.tFg(_navy),
                           height: 1.25,
                         ),
                       ),
@@ -756,7 +758,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                           ].join(' • '),
                           style: TextStyle(
                             fontSize: context.fs(10),
-                            color: const Color(0xff6B7280),
+                            color: context.tFg(const Color(0xff6B7280)),
                           ),
                         ),
                       ],
@@ -772,14 +774,14 @@ class TripSecureSectionState extends State<TripSecureSection> {
                       style: TextStyle(
                         fontSize: context.fs(13.5),
                         fontWeight: FontWeight.w900,
-                        color: _navy,
+                        color: context.tFg(_navy),
                       ),
                     ),
                     Text(
                       'total',
                       style: TextStyle(
                         fontSize: context.fs(9),
-                        color: const Color(0xff9CA3AF),
+                        color: context.tFg(const Color(0xff9CA3AF)),
                       ),
                     ),
                   ],
@@ -797,14 +799,14 @@ class TripSecureSectionState extends State<TripSecureSection> {
                       padding: EdgeInsets.symmetric(
                           horizontal: context.w(7), vertical: context.h(3)),
                       decoration: BoxDecoration(
-                        color: const Color(0xffF3F6FC),
+                        color: context.tBg(const Color(0xffF3F6FC)),
                         borderRadius: BorderRadius.circular(context.r(5)),
                       ),
                       child: Text(
                         highlight,
                         style: TextStyle(
                           fontSize: context.fs(9.5),
-                          color: const Color(0xff4B5563),
+                          color: context.tFg(const Color(0xff4B5563)),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -834,7 +836,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                   style: TextStyle(
                     fontSize: context.fs(10.5),
                     fontWeight: FontWeight.w800,
-                    color: _blue,
+                    color: context.tFg(_blue),
                   ),
                 ),
               ),
@@ -854,7 +856,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(10)),
           border: Border.all(
-            color: isSelected ? const Color(0xffC3CAD9) : _border,
+            color: context.tLine(isSelected ? const Color(0xffC3CAD9) : _border),
           ),
         ),
         child: Row(
@@ -864,7 +866,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                   ? Icons.radio_button_checked_rounded
                   : Icons.radio_button_unchecked_rounded,
               size: context.w(18),
-              color: isSelected ? const Color(0xff6B7280) : const Color(0xffC3CAD9),
+              color: context.tFg(isSelected ? const Color(0xff6B7280) : const Color(0xffC3CAD9)),
             ),
             SizedBox(width: context.w(9)),
             Expanded(
@@ -873,7 +875,7 @@ class TripSecureSectionState extends State<TripSecureSection> {
                 style: TextStyle(
                   fontSize: context.fs(11.5),
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xff6B7280),
+                  color: context.tFg(const Color(0xff6B7280)),
                 ),
               ),
             ),
@@ -950,10 +952,10 @@ class _KycFormState extends State<_KycForm> {
 
         return Padding(
           padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
             constraints: BoxConstraints(maxHeight: context.screenHeight * 0.85),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
             ),
             child: SingleChildScrollView(
@@ -970,24 +972,24 @@ class _KycFormState extends State<_KycForm> {
                         height: context.h(4),
                         margin: EdgeInsets.only(bottom: context.h(14)),
                         decoration: BoxDecoration(
-                          color: const Color(0xffD8DEEA),
+                          color: context.tBg(const Color(0xffD8DEEA)),
                           borderRadius: BorderRadius.circular(context.r(4)),
                         ),
                       ),
                     ),
                     Text(
                       'Verify traveller details',
-                      style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: _navy),
+                      style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                     ),
                     SizedBox(height: context.h(4)),
                     Text(
                       'Required by ${widget.providerName} before this plan can be issued.',
-                      style: TextStyle(fontSize: context.fs(11), color: const Color(0xff6B7280)),
+                      style: TextStyle(fontSize: context.fs(11), color: context.tFg(const Color(0xff6B7280))),
                     ),
                     SizedBox(height: context.h(18)),
                     Text(
                       'PAN',
-                      style: TextStyle(fontSize: context.fs(11.5), fontWeight: FontWeight.w700, color: _navy),
+                      style: TextStyle(fontSize: context.fs(11.5), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
                     ),
                     SizedBox(height: context.h(6)),
                     TextFormField(
@@ -1004,7 +1006,7 @@ class _KycFormState extends State<_KycForm> {
                     SizedBox(height: context.h(10)),
                     Text(
                       'Full name (as on ID)',
-                      style: TextStyle(fontSize: context.fs(11.5), fontWeight: FontWeight.w700, color: _navy),
+                      style: TextStyle(fontSize: context.fs(11.5), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
                     ),
                     SizedBox(height: context.h(6)),
                     TextFormField(
@@ -1018,7 +1020,7 @@ class _KycFormState extends State<_KycForm> {
                     SizedBox(height: context.h(12)),
                     Text(
                       'Gender',
-                      style: TextStyle(fontSize: context.fs(11.5), fontWeight: FontWeight.w700, color: _navy),
+                      style: TextStyle(fontSize: context.fs(11.5), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
                     ),
                     SizedBox(height: context.h(6)),
                     Row(
@@ -1032,7 +1034,7 @@ class _KycFormState extends State<_KycForm> {
                       SizedBox(height: context.h(12)),
                       Text(
                         state.errorMessage,
-                        style: TextStyle(fontSize: context.fs(11), color: const Color(0xffB45309)),
+                        style: TextStyle(fontSize: context.fs(11), color: context.tFg(const Color(0xffB45309))),
                       ),
                     ],
                     SizedBox(height: context.h(18)),
@@ -1042,7 +1044,7 @@ class _KycFormState extends State<_KycForm> {
                       child: ElevatedButton(
                         onPressed: isSubmitting ? null : () => _submit(bloc),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _blue,
+                          backgroundColor: context.tBg(_blue),
                           elevation: 0,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(14))),
                         ),
@@ -1050,12 +1052,12 @@ class _KycFormState extends State<_KycForm> {
                             ? SizedBox(
                                 width: context.w(18),
                                 height: context.w(18),
-                                child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
                               )
                             : Text(
                                 'Verify & Continue',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                   fontWeight: FontWeight.bold,
                                   fontSize: context.fs(13),
                                 ),
@@ -1066,7 +1068,7 @@ class _KycFormState extends State<_KycForm> {
                 ),
               ),
             ),
-          ),
+          )),
         );
       },
     );
@@ -1075,20 +1077,20 @@ class _KycFormState extends State<_KycForm> {
   InputDecoration _fieldDecoration(BuildContext context, String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(fontSize: context.fs(12), color: const Color(0xffC3CAD9)),
+      hintStyle: TextStyle(fontSize: context.fs(12), color: context.tFg(const Color(0xffC3CAD9))),
       isDense: true,
       contentPadding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(12)),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(10)),
-        borderSide: const BorderSide(color: _border),
+        borderSide: BorderSide(color: context.tLine(_border)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(10)),
-        borderSide: const BorderSide(color: _border),
+        borderSide: BorderSide(color: context.tLine(_border)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(10)),
-        borderSide: const BorderSide(color: _blue, width: 1.4),
+        borderSide: BorderSide(color: context.tLine(_blue), width: 1.4),
       ),
       counterText: '',
     );
@@ -1102,16 +1104,16 @@ class _KycFormState extends State<_KycForm> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(9)),
         decoration: BoxDecoration(
-          color: selected ? _blue.withValues(alpha: 0.08) : const Color(0xffF3F4F6),
+          color: context.tBg(selected ? _blue.withValues(alpha: 0.08) : const Color(0xffF3F4F6)),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: selected ? _blue : Colors.transparent),
+          border: Border.all(color: context.tLine(selected ? _blue : Colors.transparent)),
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: context.fs(12),
             fontWeight: FontWeight.w700,
-            color: selected ? _blue : const Color(0xff6B7280),
+            color: context.tFg(selected ? _blue : const Color(0xff6B7280)),
           ),
         ),
       ),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'card_form.dart';
@@ -190,11 +191,11 @@ class _NetbankingSectionState extends State<NetbankingSection> {
           horizontal: context.w(6),
         ),
         decoration: BoxDecoration(
-          color: selected
+          color: context.tBg(selected
               ? CheckoutColors.primary.withValues(alpha: 0.06)
-              : Colors.white,
+              : Colors.white),
           border: Border.all(
-            color: selected ? CheckoutColors.primary : CheckoutColors.stroke,
+            color: context.tLine(selected ? CheckoutColors.primary : CheckoutColors.stroke),
             width: selected ? 1.4 : 1,
           ),
           borderRadius: BorderRadius.circular(context.r(12)),
@@ -211,7 +212,7 @@ class _NetbankingSectionState extends State<NetbankingSection> {
               style: TextStyle(
                 fontSize: context.fs(11.5),
                 fontWeight: FontWeight.w600,
-                color: CheckoutColors.ink,
+                color: context.tFg(CheckoutColors.ink),
               ),
             ),
           ],
@@ -241,7 +242,7 @@ class _NetbankingSectionState extends State<NetbankingSection> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: CheckoutColors.ink,
+                  color: context.tFg(CheckoutColors.ink),
                 ),
               ),
             ),
@@ -250,7 +251,7 @@ class _NetbankingSectionState extends State<NetbankingSection> {
                   ? Icons.radio_button_checked_rounded
                   : Icons.radio_button_off_rounded,
               size: context.w(20),
-              color: selected ? CheckoutColors.primary : CheckoutColors.stroke,
+              color: context.tFg(selected ? CheckoutColors.primary : CheckoutColors.stroke),
             ),
           ],
         ),
@@ -402,9 +403,9 @@ class _EmiSectionState extends State<EmiSection> {
                       alpha: 0.12,
                     ),
                     side: BorderSide(
-                      color: selected
+                      color: context.tLine(selected
                           ? CheckoutColors.primary
-                          : CheckoutColors.stroke,
+                          : CheckoutColors.stroke),
                     ),
                     onSelected: (_) => setState(() {
                       _bank = b.code;
@@ -459,11 +460,11 @@ class _EmiSectionState extends State<EmiSection> {
           vertical: context.h(10),
         ),
         decoration: BoxDecoration(
-          color: selected
+          color: context.tBg(selected
               ? CheckoutColors.primary.withValues(alpha: 0.06)
-              : Colors.white,
+              : Colors.white),
           border: Border.all(
-            color: selected ? CheckoutColors.primary : CheckoutColors.stroke,
+            color: context.tLine(selected ? CheckoutColors.primary : CheckoutColors.stroke),
           ),
           borderRadius: BorderRadius.circular(context.r(10)),
         ),
@@ -474,7 +475,7 @@ class _EmiSectionState extends State<EmiSection> {
                   ? Icons.radio_button_checked_rounded
                   : Icons.radio_button_off_rounded,
               size: context.w(20),
-              color: selected ? CheckoutColors.primary : CheckoutColors.muted,
+              color: context.tFg(selected ? CheckoutColors.primary : CheckoutColors.muted),
             ),
             SizedBox(width: context.w(10)),
             Expanded(
@@ -487,7 +488,7 @@ class _EmiSectionState extends State<EmiSection> {
                     style: TextStyle(
                       fontSize: context.fs(13.5),
                       fontWeight: FontWeight.w700,
-                      color: CheckoutColors.ink,
+                      color: context.tFg(CheckoutColors.ink),
                     ),
                   ),
                   SizedBox(height: context.h(2)),
@@ -495,7 +496,7 @@ class _EmiSectionState extends State<EmiSection> {
                     'Total ${formatInr(total.roundToDouble())}',
                     style: TextStyle(
                       fontSize: context.fs(11.5),
-                      color: CheckoutColors.muted,
+                      color: context.tFg(CheckoutColors.muted),
                     ),
                   ),
                 ],
@@ -597,7 +598,7 @@ class _WalletsSectionState extends State<WalletsSection> {
                             fontWeight: _selected == code
                                 ? FontWeight.w700
                                 : FontWeight.w500,
-                            color: CheckoutColors.ink,
+                            color: context.tFg(CheckoutColors.ink),
                           ),
                         ),
                       ),
@@ -606,9 +607,9 @@ class _WalletsSectionState extends State<WalletsSection> {
                             ? Icons.radio_button_checked_rounded
                             : Icons.radio_button_off_rounded,
                         size: context.w(20),
-                        color: _selected == code
+                        color: context.tFg(_selected == code
                             ? CheckoutColors.primary
-                            : CheckoutColors.stroke,
+                            : CheckoutColors.stroke),
                       ),
                     ],
                   ),
@@ -733,14 +734,14 @@ class _PayLaterSectionState extends State<PayLaterSection> {
                                 fontWeight: _selected == code
                                     ? FontWeight.w700
                                     : FontWeight.w500,
-                                color: CheckoutColors.ink,
+                                color: context.tFg(CheckoutColors.ink),
                               ),
                             ),
                             Text(
                               'Buy now, pay later',
                               style: TextStyle(
                                 fontSize: context.fs(11.5),
-                                color: CheckoutColors.muted,
+                                color: context.tFg(CheckoutColors.muted),
                               ),
                             ),
                           ],
@@ -751,15 +752,15 @@ class _PayLaterSectionState extends State<PayLaterSection> {
                             ? Icons.radio_button_checked_rounded
                             : Icons.radio_button_off_rounded,
                         size: context.w(20),
-                        color: _selected == code
+                        color: context.tFg(_selected == code
                             ? CheckoutColors.primary
-                            : CheckoutColors.stroke,
+                            : CheckoutColors.stroke),
                       ),
                     ],
                   ),
                 ),
               ),
-            const Divider(height: 1, color: CheckoutColors.stroke),
+            Divider(height: 1, color: context.tLine(CheckoutColors.stroke)),
             SizedBox(height: context.h(12)),
             const InlineNote(
               'You will be redirected to complete a quick OTP verification. '
@@ -869,7 +870,7 @@ Widget _label(BuildContext context, String text) => Text(
   style: TextStyle(
     fontSize: context.fs(12.5),
     fontWeight: FontWeight.w700,
-    color: CheckoutColors.ink,
+    color: context.tFg(CheckoutColors.ink),
   ),
 );
 

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../utils/visa_theme.dart';
 
@@ -26,9 +28,9 @@ class VisaFieldBox extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
       decoration: BoxDecoration(
-        color: locked ? const Color(0xFFF7FBFD) : Colors.white,
+        color: context.tBg(locked ? const Color(0xFFF7FBFD) : Colors.white),
         borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: error ? Colors.red : const Color(0xFFD1D5DB), width: error ? 1 : 0.7),
+        border: Border.all(color: context.tLine(error ? Colors.red : const Color(0xFFD1D5DB)), width: error ? 1 : 0.7),
       ),
       child: Row(
         children: [
@@ -45,7 +47,7 @@ class VisaFieldBox extends StatelessWidget {
               ],
             ),
           ),
-          if (locked) const Icon(Icons.verified, size: 14, color: VisaColors.green),
+          if (locked) Icon(Icons.verified, size: 14, color: context.tFg(VisaColors.green)),
         ],
       ),
     );
@@ -160,12 +162,11 @@ class VisaDetailCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
+    return GlassCard(borderRadius: BorderRadius.circular(10), margin: const EdgeInsets.only(bottom: 14), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -173,23 +174,23 @@ class VisaDetailCard extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(colors: [Color(0xFFCDEBF8), Color(0xFFEFF8FD)]),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [context.tBg(Color(0xFFCDEBF8)), context.tBg(Color(0xFFEFF8FD))]),
             ),
             child: Row(
               children: [
-                Container(
+                GlassCard(borderRadius: BorderRadius.circular(5), child: Container(
                   width: 22,
                   height: 22,
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(5)),
-                  child: Icon(icon, size: 14, color: iconColor),
-                ),
+                  decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(5)),
+                  child: Icon(icon, size: 14, color: context.tFg(iconColor)),
+                )),
                 const SizedBox(width: 8),
                 Expanded(child: Text(title, style: visaText(12, weight: FontWeight.w600, color: VisaColors.title))),
                 if (onEdit != null)
                   GestureDetector(
                     onTap: onEdit,
-                    child: const Icon(Icons.edit, size: 16, color: VisaColors.primary),
+                    child: Icon(Icons.edit, size: 16, color: context.tFg(VisaColors.primary)),
                   ),
               ],
             ),
@@ -197,6 +198,6 @@ class VisaDetailCard extends StatelessWidget {
           Padding(padding: const EdgeInsets.all(12), child: child),
         ],
       ),
-    );
+    ));
   }
 }

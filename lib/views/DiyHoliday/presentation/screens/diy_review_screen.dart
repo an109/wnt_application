@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -350,7 +352,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: diyAppBar(context, title: 'Review'),
       body: Form(
         key: _formKey,
@@ -421,21 +423,21 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   style: TextStyle(
                     fontSize: context.fs(17),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
               Container(
                 width: context.w(30),
                 height: context.w(30),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFE3F1FC),
+                decoration: BoxDecoration(
+                  color: context.tBg(Color(0xFFE3F1FC)),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.beach_access_rounded,
                   size: context.w(16),
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ],
@@ -449,7 +451,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   vertical: context.h(2),
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE3F1FC),
+                  color: context.tBg(const Color(0xFFE3F1FC)),
                   borderRadius: BorderRadius.circular(context.r(4)),
                 ),
                 child: Row(
@@ -458,14 +460,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     Icon(
                       Icons.tune_rounded,
                       size: context.w(11),
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                     ),
                     SizedBox(width: context.w(4)),
                     Text(
                       'Customizable',
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ),
                   ],
@@ -477,7 +479,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   '${widget.nights}N ${widget.destination}'.trim(),
                   style: TextStyle(
                     fontSize: context.fs(10.5),
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ),
             ],
@@ -485,14 +487,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
           SizedBox(height: context.h(12)),
           if (start != null) _dateRow(start, end),
           SizedBox(height: context.h(10)),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           SizedBox(height: context.h(9)),
           Row(
             children: [
               Icon(
                 Icons.group_rounded,
                 size: context.w(15),
-                color: DiyTokens.orange,
+                color: context.tFg(DiyTokens.orange),
               ),
               SizedBox(width: context.w(6)),
               Text(
@@ -501,7 +503,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11.5),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
               SizedBox(width: context.w(5)),
@@ -515,7 +517,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: context.fs(11.5),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ),
@@ -541,7 +543,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(2)),
@@ -549,7 +551,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             diyWeekday(d),
             style: TextStyle(
               fontSize: context.fs(10.5),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
         ],
@@ -571,14 +573,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                       vertical: context.h(1),
                     ),
                     decoration: BoxDecoration(
-                      border: Border.all(color: const Color(0xFFD5D8DE)),
+                      border: Border.all(color: context.tLine(const Color(0xFFD5D8DE))),
                       borderRadius: BorderRadius.circular(context.r(5)),
                     ),
                     child: Text(
                       '${widget.nights + 1}D/${widget.nights}N',
                       style: TextStyle(
                         fontSize: context.fs(9.5),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ),
@@ -589,13 +591,13 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     Container(
                       height: 1.5,
                       margin: EdgeInsets.symmetric(horizontal: context.w(6)),
-                      color: DiyTokens.orange,
+                      color: context.tBg(DiyTokens.orange),
                     ),
                     Container(
                       width: context.w(6),
                       height: context.w(6),
-                      decoration: const BoxDecoration(
-                        color: DiyTokens.blue,
+                      decoration: BoxDecoration(
+                        color: context.tBg(DiyTokens.blue),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -637,13 +639,13 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   alignment: Alignment.center,
                   padding: EdgeInsets.symmetric(horizontal: context.w(8)),
                   decoration: BoxDecoration(
-                    color: entry.key == _activeTab
+                    color: context.tBg(entry.key == _activeTab
                         ? const Color(0xFFEFF7FD)
-                        : Colors.white,
+                        : Colors.white),
                     border: Border.all(
-                      color: entry.key == _activeTab
+                      color: context.tLine(entry.key == _activeTab
                           ? DiyTokens.blue
-                          : const Color(0xFFB9BEC7),
+                          : const Color(0xFFB9BEC7)),
                     ),
                     borderRadius: BorderRadius.circular(context.r(5)),
                   ),
@@ -651,9 +653,9 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     entry.key,
                     style: TextStyle(
                       fontSize: context.fs(10.5),
-                      color: entry.key == _activeTab
+                      color: context.tFg(entry.key == _activeTab
                           ? DiyTokens.blue
-                          : const Color(0xFF5B6270),
+                          : const Color(0xFF5B6270)),
                     ),
                   ),
                 ),
@@ -679,7 +681,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14.5),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
               ),
@@ -688,7 +690,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFFE23744),
+                  color: context.tFg(const Color(0xFFE23744)),
                 ),
               ),
             ],
@@ -700,7 +702,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             style: TextStyle(
               fontSize: context.fs(11.5),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           Text(
@@ -711,18 +713,18 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             '${widget.query.children > 0 ? ', ${widget.query.children} Child' : ''}',
             style: TextStyle(
               fontSize: context.fs(10.5),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(12)),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           SizedBox(height: context.h(24)),
           Text(
             'Booking For',
             style: TextStyle(
               fontSize: context.fs(11.5),
               fontWeight: FontWeight.w500,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(18)),
@@ -734,9 +736,9 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11.5),
                     fontWeight: FontWeight.w400,
-                    color: _leadName.isEmpty
+                    color: context.tFg(_leadName.isEmpty
                         ? DiyTokens.labelGrey
-                        : DiyTokens.navy,
+                        : DiyTokens.navy),
                   ),
                 ),
               ),
@@ -746,16 +748,16 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 child: Icon(
                   Icons.edit_square,
                   size: context.w(16),
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ],
           ),
           SizedBox(height: context.h(12)),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           for (var i = 0; i < _travellers.length; i++) ...[
             _travellerRow(i),
-            const Divider(height: 1, color: DiyTokens.line),
+            Divider(height: 1, color: context.tLine(DiyTokens.line)),
           ],
           SizedBox(height: context.h(20)),
           Text(
@@ -763,7 +765,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(2)),
@@ -771,14 +773,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             'Booking details & communication will be sent to',
             style: TextStyle(
               fontSize: context.fs(10),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(10)),
           TextFormField(
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            style: TextStyle(fontSize: context.fs(13.5), color: DiyTokens.navy),
+            style: TextStyle(fontSize: context.fs(13.5), color: context.tFg(DiyTokens.navy)),
             decoration: _inputDecoration('EMAIL ID*'),
             validator: (v) {
               final s = (v ?? '').trim();
@@ -794,7 +796,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 height: context.h(50),
                 padding: EdgeInsets.symmetric(horizontal: context.w(10)),
                 decoration: BoxDecoration(
-                  border: Border.all(color: DiyTokens.line),
+                  border: Border.all(color: context.tLine(DiyTokens.line)),
                   borderRadius: BorderRadius.circular(context.r(8)),
                 ),
                 child: Row(
@@ -805,13 +807,13 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                       '+91',
                       style: TextStyle(
                         fontSize: context.fs(13),
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                     Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: context.w(16),
-                      color: DiyTokens.labelGrey,
+                      color: context.tFg(DiyTokens.labelGrey),
                     ),
                   ],
                 ),
@@ -827,7 +829,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   ],
                   style: TextStyle(
                     fontSize: context.fs(13.5),
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                   decoration: _inputDecoration('MOBILE NUMBER*'),
                   validator: (v) {
@@ -863,9 +865,9 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   ? Icons.check_circle_rounded
                   : (flagged ? Icons.error_rounded : Icons.add_rounded),
               size: context.w(17),
-              color: ready
+              color: context.tFg(ready
                   ? const Color(0xFF17A46A)
-                  : (flagged ? red : DiyTokens.blue),
+                  : (flagged ? red : DiyTokens.blue)),
             ),
             SizedBox(width: context.w(8)),
             Expanded(
@@ -878,9 +880,9 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         : 'Travellers ${i + 1}',
                     style: TextStyle(
                       fontSize: context.fs(11.5),
-                      color: ready
+                      color: context.tFg(ready
                           ? DiyTokens.navy
-                          : (flagged ? red : DiyTokens.blue),
+                          : (flagged ? red : DiyTokens.blue)),
                     ),
                   ),
                   if (flagged)
@@ -888,7 +890,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                       t.isComplete
                           ? 'Add ${t.gender.isEmpty ? 'gender' : 'date of birth'} to continue'
                           : 'Details required to continue',
-                      style: TextStyle(fontSize: context.fs(9.5), color: red),
+                      style: TextStyle(fontSize: context.fs(9.5), color: context.tFg(red)),
                     ),
                 ],
               ),
@@ -897,7 +899,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               Icon(
                 Icons.edit_square,
                 size: context.w(15),
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
           ],
         ),
@@ -912,7 +914,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: const Color(0xFFEAF4FD),
+        color: context.tBg(const Color(0xFFEAF4FD)),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Row(
@@ -920,7 +922,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
           Icon(
             Icons.health_and_safety_rounded,
             size: context.w(30),
-            color: DiyTokens.blue,
+            color: context.tFg(DiyTokens.blue),
           ),
           SizedBox(width: context.w(12)),
           Expanded(
@@ -929,7 +931,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w700,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ),
@@ -967,7 +969,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               'Inclusions will be confirmed by your consultant.',
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             )
           : Column(
@@ -978,13 +980,13 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     padding: EdgeInsets.only(bottom: context.h(9)),
                     child: Row(
                       children: [
-                        Icon(r.key, size: context.w(15), color: DiyTokens.blue),
+                        Icon(r.key, size: context.w(15), color: context.tFg(DiyTokens.blue)),
                         SizedBox(width: context.w(9)),
                         Text(
                           r.value,
                           style: TextStyle(
                             fontSize: context.fs(12.5),
-                            color: DiyTokens.navy,
+                            color: context.tFg(DiyTokens.navy),
                           ),
                         ),
                       ],
@@ -1011,7 +1013,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   : 'Loading the policy…',
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             );
           }
@@ -1025,7 +1027,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w600,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 Text(
@@ -1035,7 +1037,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                             '${b.note.isEmpty ? '' : ' — ${b.note}'}',
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
@@ -1049,7 +1051,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12.5),
                   fontWeight: FontWeight.w700,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
               SizedBox(height: context.h(6)),
@@ -1060,7 +1062,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12.5),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 SizedBox(height: context.h(6)),
@@ -1072,7 +1074,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   'you book.',
                   style: TextStyle(
                     fontSize: context.fs(10.5),
-                    color: DiyTokens.orange,
+                    color: context.tFg(DiyTokens.orange),
                   ),
                 ),
             ],
@@ -1099,7 +1101,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xffDC2626),
+        backgroundColor: context.tBg(const Color(0xffDC2626)),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -1221,10 +1223,10 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         elevation: 0,
         backgroundColor: Colors.transparent,
-        child: Container(
+        child: GlassCard(borderRadius: BorderRadius.circular(20), child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
@@ -1247,25 +1249,25 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 '🎉 Promo Applied!',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xff0D1B3D),
+                  color: context.tFg(Color(0xff0D1B3D)),
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 'You saved ${diyMoney(discountAmount, currency: widget.currency)}',
-                style: const TextStyle(fontSize: 16, color: Color(0xff10B981)),
+                style: TextStyle(fontSize: 16, color: context.tFg(Color(0xff10B981))),
               ),
               const SizedBox(height: 4),
               Text(
                 'Code: $_appliedPromoCode',
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
               const SizedBox(height: 20),
@@ -1274,8 +1276,8 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(dialogContext).pop(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: DiyTokens.blue,
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.tBg(DiyTokens.blue),
+                    foregroundColor: context.tFg(Colors.white),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1289,7 +1291,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
@@ -1322,14 +1324,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               Row(
                 children: [
                   Icon(Icons.local_offer_rounded,
-                      size: context.w(18), color: DiyTokens.blue),
+                      size: context.w(18), color: context.tFg(DiyTokens.blue)),
                   SizedBox(width: context.w(8)),
                   Text(
                     'Coupons & Offers',
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   if (filtered.isNotEmpty && !_promoCodeApplied) ...[
@@ -1338,7 +1340,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                       padding: EdgeInsets.symmetric(
                           horizontal: context.w(8), vertical: context.h(3)),
                       decoration: BoxDecoration(
-                        color: Colors.orange.shade50,
+                        color: context.tBg(Colors.orange.shade50),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
@@ -1346,7 +1348,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w600,
-                          color: Colors.orange.shade700,
+                          color: context.tFg(Colors.orange.shade700),
                         ),
                       ),
                     ),
@@ -1359,7 +1361,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   : _promoInputRow(),
               if (!_promoCodeApplied && filtered.isNotEmpty) ...[
                 SizedBox(height: context.h(12)),
-                Divider(height: 1, thickness: 1, color: Colors.grey.shade100),
+                Divider(height: 1, thickness: 1, color: context.tLine(Colors.grey.shade100)),
                 Padding(
                   padding: EdgeInsets.only(top: context.h(10)),
                   child: Text(
@@ -1367,7 +1369,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w700,
-                      color: Colors.grey.shade500,
+                      color: context.tFg(Colors.grey.shade500),
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -1387,14 +1389,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xff10B981).withOpacity(0.1),
+        color: context.tBg(const Color(0xff10B981).withOpacity(0.1)),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xff10B981).withOpacity(0.3)),
+        border: Border.all(color: context.tLine(const Color(0xff10B981).withOpacity(0.3))),
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle_rounded,
-              color: Color(0xff10B981), size: 20),
+          Icon(Icons.check_circle_rounded,
+              color: context.tFg(Color(0xff10B981)), size: 20),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Column(
@@ -1405,14 +1407,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xff10B981),
+                    color: context.tFg(const Color(0xff10B981)),
                   ),
                 ),
                 Text(
                   'You saved ${diyMoney(_promoDiscountAmount, currency: widget.currency)}',
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: const Color(0xff10B981),
+                    color: context.tFg(const Color(0xff10B981)),
                   ),
                 ),
               ],
@@ -1425,7 +1427,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
-                color: const Color(0xffDC2626),
+                color: context.tFg(const Color(0xffDC2626)),
               ),
             ),
           ),
@@ -1445,16 +1447,16 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             decoration: InputDecoration(
               hintText: 'ENTER COUPON CODE',
               hintStyle: TextStyle(
-                  fontSize: context.fs(11), color: Colors.grey.shade400),
+                  fontSize: context.fs(11), color: context.tFg(Colors.grey.shade400)),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300)),
+                  borderSide: BorderSide(color: context.tLine(Colors.grey.shade300))),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300)),
+                  borderSide: BorderSide(color: context.tLine(Colors.grey.shade300))),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: DiyTokens.blue, width: 2)),
+                  borderSide: BorderSide(color: context.tLine(DiyTokens.blue), width: 2)),
               contentPadding: EdgeInsets.symmetric(
                   horizontal: context.w(12), vertical: context.h(12)),
             ),
@@ -1466,8 +1468,8 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
           child: ElevatedButton(
             onPressed: _applyPromoCode,
             style: ElevatedButton.styleFrom(
-              backgroundColor: DiyTokens.blue,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(DiyTokens.blue),
+              foregroundColor: context.tFg(Colors.white),
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
@@ -1499,7 +1501,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     return Column(
       children: [
         if (showTopDivider)
-          Divider(height: 1, thickness: 1, color: Colors.grey.shade100),
+          Divider(height: 1, thickness: 1, color: context.tLine(Colors.grey.shade100)),
         InkWell(
           onTap: onApply,
           child: Padding(
@@ -1511,11 +1513,11 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                 Container(
                   padding: EdgeInsets.all(context.w(8)),
                   decoration: BoxDecoration(
-                    color: DiyTokens.blue.withOpacity(0.08),
+                    color: context.tBg(DiyTokens.blue.withOpacity(0.08)),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(Icons.confirmation_number_outlined,
-                      color: DiyTokens.blue, size: context.w(18)),
+                      color: context.tFg(DiyTokens.blue), size: context.w(18)),
                 ),
                 SizedBox(width: context.w(10)),
                 Expanded(
@@ -1526,17 +1528,17 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         padding: EdgeInsets.symmetric(
                             horizontal: context.w(8), vertical: context.h(3)),
                         decoration: BoxDecoration(
-                          color: DiyTokens.blue.withOpacity(0.06),
+                          color: context.tBg(DiyTokens.blue.withOpacity(0.06)),
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
-                              color: DiyTokens.blue.withOpacity(0.2)),
+                              color: context.tLine(DiyTokens.blue.withOpacity(0.2))),
                         ),
                         child: Text(
                           promo.code,
                           style: TextStyle(
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w800,
-                            color: DiyTokens.blue,
+                            color: context.tFg(DiyTokens.blue),
                             letterSpacing: 1,
                           ),
                         ),
@@ -1547,7 +1549,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
-                          color: DiyTokens.navy,
+                          color: context.tFg(DiyTokens.navy),
                         ),
                       ),
                       if (!eligible)
@@ -1555,14 +1557,14 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                           promo.minPurchaseHint,
                           style: TextStyle(
                               fontSize: context.fs(10),
-                              color: const Color(0xffDC2626)),
+                              color: context.tFg(const Color(0xffDC2626))),
                         )
                       else if (promo.description.isNotEmpty)
                         Text(
                           promo.description,
                           style: TextStyle(
                               fontSize: context.fs(10),
-                              color: Colors.grey.shade600),
+                              color: context.tFg(Colors.grey.shade600)),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -1574,11 +1576,11 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                   onPressed: onApply,
                   style: OutlinedButton.styleFrom(
                     foregroundColor:
-                        eligible ? DiyTokens.blue : Colors.grey,
+                        context.tFg(eligible ? DiyTokens.blue : Colors.grey),
                     side: BorderSide(
-                        color: eligible
+                        color: context.tLine(eligible
                             ? DiyTokens.blue
-                            : Colors.grey.shade400,
+                            : Colors.grey.shade400),
                         width: 1.5),
                     padding: EdgeInsets.symmetric(
                         horizontal: context.w(10), vertical: context.h(5)),
@@ -1610,7 +1612,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             style: TextStyle(
               fontSize: context.fs(13.5),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(9)),
@@ -1656,7 +1658,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     style: TextStyle(
       fontSize: context.fs(10.5),
       height: 1.5,
-      color: DiyTokens.subGrey,
+      color: context.tFg(DiyTokens.subGrey),
     ),
   );
 
@@ -1669,7 +1671,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
       style: TextStyle(
         fontSize: context.fs(10.5),
         height: 1.5,
-        color: DiyTokens.blue,
+        color: context.tFg(DiyTokens.blue),
       ),
     ),
   );
@@ -1679,7 +1681,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
   Widget _bottomBar() {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.07),
@@ -1712,7 +1714,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         style: TextStyle(
                           fontSize: context.fs(21),
                           fontWeight: FontWeight.w700,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       SizedBox(width: context.w(6)),
@@ -1721,7 +1723,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         child: Icon(
                           Icons.info_rounded,
                           size: context.w(16),
-                          color: const Color(0xFFC4C8CF),
+                          color: context.tFg(const Color(0xFFC4C8CF)),
                         ),
                       ),
                     ],
@@ -1731,7 +1733,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     '${_travellers.length == 1 ? '' : 's'}',
                     style: TextStyle(
                       fontSize: context.fs(9),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
                 ],
@@ -1742,8 +1744,8 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
               child: ElevatedButton(
                 onPressed: _bookingInFlight ? null : () => requireLogin(context, _continue),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: DiyTokens.orange,
-                  foregroundColor: Colors.white,
+                  backgroundColor: context.tBg(DiyTokens.orange),
+                  foregroundColor: context.tFg(Colors.white),
                   elevation: 0,
                   padding: EdgeInsets.symmetric(horizontal: context.w(34)),
                   shape: RoundedRectangleBorder(
@@ -1754,9 +1756,9 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                     ? SizedBox(
                         width: context.w(18),
                         height: context.w(18),
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       )
                     : Text(
@@ -1795,16 +1797,16 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
   // ---------------------------------------------------------------- pieces
 
   Widget _card({required Widget child}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: const Color(0xFFE1E4EA)),
+        color: context.tBg(Colors.white),
+        border: Border.all(color: context.tLine(const Color(0xFFE1E4EA))),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: child,
-    );
+    ));
   }
 
   Widget _accordion({
@@ -1813,10 +1815,10 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
     required Widget child,
   }) {
     final open = _openSection == id;
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: const Color(0xFFE1E4EA)),
+        color: context.tBg(Colors.white),
+        border: Border.all(color: context.tLine(const Color(0xFFE1E4EA))),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Column(
@@ -1837,7 +1839,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                       style: TextStyle(
                         fontSize: context.fs(13.5),
                         fontWeight: FontWeight.w500,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ),
@@ -1846,7 +1848,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
                         ? Icons.keyboard_arrow_up_rounded
                         : Icons.keyboard_arrow_down_rounded,
                     size: context.w(20),
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ],
               ),
@@ -1864,7 +1866,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
             ),
         ],
       ),
-    );
+    ));
   }
 
   InputDecoration _inputDecoration(String label) {
@@ -1872,7 +1874,7 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
       labelText: label,
       labelStyle: TextStyle(
         fontSize: context.fs(9.5),
-        color: DiyTokens.labelGrey,
+        color: context.tFg(DiyTokens.labelGrey),
         letterSpacing: 0.4,
       ),
       floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -1882,15 +1884,15 @@ class _DiyReviewScreenState extends State<DiyReviewScreen> {
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(8)),
-        borderSide: const BorderSide(color: DiyTokens.line),
+        borderSide: BorderSide(color: context.tLine(DiyTokens.line)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(8)),
-        borderSide: const BorderSide(color: DiyTokens.line),
+        borderSide: BorderSide(color: context.tLine(DiyTokens.line)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(8)),
-        borderSide: const BorderSide(color: DiyTokens.blue),
+        borderSide: BorderSide(color: context.tLine(DiyTokens.blue)),
       ),
     );
   }
@@ -1973,22 +1975,25 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                 child: Container(
                   width: context.w(32),
                   height: context.w(32),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: context.tBg(Colors.white),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
+                  child: GlassClose(child: Icon(
                     Icons.close_rounded,
                     size: context.w(18),
-                    color: Colors.black87,
-                  ),
+                    color: context.tFg(Colors.black87),
+                  )),
                 ),
               ),
             ),
             Flexible(
-              child: Container(
+              child: GlassCard(borderRadius: BorderRadius.only(
+                    topLeft: radius,
+                    topRight: radius,
+                  ), child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.only(
                     topLeft: radius,
                     topRight: radius,
@@ -2004,7 +2009,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                         width: context.w(64),
                         height: context.h(5),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFD5D8DE),
+                          color: context.tBg(const Color(0xFFD5D8DE)),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -2024,13 +2029,13 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                             style: TextStyle(
                               fontSize: context.fs(13.5),
                               fontWeight: FontWeight.w500,
-                              color: Colors.black,
+                              color: context.tFg(Colors.black),
                             ),
                           ),
                           SizedBox(height: context.h(10)),
                           for (var k = 0; k < _options.length; k++) ...[
                             if (k > 0)
-                              const Divider(height: 1, color: DiyTokens.line),
+                              Divider(height: 1, color: context.tLine(DiyTokens.line)),
                             _option(_options[k]),
                           ],
                           if (b.policyIsProvisional)
@@ -2041,7 +2046,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                                 'before your trip is issued.',
                                 style: TextStyle(
                                   fontSize: context.fs(10),
-                                  color: DiyTokens.subGrey,
+                                  color: context.tFg(DiyTokens.subGrey),
                                 ),
                               ),
                             ),
@@ -2051,7 +2056,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     _footer(b),
                   ],
                 ),
-              ),
+              )),
             ),
           ],
         ),
@@ -2068,7 +2073,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
         context.h(14),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.07),
@@ -2091,14 +2096,14 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                       style: TextStyle(
                         fontSize: context.fs(19),
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     SizedBox(width: context.w(6)),
                     Icon(
                       Icons.info_rounded,
                       size: context.w(14),
-                      color: const Color(0xFFC4C8CF),
+                      color: context.tFg(const Color(0xFFC4C8CF)),
                     ),
                   ],
                 ),
@@ -2108,7 +2113,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(9),
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xff10B981),
+                      color: context.tFg(const Color(0xff10B981)),
                     ),
                   )
                 else
@@ -2117,7 +2122,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     '${widget.travellers == 1 ? '' : 's'}',
                     style: TextStyle(
                       fontSize: context.fs(9),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
               ],
@@ -2131,7 +2136,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                   ? null
                   : () => Navigator.of(context).pop(_picked),
               style: ElevatedButton.styleFrom(
-                backgroundColor: DiyTokens.orange,
+                backgroundColor: context.tBg(DiyTokens.orange),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(8)),
@@ -2142,7 +2147,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),
@@ -2165,7 +2170,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: selected ? DiyTokens.blue : const Color(0xFFB9BEC7),
+          color: context.tLine(selected ? DiyTokens.blue : const Color(0xFFB9BEC7)),
           width: selected ? 4.5 : 1.2,
         ),
       ),
@@ -2188,7 +2193,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(13.5),
                       fontWeight: FontWeight.w500,
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                     ),
                   ),
                 ),
@@ -2198,7 +2203,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(12.5),
                       fontWeight: FontWeight.w700,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
               ],
@@ -2214,9 +2219,9 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(10.5),
                       height: 1.4,
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
-                    children: const [
+                    children: [
                       TextSpan(
                         text: 'The entire amount will be deducted in a ',
                       ),
@@ -2224,7 +2229,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                         text: 'one time payment',
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       TextSpan(text: '.'),
@@ -2282,19 +2287,19 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                   height: context.w(16),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: number == 1 ? const Color(0xFFE3F1FC) : Colors.white,
+                    color: context.tBg(number == 1 ? const Color(0xFFE3F1FC) : Colors.white),
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: number == 1
+                      color: context.tLine(number == 1
                           ? const Color(0xFFE3F1FC)
-                          : const Color(0xFFB9BEC7),
+                          : const Color(0xFFB9BEC7)),
                     ),
                   ),
                   child: Text(
                     '$number',
                     style: TextStyle(
                       fontSize: context.fs(8.5),
-                      color: number == 1 ? DiyTokens.blue : Colors.black87,
+                      color: context.tFg(number == 1 ? DiyTokens.blue : Colors.black87),
                     ),
                   ),
                 ),
@@ -2324,7 +2329,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w500,
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                           ),
                         ),
                         SizedBox(height: context.h(2)),
@@ -2332,7 +2337,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                           caption,
                           style: TextStyle(
                             fontSize: context.fs(9.5),
-                            color: DiyTokens.subGrey,
+                            color: context.tFg(DiyTokens.subGrey),
                           ),
                         ),
                       ],
@@ -2343,7 +2348,7 @@ class _BookingOptionsSheetState extends State<_BookingOptionsSheet> {
                     style: TextStyle(
                       fontSize: context.fs(12.5),
                       fontWeight: FontWeight.w700,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                 ],

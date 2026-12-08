@@ -9,6 +9,7 @@ import '../../../../newUIWidgets/FooterImage.dart';
 import '../../../home/presentation/screens/home_screen.dart';
 import '../../../splash/widgets/auth_scaffold.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Confirmation played after a login or a signup lands.
 ///
 /// The sequence follows the design: the brand blue floods the screen, draws
@@ -112,7 +113,7 @@ class _LoginSuccessScreenState extends State<LoginSuccessScreen>
             badge;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Stack(
           alignment: Alignment.center,
@@ -220,7 +221,7 @@ class _LoginSuccessScreenState extends State<LoginSuccessScreen>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: context.fs(14),
-                  color: AppColors.authSubtle,
+                  color: context.tFg(AppColors.authSubtle),
                   height: 1.45,
                 ),
               ),

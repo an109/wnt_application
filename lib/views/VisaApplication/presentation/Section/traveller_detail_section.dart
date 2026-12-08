@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class TravellerDetailsSection extends StatefulWidget {
@@ -108,9 +110,9 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         boxShadow: [
           BoxShadow(
@@ -130,11 +132,11 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
             child: Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: widget.isActive
+                color: context.tBg(widget.isActive
                     ? const Color(0xffE3F2FD)
                     : widget.isCompleted
                     ? Colors.green.shade50
-                    : Colors.white,
+                    : Colors.white),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(8),
                 ),
@@ -145,11 +147,11 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                     width: context.w(24),
                     height: context.w(24),
                     decoration: BoxDecoration(
-                      color: widget.isCompleted
+                      color: context.tBg(widget.isCompleted
                           ? Colors.green
                           : widget.isActive
                           ? const Color(0xff0D47A1)
-                          : Colors.grey.shade300,
+                          : Colors.grey.shade300),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
@@ -157,14 +159,14 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                           ? Icon(
                               Icons.check,
                               size: context.iconXSmall,
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                             )
                           : Text(
                               '${widget.stepNumber}',
                               style: TextStyle(
                                 fontSize: context.fs(11),
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                               ),
                             ),
                     ),
@@ -186,7 +188,7 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                     child: Icon(
                       Icons.keyboard_arrow_down,
                       size: context.iconMedium,
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                     ),
                   ),
                 ],
@@ -200,7 +202,7 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildForm() {
@@ -343,7 +345,7 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                   child: OutlinedButton(
                     onPressed: widget.isLoading ? null : widget.onBack,
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xff0D47A1)),
+                      side: BorderSide(color: context.tLine(Color(0xff0D47A1))),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6)),
                       ),
@@ -354,7 +356,7 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                       style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xff0D47A1),
+                        color: context.tFg(const Color(0xff0D47A1)),
                       ),
                     ),
                   ),
@@ -364,7 +366,7 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                   child: ElevatedButton(
                     onPressed: widget.isLoading ? null : _onContinue,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xff0D47A1),
+                      backgroundColor: context.tBg(const Color(0xff0D47A1)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(6)),
                       ),
@@ -384,7 +386,7 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                             style: TextStyle(
                               fontSize: context.fs(11),
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                             ),
                           ),
                   ),
@@ -424,14 +426,14 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
               vertical: context.h(8),
             ),
             filled: true,
-            fillColor: Colors.grey.shade50,
+            fillColor: context.tBg(Colors.grey.shade50),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(context.r(6)),
-              borderSide: BorderSide(color: Colors.grey.shade200),
+              borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(context.r(6)),
-              borderSide: BorderSide(color: Colors.grey.shade200),
+              borderSide: BorderSide(color: context.tLine(Colors.grey.shade200)),
             ),
           ),
           style: TextStyle(fontSize: context.fs(11)),
@@ -460,9 +462,9 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
         Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(10)),
           decoration: BoxDecoration(
-            color: Colors.grey.shade50,
+            color: context.tBg(Colors.grey.shade50),
             borderRadius: BorderRadius.circular(context.r(6)),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.tLine(Colors.grey.shade200)),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
@@ -508,16 +510,16 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
               vertical: context.h(8),
             ),
             decoration: BoxDecoration(
-              color: Colors.grey.shade50,
+              color: context.tBg(Colors.grey.shade50),
               borderRadius: BorderRadius.circular(context.r(6)),
-              border: Border.all(color: Colors.grey.shade200),
+              border: Border.all(color: context.tLine(Colors.grey.shade200)),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.calendar_today,
                   size: context.iconSmall,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
                 SizedBox(width: context.w(6)),
                 Expanded(
@@ -527,9 +529,9 @@ class _TravellerDetailsSectionState extends State<TravellerDetailsSection>
                         : 'dd/mm/yyyy',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: date != null
+                      color: context.tFg(date != null
                           ? Colors.black87
-                          : Colors.grey.shade500,
+                          : Colors.grey.shade500),
                     ),
                   ),
                 ),

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // ===========================================================================
 // WanderNova loader — the "wave in a circle" from the Figma loading frames
 // (nodes 2760:12264 / 12272 / 12280). Use these everywhere a screen or a
@@ -218,7 +219,7 @@ class _AppLoadingViewState extends State<AppLoadingView> {
                   style: TextStyle(
                     fontSize: context.ffs(compact ? 12 : 14),
                     fontWeight: FontWeight.w500,
-                    color: _messageColor,
+                    color: context.tFg(_messageColor),
                   ),
                 ),
               ),
@@ -257,7 +258,7 @@ class AppLoadingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: AppLoadingView(message: message, messages: messages),
       ),
@@ -305,7 +306,7 @@ class AppLoadingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(16)),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: context.fx(260)),
@@ -428,7 +429,7 @@ class _BookingProgressLoaderState extends State<BookingProgressLoader>
               widget.message,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: const Color(0xFF111527),
+                color: context.tFg(Color(0xFF111527)),
                 fontSize: context.ffs(15),
                 fontWeight: FontWeight.w600,
               ),
@@ -439,7 +440,7 @@ class _BookingProgressLoaderState extends State<BookingProgressLoader>
                 widget.hint!,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: _messageColor,
+                  color: context.tFg(_messageColor),
                   fontSize: context.ffs(12),
                   height: 1.4,
                 ),

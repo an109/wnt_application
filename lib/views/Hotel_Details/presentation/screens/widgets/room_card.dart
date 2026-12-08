@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import '../../../../../UI_helper/currency_converter.dart';
@@ -38,11 +40,11 @@ class _RoomCardState extends State<RoomCard> {
       'RoomCard: Building - ${widget.room.roomDisplayName}, Fare: ${widget.room.totalFare}',
     );
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border, width: 1),
+        border: Border.all(color: context.tLine(_border), width: 1),
         boxShadow: [
           BoxShadow(
             color: _navy.withValues(alpha: 0.06),
@@ -79,7 +81,7 @@ class _RoomCardState extends State<RoomCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   String _formatPrice(double amount, String apiCurrency) {
@@ -143,7 +145,7 @@ class _RoomCardState extends State<RoomCard> {
     return Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFE),
+        color: context.tBg(const Color(0xFFF8FAFE)),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(context.r(14)),
           topRight: Radius.circular(context.r(14)),
@@ -151,7 +153,7 @@ class _RoomCardState extends State<RoomCard> {
       ),
       child: Row(
         children: [
-          Icon(Icons.meeting_room_outlined, color: _blue, size: context.w(20)),
+          Icon(Icons.meeting_room_outlined, color: context.tFg(_blue), size: context.w(20)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Column(
@@ -162,7 +164,7 @@ class _RoomCardState extends State<RoomCard> {
                   style: TextStyle(
                     fontSize: context.fs(15),
                     fontWeight: FontWeight.w800,
-                    color: _navy,
+                    color: context.tFg(_navy),
                     height: 1.25,
                   ),
                   maxLines: 3,
@@ -172,7 +174,7 @@ class _RoomCardState extends State<RoomCard> {
                   widget.room.bedInfo,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: _muted,
+                    color: context.tFg(_muted),
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 1,
@@ -195,7 +197,7 @@ class _RoomCardState extends State<RoomCard> {
               child: Text(
                 'Non-Refundable',
                 style: TextStyle(
-                  color: const Color(0xFFD92D20),
+                  color: context.tFg(const Color(0xFFD92D20)),
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w800,
                 ),
@@ -212,13 +214,13 @@ class _RoomCardState extends State<RoomCard> {
       children: [
         Row(
           children: [
-            Icon(Icons.people_outline, size: context.w(15), color: _muted),
+            Icon(Icons.people_outline, size: context.w(15), color: context.tFg(_muted)),
             SizedBox(width: context.w(4)),
             Text(
               '${widget.adults} Guest${widget.adults > 1 ? 's' : ''}${widget.children > 0 ? ', ${widget.children} Child${widget.children > 1 ? 'ren' : ''}' : ''}',
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: _muted,
+                color: context.tFg(_muted),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -228,13 +230,13 @@ class _RoomCardState extends State<RoomCard> {
           SizedBox(height: context.h(8)),
           Row(
             children: [
-              Icon(Icons.airport_shuttle, size: context.w(15), color: _muted),
+              Icon(Icons.airport_shuttle, size: context.w(15), color: context.tFg(_muted)),
               SizedBox(width: context.w(4)),
               Text(
                 'Free beach transfer included',
                 style: TextStyle(
                   fontSize: context.fs(12),
-                  color: _muted,
+                  color: context.tFg(_muted),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -269,14 +271,14 @@ class _RoomCardState extends State<RoomCard> {
               Icon(
                 Icons.check,
                 size: context.w(11),
-                color: Colors.green[700],
+                color: context.tFg(Colors.green[700]!),
               ),
               SizedBox(width: context.w(4)),
               Text(
                 inclusion,
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: Colors.green[700],
+                  color: context.tFg(Colors.green[700]!),
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -375,7 +377,7 @@ class _RoomCardState extends State<RoomCard> {
                     style: TextStyle(
                       fontSize: context.fs(20),
                       fontWeight: FontWeight.w900,
-                      color: _navy,
+                      color: context.tFg(_navy),
                     ),
                   ),
                 ),
@@ -384,7 +386,7 @@ class _RoomCardState extends State<RoomCard> {
                   '/ night',
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: _muted,
+                    color: context.tFg(_muted),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -395,7 +397,7 @@ class _RoomCardState extends State<RoomCard> {
               '+ $formattedTax taxes',
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: _muted,
+                color: context.tFg(_muted),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -408,7 +410,7 @@ class _RoomCardState extends State<RoomCard> {
           child: ElevatedButton(
             onPressed: () => widget.onSelect(),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: context.tBg(AppColors.primary),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(12)),
@@ -419,7 +421,7 @@ class _RoomCardState extends State<RoomCard> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w800,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),

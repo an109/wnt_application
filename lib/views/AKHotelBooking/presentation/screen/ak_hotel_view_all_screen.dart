@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 import '../../../Hotel_api/domain/entities/hotel_ui_entity.dart';
@@ -81,7 +82,7 @@ class _AkHotelViewAllScreenState extends State<AkHotelViewAllScreen> {
   Widget build(BuildContext context) {
     final hotels = _visibleHotels;
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       body: Column(
         children: [
           AkHotelTopBar(
@@ -154,11 +155,11 @@ class _AkHotelViewAllScreenState extends State<AkHotelViewAllScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.filter_alt_off_outlined, size: context.iconLarge * 2, color: Colors.grey.shade400),
+            Icon(Icons.filter_alt_off_outlined, size: context.iconLarge * 2, color: context.tFg(Colors.grey.shade400)),
             SizedBox(height: context.gapLarge),
             Text(
               'No hotels match your filters',
-              style: TextStyle(fontSize: context.titleLarge, fontWeight: FontWeight.w600, color: Colors.grey.shade800),
+              style: TextStyle(fontSize: context.titleLarge, fontWeight: FontWeight.w600, color: context.tFg(Colors.grey.shade800)),
             ),
           ],
         ),

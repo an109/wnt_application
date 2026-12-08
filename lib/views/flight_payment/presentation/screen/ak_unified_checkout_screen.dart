@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
 import 'package:wander_nova/views/flight_payment/presentation/screen/ak_custom_checkout_args.dart';
@@ -130,7 +132,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
     return PopScope(
       canPop: !_processing,
       child: Scaffold(
-        backgroundColor: CheckoutColors.page,
+        backgroundColor: context.tPage(CheckoutColors.page),
         body: SafeArea(
           child: Stack(
             children: [
@@ -277,13 +279,13 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
     width: context.w(34),
     height: context.w(34),
     decoration: BoxDecoration(
-      color: const Color(0xFFFFF4E5),
+      color: context.tBg(const Color(0xFFFFF4E5)),
       borderRadius: BorderRadius.circular(context.r(8)),
     ),
     child: Icon(
       Icons.calendar_month_rounded,
       size: context.w(20),
-      color: const Color(0xFFE67E22),
+      color: context.tFg(const Color(0xFFE67E22)),
     ),
   );
 
@@ -291,7 +293,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
 
   Widget _header(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(
         horizontal: context.w(16),
         vertical: context.h(12),
@@ -307,7 +309,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                 'assets/NewIcons/arrowBack.png',
                 width: context.w(15),
                 height: context.w(15),
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -320,7 +322,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -330,7 +332,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
               vertical: context.h(4),
             ),
             decoration: BoxDecoration(
-              color: CheckoutColors.offer.withValues(alpha: 0.08),
+              color: context.tBg(CheckoutColors.offer.withValues(alpha: 0.08)),
               borderRadius: BorderRadius.circular(context.r(999)),
             ),
             child: Row(
@@ -339,7 +341,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                 Icon(
                   Icons.lock_rounded,
                   size: context.w(12),
-                  color: CheckoutColors.offer,
+                  color: context.tFg(CheckoutColors.offer),
                 ),
                 SizedBox(width: context.w(4)),
                 Text(
@@ -347,7 +349,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w700,
-                    color: CheckoutColors.offer,
+                    color: context.tFg(CheckoutColors.offer),
                   ),
                 ),
               ],
@@ -365,13 +367,13 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFFFFF), Color(0xFFD9F3FF)],
+          colors: [context.tBg(Color(0xFFFFFFFF)), context.tBg(Color(0xFFD9F3FF))],
         ),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: CheckoutColors.stroke),
+        border: Border.all(color: context.tLine(CheckoutColors.stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -383,13 +385,13 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                 height: context.w(40),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: CheckoutColors.primary,
+                  color: context.tBg(CheckoutColors.primary),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: Icon(
                   Icons.receipt_long_rounded,
                   size: context.w(22),
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
               SizedBox(width: context.w(12)),
@@ -405,7 +407,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                       style: TextStyle(
                         fontSize: context.fs(15),
                         fontWeight: FontWeight.w700,
-                        color: CheckoutColors.ink,
+                        color: context.tFg(CheckoutColors.ink),
                       ),
                     ),
                   ],
@@ -414,7 +416,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
             ],
           ),
           SizedBox(height: context.h(14)),
-          const Divider(height: 1, color: CheckoutColors.stroke),
+          Divider(height: 1, color: context.tLine(CheckoutColors.stroke)),
           SizedBox(height: context.h(12)),
           Row(
             children: [
@@ -424,7 +426,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                   style: TextStyle(
                     fontSize: context.fs(18),
                     fontWeight: FontWeight.w800,
-                    color: CheckoutColors.ink,
+                    color: context.tFg(CheckoutColors.ink),
                   ),
                 ),
               ),
@@ -438,7 +440,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w800,
-                        color: CheckoutColors.ink,
+                        color: context.tFg(CheckoutColors.ink),
                       ),
                     ),
                   ),
@@ -455,7 +457,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
 
   Widget _googlePayTile(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
@@ -467,7 +469,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: CheckoutColors.stroke),
+            border: Border.all(color: context.tLine(CheckoutColors.stroke)),
           ),
           child: Row(
             children: [
@@ -483,7 +485,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                       style: TextStyle(
                         fontSize: context.fs(15),
                         fontWeight: FontWeight.w700,
-                        color: CheckoutColors.ink,
+                        color: context.tFg(CheckoutColors.ink),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -493,7 +495,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: CheckoutColors.muted,
+                        color: context.tFg(CheckoutColors.muted),
                       ),
                     ),
                   ],
@@ -506,7 +508,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                   vertical: context.h(7),
                 ),
                 decoration: BoxDecoration(
-                  color: CheckoutColors.primary,
+                  color: context.tBg(CheckoutColors.primary),
                   borderRadius: BorderRadius.circular(context.r(8)),
                 ),
                 child: Text(
@@ -514,7 +516,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -532,7 +534,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
     style: TextStyle(
       fontSize: context.fs(16),
       fontWeight: FontWeight.w700,
-      color: CheckoutColors.ink,
+      color: context.tFg(CheckoutColors.ink),
     ),
   );
 
@@ -545,7 +547,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
           Icon(
             Icons.verified_user_rounded,
             size: context.w(16),
-            color: CheckoutColors.muted,
+            color: context.tFg(CheckoutColors.muted),
           ),
           SizedBox(width: context.w(6)),
           Flexible(
@@ -555,7 +557,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(11.5),
-                color: CheckoutColors.muted,
+                color: context.tFg(CheckoutColors.muted),
               ),
             ),
           ),
@@ -571,7 +573,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
         vertical: context.h(12),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -595,7 +597,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                     style: TextStyle(
                       fontSize: context.fs(20),
                       fontWeight: FontWeight.w800,
-                      color: CheckoutColors.ink,
+                      color: context.tFg(CheckoutColors.ink),
                     ),
                   ),
                 ),
@@ -605,7 +607,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: CheckoutColors.muted,
+                    color: context.tFg(CheckoutColors.muted),
                   ),
                 ),
               ],
@@ -618,7 +620,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
               Icon(
                 Icons.lock_outline_rounded,
                 size: context.w(14),
-                color: CheckoutColors.offer,
+                color: context.tFg(CheckoutColors.offer),
               ),
               SizedBox(width: context.w(4)),
               Text(
@@ -626,7 +628,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11.5),
                   fontWeight: FontWeight.w600,
-                  color: CheckoutColors.muted,
+                  color: context.tFg(CheckoutColors.muted),
                 ),
               ),
             ],
@@ -639,20 +641,19 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
   Widget _processingOverlay(BuildContext context) {
     return Positioned.fill(
       child: ColoredBox(
-        color: Colors.black.withValues(alpha: 0.35),
+        color: context.tBg(Colors.black.withValues(alpha: 0.35)),
         child: Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(horizontal: context.w(40)),
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(16)), margin: EdgeInsets.symmetric(horizontal: context.w(40)), child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: context.w(24),
               vertical: context.h(24),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(16)),
             ),
             child: AppLoadingView(message: _statusMessage, hint: 'Please do not close the app or press back'),
-          ),
+          )),
         ),
       ),
     );
@@ -663,9 +664,9 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -673,14 +674,14 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
           Icon(
             Icons.error_outline_rounded,
             size: context.w(16),
-            color: CheckoutColors.error,
+            color: context.tFg(CheckoutColors.error),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
               message,
               style: TextStyle(
-                color: CheckoutColors.error,
+                color: context.tFg(CheckoutColors.error),
                 fontSize: context.fs(12),
               ),
             ),
@@ -690,7 +691,7 @@ class _AkUnifiedCheckoutScreenState extends State<AkUnifiedCheckoutScreen> {
             child: Icon(
               Icons.close_rounded,
               size: context.w(16),
-              color: CheckoutColors.error,
+              color: context.tFg(CheckoutColors.error),
             ),
           ),
         ],
@@ -772,7 +773,7 @@ class _UpiBodyWidgetState extends State<_UpiBodyWidget> {
               'No UPI apps detected on this device. Use UPI ID instead.',
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: CheckoutColors.muted,
+                color: context.tFg(CheckoutColors.muted),
               ),
             ),
           );
@@ -794,13 +795,13 @@ class _UpiBodyWidgetState extends State<_UpiBodyWidget> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
+                  GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
                     width: context.w(48),
                     height: context.w(48),
                     decoration: BoxDecoration(
-                      color: CheckoutColors.page,
+                      color: context.tBg(CheckoutColors.page),
                       borderRadius: BorderRadius.circular(context.r(12)),
-                      border: Border.all(color: CheckoutColors.stroke),
+                      border: Border.all(color: context.tLine(CheckoutColors.stroke)),
                     ),
                     child: Center(
                       child: Text(
@@ -810,11 +811,11 @@ class _UpiBodyWidgetState extends State<_UpiBodyWidget> {
                         style: TextStyle(
                           fontSize: context.fs(20),
                           fontWeight: FontWeight.w700,
-                          color: CheckoutColors.primary,
+                          color: context.tFg(CheckoutColors.primary),
                         ),
                       ),
                     ),
-                  ),
+                  )),
                   SizedBox(height: context.h(4)),
                   Text(
                     app.name,
@@ -823,7 +824,7 @@ class _UpiBodyWidgetState extends State<_UpiBodyWidget> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: CheckoutColors.ink,
+                      color: context.tFg(CheckoutColors.ink),
                     ),
                   ),
                 ],

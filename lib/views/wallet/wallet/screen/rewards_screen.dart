@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -59,7 +61,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
         BlocProvider.value(value: _loyaltyBloc),
       ],
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
@@ -105,7 +107,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
               child: Icon(
                 Icons.arrow_back_rounded,
                 size: context.w(21),
-                color: AppColors.navy,
+                color: context.tFg(AppColors.navy),
               ),
             ),
           ),
@@ -115,7 +117,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w600,
-              color: AppColors.navy,
+              color: context.tFg(AppColors.navy),
             ),
           ),
         ],
@@ -124,14 +126,13 @@ class _RewardsScreenState extends State<RewardsScreen> {
   }
 
   Widget _buildLoyaltySection() {
-    return Container(
-      margin: EdgeInsets.symmetric(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(16)), margin: EdgeInsets.symmetric(
         horizontal: context.w(16),
         vertical: context.h(8),
-      ),
+      ), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(16)),
         boxShadow: [
           BoxShadow(
@@ -152,7 +153,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     Icon(
                       Icons.workspace_premium,
                       size: context.w(22),
-                      color: Colors.amber.shade700,
+                      color: context.tFg(Colors.amber.shade700),
                     ),
                     SizedBox(width: context.w(8)),
                     Text(
@@ -189,7 +190,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
           return const SizedBox.shrink();
         },
       ),
-    );
+    ));
   }
 
   Widget _buildLoyaltyContent(LoyaltyEntity loyalty) {
@@ -208,13 +209,13 @@ class _RewardsScreenState extends State<RewardsScreen> {
             Container(
               padding: EdgeInsets.all(context.w(6)),
               decoration: BoxDecoration(
-                color: tierColor.withOpacity(0.15),
+                color: context.tBg(tierColor.withOpacity(0.15)),
                 borderRadius: BorderRadius.circular(context.r(8)),
               ),
               child: Icon(
                 Icons.workspace_premium,
                 size: context.w(20),
-                color: tierColor,
+                color: context.tFg(tierColor),
               ),
             ),
             SizedBox(width: context.w(10)),
@@ -226,7 +227,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     "Loyalty Tier",
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: Colors.grey.shade500,
+                      color: context.tFg(Colors.grey.shade500),
                     ),
                   ),
                   Text(
@@ -234,7 +235,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w700,
-                      color: tierColor,
+                      color: context.tFg(tierColor),
                     ),
                   ),
                 ],
@@ -246,16 +247,16 @@ class _RewardsScreenState extends State<RewardsScreen> {
                 vertical: context.h(6),
               ),
               decoration: BoxDecoration(
-                color: tierColor.withOpacity(0.15),
+                color: context.tBg(tierColor.withOpacity(0.15)),
                 borderRadius: BorderRadius.circular(context.r(20)),
-                border: Border.all(color: tierColor.withOpacity(0.3)),
+                border: Border.all(color: context.tLine(tierColor.withOpacity(0.3))),
               ),
               child: Text(
                 loyalty.tier.toUpperCase(),
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w700,
-                  color: tierColor,
+                  color: context.tFg(tierColor),
                   letterSpacing: context.letterSpacingWide,
                 ),
               ),
@@ -266,7 +267,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
         Container(
           padding: EdgeInsets.all(context.w(12)),
           decoration: BoxDecoration(
-            color: Colors.grey.shade50,
+            color: context.tBg(Colors.grey.shade50),
             borderRadius: BorderRadius.circular(context.r(12)),
           ),
           child: Column(
@@ -280,7 +281,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w500,
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                     ),
                   ),
                   Text(
@@ -288,7 +289,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w700,
-                      color: tierColor,
+                      color: context.tFg(tierColor),
                     ),
                   ),
                 ],
@@ -299,7 +300,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: context.h(8),
-                  backgroundColor: Colors.grey.shade200,
+                  backgroundColor: context.tBg(Colors.grey.shade200),
                   valueColor: AlwaysStoppedAnimation<Color>(tierColor),
                 ),
               ),
@@ -311,7 +312,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     '${loyalty.completedBookings} bookings completed',
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                     ),
                   ),
                   if (!isMaxTier && loyalty.bookingsNeeded != null)
@@ -319,7 +320,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                       '${loyalty.bookingsNeeded} more to go',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: Colors.grey.shade600,
+                        color: context.tFg(Colors.grey.shade600),
                         fontWeight: FontWeight.w500,
                       ),
                     )
@@ -328,7 +329,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                       'Highest tier reached',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: tierColor,
+                        color: context.tFg(tierColor),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -357,7 +358,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                   child: Icon(
                     Icons.check_circle,
                     size: context.w(16),
-                    color: tierColor,
+                    color: context.tFg(tierColor),
                   ),
                 ),
                 SizedBox(width: context.w(8)),
@@ -366,7 +367,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     benefit,
                     style: TextStyle(
                       fontSize: context.fs(13),
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.4,
                     ),
                   ),
@@ -388,7 +389,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
             Icon(
               Icons.workspace_premium,
               size: context.w(22),
-              color: Colors.amber.shade700,
+              color: context.tFg(Colors.amber.shade700),
             ),
             SizedBox(width: context.w(8)),
             Text(
@@ -407,14 +408,14 @@ class _RewardsScreenState extends State<RewardsScreen> {
               Icon(
                 Icons.error_outline,
                 size: context.w(40),
-                color: Colors.red.shade300,
+                color: context.tFg(Colors.red.shade300),
               ),
               SizedBox(height: context.h(8)),
               Text(
                 "Failed to load loyalty data",
                 style: TextStyle(
                   fontSize: context.fs(14),
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
               SizedBox(height: context.h(4)),
@@ -422,7 +423,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                 message,
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: Colors.grey.shade500,
+                  color: context.tFg(Colors.grey.shade500),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -454,14 +455,13 @@ class _RewardsScreenState extends State<RewardsScreen> {
   // ==================== END LOYALTY SECTION ====================
 
   Widget _buildReferAndEarnSection() {
-    return Container(
-      margin: EdgeInsets.symmetric(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(16)), margin: EdgeInsets.symmetric(
         horizontal: context.w(16),
         vertical: context.h(8),
-      ),
+      ), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(16)),
         boxShadow: [
           BoxShadow(
@@ -524,7 +524,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                   "Invite friends and earn rewards on every successful referral.",
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
                 SizedBox(height: context.h(12)),
@@ -534,7 +534,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     vertical: context.h(10),
                   ),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey.shade300),
+                    border: Border.all(color: context.tLine(Colors.grey.shade300)),
                     borderRadius: BorderRadius.circular(context.r(12)),
                   ),
                   child: Row(
@@ -627,14 +627,14 @@ class _RewardsScreenState extends State<RewardsScreen> {
                       Icon(
                         Icons.error_outline,
                         size: context.w(40),
-                        color: Colors.red.shade300,
+                        color: context.tFg(Colors.red.shade300),
                       ),
                       SizedBox(height: context.h(8)),
                       Text(
                         "Failed to load referral data",
                         style: TextStyle(
                           fontSize: context.fs(14),
-                          color: Colors.grey.shade600,
+                          color: context.tFg(Colors.grey.shade600),
                         ),
                       ),
                       SizedBox(height: context.h(12)),
@@ -660,7 +660,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
           return const SizedBox.shrink();
         },
       ),
-    );
+    ));
   }
 
   Widget _buildStatItem({required String label, required String value}) {
@@ -668,7 +668,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
       child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.grey.shade50,
+          color: context.tBg(Colors.grey.shade50),
           borderRadius: BorderRadius.circular(context.r(8)),
         ),
         child: Column(
@@ -686,7 +686,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
               label,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),

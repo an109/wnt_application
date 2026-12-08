@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
@@ -6,6 +7,7 @@ import '../../UpcomingTrips/data/models/tripModel.dart';
 import '../../UpcomingTrips/domain/entity/upcomingTrip_entity.dart';
 import 'trip_card.dart' show TripDashedLine, TripStatus, TripStatusKind;
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 const Color _kInk = Color(0xFF111527);
 const Color _kMuted = Color(0xFF6B7280);
 const Color _kLine = Color(0xFFE5E7EB);
@@ -84,11 +86,11 @@ class VisaBookingCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(context.fx(16)),
         onTap: onDetails,
-        child: Container(
+        child: GlassCard(borderRadius: BorderRadius.circular(context.fx(16)), child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.fx(16)),
-            border: Border.all(color: _kLine),
+            border: Border.all(color: context.tLine(_kLine)),
             boxShadow: const [BoxShadow(color: Color(0x0D000000), blurRadius: 10, offset: Offset(0, 3))],
           ),
           child: Column(
@@ -133,18 +135,18 @@ class VisaBookingCard extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: context.ffs(15),
                                   fontWeight: FontWeight.w600,
-                                  color: _kInk,
+                                  color: context.tFg(_kInk),
                                 ),
                               ),
                               SizedBox(height: context.fx(3)),
                               if (applicants > 0)
                                 Row(
                                   children: [
-                                    Icon(Icons.person_outline_rounded, size: context.fx(14), color: _kMuted),
+                                    Icon(Icons.person_outline_rounded, size: context.fx(14), color: context.tFg(_kMuted)),
                                     SizedBox(width: context.fx(4)),
                                     Text(
                                       'Travellers: $applicants Applicant${applicants == 1 ? '' : 's'}',
-                                      style: TextStyle(fontSize: context.ffs(11.5), color: _kMuted),
+                                      style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(_kMuted)),
                                     ),
                                   ],
                                 ),
@@ -160,18 +162,18 @@ class VisaBookingCard extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.all(context.fx(10)),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFDE8E8),
+                          color: context.tBg(Color(0xFFFDE8E8)),
                           borderRadius: BorderRadius.circular(context.fx(10)),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.info_outline_rounded, size: context.fx(14), color: const Color(0xFFB42318)),
+                            Icon(Icons.info_outline_rounded, size: context.fx(14), color: context.tFg(Color(0xFFB42318))),
                             SizedBox(width: context.fx(6)),
                             Expanded(
                               child: Text(
                                 'Reason: ${visa.tracker.rejectionReason}',
-                                style: TextStyle(fontSize: context.ffs(11.5), color: const Color(0xFFB42318)),
+                                style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(Color(0xFFB42318))),
                               ),
                             ),
                           ],
@@ -188,20 +190,20 @@ class VisaBookingCard extends StatelessWidget {
                     // Divider
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-                      child: const TripDashedLine(color: Color(0xFFD5D9E0)),
+                      child: TripDashedLine(color: context.tLine(Color(0xFFD5D9E0))),
                     ),
 
                     // Footer: booking ID + view details
                     Row(
                       children: [
-                        Icon(Icons.confirmation_number_outlined, size: context.fx(14), color: _kMuted),
+                        Icon(Icons.confirmation_number_outlined, size: context.fx(14), color: context.tFg(_kMuted)),
                         SizedBox(width: context.fx(5)),
                         Expanded(
                           child: Text(
                             'Booking ID: ${visa.bookingId}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: context.ffs(11.5), color: const Color(0xFF4B5563)),
+                            style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(Color(0xFF4B5563))),
                           ),
                         ),
                         SizedBox(width: context.fx(6)),
@@ -210,10 +212,10 @@ class VisaBookingCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.ffs(11.5),
                             fontWeight: FontWeight.w500,
-                            color: AppColors.AppBlue,
+                            color: context.tFg(AppColors.AppBlue),
                           ),
                         ),
-                        Icon(Icons.chevron_right_rounded, size: context.fx(16), color: AppColors.AppBlue),
+                        Icon(Icons.chevron_right_rounded, size: context.fx(16), color: context.tFg(AppColors.AppBlue)),
                       ],
                     ),
                   ],
@@ -221,7 +223,7 @@ class VisaBookingCard extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
@@ -229,10 +231,10 @@ class VisaBookingCard extends StatelessWidget {
   Widget _fallbackIcon(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFE9F6FD),
+        color: context.tBg(Color(0xFFE9F6FD)),
         borderRadius: BorderRadius.circular(context.fx(10)),
       ),
-      child: Icon(Icons.public_rounded, size: context.fx(28), color: AppColors.AppBlue),
+      child: Icon(Icons.public_rounded, size: context.fx(28), color: context.tFg(AppColors.AppBlue)),
     );
   }
 
@@ -242,25 +244,25 @@ class VisaBookingCard extends StatelessWidget {
       margin: EdgeInsets.only(top: context.fx(10), right: context.fx(10), bottom: context.fx(6)),
       padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(5)),
       decoration: BoxDecoration(
-        color: s.color,
+        color: context.tBg(s.color),
         borderRadius: BorderRadius.circular(context.fx(20)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isRejected)
-            Icon(Icons.close_rounded, size: context.fx(12), color: Colors.white)
+            Icon(Icons.close_rounded, size: context.fx(12), color: context.tFg(Colors.white))
           else ...[
             Container(
               width: context.fx(6),
               height: context.fx(6),
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+              decoration:  BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
             ),
           ],
           SizedBox(width: context.fx(5)),
           Text(
             s.label,
-            style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w600, color: Colors.white),
+            style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
           ),
         ],
       ),
@@ -289,26 +291,26 @@ class _Stepper extends StatelessWidget {
                     Expanded(
                       child: Container(
                         height: 2,
-                        color: i == 0 ? Colors.transparent : (steps[i].done ? AppColors.AppBlue : _kStepOff),
+                        color: context.tBg(i == 0 ? Colors.transparent : (steps[i].done ? AppColors.AppBlue : _kStepOff)),
                       ),
                     ),
                     Container(
                       width: circle,
                       height: circle,
                       decoration: BoxDecoration(
-                        color: steps[i].done ? AppColors.AppBlue : _kStepOff,
+                        color: context.tBg(steps[i].done ? AppColors.AppBlue : _kStepOff),
                         shape: BoxShape.circle,
                       ),
                       child: steps[i].done
-                          ? Icon(Icons.check_rounded, size: circle * 0.65, color: Colors.white)
+                          ? Icon(Icons.check_rounded, size: circle * 0.65, color: context.tFg(Colors.white))
                           : null,
                     ),
                     Expanded(
                       child: Container(
                         height: 2,
-                        color: i == steps.length - 1
+                        color: context.tBg(i == steps.length - 1
                             ? Colors.transparent
-                            : (steps[i + 1].done ? AppColors.AppBlue : _kStepOff),
+                            : (steps[i + 1].done ? AppColors.AppBlue : _kStepOff)),
                       ),
                     ),
                   ],
@@ -322,7 +324,7 @@ class _Stepper extends StatelessWidget {
                     fontSize: context.ffs(9),
                     height: 1.2,
                     fontWeight: FontWeight.w500,
-                    color: steps[i].done ? _kInk : const Color(0xFF9CA3AF),
+                    color: context.tFg(steps[i].done ? _kInk : const Color(0xFF9CA3AF)),
                   ),
                 ),
                 SizedBox(height: context.fx(2)),
@@ -330,7 +332,7 @@ class _Stepper extends StatelessWidget {
                   steps[i].done ? _stepDate(steps[i].date) : '',
                   textAlign: TextAlign.center,
                   maxLines: 1,
-                  style: TextStyle(fontSize: context.ffs(8), color: _kMuted),
+                  style: TextStyle(fontSize: context.ffs(8), color: context.tFg(_kMuted)),
                 ),
               ],
             ),

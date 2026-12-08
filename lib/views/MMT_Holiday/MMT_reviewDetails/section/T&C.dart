@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class TermsConditionsScreen extends StatelessWidget {
@@ -12,9 +14,11 @@ class TermsConditionsScreen extends StatelessWidget {
       maxChildSize: 0.95,
       expand: false,
       builder: (context, scrollController) {
-        return Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
+        return GlassCard(borderRadius: BorderRadius.vertical(
+              top: Radius.circular(24),
+            ), child: Container(
+          decoration: BoxDecoration(
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(24),
             ),
@@ -28,7 +32,7 @@ class TermsConditionsScreen extends StatelessWidget {
                 width: 45,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                   borderRadius: BorderRadius.circular(20),
                 ),
               ),
@@ -60,7 +64,7 @@ class TermsConditionsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.titleLarge,
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ],
@@ -69,7 +73,7 @@ class TermsConditionsScreen extends StatelessWidget {
 
               Divider(
                 height: 1,
-                color: Colors.grey.shade300,
+                color: context.tLine(Colors.grey.shade300),
               ),
 
               /// CONTENT
@@ -169,7 +173,7 @@ class TermsConditionsScreen extends StatelessWidget {
               ),
             ],
           ),
-        );
+        ));
       },
     );
   }
@@ -180,7 +184,7 @@ class TermsConditionsScreen extends StatelessWidget {
       style: TextStyle(
         fontSize: context.titleLarge,
         fontWeight: FontWeight.w700,
-        color: Colors.black,
+        color: context.tFg(Colors.black),
       ),
     );
   }
@@ -199,8 +203,8 @@ class TermsConditionsScreen extends StatelessWidget {
             child: Container(
               width: 8,
               height: 8,
-              decoration: const BoxDecoration(
-                color: Colors.grey,
+              decoration: BoxDecoration(
+                color: context.tBg(Colors.grey),
                 shape: BoxShape.circle,
               ),
             ),
@@ -214,7 +218,7 @@ class TermsConditionsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.bodyLarge,
                 height: 1.45,
-                color: const Color(0xFF4A4A4A),
+                color: context.tFg(const Color(0xFF4A4A4A)),
                 fontWeight: FontWeight.w400,
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -20,7 +21,7 @@ Future<DiyTrip?> showDiyCabSheet(
   return showModalBottomSheet<DiyTrip>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.white,
+    backgroundColor: context.tBg(Colors.white),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(18))),
     ),
@@ -132,7 +133,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
                 width: context.w(40),
                 height: context.h(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE3E6EC),
+                  color: context.tBg(const Color(0xFFE3E6EC)),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -143,7 +144,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
               style: TextStyle(
                 fontSize: context.fs(18),
                 fontWeight: FontWeight.w700,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
             SizedBox(height: context.h(3)),
@@ -151,7 +152,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
               'Airport pickups and intercity transfers follow the cab you pick.',
               style: TextStyle(
                 fontSize: context.fs(11.5),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
             SizedBox(height: context.h(14)),
@@ -187,10 +188,10 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
         onTap: _applyingCode != null ? null : () => _select(option),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: radius,
             border: Border.all(
-              color: option.isSelected ? DiyTokens.blue : _cardBorder,
+              color: context.tLine(option.isSelected ? DiyTokens.blue : _cardBorder),
               width: option.isSelected ? 1 : 0.5,
             ),
           ),
@@ -219,7 +220,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
 
     return Container(
       width: context.w(98),
-      color: _panelBg,
+      color: context.tBg(_panelBg),
       child: Stack(
         children: [
           Positioned.fill(
@@ -235,9 +236,9 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
                       child: Icon(
                         _iconFor(option),
                         size: context.w(34),
-                        color: option.isSelected
+                        color: context.tFg(option.isSelected
                             ? DiyTokens.blue
-                            : DiyTokens.subGrey,
+                            : DiyTokens.subGrey),
                       ),
                     ),
             ),
@@ -257,7 +258,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w500,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),
@@ -302,7 +303,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w600,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
               ),
@@ -315,7 +316,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
               else if (option.isSelected)
                 Icon(
                   Icons.check_circle_rounded,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                   size: context.w(18),
                 ),
             ],
@@ -342,8 +343,8 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
         Container(
           width: context.w(4),
           height: context.w(4),
-          decoration: const BoxDecoration(
-            color: _bulletText,
+          decoration: BoxDecoration(
+            color: context.tBg(_bulletText),
             shape: BoxShape.circle,
           ),
         ),
@@ -352,7 +353,7 @@ class _DiyCabSheetState extends State<_DiyCabSheet> {
           text,
           style: TextStyle(
             fontSize: context.fs(9.5),
-            color: _bulletText,
+            color: context.tFg(_bulletText),
             height: 1.2,
           ),
         ),

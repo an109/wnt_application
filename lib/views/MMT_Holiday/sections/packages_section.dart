@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -24,7 +25,7 @@ class PackagesSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               TextButton(
@@ -33,7 +34,7 @@ class PackagesSection extends StatelessWidget {
                   'View All',
                   style: TextStyle(
                     fontSize: context.labelMedium,
-                    color: AppColors.primary,
+                    color: context.tFg(AppColors.primary),
                     fontWeight: FontWeight.w500,
                   ),
                 ),

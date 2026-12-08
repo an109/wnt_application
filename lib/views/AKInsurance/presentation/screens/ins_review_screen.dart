@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -331,12 +333,12 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: InsTokens.pageBg,
+      backgroundColor: context.tPage(InsTokens.pageBg),
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.08),
@@ -393,8 +395,8 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  InsTokens.blue.withOpacity(0.18),
-                  InsTokens.blue.withOpacity(0.04),
+                  context.tBg(InsTokens.blue.withOpacity(0.18)),
+                  context.tBg(InsTokens.blue.withOpacity(0.04)),
                 ],
               ),
             ),
@@ -414,12 +416,12 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  Colors.white,
-                  Colors.white.withOpacity(0.92),
-                  Colors.white.withOpacity(0.72),
-                  Colors.white.withOpacity(0.38),
-                  Colors.white.withOpacity(0.10),
-                  Colors.white.withOpacity(0.05),
+                  context.tBg(Colors.white),
+                  context.tBg(Colors.white.withOpacity(0.92)),
+                  context.tBg(Colors.white.withOpacity(0.72)),
+                  context.tBg(Colors.white.withOpacity(0.38)),
+                  context.tBg(Colors.white.withOpacity(0.10)),
+                  context.tBg(Colors.white.withOpacity(0.05)),
                 ],
                 stops: const [0.0, 0.20, 0.40, 0.60, 0.80, 1.0],
               ),
@@ -439,9 +441,9 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  Colors.white.withOpacity(0.3),
-                  Colors.white.withOpacity(0.10),
-                  Colors.transparent,
+                  context.tBg(Colors.white.withOpacity(0.3)),
+                  context.tBg(Colors.white.withOpacity(0.10)),
+                  context.tBg(Colors.transparent),
                 ],
                 stops: const [0.0, 0.5, 1.0],
               ),
@@ -473,7 +475,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                             fontSize: context.fs(16),
                             fontWeight: FontWeight.w600,
                             height: 1.25,
-                            color: InsTokens.navy,
+                            color: context.tFg(InsTokens.navy),
                           ),
                         ),
                         SizedBox(height: context.h(10)),
@@ -544,7 +546,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: context.w(17), color: InsTokens.blue),
+        Icon(icon, size: context.w(17), color: context.tFg(InsTokens.blue)),
         SizedBox(width: context.w(7)),
         Expanded(
           child: Text(
@@ -553,7 +555,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
               fontSize: context.fs(12),
               fontWeight: FontWeight.w500,
               height: 1.35,
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
         ),
@@ -565,7 +567,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: context.w(17), color: AppColors.subhead),
+        Icon(icon, size: context.w(17), color: context.tFg(AppColors.subhead)),
         SizedBox(width: context.w(7)),
         Expanded(
           child: Text(
@@ -574,7 +576,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
               fontSize: context.fs(12),
               fontWeight: FontWeight.w500,
               height: 1.35,
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
             ),
           ),
         ),
@@ -588,13 +590,13 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
       String value,
       Color colour,
       ) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(4)), child: Container(
       padding: EdgeInsets.symmetric(
         vertical: context.h(6),
         horizontal: context.w(4),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(4)),
         // Shadow so each chip lifts off the gradient wash behind it.
         boxShadow: [
@@ -612,7 +614,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
             style: TextStyle(
               fontSize: context.fs(9),
               fontWeight: FontWeight.w500,
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(2)),
@@ -623,12 +625,12 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w700,
-              color: colour,
+              color: context.tFg(colour),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ------------------------------------------------------------ proposer
@@ -681,7 +683,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                         '+91',
                         style: TextStyle(
                           fontSize: context.fs(12),
-                          color: InsTokens.navy,
+                          color: context.tFg(InsTokens.navy),
                         ),
                       ),
                     ],
@@ -790,7 +792,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
   OutlineInputBorder _mobileBorder(BuildContext context, Color colour) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.r(10)),
-      borderSide: BorderSide(color: colour),
+      borderSide: BorderSide(color: context.tLine(colour)),
     );
   }
 
@@ -808,7 +810,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
         style: TextStyle(
           fontSize: context.fs(15),
           fontWeight: FontWeight.w500,
-          color: InsTokens.blue,
+          color: context.tFg(InsTokens.blue),
         ),
       ),
       children: [
@@ -821,14 +823,14 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
             child: Row(
               children: [
                 Icon(Icons.add_rounded,
-                    size: context.w(18), color: InsTokens.subGrey),
+                    size: context.w(18), color: context.tFg(InsTokens.subGrey)),
                 SizedBox(width: context.w(8)),
                 Text(
                   'ADD ANOTHER TRAVELLER',
                   style: TextStyle(
                     fontSize: context.fs(12),
                     letterSpacing: 0.2,
-                    color: InsTokens.subGrey,
+                    color: context.tFg(InsTokens.subGrey),
                   ),
                 ),
               ],
@@ -860,7 +862,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
           else
             _travellerSummary(context, i),
           SizedBox(height: context.h(12)),
-          const Divider(height: 1, color: InsTokens.line),
+          Divider(height: 1, color: context.tLine(InsTokens.line)),
         ],
       ),
     );
@@ -888,7 +890,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                     fontSize: context.fs(13),
                     fontWeight:
                         t.isComplete ? FontWeight.w500 : FontWeight.w400,
-                    color: t.isComplete ? InsTokens.navy : InsTokens.labelGrey,
+                    color: context.tFg(t.isComplete ? InsTokens.navy : InsTokens.labelGrey),
                   ),
                 ),
                 SizedBox(height: context.h(3)),
@@ -903,7 +905,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                       : 'Tap to add name, gender and passport',
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: InsTokens.subGrey,
+                    color: context.tFg(InsTokens.subGrey),
                   ),
                 ),
               ],
@@ -915,7 +917,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
               'assets/NewIcons/edit.png',
               width: context.w(16),
               height: context.w(16),
-              color: AppColors.AppBlue,
+              color: context.tFg(AppColors.AppBlue),
             ),
           ),
         ],
@@ -959,7 +961,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
               style: TextStyle(
                 fontSize: context.fs(13),
                 height: 1.35,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
             ),
             SizedBox(height: context.h(12)),
@@ -977,7 +979,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: InsTokens.subGrey,
+                  color: context.tFg(InsTokens.subGrey),
                 ),
               ),
               SizedBox(height: context.h(6)),
@@ -1026,7 +1028,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
           style: TextStyle(
             fontSize: context.fs(13.5),
             height: 1.3,
-            color: InsTokens.navy,
+            color: context.tFg(InsTokens.navy),
           ),
         ),
         SizedBox(height: context.h(8)),
@@ -1087,7 +1089,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
             label,
             style: TextStyle(
               fontSize: context.fs(14),
-              color: selected ? InsTokens.navy : InsTokens.labelGrey,
+              color: context.tFg(selected ? InsTokens.navy : InsTokens.labelGrey),
             ),
           ),
         ],
@@ -1131,7 +1133,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                 style: TextStyle(
                   fontSize: context.fs(13.5),
                   height: 1.3,
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
             ),
@@ -1187,7 +1189,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
   Widget _footer(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         // Shadow cast UP onto the list above.
         boxShadow: [
           BoxShadow(
@@ -1217,7 +1219,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                     style: TextStyle(
                       fontSize: context.fs(8.5),
                       letterSpacing: 0,
-                      color: InsTokens.subGrey,
+                      color: context.tFg(InsTokens.subGrey),
                     ),
                   ),
                   SizedBox(height: context.h(2)),
@@ -1228,7 +1230,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                         style: TextStyle(
                           fontSize: context.fs(24),
                           fontWeight: FontWeight.w700,
-                          color: InsTokens.navy,
+                          color: context.tFg(InsTokens.navy),
                         ),
                       ),
                       SizedBox(width: context.w(8)),
@@ -1242,7 +1244,7 @@ class _InsReviewScreenState extends State<InsReviewScreen> {
                         ),
                         behavior: HitTestBehavior.opaque,
                         child: Icon(Icons.info,
-                            size: context.w(17), color: AppColors.lightsubhead),
+                            size: context.w(17), color: context.tFg(AppColors.lightsubhead)),
                       ),
                     ],
                   ),

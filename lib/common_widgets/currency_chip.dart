@@ -4,9 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wander_nova/UI_helper/currency_converter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 
 import '../views/currency/presentation/screen/currency_screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Flag + currency symbol chip from the Figma top bars (home, flight…).
 ///
 /// Static display of the saved preferred currency — not a picker. Rebuilds
@@ -23,19 +25,69 @@ class CurrencyChip extends StatelessWidget {
         final symbol = CurrencyConverter.getSymbol(currency);
         final flagUrl = CurrencyConverter.getFlagUrl(currency);
 
-        return GestureDetector(
-          onTap: () {
-            Navigator.push(
+        void open() => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const CurrencyScreen()),
             );
-          },
+
+        Widget flag(double w, double h) => ClipRRect(
+              borderRadius: BorderRadius.circular(context.fx(2)),
+              child: CachedNetworkImage(
+                imageUrl: flagUrl,
+                width: context.fx(w),
+                height: context.fx(h),
+                fit: BoxFit.cover,
+                placeholder: (_, __) =>
+                    SizedBox(width: context.fx(w), height: context.fx(h)),
+                errorWidget: (_, __, ___) => Text(
+                  CurrencyConverter.getFlag(currency),
+                  style: TextStyle(fontSize: context.ffs(14)),
+                ),
+              ),
+            );
+
+        // Dark (Figma): frosted glass chip, blue symbol and chevron.
+        if (context.isDarkMode) {
+          const blue = Color(0xFF4BA8F5);
+          return GestureDetector(
+            onTap: open,
+            child: FrostedPanel(
+              borderRadius: BorderRadius.circular(context.fx(10)),
+              colors: const [Color(0x8C2C2C2E), Color(0xA61A1A1C)],
+              child: Container(
+                height: context.fx(38),
+                padding: EdgeInsets.symmetric(horizontal: context.fx(10)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    flag(22, 16),
+                    SizedBox(width: context.fx(8)),
+                    Text(
+                      symbol,
+                      style: TextStyle(
+                        color: blue,
+                        fontSize: context.ffs(17),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(width: context.fx(2)),
+                    Icon(Icons.keyboard_arrow_down_rounded,
+                        color: blue, size: context.fx(20)),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
+        return GestureDetector(
+          onTap: open,
           child: Container(
             height: context.fx(33),
             padding: EdgeInsets.symmetric(horizontal: context.fx(6)),
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: const Color(0xFFCCCCCC), width: 0.5),
+              color: context.tBg(Colors.white),
+              border: Border.all(color: context.tLine(Color(0xFFCCCCCC)), width: 0.5),
               borderRadius: BorderRadius.circular(context.fx(6)),
             ),
             child: Row(
@@ -62,7 +114,7 @@ class CurrencyChip extends StatelessWidget {
                 Text(
                   symbol,
                   style: TextStyle(
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                     fontSize: context.ffs(12),
                     fontWeight: FontWeight.w700,
                   ),

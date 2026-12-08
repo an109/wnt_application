@@ -1,5 +1,9 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -42,17 +46,23 @@ class VisaFilterChip extends StatelessWidget {
     return Builder(
       builder: (chipContext) => GestureDetector(
         onTap: () => onTap(chipContext),
-        child: Container(
+        child: GlassCard(borderRadius: BorderRadius.circular(24), child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.isDarkMode ? const Color(0x1FFFFFFF) : Colors.white,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: active ? VisaColors.primary : Colors.white),
+            border: Border.all(
+                color: active
+                    ? VisaColors.primary
+                    : (context.isDarkMode ? const Color(0x33FFFFFF) : Colors.white)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(iconAsset, width: iconWidth, height: iconHeight),
+              SvgPicture.asset(iconAsset,
+                  width: iconWidth,
+                  height: iconHeight,
+                  colorFilter: context.isDarkMode ? const ColorFilter.mode(Colors.white70, BlendMode.srcIn) : null),
               const SizedBox(width: 8),
               ConstrainedBox(
                 constraints: const BoxConstraints(minWidth: 60.5, maxWidth: 120),
@@ -80,6 +90,7 @@ class VisaFilterChip extends StatelessWidget {
                           quarterTurns: 1,
                           child: SvgPicture.asset(
                             'assets/visa/ic_chevron.svg',
+                            colorFilter: context.isDarkMode ? const ColorFilter.mode(Colors.white70, BlendMode.srcIn) : null,
                             width: 3.85,
                             height: 6.51,
                           ),
@@ -91,7 +102,7 @@ class VisaFilterChip extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
@@ -108,7 +119,7 @@ Future<VisaFilterOption<T>?> showVisaFilterMenu<T>(
   final topLeft = box.localToGlobal(Offset(0, box.size.height + 6), ancestor: overlay);
   return showMenu<VisaFilterOption<T>>(
     context: chipContext,
-    color: Colors.white,
+    color: chipContext.isDarkMode ? const Color(0xFF1C1C1F) : Colors.white,
     elevation: 6,
     constraints: const BoxConstraints(minWidth: 150, maxWidth: 230),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -167,10 +178,18 @@ class VisaPopularCircles extends StatelessWidget {
                     width: 54,
                     height: 54,
                     margin: const EdgeInsets.only(top: 4),
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 4))],
-                    ),
+                    padding: EdgeInsets.all(context.isDarkMode ? 2 : 0),
+                    decoration: context.isDarkMode
+                        // Dark: thin glass ring instead of a drop shadow.
+                        ? BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0x1AFFFFFF),
+                            border: Border.all(color: const Color(0x4DFFFFFF)),
+                          )
+                        : const BoxDecoration(
+                            shape: BoxShape.circle,
+                            boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 4))],
+                          ),
                     child: ClipOval(child: _photo(d.cardImage)),
                   ),
                   const SizedBox(height: 8),
@@ -256,7 +275,7 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
               left: 0,
               right: 0,
               height: 244,
-              child: PageView.builder(
+              child: BackdropGroup(child: PageView.builder(
                 controller: _controller,
                 itemCount: widget.destinations.length,
                 onPageChanged: (p) => setState(() => _page = p),
@@ -264,7 +283,7 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: _card(widget.destinations[i], _fallbacks[i % _fallbacks.length]),
                 ),
-              ),
+              )),
             ),
             // Curved edges that make the strip look like a lens.
             Positioned(
@@ -273,7 +292,9 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
               width: 770,
               height: 135,
               child: IgnorePointer(
-                child: SvgPicture.asset('assets/visa/visa_curve_top.svg', width: 770, height: 135),
+                child: context.isDarkMode
+                    ? _darkDome(top: true)
+                    : SvgPicture.asset('assets/visa/visa_curve_top.svg', width: 770, height: 135),
               ),
             ),
             Positioned(
@@ -282,7 +303,9 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
               width: 770,
               height: 135,
               child: IgnorePointer(
-                child: SvgPicture.asset('assets/visa/visa_curve_bottom.svg', width: 770, height: 135),
+                child: context.isDarkMode
+                    ? _darkDome(top: false)
+                    : SvgPicture.asset('assets/visa/visa_curve_bottom.svg', width: 770, height: 135),
               ),
             ),
             Positioned(
@@ -294,12 +317,12 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
                   Text(
                     'Even The Toughest Visas.',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.marcellusSc(fontSize: 14, height: 20 / 14, letterSpacing: 2.1),
+                    style: GoogleFonts.marcellusSc(fontSize: 14, height: 20 / 14, letterSpacing: 2.1, color: context.tFg(Colors.black)),
                   ),
                   Text(
                     'Made Simpler',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.marcellusSc(fontSize: 14, height: 20 / 14, letterSpacing: 2.4),
+                    style: GoogleFonts.marcellusSc(fontSize: 14, height: 20 / 14, letterSpacing: 2.4, color: context.tFg(Colors.black)),
                   ),
                 ],
               ),
@@ -319,8 +342,8 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          decoration: const BoxDecoration(
-                            border: Border(bottom: BorderSide(color: VisaColors.primary, width: 0.5)),
+                          decoration: BoxDecoration(
+                            border: Border(bottom: BorderSide(color: context.tLine(VisaColors.primary), width: 0.5)),
                           ),
                           child: Text('KNOW MORE',
                               style: visaText(11, weight: FontWeight.w600, color: VisaColors.primary)),
@@ -352,6 +375,23 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
     );
   }
 
+  /// Dark replacement for the white lens curves: page-black ovals that
+  /// carve the curved top/bottom edges of the strip; the bottom one gets
+  /// a thin cyan rim glow like the dark design.
+  Widget _darkDome({required bool top}) {
+    final page = context.tPage(Colors.white);
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: page,
+        shape: top
+            ? const OvalBorder()
+            : const OvalBorder(side: BorderSide(color: Color(0x9980DAFF), width: 1.2)),
+        shadows: top ? null : const [BoxShadow(color: Color(0x5580DAFF), blurRadius: 8)],
+      ),
+      child: const SizedBox(width: 770, height: 135),
+    );
+  }
+
   Widget _card(VisaPopularDestinationEntity d, String fallback) {
     final processing = d.fastestProcessing;
     return GestureDetector(
@@ -361,14 +401,30 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Container(color: const Color(0xFFCBD5E1)),
+            Container(color: context.tBg(const Color(0xFFCBD5E1))),
             _photo(d.cardImage, fallbackAsset: fallback),
-            const DecoratedBox(
+            if (context.isDarkMode)
+              // Dark design: full photo, with the lower part frosted so the
+              // flag/name read like the reference's blurred reflection.
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 110,
+                child: ClipRect(
+                  // Grouped: all carousel cards share one backdrop read.
+                  child: BackdropFilter.grouped(
+                    filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ),
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.bottomCenter,
                   end: Alignment.center,
-                  colors: [Color(0x99000000), Color(0x00000000)],
+                  colors: [context.tBg(Color(0x99000000)), context.tBg(Color(0x00000000))],
                 ),
               ),
             ),
@@ -384,11 +440,11 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
                       style: visaText(12, weight: FontWeight.w700, color: Colors.white)),
                   Text(
                     processing == null ? 'VISA MADE EASY' : 'VISA IN ${processing.humanized.toUpperCase()}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'CaveatBrush',
                       fontSize: 10,
                       letterSpacing: 2,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ],

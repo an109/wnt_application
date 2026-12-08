@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -37,11 +39,11 @@ class HolidayPackageCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(
                       height: context.hp(25),
-                      color: AppColors.lightBg,
+                      color: context.tBg(AppColors.lightBg),
                       child: Icon(
                         Icons.image_not_supported,
                         size: context.iconLarge,
-                        color: AppColors.textLight,
+                        color: context.tFg(AppColors.textLight),
                       ),
                     ),
                   ),
@@ -50,20 +52,20 @@ class HolidayPackageCard extends StatelessWidget {
                 Positioned(
                   top: context.gapSmall,
                   right: context.gapSmall,
-                  child: Container(
+                  child: GlassCard(borderRadius: BorderRadius.circular(20), child: Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: context.wp(2),
                       vertical: context.hp(0.5),
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: context.tBg(AppColors.white),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
                       children: [
                         Icon(
                           Icons.star,
-                          color: Colors.amber,
+                          color: context.tFg(Colors.amber),
                           size: context.iconXSmall,
                         ),
                         SizedBox(width: context.gapXXSmall),
@@ -72,12 +74,12 @@ class HolidayPackageCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.labelSmall,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: context.tFg(AppColors.textPrimary),
                           ),
                         ),
                       ],
                     ),
-                  ),
+                  )),
                 ),
                 // Discount Badge
                 if (package.discount != null)
@@ -90,7 +92,7 @@ class HolidayPackageCard extends StatelessWidget {
                         vertical: context.hp(0.5),
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.accent,
+                        color: context.tBg(AppColors.accent),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -98,7 +100,7 @@ class HolidayPackageCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.labelSmall,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.white,
+                          color: context.tFg(AppColors.white),
                         ),
                       ),
                     ),
@@ -117,7 +119,7 @@ class HolidayPackageCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.titleMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                      color: context.tFg(AppColors.textPrimary),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -127,7 +129,7 @@ class HolidayPackageCard extends StatelessWidget {
                     package.location,
                     style: TextStyle(
                       fontSize: context.bodySmall,
-                      color: AppColors.textSecondary,
+                      color: context.tFg(AppColors.textSecondary),
                     ),
                   ),
                   SizedBox(height: context.gapSmall),
@@ -138,28 +140,28 @@ class HolidayPackageCard extends StatelessWidget {
                       Icon(
                         Icons.calendar_today,
                         size: context.iconXSmall,
-                        color: AppColors.textLight,
+                        color: context.tFg(AppColors.textLight),
                       ),
                       SizedBox(width: context.gapXXSmall),
                       Text(
                         '${package.duration} Days',
                         style: TextStyle(
                           fontSize: context.labelSmall,
-                          color: AppColors.textSecondary,
+                          color: context.tFg(AppColors.textSecondary),
                         ),
                       ),
                       SizedBox(width: context.gapMedium),
                       Icon(
                         Icons.people,
                         size: context.iconXSmall,
-                        color: AppColors.textLight,
+                        color: context.tFg(AppColors.textLight),
                       ),
                       SizedBox(width: context.gapXXSmall),
                       Text(
                         '${package.maxPeople} People',
                         style: TextStyle(
                           fontSize: context.labelSmall,
-                          color: AppColors.textSecondary,
+                          color: context.tFg(AppColors.textSecondary),
                         ),
                       ),
                     ],
@@ -178,7 +180,7 @@ class HolidayPackageCard extends StatelessWidget {
                               '₹${package.originalPrice}',
                               style: TextStyle(
                                 fontSize: context.bodySmall,
-                                color: AppColors.textLight,
+                                color: context.tFg(AppColors.textLight),
                                 decoration: TextDecoration.lineThrough,
                               ),
                             ),
@@ -187,7 +189,7 @@ class HolidayPackageCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.titleLarge,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
+                              color: context.tFg(AppColors.primary),
                             ),
                           ),
                         ],
@@ -199,7 +201,7 @@ class HolidayPackageCard extends StatelessWidget {
                             horizontal: context.wp(4),
                             vertical: context.hp(1),
                           ),
-                          backgroundColor: AppColors.primary,
+                          backgroundColor: context.tBg(AppColors.primary),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),

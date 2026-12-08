@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/wishlist/wishlist_heart.dart';
 import 'package:wander_nova/views/wishlist/wishlist_store.dart';
 import 'package:share_plus/share_plus.dart';
@@ -71,12 +73,12 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
 
     return GestureDetector(
       onTap: widget.onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: width,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
-          border: Border.all(color: _border, width: 0.5),
+          border: Border.all(color: context.tLine(_border), width: 0.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,7 +109,7 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                             style: TextStyle(
                               fontSize: context.fs(10),
                               fontWeight: FontWeight.w600,
-                              color: _navy,
+                              color: context.tFg(_navy),
                             ),
                           ),
                         ),
@@ -116,21 +118,21 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                             'Check out ${hotel.hotelName}${hotel.address.isNotEmpty ? ' in ${hotel.address}' : ''}!',
                           ),
                           behavior: HitTestBehavior.opaque,
-                          child: Icon(Icons.share, size: context.w(15), color: _muted),
+                          child: Icon(Icons.share, size: context.w(15), color: context.tFg(_muted)),
                         ),
                       ],
                     ),
                     SizedBox(height: context.h(4)),
                     Row(
                       children: [
-                        Icon(Icons.location_on, size: context.w(12), color: _muted),
+                        Icon(Icons.location_on, size: context.w(12), color: context.tFg(_muted)),
                         SizedBox(width: context.w(3)),
                         Expanded(
                           child: Text(
                             hotel.address.isNotEmpty ? hotel.address : hotel.cityName,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w600),
+                            style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted), fontWeight: FontWeight.w600),
                           ),
                         ),
                       ],
@@ -155,7 +157,7 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                               mainAxisSize: MainAxisSize.min,
                               children: List.generate(
                                 hotel.rating.clamp(0, 5),
-                                (_) => Icon(Icons.star_rounded, size: context.w(11), color: Colors.amber),
+                                (_) => Icon(Icons.star_rounded, size: context.w(11), color: context.tFg(Colors.amber)),
                               ),
                             ),
                           // Guest review score + how many it's averaged
@@ -171,11 +173,11 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                                   children: [
                                     TextSpan(
                                       text: hotel.reviewRating.toStringAsFixed(1),
-                                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w800, color: _navy),
+                                      style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                                     ),
                                     TextSpan(
                                       text: ' (${hotel.reviewCount})',
-                                      style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w500, color: _muted),
+                                      style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w500, color: context.tFg(_muted)),
                                     ),
                                   ],
                                 ),
@@ -199,13 +201,13 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                             style: TextStyle(
                               fontSize: context.fs(14),
                               fontWeight: FontWeight.w900,
-                              color: AppColors.AppBlue,
+                              color: context.tFg(AppColors.AppBlue),
                             ),
                           ),
                         ),
                         Text(
                           ' /night',
-                          style: TextStyle(fontSize: context.fs(6), color: _muted, fontWeight: FontWeight.w600),
+                          style: TextStyle(fontSize: context.fs(6), color: context.tFg(_muted), fontWeight: FontWeight.w600),
                         ),
                       ],
                     ),
@@ -215,7 +217,7 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -244,7 +246,7 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(2)),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: context.tBg(Colors.white.withValues(alpha: 0.9)),
                     borderRadius: BorderRadius.circular(context.r(6)),
                   ),
                   child: Text(
@@ -252,7 +254,7 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                     style: TextStyle(
                       fontSize: context.fs(9.5),
                       fontWeight: FontWeight.w800,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ),
                 ),
@@ -284,7 +286,7 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
                       width: context.w(i == _page ? 12 : 5),
                       height: context.h(5),
                       decoration: BoxDecoration(
-                        color: i == _page ? Colors.white : Colors.white.withValues(alpha: 0.6),
+                        color: context.tBg(i == _page ? Colors.white : Colors.white.withValues(alpha: 0.6)),
                         borderRadius: BorderRadius.circular(context.r(4)),
                       ),
                     ),
@@ -299,8 +301,8 @@ class _AkHotelSectionCardState extends State<AkHotelSectionCard> {
 
   Widget _fallbackImage(BuildContext context) {
     return Container(
-      color: Colors.grey.shade200,
-      child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+      color: context.tBg(Colors.grey.shade200),
+      child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
     );
   }
 }
@@ -313,8 +315,8 @@ class _NetworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     if (url.isEmpty) {
       return Container(
-        color: Colors.grey.shade200,
-        child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+        color: context.tBg(Colors.grey.shade200),
+        child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
       );
     }
     return CachedNetworkImage(
@@ -326,11 +328,11 @@ class _NetworkImage extends StatelessWidget {
       placeholder: (context, url) => Shimmer.fromColors(
         baseColor: Colors.grey.shade200,
         highlightColor: Colors.grey.shade100,
-        child: Container(color: Colors.white),
+        child: Container(color: context.tBg(Colors.white)),
       ),
       errorWidget: (context, url, error) => Container(
-        color: Colors.grey.shade200,
-        child: Icon(Icons.hotel, size: context.iconLarge, color: Colors.grey.shade400),
+        color: context.tBg(Colors.grey.shade200),
+        child: Icon(Icons.hotel, size: context.iconLarge, color: context.tFg(Colors.grey.shade400)),
       ),
     );
   }
@@ -350,12 +352,12 @@ class AkHotelSectionCardSkeleton extends StatelessWidget {
     return Shimmer.fromColors(
       baseColor: Colors.grey.shade200,
       highlightColor: Colors.grey.shade100,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: context.w(width),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
-          border: Border.all(color: const Color(0xFFE2E7F0)),
+          border: Border.all(color: context.tLine(const Color(0xFFE2E7F0))),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -366,7 +368,7 @@ class AkHotelSectionCardSkeleton extends StatelessWidget {
                 aspectRatio: 1.5,
                 child: Container(
                   decoration:
-                      BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(context.r(10))),
+                      BoxDecoration(color: context.tBg(Colors.grey.shade300), borderRadius: BorderRadius.circular(context.r(10))),
                 ),
               ),
             ),
@@ -376,18 +378,18 @@ class AkHotelSectionCardSkeleton extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(height: context.h(11), width: double.infinity, color: Colors.grey.shade300),
+                    Container(height: context.h(11), width: double.infinity, color: context.tBg(Colors.grey.shade300)),
                     SizedBox(height: context.h(6)),
-                    Container(height: context.h(11), width: context.w(90), color: Colors.grey.shade300),
+                    Container(height: context.h(11), width: context.w(90), color: context.tBg(Colors.grey.shade300)),
                     const Spacer(),
-                    Container(height: context.h(14), width: context.w(55), color: Colors.grey.shade300),
+                    Container(height: context.h(14), width: context.w(55), color: context.tBg(Colors.grey.shade300)),
                   ],
                 ),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

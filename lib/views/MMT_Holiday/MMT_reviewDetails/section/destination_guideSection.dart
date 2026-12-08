@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 
@@ -16,7 +17,7 @@ class DestinationGuideSection extends StatelessWidget {
       ),
       padding: context.responsivePadding,
       decoration: BoxDecoration(
-        color: Color(0xFFE3F2FD),
+        color: context.tBg(Color(0xFFE3F2FD)),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
       ),
       child: Column(
@@ -27,7 +28,7 @@ class DestinationGuideSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.titleSmall,
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: context.tFg(AppColors.textPrimary),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -35,7 +36,7 @@ class DestinationGuideSection extends StatelessWidget {
             'Soak in the essence of $destination on this 5-day journey! Unwind at a beachside resort, party under the stars on a boat, and discover even more experiences. Customise your getaway from a pool of optional activities to make it truly unforgettable.',
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: AppColors.textSecondary,
+              color: context.tFg(AppColors.textSecondary),
               height: 1.5,
             ),
           ),
@@ -48,11 +49,11 @@ class DestinationGuideSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.labelMedium,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                  color: context.tFg(AppColors.primary),
                 ),
               ),
               SizedBox(width: context.gapXXSmall),
-              Icon(Icons.keyboard_arrow_down, color: AppColors.primary, size: context.iconSmall),
+              Icon(Icons.keyboard_arrow_down, color: context.tFg(AppColors.primary), size: context.iconSmall),
             ],
           ),
         ],

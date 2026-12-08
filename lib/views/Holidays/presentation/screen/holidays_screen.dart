@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/home/presentation/widgets/home_top_widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -82,10 +83,10 @@ class _HolidaysScreenState extends State<HolidaysScreen> {
   Widget build(BuildContext context) {
     // White page (no hero photo), so the status bar icons go dark.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: context.isDarkMode ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
       drawer: const CustomDrawer(),
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       extendBodyBehindAppBar: true,
       body: Stack(
         children: [
@@ -115,7 +116,7 @@ class _HolidaysScreenState extends State<HolidaysScreen> {
               ),
 
               /// HOLIDAY BY THEME — tiles from GET /themes/
-              SliverToBoxAdapter(child: SizedBox(height: context.h(10))),
+              SliverToBoxAdapter(child: SizedBox(height: context.h(25))),
               SliverToBoxAdapter(child: DiyThemeSection(query: _query)),
 
               /// TRAVEL STORIES

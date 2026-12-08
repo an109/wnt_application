@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class WhyBookTransportSection extends StatelessWidget {
@@ -8,7 +10,7 @@ class WhyBookTransportSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: const Color(0xFFF6F6F7),
+      color: context.tBg(const Color(0xFFF6F6F7)),
 
       padding: EdgeInsets.symmetric(
         horizontal: context.wp(5),
@@ -37,7 +39,7 @@ class WhyBookTransportSection extends StatelessWidget {
                   fontSize: context.sp(22),
                   fontWeight: FontWeight.w800,
                   height: 1.12,
-                  color: const Color(0xFF102347),
+                  color: context.tFg(const Color(0xFF102347)),
                 ),
               ),
 
@@ -50,17 +52,17 @@ class WhyBookTransportSection extends StatelessWidget {
                   fontSize: context.sp(13.5),
                   height: 1.6,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF6B7280),
+                  color: context.tFg(const Color(0xFF6B7280)),
                 ),
               ),
 
               SizedBox(height: context.hp(1.7)),
 
               /// PRIVATE TRANSFERS
-              const TransportCard(
+              TransportCard(
                 icon: Icons.directions_car_rounded,
                 iconBg: Color(0xFFEAF1FF),
-                iconColor: Color(0xFF2F80ED),
+                iconColor: context.tFg(Color(0xFF2F80ED)),
                 title: "Private Transfers",
                 description:
                 "Exclusive vehicle just for you —\nno shared rides, no waiting.",
@@ -69,10 +71,10 @@ class WhyBookTransportSection extends StatelessWidget {
               SizedBox(height: context.hp(2)),
 
               /// SHARED SHUTTLES
-              const TransportCard(
+              TransportCard(
                 icon: Icons.airport_shuttle_rounded,
                 iconBg: Color(0xFFE8F7EE),
-                iconColor: Color(0xFF27AE60),
+                iconColor: context.tFg(Color(0xFF27AE60)),
                 title: "Shared Shuttles",
                 description:
                 "Budget-friendly shared rides\nwith fixed pickup times.",
@@ -81,10 +83,10 @@ class WhyBookTransportSection extends StatelessWidget {
               SizedBox(height: context.hp(2)),
 
               /// MEET & GREET
-              const TransportCard(
+              TransportCard(
                 icon: Icons.location_on_outlined,
                 iconBg: Color(0xFFFCEEE9),
-                iconColor: Color(0xFFE4572E),
+                iconColor: context.tFg(Color(0xFFE4572E)),
                 title: "Meet & Greet",
                 description:
                 "Driver waits at arrivals with your\nname board.",
@@ -117,18 +119,18 @@ class TransportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(18), child: Container(
       // width: double.infinity,
 
       padding: EdgeInsets.all(context.wp(2.8)),
 
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
 
         borderRadius: BorderRadius.circular(18),
 
         border: Border.all(
-          color: const Color(0xFFE8E8EC),
+          color: context.tLine(const Color(0xFFE8E8EC)),
           width: 1,
         ),
 
@@ -150,13 +152,13 @@ class TransportCard extends StatelessWidget {
             height: context.isTablet ? 72 : 64,
 
             decoration: BoxDecoration(
-              color: iconBg,
+              color: context.tBg(iconBg),
               borderRadius: BorderRadius.circular(18),
             ),
 
             child: Icon(
               icon,
-              color: iconColor,
+              color: context.tFg(iconColor),
               size: context.iconLarge,
             ),
           ),
@@ -176,7 +178,7 @@ class TransportCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.sp(16.5),
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF102347),
+                      color: context.tFg(const Color(0xFF102347)),
                     ),
                   ),
 
@@ -190,7 +192,7 @@ class TransportCard extends StatelessWidget {
                       letterSpacing: 0.5,
                       height: 1.4,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0xFF6B7280),
+                      color: context.tFg(const Color(0xFF6B7280)),
                     ),
                   ),
                 ],
@@ -199,6 +201,6 @@ class TransportCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

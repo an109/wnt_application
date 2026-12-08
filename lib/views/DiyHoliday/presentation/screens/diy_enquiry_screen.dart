@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -125,7 +126,7 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: DiyTokens.pageBg,
+      backgroundColor: context.tPage(DiyTokens.pageBg),
       appBar: diyAppBar(context, title: 'Your details'),
       body: Form(
         key: _formKey,
@@ -186,9 +187,9 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
           context.w(14),
           context.h(10) + MediaQuery.of(context).padding.bottom,
         ),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: DiyTokens.line)),
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
+          border: Border(top: BorderSide(color: context.tLine(DiyTokens.line))),
         ),
         child: DiyPrimaryButton(
           label: 'SEND ENQUIRY',
@@ -210,7 +211,7 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w700,
-              color: DiyTokens.navy,
+              color: context.tFg(DiyTokens.navy),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -227,11 +228,11 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
             ].join(' · '),
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(10)),
-          const Divider(height: 1, color: DiyTokens.line),
+          Divider(height: 1, color: context.tLine(DiyTokens.line)),
           SizedBox(height: context.h(10)),
           Row(
             children: [
@@ -240,7 +241,7 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
                   'Quoted total',
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ),
@@ -249,7 +250,7 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
                 style: TextStyle(
                   fontSize: context.fs(17),
                   fontWeight: FontWeight.w800,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ],
@@ -277,7 +278,7 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
             style: TextStyle(
               fontSize: context.fs(11.5),
               fontWeight: FontWeight.w600,
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(6)),
@@ -286,34 +287,34 @@ class _DiyEnquiryScreenState extends State<DiyEnquiryScreen> {
             keyboardType: keyboardType,
             maxLines: maxLines,
             validator: validator,
-            style: TextStyle(fontSize: context.fs(14), color: DiyTokens.navy),
+            style: TextStyle(fontSize: context.fs(14), color: context.tFg(DiyTokens.navy)),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: TextStyle(
                 fontSize: context.fs(13),
-                color: DiyTokens.labelGrey,
+                color: context.tFg(DiyTokens.labelGrey),
               ),
               filled: true,
-              fillColor: Colors.white,
+              fillColor: context.tBg(Colors.white),
               contentPadding: EdgeInsets.symmetric(
                 horizontal: context.w(14),
                 vertical: context.h(12),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: const BorderSide(color: DiyTokens.line),
+                borderSide: BorderSide(color: context.tLine(DiyTokens.line)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: const BorderSide(color: DiyTokens.blue),
+                borderSide: BorderSide(color: context.tLine(DiyTokens.blue)),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: BorderSide(color: Colors.red.shade300),
+                borderSide: BorderSide(color: context.tLine(Colors.red.shade300)),
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: BorderSide(color: Colors.red.shade400),
+                borderSide: BorderSide(color: context.tLine(Colors.red.shade400)),
               ),
             ),
           ),

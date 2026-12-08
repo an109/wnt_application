@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -46,7 +48,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w600,
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ),
                 const Spacer(),
@@ -55,7 +57,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                       ? Icons.keyboard_arrow_up_rounded
                       : Icons.keyboard_arrow_down_rounded,
                   size: context.w(18),
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ],
             ),
@@ -63,11 +65,11 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
         ),
         if (_open) ...[
           SizedBox(height: context.h(4)),
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(12)),
-              border: Border.all(color: DiyTripStyle.border, width: 0.5),
+              border: Border.all(color: context.tLine(DiyTripStyle.border), width: 0.5),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
@@ -89,7 +91,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                 ),
               ],
             ),
-          ),
+          )),
         ],
       ],
     );
@@ -105,9 +107,9 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
     return Container(
       height: context.h(48),
       padding: EdgeInsets.symmetric(horizontal: context.w(12)),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFF00A1E4), Color(0xFF5CC6F2)],
+          colors: [context.tBg(Color(0xFF00A1E4)), context.tBg(Color(0xFF5CC6F2))],
         ),
       ),
       child: Row(
@@ -121,7 +123,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                   if (nights > 0)
@@ -130,7 +132,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w500,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
                 ],
@@ -144,7 +146,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
         ],
@@ -266,7 +268,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                     child: Container(
                       width: 2,
                       margin: EdgeInsets.symmetric(vertical: context.h(4)),
-                      color: DiyTripStyle.divider,
+                      color: context.tBg(DiyTripStyle.divider),
                     ),
                   ),
               ],
@@ -294,9 +296,9 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: step.kind == _StepKind.drop
+            color: context.tBg(step.kind == _StepKind.drop
                 ? DiyTripStyle.orange
-                : DiyTokens.blue,
+                : DiyTokens.blue),
           ),
           alignment: Alignment.center,
           child: SvgPicture.asset(
@@ -312,12 +314,12 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
           _StepKind.meal => Icon(
             Icons.restaurant_rounded,
             size: context.w(13),
-            color: DiyTripStyle.grey,
+            color: context.tFg(DiyTripStyle.grey),
           ),
           _StepKind.checkout => Icon(
             Icons.logout_rounded,
             size: context.w(13),
-            color: DiyTripStyle.grey,
+            color: context.tFg(DiyTripStyle.grey),
           ),
           _ => SvgPicture.asset(
             DiyTripStyle.buildingOutline,
@@ -330,8 +332,8 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
-            border: Border.all(color: DiyTripStyle.border),
+            color: context.tBg(Colors.white),
+            border: Border.all(color: context.tLine(DiyTripStyle.border)),
           ),
           alignment: Alignment.center,
           child: icon,
@@ -353,7 +355,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w700,
-                  color: drop ? DiyTripStyle.orange : Colors.black,
+                  color: context.tFg(drop ? DiyTripStyle.orange : Colors.black),
                 ),
               ),
             ),
@@ -363,7 +365,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w500,
-                  color: DiyTripStyle.red,
+                  color: context.tFg(DiyTripStyle.red),
                 ),
               ),
           ],
@@ -374,7 +376,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
             step.subtitle,
             style: TextStyle(
               fontSize: context.fs(10),
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
           ),
         ],
@@ -386,9 +388,9 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
     return Container(
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F8F8),
+        color: context.tBg(const Color(0xFFF8F8F8)),
         borderRadius: BorderRadius.circular(context.r(6)),
-        border: Border.all(color: DiyTripStyle.divider),
+        border: Border.all(color: context.tLine(DiyTripStyle.divider)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -401,7 +403,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ),
               ),
@@ -410,7 +412,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w500,
-                  color: step.noteColor,
+                  color: context.tFg(step.noteColor),
                 ),
               ),
             ],
@@ -421,7 +423,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           if (step.subtitle.isNotEmpty) ...[
@@ -432,7 +434,7 @@ class _DiyTripSummaryState extends State<DiyTripSummary> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(10),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],

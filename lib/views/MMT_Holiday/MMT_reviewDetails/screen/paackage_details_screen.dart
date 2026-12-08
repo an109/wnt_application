@@ -1,5 +1,7 @@
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/views/MMT_Holiday/MMT_reviewDetails/section/destination_guideSection.dart';
 import 'package:wander_nova/views/MMT_Holiday/MMT_reviewDetails/section/expandable_section.dart';
@@ -42,9 +44,9 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFE3F2FD),
+      color: context.tBg(const Color(0xFFE3F2FD)),
       child: Scaffold(
-        backgroundColor: AppColors.lightBg,
+        backgroundColor: context.tPage(AppColors.lightBg),
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
@@ -122,7 +124,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: AppColors.divider,
+                        color: context.tLine(AppColors.divider),
                         width: 1,
                       ),
                     ),
@@ -149,7 +151,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                             style: TextStyle(
                               fontSize: context.bodyMedium,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
+                              color: context.tFg(AppColors.primary),
                             ),
                           ),
 
@@ -157,7 +159,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
 
                           Icon(
                             Icons.keyboard_arrow_down,
-                            color: AppColors.primary,
+                            color: context.tFg(AppColors.primary),
                             size: context.iconMedium,
                           ),
                         ],
@@ -173,7 +175,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: AppColors.divider,
+                        color: context.tLine(AppColors.divider),
                         width: 1,
                       ),
                     ),
@@ -200,7 +202,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                             style: TextStyle(
                               fontSize: context.bodyMedium,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
+                              color: context.tFg(AppColors.primary),
                             ),
                           ),
 
@@ -208,7 +210,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
 
                           Icon(
                             Icons.keyboard_arrow_up,
-                            color: AppColors.primary,
+                            color: context.tFg(AppColors.primary),
                             size: context.iconMedium,
                           ),
                         ],
@@ -241,14 +243,14 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
   Widget _buildWarningMessage() {
     return Container(
       decoration: BoxDecoration(
-        color: Color(0xFFFFF8E1),
-        border: Border.all(color: Color(0xFFFFECB3)),
+        color: context.tBg(Color(0xFFFFF8E1)),
+        border: Border.all(color: context.tLine(Color(0xFFFFECB3))),
       ),
       child: Row(
         children: [
           Icon(
             Icons.warning_amber_rounded,
-            color: Color(0xFFFFA000),
+            color: context.tFg(Color(0xFFFFA000)),
             size: context.iconMedium,
           ),
           SizedBox(width: context.gapSmall),
@@ -257,12 +259,12 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
               'Please note that the start city of your package is Goa',
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
             ),
           ),
           IconButton(
-            icon: Icon(Icons.close, size: context.iconSmall, color: Color(0xFFFFA000),),
+            icon: GlassClose(size: context.w(34), child: Icon(Icons.close, size: context.iconSmall, color: context.tFg(Color(0xFFFFA000)),)),
             onPressed: () {},
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
@@ -273,18 +275,18 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
   }
 
   Widget _buildBookingOffer() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusSmall), child: Container(
       // margin: EdgeInsets.symmetric(horizontal: context.wp(4)),
       padding: context.responsivePadding,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
       ),
       child: Row(
         children: [
           Icon(
             Icons.currency_rupee,
-            color: Color(0xFF4CAF50),
+            color: context.tFg(Color(0xFF4CAF50)),
             size: context.iconMedium,
           ),
           SizedBox(width: context.gapSmall),
@@ -297,14 +299,14 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.tFg(AppColors.textPrimary),
                   ),
                 ),
                 Text(
                   'Next installment payable by 11 Jun \'26',
                   style: TextStyle(
                     fontSize: context.labelSmall,
-                    color: Color(0xFF00897B),
+                    color: context.tFg(Color(0xFF00897B)),
                   ),
                 ),
               ],
@@ -312,7 +314,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildCustomiseTripButton() {
@@ -320,8 +322,8 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color(0xFF9C27B0),
-            Color(0xFF673AB7),
+            context.tBg(Color(0xFF9C27B0)),
+            context.tBg(Color(0xFF673AB7)),
           ],
         ),
         borderRadius: BorderRadius.circular(30),
@@ -351,12 +353,12 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                 Container(
                   padding: EdgeInsets.all(context.gapSmall),
                   decoration: BoxDecoration(
-                    color: AppColors.white.withOpacity(0.3),
+                    color: context.tBg(AppColors.white.withOpacity(0.3)),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.chat_bubble_outline,
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                     size: context.iconSmall,
                   ),
                 ),
@@ -364,7 +366,7 @@ class _PackageDetailsScreenState extends State<PackageDetailsScreen> {
                 Text(
                   'Customise my trip',
                   style: TextStyle(
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
                   ),

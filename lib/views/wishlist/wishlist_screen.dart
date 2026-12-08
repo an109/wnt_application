@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../UI_helper/responsive_layout.dart';
@@ -47,7 +49,7 @@ class WishlistScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       extendBody: true,
       // bottomNavigationBar: SafeArea(
       //   top: false,
@@ -134,7 +136,7 @@ class _Header extends StatelessWidget {
               onTap: () => Navigator.of(context).pop(),
               child: Padding(
                 padding: EdgeInsets.only(bottom: context.h(22), right: context.w(8)),
-                child: Icon(Icons.arrow_back, size: context.w(18), color: AppColors.authInk),
+                child: Icon(Icons.arrow_back, size: context.w(18), color: context.tFg(AppColors.authInk)),
               ),
             ),
           ],
@@ -147,13 +149,13 @@ class _Header extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(20),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.authInk,
+                    color: context.tFg(AppColors.authInk),
                   ),
                 ),
                 SizedBox(height: context.h(2)),
                 Text(
                   'Your saved destination & packages',
-                  style: TextStyle(fontSize: context.fs(12), color: AppColors.authSubtle, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: context.fs(12), color: context.tFg(AppColors.authSubtle), fontWeight: FontWeight.w500),
                 ),
               ],
             ),
@@ -165,14 +167,14 @@ class _Header extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: context.h(10)),
                 child: Row(
                   children: [
-                    Icon(Icons.add, size: context.w(16), color: AppColors.AppBlue),
+                    Icon(Icons.add, size: context.w(16), color: context.tFg(AppColors.AppBlue)),
                     SizedBox(width: context.w(4)),
                     Text(
                       'Add New',
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ),
                   ],
@@ -202,12 +204,12 @@ class _WishlistCard extends StatelessWidget {
     final images = item.images;
     final thumbs = images.length > 1 ? images.skip(1).take(3).toList() : const <String>[];
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: const Color(0xFFDDDDDD)),
+        border: Border.all(color: context.tLine(const Color(0xFFDDDDDD))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,7 +239,7 @@ class _WishlistCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(15),
                               fontWeight: FontWeight.w500,
-                              color: AppColors.authInk,
+                              color: context.tFg(AppColors.authInk),
                             ),
                           ),
                           if (item.subtitle.isNotEmpty) ...[
@@ -246,7 +248,7 @@ class _WishlistCard extends StatelessWidget {
                               item.subtitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: context.fs(11), color: AppColors.authSubtle),
+                              style: TextStyle(fontSize: context.fs(11), color: context.tFg(AppColors.authSubtle)),
                             ),
                           ],
                         ],
@@ -257,7 +259,7 @@ class _WishlistCard extends StatelessWidget {
                       onTap: _share,
                       child: Padding(
                         padding: EdgeInsets.all(context.w(4)),
-                        child: Icon(Icons.share, size: context.w(18), color: AppColors.authInk),
+                        child: Icon(Icons.share, size: context.w(18), color: context.tFg(AppColors.authInk)),
                       ),
                     ),
                   ],
@@ -285,7 +287,7 @@ class _WishlistCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -302,8 +304,8 @@ class _Photo extends StatelessWidget {
     final placeholder = Container(
       width: width,
       height: height,
-      color: const Color(0xFFEFF3F8),
-      child: Icon(Icons.image_outlined, color: Colors.grey.shade400),
+      color: context.tBg(const Color(0xFFEFF3F8)),
+      child: Icon(Icons.image_outlined, color: context.tFg(Colors.grey.shade400)),
     );
     final link = url;
     return ClipRRect(
@@ -343,14 +345,14 @@ class _EmptyState extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w700,
-                color: AppColors.authInk,
+                color: context.tFg(AppColors.authInk),
               ),
             ),
             SizedBox(height: context.h(4)),
             Text(
               'Keep exploring and save your next favorite \n destinations here.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.fs(12), color: AppColors.authSubtle, height: 1.4),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(AppColors.authSubtle), height: 1.4),
             ),
             SizedBox(height: context.h(60)),
           ],

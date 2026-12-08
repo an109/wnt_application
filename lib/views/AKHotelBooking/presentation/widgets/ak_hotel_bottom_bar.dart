@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 
@@ -38,19 +40,8 @@ class AkHotelBottomBar extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: Container(
-                height: context.h(44.8),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(context.r(30)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xff2B3A67).withValues(alpha: 0.12),
-                      blurRadius: context.w(15),
-                      offset: Offset(0, context.h(4)),
-                    ),
-                  ],
-                ),
+              child: _barShell(
+                context,
                 child: Row(
                   children: [
                     Expanded(
@@ -88,20 +79,20 @@ class AkHotelBottomBar extends StatelessWidget {
             SizedBox(width: context.w(12)),
             GestureDetector(
               onTap: onAiTap,
-              child: Container(
+              child: _aiShell(context, child: Container(
                 width: context.w(48),
                 height: context.h(48),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 4)),
                   ],
                 ),
                 child: Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFFD6E6F9),
+                    color: context.tBg(Color(0xFFD6E6F9)),
                   ),
                   child: ClipOval(
                     child: Image.asset(
@@ -115,7 +106,7 @@ class AkHotelBottomBar extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
+              )),
             ),
           ],
         ),
@@ -123,8 +114,54 @@ class AkHotelBottomBar extends StatelessWidget {
     );
   }
 
+  /// Map / Sort / Filter pill. Light: white card as before. Dark: liquid
+  /// glass lens like the home nav (floats outside the scroll view).
+  Widget _barShell(BuildContext context, {required Widget child}) {
+    final radius = BorderRadius.circular(context.r(30));
+    if (context.isDarkMode) {
+      return LiquidGlass(
+        refract: true,
+        frost: 8,
+        borderRadius: radius,
+        color: const Color(0xA61C1C1F),
+        child: SizedBox(height: context.h(44.8), child: child),
+      );
+    }
+    return Container(
+      height: context.h(44.8),
+      decoration: BoxDecoration(
+        color: context.tBg(AppColors.white),
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xff2B3A67).withValues(alpha: 0.12),
+            blurRadius: context.w(15),
+            offset: Offset(0, context.h(4)),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+
+  /// AI orb: gets a liquid-glass ring in dark mode.
+  Widget _aiShell(BuildContext context, {required Widget child}) {
+    if (!context.isDarkMode) return child;
+    final size = context.w(48);
+    return SizedBox(
+      width: size,
+      height: size,
+      child: LiquidGlass(
+        refract: true,
+        frost: 8,
+        borderRadius: BorderRadius.circular(size / 2),
+        child: child,
+      ),
+    );
+  }
+
   Widget _divider(BuildContext context) {
-    return Container(width: 1, height: context.h(20), color: const Color(0xffE6ECFF));
+    return Container(width: 1, height: context.h(20), color: context.isDarkMode ? const Color(0x33FFFFFF) : const Color(0xffE6ECFF));
   }
 
   Widget _barButton(
@@ -147,6 +184,8 @@ class AkHotelBottomBar extends StatelessWidget {
             width: context.w(16),
             height: context.w(16),
             fit: BoxFit.contain,
+            // Dark mode: tint the black glyphs to match the label.
+            color: context.isDarkMode ? context.tFg(color) : null,
           ),
           SizedBox(width: context.w(6)),
           Flexible(
@@ -156,7 +195,7 @@ class AkHotelBottomBar extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w700,
-                color: color,
+                color: context.tFg(color),
               ),
             ),
           ),

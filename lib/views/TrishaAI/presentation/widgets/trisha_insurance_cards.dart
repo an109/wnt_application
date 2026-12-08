@@ -23,7 +23,7 @@ class _InsurancePlanCard extends StatelessWidget {
     final cover = _cover(data['sum_insured'], data['cover_currency']);
     final recommended = data['recommended'] == true;
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.fx(12)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -31,7 +31,7 @@ class _InsurancePlanCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.fx(12)),
-            border: Border.all(color: InsTokens.line),
+            border: Border.all(color: context.tLine(InsTokens.line)),
           ),
           child: Stack(children: [
             Padding(
@@ -73,7 +73,7 @@ class _InsurancePlanCard extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(bottom: context.fx(2)),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Icon(Icons.check_rounded, size: context.fx(13), color: InsTokens.green),
+                          Icon(Icons.check_rounded, size: context.fx(13), color: context.tFg(InsTokens.green)),
                           SizedBox(width: context.fx(4)),
                           Expanded(
                             child: Text(h, maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -90,7 +90,7 @@ class _InsurancePlanCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TrishaStyle.body(context, 11, weight: FontWeight.w600, color: InsTokens.blue)),
                     ),
-                    if (onTap != null) Icon(Icons.chevron_right_rounded, size: context.fx(18), color: InsTokens.blue),
+                    if (onTap != null) Icon(Icons.chevron_right_rounded, size: context.fx(18), color: context.tFg(InsTokens.blue)),
                     const Spacer(),
                     Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                       Text('PREMIUM',
@@ -137,12 +137,12 @@ class _InsurancePlanDetailsCard extends StatelessWidget {
     final notes = (data['notes'] as List? ?? []).map((e) => '$e').toList();
     final more = (data['more_benefits'] as num?)?.toInt() ?? 0;
     final small = TrishaStyle.body(context, 11, color: InsTokens.subGrey, height: 1.35);
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
       padding: EdgeInsets.all(context.fx(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: InsTokens.line),
+        border: Border.all(color: context.tLine(InsTokens.line)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +161,7 @@ class _InsurancePlanDetailsCard extends StatelessWidget {
           SizedBox(height: context.fx(10)),
           Container(
             padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(8)),
-            decoration: BoxDecoration(color: InsTokens.pageBg, borderRadius: BorderRadius.circular(context.fx(8))),
+            decoration: BoxDecoration(color: context.tBg(InsTokens.pageBg), borderRadius: BorderRadius.circular(context.fx(8))),
             child: Row(children: [
               Expanded(
                 child: Text('Benefit', style: TrishaStyle.body(context, 11, weight: FontWeight.w600, color: InsTokens.navy)),
@@ -176,7 +176,7 @@ class _InsurancePlanDetailsCard extends StatelessWidget {
           for (final b in benefits)
             Container(
               padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(7)),
-              decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: InsTokens.line))),
+              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.tLine(InsTokens.line)))),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -210,7 +210,7 @@ class _InsurancePlanDetailsCard extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: context.fx(3)),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(Icons.picture_as_pdf_rounded, size: context.fx(16), color: InsTokens.blue),
+                    Icon(Icons.picture_as_pdf_rounded, size: context.fx(16), color: context.tFg(InsTokens.blue)),
                     SizedBox(width: context.fx(6)),
                     Text(terms.length == 1 ? 'Policy wording' : 'Policy document ${i + 1}',
                         style: TrishaStyle.body(context, 12, weight: FontWeight.w600, color: InsTokens.blue)),
@@ -236,7 +236,7 @@ class _InsurancePlanDetailsCard extends StatelessWidget {
           ]),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -338,7 +338,7 @@ class _InsuranceDetailsFormState extends State<_InsuranceDetailsForm> {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(context.fx(10))),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(context.fx(10)),
-          borderSide: const BorderSide(color: TrishaStyle.cardBorder),
+          borderSide: BorderSide(color: context.tLine(TrishaStyle.cardBorder)),
         ),
       );
 
@@ -472,14 +472,14 @@ class _InsuranceReviewCard extends StatelessWidget {
           Text('${data['plan']}', style: TrishaStyle.body(context, 14, weight: FontWeight.w700, height: 1.25)),
           Text('${data['provider']} · ${data['policy_type']}',
               style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.3)),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           line('Trip', countries),
           line('Dates', end == null ? 'From ${_date(data['start_date'])}' : '${_date(data['start_date'])} – ${_date(end)}'),
           line('Travellers', travellers.join(', ')),
           line('Nominee', '${data['nominee']}'),
           line('Health', '${data['health']}'),
           line('Sum insured', _cover(data['sum_insured'], data['cover_currency'])),
-          const Divider(color: TrishaStyle.cardBorder),
+          Divider(color: context.tLine(TrishaStyle.cardBorder)),
           Row(children: [
             Text('Total premium', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
             const Spacer(),
@@ -510,7 +510,7 @@ class _InsuranceConfirmedCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(Icons.verified_user_rounded, color: Colors.green.shade600, size: context.fx(22)),
+            Icon(Icons.verified_user_rounded, color: context.tFg(Colors.green.shade600), size: context.fx(22)),
             SizedBox(width: context.fx(8)),
             Text("You're insured", style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
           ]),

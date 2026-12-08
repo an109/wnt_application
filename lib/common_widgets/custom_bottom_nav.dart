@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -43,7 +44,7 @@ class CustomBottomNav extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: context.labelSmall,
-              color: Colors.grey,
+              color: context.tFg(Colors.grey),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -58,7 +59,7 @@ class CustomBottomNav extends StatelessWidget {
       index: currentIndex,
       height: 63, // Increased slightly to give text labels breathing room
       backgroundColor: Colors.transparent,
-      color: Colors.white,
+      color: context.palette.isDark ? context.palette.surface : Colors.white,
       buttonBackgroundColor: AppColors.primary,
       animationDuration: const Duration(milliseconds: 300),
 

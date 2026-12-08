@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -204,14 +206,14 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0.5,
         leading: IconButton(
-          icon: Icon(Icons.close, color: DiyTokens.navy, size: context.w(21)),
+          icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(DiyTokens.navy), size: context.w(21))),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         titleSpacing: 0,
@@ -220,7 +222,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
           style: TextStyle(
             fontSize: context.fs(16),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
       ),
@@ -243,7 +245,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w700,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
             SizedBox(height: context.h(12)),
@@ -283,9 +285,9 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
           child: ElevatedButton(
             onPressed: _saving ? null : _confirm,
             style: ElevatedButton.styleFrom(
-              backgroundColor: DiyTokens.orange,
+              backgroundColor: context.tBg(DiyTokens.orange),
               disabledBackgroundColor: DiyTokens.orange.withOpacity(0.5),
-              foregroundColor: Colors.white,
+              foregroundColor: context.tFg(Colors.white),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
@@ -295,9 +297,9 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                 ? SizedBox(
                     width: context.w(18),
                     height: context.w(18),
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   )
                 : Text(
@@ -326,7 +328,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
             vertical: context.h(6),
           ),
           decoration: BoxDecoration(
-            border: Border.all(color: DiyTokens.blue),
+            border: Border.all(color: context.tLine(DiyTokens.blue)),
             borderRadius: BorderRadius.circular(context.r(6)),
           ),
           child: Row(
@@ -337,7 +339,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w500,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
               SizedBox(width: context.w(6)),
@@ -350,7 +352,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                   : Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: context.w(17),
-                      color: DiyTokens.blue,
+                      color: context.tFg(DiyTokens.blue),
                     ),
             ],
           ),
@@ -380,14 +382,14 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
             constraints: BoxConstraints(minWidth: context.w(56)),
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
             decoration: BoxDecoration(
-              color: selected || filled
+              color: context.tBg(selected || filled
                   ? const Color(0xFFEFF7FD)
-                  : Colors.white,
+                  : Colors.white),
               border: selected || filled
                   ? Border.all(
-                      color: selected
+                      color: context.tLine(selected
                           ? DiyTokens.blue
-                          : const Color(0xFFBFD7EA),
+                          : const Color(0xFFBFD7EA)),
                     )
                   : null,
               borderRadius: BorderRadius.circular(context.r(6)),
@@ -405,7 +407,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                         style: TextStyle(
                           fontSize: context.fs(9.5),
                           height: 1.3,
-                          color: DiyTokens.navy,
+                          color: context.tFg(DiyTokens.navy),
                         ),
                       ),
                     ]
@@ -415,7 +417,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                             ? Icons.person_rounded
                             : Icons.person_outline_rounded,
                         size: context.w(15),
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                       SizedBox(height: context.h(3)),
                       Text(
@@ -423,7 +425,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                         maxLines: 1,
                         style: TextStyle(
                           fontSize: context.fs(9.5),
-                          color: DiyTokens.blue,
+                          color: context.tFg(DiyTokens.blue),
                         ),
                       ),
                     ],
@@ -435,7 +437,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
               if (!selected && !filled)
                 CustomPaint(
                   foregroundPainter: _DashedBorder(
-                    color: const Color(0xFF7FB8E6),
+                    color: context.tLine(const Color(0xFF7FB8E6)),
                     radius: context.r(6),
                   ),
                   child: chip,
@@ -448,14 +450,14 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                   right: -context.w(5),
                   child: Container(
                     padding: EdgeInsets.all(context.w(2)),
-                    decoration: const BoxDecoration(
-                      color: DiyTokens.blue,
+                    decoration: BoxDecoration(
+                      color: context.tBg(DiyTokens.blue),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.check_rounded,
                       size: context.w(9),
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ),
@@ -479,7 +481,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
       validator: validator,
       keyboardType: keyboardType,
       inputFormatters: formatters,
-      style: TextStyle(fontSize: context.fs(14), color: DiyTokens.navy),
+      style: TextStyle(fontSize: context.fs(14), color: context.tFg(DiyTokens.navy)),
       decoration: _decoration(label),
     );
   }
@@ -489,7 +491,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
       labelText: label,
       labelStyle: TextStyle(
         fontSize: context.fs(10),
-        color: DiyTokens.labelGrey,
+        color: context.tFg(DiyTokens.labelGrey),
         letterSpacing: 0.4,
       ),
       floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -499,15 +501,15 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(8)),
-        borderSide: const BorderSide(color: DiyTokens.line),
+        borderSide: BorderSide(color: context.tLine(DiyTokens.line)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(8)),
-        borderSide: const BorderSide(color: DiyTokens.line),
+        borderSide: BorderSide(color: context.tLine(DiyTokens.line)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(context.r(8)),
-        borderSide: const BorderSide(color: DiyTokens.blue),
+        borderSide: BorderSide(color: context.tLine(DiyTokens.blue)),
       ),
     );
   }
@@ -519,7 +521,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
           height: context.h(52),
           padding: EdgeInsets.symmetric(horizontal: context.w(10)),
           decoration: BoxDecoration(
-            border: Border.all(color: DiyTokens.line),
+            border: Border.all(color: context.tLine(DiyTokens.line)),
             borderRadius: BorderRadius.circular(context.r(8)),
           ),
           child: Row(
@@ -530,7 +532,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                 '+91',
                 style: TextStyle(
                   fontSize: context.fs(13.5),
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ],
@@ -566,7 +568,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
           suffixIcon: Icon(
             Icons.keyboard_arrow_down_rounded,
             size: context.w(20),
-            color: DiyTokens.blue,
+            color: context.tFg(DiyTokens.blue),
           ),
         ),
         child: Text(
@@ -576,7 +578,7 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
                     '${_dob!.month.toString().padLeft(2, '0')}/${_dob!.year}',
           style: TextStyle(
             fontSize: context.fs(14),
-            color: _dob == null ? DiyTokens.labelGrey : DiyTokens.navy,
+            color: context.tFg(_dob == null ? DiyTokens.labelGrey : DiyTokens.navy),
           ),
         ),
       ),
@@ -599,14 +601,14 @@ class _DiyTravellerFormScreenState extends State<DiyTravellerFormScreen> {
             suffixIcon: Icon(
               Icons.keyboard_arrow_down_rounded,
               size: context.w(20),
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
           ),
           child: Text(
             _gender.isEmpty ? 'Select' : _gender,
             style: TextStyle(
               fontSize: context.fs(14),
-              color: _gender.isEmpty ? DiyTokens.labelGrey : DiyTokens.navy,
+              color: context.tFg(_gender.isEmpty ? DiyTokens.labelGrey : DiyTokens.navy),
             ),
           ),
         ),

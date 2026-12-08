@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 
 import '../utils/visa_camera.dart';
@@ -325,8 +326,8 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
                 height: size,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFF3F4F6),
-                  border: Border.all(color: ringColor, width: 6),
+                  color: context.tBg(const Color(0xFFF3F4F6)),
+                  border: Border.all(color: context.tLine(ringColor), width: 6),
                 ),
                 child: ClipOval(child: _circleContent(live)),
               ),
@@ -339,11 +340,11 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: VisaColors.primaryLight,
+                        color: context.tBg(VisaColors.primaryLight),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 3),
+                        border: Border.all(color: context.tLine(Colors.white), width: 3),
                       ),
-                      child: const Icon(Icons.photo_camera, color: Colors.white, size: 20),
+                      child: Icon(Icons.photo_camera, color: context.tFg(Colors.white), size: 20),
                     ),
                   ),
                 ),
@@ -352,7 +353,7 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
                   bottom: 12,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
-                    decoration: BoxDecoration(color: VisaColors.green, borderRadius: BorderRadius.circular(10)),
+                    decoration: BoxDecoration(color: context.tBg(VisaColors.green), borderRadius: BorderRadius.circular(10)),
                     child: Text('Perfect', style: visaText(9, weight: FontWeight.w700, color: Colors.white)),
                   ),
                 ),
@@ -372,7 +373,7 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.cloud_done, size: 18, color: VisaColors.green),
+              Icon(Icons.cloud_done, size: 18, color: context.tFg(VisaColors.green)),
               const SizedBox(width: 6),
               Text('Uploaded', style: visaText(11, weight: FontWeight.w600, color: VisaColors.green)),
             ],
@@ -380,7 +381,7 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
         else if (_phase == _Phase.idle || _phase == _Phase.align)
           TextButton.icon(
             onPressed: _pickGallery,
-            icon: const Icon(Icons.photo_library_outlined, size: 16, color: VisaColors.primary),
+            icon: Icon(Icons.photo_library_outlined, size: 16, color: context.tFg(VisaColors.primary)),
             label: Text('Choose gallery',
                 style: visaText(10, weight: FontWeight.w600, color: VisaColors.primary,
                     decoration: TextDecoration.underline)),
@@ -417,7 +418,7 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.check_circle, size: 13, color: VisaColors.green),
+              Icon(Icons.check_circle, size: 13, color: context.tFg(VisaColors.green)),
               const SizedBox(width: 4),
               Text('Image will be edited to fit government requirements',
                   style: visaText(9, color: VisaColors.green)),
@@ -439,7 +440,7 @@ class _VisaSelfieStepState extends State<VisaSelfieStep> with WidgetsBindingObse
             child: OutlinedButton(
               onPressed: _retake,
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: VisaColors.cta),
+                side: BorderSide(color: context.tLine(VisaColors.cta)),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               child: Text('RETAKE SELFIE', style: visaText(12, weight: FontWeight.w700, color: VisaColors.cta)),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// A pill-shaped button wrapper that draws a rotating "shine" stroke
 /// around its border while keeping the child visually identical.
 ///
@@ -75,7 +76,7 @@ class _ShineBorderButtonState extends State<ShineBorderButton>
                 Colors.transparent,
                 widget.shineColor.withOpacity(0.15),
                 widget.shineColor,
-                Colors.white,
+                context.tBg(Colors.white),
                 widget.shineColor,
                 widget.shineColor.withOpacity(0.15),
                 Colors.transparent,

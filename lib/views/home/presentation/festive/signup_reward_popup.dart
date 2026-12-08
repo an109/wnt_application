@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// New-signup reward popup, built from the Figma frame
 /// "WanderNova Web {AS}" node 354-52366: blue card, party-popper GIF in a
 /// white circle, "₹500 Rewards in your wallet" card and the
@@ -67,7 +68,7 @@ class SignupRewardPopup extends StatelessWidget {
           width: cardW,
           padding: EdgeInsets.fromLTRB(u(54), u(110), u(54), u(70)),
           decoration: BoxDecoration(
-            color: _blue,
+            color: context.tBg(_blue),
             borderRadius: BorderRadius.circular(u(36)),
             boxShadow: const [
               BoxShadow(color: Colors.black38, blurRadius: 30, offset: Offset(0, 14)),
@@ -135,7 +136,7 @@ class SignupRewardPopup extends StatelessWidget {
                       color: Colors.white.withValues(alpha: 0.18),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.close_rounded, color: Colors.white, size: 18),
+                    child:  Icon(Icons.close_rounded, color: context.tFg(Colors.white), size: 18),
                   ),
                 ),
               ),
@@ -189,10 +190,10 @@ class SignupRewardPopup extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: u(10)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u(24)),
-        gradient: const LinearGradient(
+        gradient:  LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Colors.white, Color(0xFFF2F6FF)],
+          colors: [context.tBg(Colors.white), context.tBg(Color(0xFFF2F6FF))],
         ),
         boxShadow: [
           BoxShadow(
@@ -212,7 +213,7 @@ class SignupRewardPopup extends StatelessWidget {
                 child: Image.asset(_walletIcon, width: u(130), height: u(130), fit: BoxFit.contain),
               ),
             ),
-            Container(width: 1.5, color: const Color(0xFFBFD3F5)),
+            Container(width: 1.5, color: context.tBg(Color(0xFFBFD3F5))),
             SizedBox(width: u(40)),
             Expanded(
               child: Column(
@@ -226,7 +227,7 @@ class SignupRewardPopup extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: u(60),
                         fontWeight: FontWeight.w800,
-                        color: _navy,
+                        color: context.tFg(_navy),
                         height: 1.1,
                       ),
                     ),
@@ -238,7 +239,7 @@ class SignupRewardPopup extends StatelessWidget {
                       'Rewards in your wallet',
                       style: GoogleFonts.merriweather(
                         fontSize: u(24),
-                        color: _navy,
+                        color: context.tFg(_navy),
                         letterSpacing: 0.6,
                       ),
                     ),
@@ -260,10 +261,10 @@ class SignupRewardPopup extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: u(16)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u(24)),
-        gradient: const LinearGradient(
+        gradient:  LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFFBF0), Color(0xFFFFF1D6)],
+          colors: [context.tBg(Color(0xFFFFFBF0)), context.tBg(Color(0xFFFFF1D6))],
         ),
         boxShadow: [
           BoxShadow(
@@ -283,18 +284,18 @@ class SignupRewardPopup extends StatelessWidget {
                   width: u(110),
                   height: u(110),
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       center: Alignment(-0.3, -0.4),
-                      colors: [Color(0xFFFFF3C4), Color(0xFFFFCA28), Color(0xFFE09B00)],
+                      colors: [context.tBg(Color(0xFFFFF3C4)), context.tBg(Color(0xFFFFCA28)), context.tBg(Color(0xFFE09B00))],
                     ),
                   ),
                   child: Text('🎁', style: TextStyle(fontSize: u(54))),
                 ),
               ),
             ),
-            Container(width: 1.5, color: const Color(0xFFF3D9A4)),
+            Container(width: 1.5, color: context.tBg(Color(0xFFF3D9A4))),
             SizedBox(width: u(40)),
             Expanded(
               child: Column(
@@ -308,7 +309,7 @@ class SignupRewardPopup extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: u(60),
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF8D5A00),
+                        color: context.tFg(Color(0xFF8D5A00)),
                         height: 1.1,
                       ),
                     ),
@@ -320,7 +321,7 @@ class SignupRewardPopup extends StatelessWidget {
                       'In your reward wallet',
                       style: GoogleFonts.merriweather(
                         fontSize: u(24),
-                        color: const Color(0xFF8D5A00),
+                        color: context.tFg(Color(0xFF8D5A00)),
                         letterSpacing: 0.6,
                       ),
                     ),
@@ -334,7 +335,7 @@ class SignupRewardPopup extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: u(18),
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFFB07A2A),
+                        color: context.tFg(Color(0xFFB07A2A)),
                       ),
                     ),
                   ],
@@ -353,7 +354,7 @@ class SignupRewardPopup extends StatelessWidget {
     return Container(
       height: h,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(u(26)),
       ),
       clipBehavior: Clip.antiAlias,
@@ -366,8 +367,8 @@ class SignupRewardPopup extends StatelessWidget {
             bottom: 0,
             width: u(270),
             child: ShaderMask(
-              shaderCallback: (r) => const LinearGradient(
-                colors: [Colors.transparent, Colors.black],
+              shaderCallback: (r) =>  LinearGradient(
+                colors: [Colors.transparent, context.tBg(Colors.black)],
                 stops: [0.0, 0.25],
               ).createShader(r),
               blendMode: BlendMode.dstIn,
@@ -383,13 +384,13 @@ class SignupRewardPopup extends StatelessWidget {
               angle: -0.05,
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: u(18), vertical: u(6)),
-                color: const Color(0xFF594139),
+                color: context.tBg(Color(0xFF594139)),
                 child: Text(
                   'GOA',
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: u(26),
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -405,7 +406,7 @@ class SignupRewardPopup extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: u(25),
                     fontWeight: FontWeight.w700,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
                 SizedBox(height: u(6)),
@@ -421,7 +422,7 @@ class SignupRewardPopup extends StatelessWidget {
                             fontSize: u(33),
                             fontWeight: FontWeight.w800,
                             fontStyle: FontStyle.italic,
-                            color: _navy,
+                            color: context.tFg(_navy),
                           ),
                           children: const [
                             TextSpan(text: 'Win a Free '),
@@ -446,8 +447,8 @@ class SignupRewardPopup extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: u(14), vertical: u(12)),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(u(40)),
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF2860D1), Color(0xFF3B86F2)],
+                    gradient:  LinearGradient(
+                      colors: [context.tBg(Color(0xFF2860D1)), context.tBg(Color(0xFF3B86F2))],
                     ),
                   ),
                   child: Text.rich(
@@ -455,7 +456,7 @@ class SignupRewardPopup extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: u(18),
                         fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         height: 1.3,
                       ),
                       children: const [
@@ -489,16 +490,16 @@ class _WalletIcon extends StatelessWidget {
           height: d,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const RadialGradient(
+            gradient:  RadialGradient(
               center: Alignment(-0.3, -0.4),
-              colors: [Color(0xFFFFE89A), Color(0xFFF5B82E), Color(0xFFD8901A)],
+              colors: [context.tBg(Color(0xFFFFE89A)), context.tBg(Color(0xFFF5B82E)), context.tBg(Color(0xFFD8901A))],
             ),
-            border: Border.all(color: const Color(0xFFFFF3C4), width: d * 0.06),
+            border: Border.all(color: context.tLine(Color(0xFFFFF3C4)), width: d * 0.06),
           ),
           alignment: Alignment.center,
           child: Text('₹',
               style: TextStyle(
-                  fontSize: d * 0.5, fontWeight: FontWeight.w900, color: const Color(0xFFB0650A))),
+                  fontSize: d * 0.5, fontWeight: FontWeight.w900, color: context.tFg(Color(0xFFB0650A)))),
         );
 
     return SizedBox(
@@ -516,10 +517,10 @@ class _WalletIcon extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(size * 0.12),
-                gradient: const LinearGradient(
+                gradient:  LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFF4A90F0), Color(0xFF1E4FB8)],
+                  colors: [context.tBg(Color(0xFF4A90F0)), context.tBg(Color(0xFF1E4FB8))],
                 ),
                 boxShadow: const [
                   BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 3)),
@@ -535,13 +536,13 @@ class _WalletIcon extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(size * 0.08),
-                gradient: const LinearGradient(colors: [Color(0xFFF2753A), Color(0xFFE9558C)]),
+                gradient:  LinearGradient(colors: [context.tBg(Color(0xFFF2753A)), context.tBg(Color(0xFFE9558C))]),
               ),
               alignment: const Alignment(-0.6, 0),
               child: Container(
                 width: size * 0.09,
                 height: size * 0.09,
-                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                decoration:  BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
               ),
             ),
           ),

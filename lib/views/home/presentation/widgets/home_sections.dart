@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/views/wishlist/wishlist_store.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,6 +33,7 @@ import '../../../trending_route/presentation/bloc/trending_routes_bloc.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_event.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_state.dart';
 import 'package:wander_nova/common_widgets/currency_scope.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../trending_route/presentation/screen/trending_routes.dart'
     show
         formatTrendingRoutePrice,
@@ -98,12 +100,16 @@ class HomeSectionHeader extends StatelessWidget {
   final VoidCallback? onViewAll;
   final bool showViewAll;
 
+  /// Shown at the right end instead of the "View all" link, e.g. an arrow.
+  final Widget? trailing;
+
   const HomeSectionHeader({
     super.key,
     required this.title,
     required this.subtitle,
     this.onViewAll,
     this.showViewAll = true,
+    this.trailing,
   });
 
   @override
@@ -122,7 +128,7 @@ class HomeSectionHeader extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(24),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 SizedBox(height: context.fx(2)),
@@ -131,13 +137,17 @@ class HomeSectionHeader extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.ffs(12),
                     fontWeight: FontWeight.w500,
-                    color: _textGrey,
+                    color: context.tFg(_textGrey),
                   ),
                 ),
               ],
             ),
           ),
-          if (showViewAll) HomeViewAll(onTap: onViewAll),
+          if (trailing != null) ...[
+            SizedBox(width: context.fx(12)),
+            trailing!,
+          ] else if (showViewAll)
+            HomeViewAll(onTap: onViewAll),
         ],
       ),
     );
@@ -175,7 +185,7 @@ class HomeHeartBadge extends StatelessWidget {
               height: context.fx(18),
               padding: EdgeInsets.all(context.fx(3)),
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: Colors.white, // white in both themes (Figma)
                 shape: BoxShape.circle,
               ),
               child: saved
@@ -200,16 +210,18 @@ class _CardImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final placeholder = Container(
-      color: Colors.grey.shade300,
+      color: context.tBg(Colors.grey.shade300),
       alignment: Alignment.center,
-      child: Icon(fallbackIcon, size: context.fx(32), color: Colors.grey.shade500),
+      child: Icon(fallbackIcon, size: context.fx(32), color: context.tFg(Colors.grey.shade500)),
     );
     if (url == null || url!.isEmpty) return placeholder;
     return CachedNetworkImage(
       imageUrl: url!,
       cacheManager: FastNetworkImageCacheManager.instance,
       fit: BoxFit.cover,
-      placeholder: (_, __) => Container(color: Colors.grey.shade200),
+      // Cards are small: decode at card size, not the full photo.
+      memCacheWidth: (MediaQuery.devicePixelRatioOf(context) * 400).round(),
+      placeholder: (_, __) => Container(color: context.tBg(Colors.grey.shade200)),
       errorWidget: (_, __, ___) => placeholder,
     );
   }
@@ -270,7 +282,7 @@ class _RailPlaceholder extends StatelessWidget {
       itemBuilder: (context, _) => Container(
         width: context.fx(width),
         decoration: BoxDecoration(
-          color: Colors.grey.shade200,
+          color: context.tBg(Colors.grey.shade200),
           borderRadius: BorderRadius.circular(context.fx(radius)),
         ),
       ),
@@ -293,7 +305,7 @@ class _RailMessage extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: TextStyle(fontSize: context.ffs(12), color: _textGrey),
+              style: TextStyle(fontSize: context.ffs(12), color: context.tFg(_textGrey)),
             ),
           ),
           if (onRetry != null)
@@ -435,7 +447,7 @@ class _FilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(context.fx(6)),
           border: selected
               ? null
-              : Border.all(color: _textGrey, width: 0.5),
+              : Border.all(color: context.tLine(_textGrey), width: 0.5),
           boxShadow: selected
               ? const [
                   BoxShadow(
@@ -670,22 +682,20 @@ class _RouteCard extends StatelessWidget {
       fontWeight: FontWeight.w600,
       letterSpacing: 0.6,
       height: 16 / 11,
-      color: Colors.white,
+      color: context.tFg(Colors.white),
     );
     final codeStyle = TextStyle(
       fontSize: context.ffs(12),
       fontWeight: FontWeight.w600,
-      color: AppColors.OrangeColor,
+      color: context.tFg(AppColors.OrangeColor),
     );
 
     return GestureDetector(
       onTap: () => searchTrendingRouteFlights(context, route),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(context.fx(12)),
-        // borderRadius: BorderRadius.circular(context.fx(68)),
-        child: SizedBox(
-          width: context.fx(144),
-          height: context.fx(192),
+      child: SizedBox(
+        width: context.fx(144),
+        height: context.fx(192),
+        child: GlassFrame(
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -762,7 +772,7 @@ class _RouteCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.ffs(6),
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                         Text(
@@ -774,7 +784,7 @@ class _RouteCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.ffs(12),
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       ],
@@ -845,14 +855,24 @@ class _HotelCard extends StatelessWidget {
         height: context.fx(195),
         child: Stack(
           children: [
-            // Grey card with the bottom-right cut-out the Book Now pill sits in.
-            Positioned(
-              left: 0,
-              top: 0,
-              width: context.fx(144),
-              height: context.fx(194.138),
-              child: SvgPicture.asset('$_icons/hotel_card_bg.svg', fit: BoxFit.fill),
-            ),
+            // Dark: glass rim around a navy card (like the other home cards).
+            // Light: grey card with the bottom-right cut-out the Book Now
+            // pill sits in.
+            if (context.isDarkMode)
+              const Positioned.fill(
+                child: GlassFrame(
+                  rim: 4,
+                  child: ColoredBox(color: Color(0xFF13131F)),
+                ),
+              )
+            else
+              Positioned(
+                left: 0,
+                top: 0,
+                width: context.fx(144),
+                height: context.fx(194.138),
+                child: SvgPicture.asset('$_icons/hotel_card_bg.svg', fit: BoxFit.fill),
+              ),
             Positioned(
               left: context.fx(6),
               top: context.fx(6),
@@ -896,7 +916,7 @@ class _HotelCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.7,
                       height: 17.5 / 11,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                   SizedBox(height: context.fx(2)),
@@ -917,7 +937,7 @@ class _HotelCard extends StatelessWidget {
                             fontSize: context.ffs(8),
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.7,
-                            color: _textGrey,
+                            color: context.tFg(_textGrey),
                           ),
                         ),
                       ),
@@ -931,14 +951,14 @@ class _HotelCard extends StatelessWidget {
                           text: '${context.moneyOf(hotel['price'])} ',
                           style: TextStyle(
                             fontSize: context.ffs(12),
-                            color: Colors.black,
+                            color: context.tFg(Colors.black),
                           ),
                         ),
                         TextSpan(
                           text: '/Night',
                           style: TextStyle(
                             fontSize: context.ffs(8),
-                            color: _textGrey,
+                            color: context.tFg(_textGrey),
                           ),
                         ),
                       ],
@@ -974,7 +994,7 @@ class _HotelCard extends StatelessWidget {
                     vertical: context.fx(4),
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.OrangeColor,
+                    color: context.tBg(AppColors.OrangeColor),
                     borderRadius: BorderRadius.circular(context.fx(16)),
                   ),
                   child: Text(
@@ -982,7 +1002,7 @@ class _HotelCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.ffs(8),
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ),
@@ -1002,16 +1022,23 @@ class _HotelCard extends StatelessWidget {
 class HomeTravelStories extends StatefulWidget {
   const HomeTravelStories({super.key});
 
+  /// Cards shown on the home screen; the rest are behind "View More".
+  static const maxCards = 20;
+
+  /// Asks for one story more than we show, so we know whether to offer
+  /// "View More".
+  static const loadEvent = GetTravelStoriesEvent(
+    status: 'published',
+    domain: 'thewandernova.com',
+    limit: maxCards + 1,
+  );
+
   @override
   State<HomeTravelStories> createState() => _HomeTravelStoriesState();
 }
 
 class _HomeTravelStoriesState extends State<HomeTravelStories> {
-  static const _event = GetTravelStoriesEvent(
-    status: 'published',
-    domain: 'thewandernova.com',
-    limit: 8,
-  );
+  static const _event = HomeTravelStories.loadEvent;
 
   @override
   void initState() {
@@ -1030,9 +1057,11 @@ class _HomeTravelStoriesState extends State<HomeTravelStories> {
         HomeSectionHeader(
           title: 'Travel Stories',
           subtitle: 'Stories from the road, memories for a lifetime',
-          onViewAll: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const AllTravelStoriesScreen()),
+          trailing: HomeHeaderArrow(
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AllTravelStoriesScreen()),
+            ),
           ),
         ),
         SizedBox(height: context.fx(24)),
@@ -1051,9 +1080,11 @@ class _HomeTravelStoriesState extends State<HomeTravelStories> {
               if (state.stories.isEmpty) {
                 return const _RailMessage(message: 'No travel stories available');
               }
+              final stories =
+                  state.stories.take(HomeTravelStories.maxCards).toList();
               return Padding(
                 padding: EdgeInsets.symmetric(horizontal: homeGutter(context)),
-                child: _StoryPairGrid(stories: state.stories),
+                child: StoryPairGrid(stories: stories),
               );
             }
             return const SizedBox.shrink();
@@ -1097,12 +1128,12 @@ class StoryCard extends StatelessWidget {
                 url: story.featuredImageUrl ?? story.headerImageUrl,
                 fallbackIcon: Icons.image,
               ),
-              const DecoratedBox(
+               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
-                    colors: [Color(0xE6000000), Color(0x66000000), Color(0x1A000000)],
+                    colors: [context.tBg(Color(0xE6000000)), context.tBg(Color(0x66000000)), context.tBg(Color(0x1A000000))],
                     stops: [0.0, 0.4, 1.0],
                   ),
                 ),
@@ -1137,7 +1168,7 @@ class StoryCard extends StatelessWidget {
                                     TextSpan(text: lead),
                                     TextSpan(
                                       text: accent,
-                                      style: const TextStyle(color: AppColors.OrangeColor),
+                                      style:  TextStyle(color: context.tFg(AppColors.OrangeColor)),
                                     ),
                                   ],
                                 ),
@@ -1146,7 +1177,7 @@ class StoryCard extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: context.ffs(12),
                                   fontWeight: FontWeight.w700,
-                                  color: Colors.white,
+                                  color: context.tFg(Colors.white),
                                 ),
                               ),
                               if (category.isNotEmpty) ...[
@@ -1179,7 +1210,7 @@ class StoryCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.ffs(8),
                               fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                             ),
                           ),
                         ),
@@ -1219,10 +1250,53 @@ class StoryCard extends StatelessWidget {
 
 /// Two cards per row with unequal heights — the first row has the left card
 /// taller, the next row has the right card taller, and so on.
-class _StoryPairGrid extends StatelessWidget {
+/// Round arrow button at the right end of a section header; opens the
+/// full list. Liquid glass in dark mode, a light blue circle in light mode.
+class HomeHeaderArrow extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const HomeHeaderArrow({super.key, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = context.fx(40);
+    final icon = Icon(
+      Icons.arrow_forward_rounded,
+      size: context.fx(20),
+      color: context.isDarkMode ? Colors.white : AppColors.AppBlue,
+    );
+    return Semantics(
+      button: true,
+      label: 'View all',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          width: size,
+          height: size,
+          child: context.isDarkMode
+              ? LiquidGlass(
+                  borderRadius: BorderRadius.circular(size / 2),
+                  color: const Color(0x1FFFFFFF),
+                  child: Center(child: icon),
+                )
+              : DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.AppBlue.withValues(alpha: 0.12),
+                  ),
+                  child: Center(child: icon),
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class StoryPairGrid extends StatelessWidget {
   final List<TravelStoryEntity> stories;
 
-  const _StoryPairGrid({required this.stories});
+  const StoryPairGrid({super.key, required this.stories});
 
   static const _heights = [220.0, 260.0, 220.0, 240.0, 260.0, 250.0, 180.0, 210.0];
 
@@ -1282,11 +1356,10 @@ class _PairStoryCard extends StatelessWidget {
           builder: (_) => TravelStoryDetailScreen(slug: story.slug),
         ),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(context.fx(12)),
-        child: SizedBox(
-          width: double.infinity,
-          height: height,
+      child: SizedBox(
+        width: double.infinity,
+        height: height,
+        child: GlassFrame(
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -1349,394 +1422,124 @@ class _PairStoryCard extends StatelessWidget {
   }
 }
 
-class _ZigzagStoryCard extends StatelessWidget {
-  final TravelStoryEntity story;
-  final bool alignRight;
-
-  const _ZigzagStoryCard({required this.story, this.alignRight = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final words = story.title.trim().split(RegExp(r'\s+'));
-    final lead = words.length > 1 ? '${words.sublist(0, words.length - 1).join(' ')} ' : '';
-    final accent = words.isEmpty ? '' : words.last;
-    final category = story.category?.trim() ?? '';
-
-    final card = GestureDetector(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => TravelStoryDetailScreen(slug: story.slug),
-        ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(context.fx(12)),
-        child: SizedBox(
-          width: double.infinity,
-          height: context.fx(320),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              _CardImage(
-                url: story.featuredImageUrl ?? story.headerImageUrl,
-                fallbackIcon: Icons.image,
-              ),
-              // const DecoratedBox(
-              //   decoration: BoxDecoration(
-              //     gradient: LinearGradient(
-              //       begin: Alignment.bottomCenter,
-              //       end: Alignment.topCenter,
-              //       colors: [Color(0xE6000000), Color(0x66000000), Color(0x1A000000)],
-              //       stops: [0.0, 0.4, 1.0],
-              //     ),
-              //   ),
-              // ),
-              Padding(
-                padding: EdgeInsets.all(context.fx(12)),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (category.isNotEmpty)
-                      Container(
-                        margin: EdgeInsets.only(bottom: context.fx(6)),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: context.fx(8),
-                          vertical: context.fx(3),
-                        ),
-                        decoration: BoxDecoration(
-                          // color: Colors.white.withOpacity(0.15),
-                          borderRadius: BorderRadius.circular(context.fx(10)),
-                        ),
-                        child: Text(
-                          category.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: context.ffs(7),
-                            letterSpacing: 1.5,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white.withOpacity(0.8),
-                          ),
-                        ),
-                      ),
-                    Text.rich(
-                      TextSpan(children: [
-                        TextSpan(text: lead),
-                        TextSpan(
-                          text: accent,
-                          style: const TextStyle(color: AppColors.OrangeColor),
-                        ),
-                      ]),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: context.ffs(14),
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
-                    ),
-                    if (story.excerpt != null && story.excerpt!.isNotEmpty) ...[
-                      SizedBox(height: context.fx(4)),
-                      Text(
-                        story.excerpt!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: context.ffs(10),
-                          color: Colors.white.withOpacity(0.75),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    final inset = context.fx(60);
-    return Padding(
-      padding: EdgeInsets.only(
-        left: alignRight ? inset : 0,
-        right: alignRight ? 0 : inset,
-      ),
-      child: card,
-    );
-  }
-}
-
-class _StoryCard extends StatelessWidget {
-  final TravelStoryEntity story;
-
-  const _StoryCard({required this.story});
-
-  @override
-  Widget build(BuildContext context) {
-    // Design highlights the title's last word in orange
-    // ("Best Honeymoon / Destinations").
-    final words = story.title.trim().split(RegExp(r'\s+'));
-    final lead = words.length > 1 ? '${words.sublist(0, words.length - 1).join(' ')}\n' : '';
-    final accent = words.isEmpty ? '' : words.last;
-    final category = story.category?.trim() ?? '';
-
-    return GestureDetector(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => TravelStoryDetailScreen(slug: story.slug),
-        ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(context.fx(8)),
-        child: SizedBox(
-          width: context.fx(144),
-          height: context.fx(192),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              _CardImage(
-                url: story.featuredImageUrl ?? story.headerImageUrl,
-                fallbackIcon: Icons.image,
-              ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [Color(0xE6000000), Color(0x66000000), Color(0x1A000000)],
-                    stops: [0.0, 0.4, 1.0],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(context.fx(8)),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(context.fx(12)),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: context.fx(9),
-                            vertical: context.fx(5),
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(context.fx(12)),
-                            border: Border.all(color: Colors.white.withOpacity(0.2)),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(text: lead),
-                                    TextSpan(
-                                      text: accent,
-                                      style: const TextStyle(color: AppColors.OrangeColor),
-                                    ),
-                                  ],
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: context.ffs(12),
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              if (category.isNotEmpty) ...[
-                                SizedBox(height: context.fx(4)),
-                                Text(
-                                  category.toUpperCase(),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: context.ffs(6),
-                                    letterSpacing: 2,
-                                    color: Colors.white.withOpacity(0.6),
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: context.fx(4)),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            story.excerpt ?? '',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: context.ffs(8),
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: context.fx(6)),
-                        Container(
-                          width: context.fx(18),
-                          height: context.fx(18),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.84),
-                            shape: BoxShape.circle,
-                          ),
-                          // Figma: up-arrow flipped vertically, then -90°.
-                          child: Transform(
-                            alignment: Alignment.center,
-                            transform: Matrix4.rotationZ(-math.pi / 2)
-                              ..multiply(Matrix4.diagonal3Values(1, -1, 1)),
-                            child: SvgPicture.asset(
-                              '$_icons/story_arrow.svg',
-                              width: context.fx(12),
-                              height: context.fx(12),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 // ===========================================================================
 // Footer — "Where can you next adventure take you?"
 // ===========================================================================
 
-class HomeFooter extends StatelessWidget {
-  const HomeFooter({super.key});
-
-  /// Height of the plane that pokes above the heart-shaped backdrop.
-  static const double _planeOverhang = 48;
-
-  /// Part of the 417px backdrop that's inside the frame (it runs 143px
-  /// past the bottom edge, under the nav bar).
-  static const double _visible = 417 - 143;
-
-  @override
-  Widget build(BuildContext context) {
-    final boxW = context.fx(633);
-    final boxH = context.fx(417);
-    final boxLeft = context.screenWidth / 2 + context.fx(5.5) - boxW / 2;
-
-    return SizedBox(
-      width: double.infinity,
-      height: context.fx(_planeOverhang + _visible),
-      child: Stack(
-        clipBehavior: Clip.hardEdge,
-        children: [
-          Positioned(
-            left: boxLeft,
-            top: context.fx(_planeOverhang),
-            width: boxW,
-            height: boxH,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned.fill(
-                  child: SvgPicture.asset('$_icons/footer_bg.svg', fit: BoxFit.fill),
-                ),
-                Positioned(
-                  left: (boxW - context.fx(481)) / 2,
-                  top: context.fx(83),
-                  child: Opacity(
-                    opacity: 0.24,
-                    child: HomeCroppedImage(
-                      asset: '$_icons/footer_clouds.png',
-                      width: 481,
-                      height: 251,
-                      imageWidthFactor: 1.0011,
-                      imageHeightFactor: 1.2798,
-                      leftFactor: -0.0005,
-                      topFactor: -0.1975,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: context.fx(283),
-                  top: -context.fx(48),
-                  width: context.fx(326.614),
-                  height: context.fx(257.416),
-                  child: Center(
-                    child: Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.rotationZ(165.64 * math.pi / 180)
-                        ..multiply(Matrix4.diagonal3Values(1, -1, 1)),
-                      child: Opacity(
-                        opacity: 0.54,
-                        child: Image.asset(
-                          '$_icons/plane.png',
-                          width: context.fx(288),
-                          height: context.fx(192),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // The design wraps "take you?" onto its own line; break it
-                // explicitly so wider glyph metrics can't wrap line one.
-                Positioned(
-                  left: context.fx(121),
-                  top: context.fx(128),
-                  child: FractionalTranslation(
-                    translation: const Offset(0, -0.5),
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: 'Where can you next adventure',
-                            style: TextStyle(
-                              fontSize: context.ffs(14),
-                              fontWeight: FontWeight.w600,
-                              color: _textGrey,
-                            ),
-                          ),
-                          TextSpan(
-                            text: '\n',
-                            style: TextStyle(fontSize: context.ffs(16)),
-                          ),
-                          TextSpan(
-                            text: 'take you?',
-                            style: GoogleFonts.manuale(
-                              fontSize: context.ffs(20),
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.OrangeColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// class HomeFooter extends StatelessWidget {
+//   const HomeFooter({super.key});
+//
+//   /// Height of the plane that pokes above the heart-shaped backdrop.
+//   static const double _planeOverhang = 48;
+//
+//   /// Part of the 417px backdrop that's inside the frame (it runs 143px
+//   /// past the bottom edge, under the nav bar).
+//   static const double _visible = 417 - 143;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final boxW = context.fx(633);
+//     final boxH = context.fx(417);
+//     final boxLeft = context.screenWidth / 2 + context.fx(5.5) - boxW / 2;
+//
+//     return SizedBox(
+//       width: double.infinity,
+//       height: context.fx(_planeOverhang + _visible),
+//       child: Stack(
+//         clipBehavior: Clip.hardEdge,
+//         children: [
+//           Positioned(
+//             left: boxLeft,
+//             top: context.fx(_planeOverhang),
+//             width: boxW,
+//             height: boxH,
+//             child: Stack(
+//               clipBehavior: Clip.none,
+//               children: [
+//                 Positioned.fill(
+//                   child: SvgPicture.asset('$_icons/footer_bg.svg', fit: BoxFit.fill),
+//                 ),
+//                 Positioned(
+//                   left: (boxW - context.fx(481)) / 2,
+//                   top: context.fx(83),
+//                   child: Opacity(
+//                     opacity: 0.24,
+//                     child: HomeCroppedImage(
+//                       asset: '$_icons/footer_clouds.png',
+//                       width: 481,
+//                       height: 251,
+//                       imageWidthFactor: 1.0011,
+//                       imageHeightFactor: 1.2798,
+//                       leftFactor: -0.0005,
+//                       topFactor: -0.1975,
+//                     ),
+//                   ),
+//                 ),
+//                 Positioned(
+//                   left: context.fx(283),
+//                   top: -context.fx(48),
+//                   width: context.fx(326.614),
+//                   height: context.fx(257.416),
+//                   child: Center(
+//                     child: Transform(
+//                       alignment: Alignment.center,
+//                       transform: Matrix4.rotationZ(165.64 * math.pi / 180)
+//                         ..multiply(Matrix4.diagonal3Values(1, -1, 1)),
+//                       child: Opacity(
+//                         opacity: 0.54,
+//                         child: Image.asset(
+//                           '$_icons/plane.png',
+//                           width: context.fx(288),
+//                           height: context.fx(192),
+//                           fit: BoxFit.cover,
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 // The design wraps "take you?" onto its own line; break it
+//                 // explicitly so wider glyph metrics can't wrap line one.
+//                 Positioned(
+//                   left: context.fx(121),
+//                   top: context.fx(128),
+//                   child: FractionalTranslation(
+//                     translation: const Offset(0, -0.5),
+//                     child: Text.rich(
+//                       TextSpan(
+//                         children: [
+//                           TextSpan(
+//                             text: 'Where can you next adventure',
+//                             style: TextStyle(
+//                               fontSize: context.ffs(14),
+//                               fontWeight: FontWeight.w600,
+//                               color: context.tFg(_textGrey),
+//                             ),
+//                           ),
+//                           TextSpan(
+//                             text: '\n',
+//                             style: TextStyle(fontSize: context.ffs(16)),
+//                           ),
+//                           TextSpan(
+//                             text: 'take you?',
+//                             style: GoogleFonts.manuale(
+//                               fontSize: context.ffs(20),
+//                               fontWeight: FontWeight.w700,
+//                               color: context.tFg(AppColors.OrangeColor),
+//                             ),
+//                           ),
+//                         ],
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 /// Shows a crop of a larger image, reproducing a Figma image fill that is
 /// offset/scaled inside its frame. All factors are fractions of the frame

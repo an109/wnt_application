@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class FareSummary extends StatelessWidget {
@@ -22,10 +24,10 @@ class FareSummary extends StatelessWidget {
     final formattedBasePrice = basePrice.toStringAsFixed(basePrice % 1 == 0 ? 0 : 2);
     final formattedTaxes = taxesAndCharges!.toStringAsFixed(taxesAndCharges! % 1 == 0 ? 0 : 2);
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         boxShadow: [
           BoxShadow(
@@ -52,7 +54,7 @@ class FareSummary extends StatelessWidget {
                 '$travellers Traveller${travellers > 1 ? 's' : ''}',
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: const Color(0xff0D47A1),
+                  color: context.tFg(const Color(0xff0D47A1)),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -72,7 +74,7 @@ class FareSummary extends StatelessWidget {
           ),
           Divider(
             height: context.h(12),
-            color: Colors.grey,
+            color: context.tLine(Colors.grey),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -89,14 +91,14 @@ class FareSummary extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xffFF6B00),
+                  color: context.tFg(const Color(0xffFF6B00)),
                 ),
               ),
             ],
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildPriceRow(
@@ -112,14 +114,14 @@ class FareSummary extends StatelessWidget {
             Icon(
               Icons.add_circle_outline,
               size: context.iconXSmall,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             SizedBox(width: context.w(6)),
             Text(
               label,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
               ),
             ),
           ],

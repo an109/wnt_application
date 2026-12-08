@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../domain/entities/destination_entity.dart';
@@ -174,12 +176,12 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
                 child: Material(
                   elevation: 8,
                   borderRadius: BorderRadius.circular(context.r(12)),
-                  child: Container(
+                  child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
                     constraints: BoxConstraints(maxHeight: context.hp(28)),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.tBg(Colors.white),
                       borderRadius: BorderRadius.circular(context.r(12)),
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: context.tLine(Colors.grey.shade300)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.08),
@@ -189,7 +191,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
                       ],
                     ),
                     child: _buildDropdownContent(),
-                  ),
+                  )),
                 ),
               ),
             ),
@@ -256,14 +258,14 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
                       ? Icons.hotel_outlined
                       : Icons.location_on_outlined,
                   size: context.iconMedium,
-                  color: const Color(0xff0D1B3D),
+                  color: context.tFg(const Color(0xff0D1B3D)),
                 ),
                 title: Text(
                   destination.displayName,
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xff0D1B3D),
+                    color: context.tFg(const Color(0xff0D1B3D)),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -295,7 +297,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
           Icon(
             icon,
             size: context.iconLarge,
-            color: color ?? Colors.grey.shade400,
+            color: context.tFg(color ?? Colors.grey.shade400),
           ),
           SizedBox(height: context.h(8)),
           Text(
@@ -303,7 +305,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: color ?? Colors.grey.shade600,
+              color: context.tFg(color ?? Colors.grey.shade600),
             ),
           ),
         ],
@@ -326,7 +328,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
                 hintStyle: TextStyle(
                   fontSize: context.bodyLarge,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFFB8BEC9),
+                  color: context.tFg(const Color(0xFFB8BEC9)),
                 ),
                 border: InputBorder.none,
                 isDense: true,
@@ -335,7 +337,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
               style: TextStyle(
                 fontSize: context.bodyLarge,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF071638),
+                color: context.tFg(const Color(0xFF071638)),
               ),
               onChanged: _onSearchChanged,
             ),
@@ -346,7 +348,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
                   child: Icon(
                     Icons.clear,
                     size: context.iconSmall,
-                    color: const Color(0xffBCC1CA),
+                    color: context.tFg(const Color(0xffBCC1CA)),
                   ),
                 )
               : Icon(
@@ -354,7 +356,7 @@ class _DestinationSearchFieldState extends State<DestinationSearchField> {
                       ? Icons.keyboard_arrow_up
                       : Icons.keyboard_arrow_down,
                   size: context.iconMedium,
-                  color: const Color(0xffBCC1CA),
+                  color: context.tFg(const Color(0xffBCC1CA)),
                 ),
         ],
       ),

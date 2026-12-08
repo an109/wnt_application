@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
@@ -109,14 +110,14 @@ class _AkWalletProviderPaymentScreenState extends State<AkWalletProviderPaymentS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        foregroundColor: Colors.black,
+        foregroundColor: context.tFg(Colors.black),
         title: Text(
           'Gift Cards & e-Wallets',
-          style: TextStyle(color: Colors.black, fontSize: context.fs(18), fontWeight: FontWeight.w600),
+          style: TextStyle(color: context.tFg(Colors.black), fontSize: context.fs(18), fontWeight: FontWeight.w600),
         ),
       ),
       body: SafeArea(
@@ -127,7 +128,7 @@ class _AkWalletProviderPaymentScreenState extends State<AkWalletProviderPaymentS
             children: [
               Text(
                 'Pay ₹${widget.args.amountInInr.toStringAsFixed(2)}',
-                style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: _ink),
+                style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: context.tFg(_ink)),
               ),
               SizedBox(height: context.h(16)),
               if (_errorMessage != null) ...[
@@ -151,13 +152,13 @@ class _AkWalletProviderPaymentScreenState extends State<AkWalletProviderPaymentS
         child: Text(
           'No wallets available on this account right now.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: _muted, fontSize: context.fs(13)),
+          style: TextStyle(color: context.tFg(_muted), fontSize: context.fs(13)),
         ),
       );
     }
     return ListView.separated(
       itemCount: _wallets.length,
-      separatorBuilder: (_, __) => Divider(height: 1, color: _stroke),
+      separatorBuilder: (_, __) => Divider(height: 1, color: context.tLine(_stroke)),
       itemBuilder: (_, i) {
         final code = _wallets[i];
         final isPayingThis = _paying && _payingWalletCode == code;
@@ -168,22 +169,22 @@ class _AkWalletProviderPaymentScreenState extends State<AkWalletProviderPaymentS
             height: context.w(36),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEB),
+              color: context.tBg(const Color(0xFFFFFBEB)),
               borderRadius: BorderRadius.circular(context.r(8)),
             ),
-            child: Icon(Icons.account_balance_wallet_rounded, size: context.w(18), color: const Color(0xFFB45309)),
+            child: Icon(Icons.account_balance_wallet_rounded, size: context.w(18), color: context.tFg(const Color(0xFFB45309))),
           ),
           title: Text(
             _displayNames[code] ?? code,
-            style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: _ink),
+            style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(_ink)),
           ),
           trailing: isPayingThis
               ? SizedBox(
                   width: context.w(20),
                   height: context.w(20),
-                  child: const CircularProgressIndicator(strokeWidth: 2.2, color: _pri),
+                  child: CircularProgressIndicator(strokeWidth: 2.2, color: context.tFg(_pri)),
                 )
-              : Icon(Icons.chevron_right_rounded, color: _pri),
+              : Icon(Icons.chevron_right_rounded, color: context.tFg(_pri)),
           onTap: _paying ? null : () => _payWithWallet(code),
         );
       },
@@ -195,19 +196,19 @@ class _AkWalletProviderPaymentScreenState extends State<AkWalletProviderPaymentS
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: context.w(16), color: const Color(0xffB42318)),
+          Icon(Icons.error_outline_rounded, size: context.w(16), color: context.tFg(const Color(0xffB42318))),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: const Color(0xffB42318), fontSize: context.fs(12)),
+              style: TextStyle(color: context.tFg(const Color(0xffB42318)), fontSize: context.fs(12)),
             ),
           ),
         ],

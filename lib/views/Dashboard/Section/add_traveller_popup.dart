@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -7,6 +8,7 @@ import 'package:wander_nova/core/utils/storage/shared_preference.dart';
 import 'package:wander_nova/injection_container.dart';
 import 'package:wander_nova/views/Dashboard/Section/data/traveller_api_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class AddTravellerModal extends StatefulWidget {
   final Function(Map<String, dynamic>) onTravellerAdded;
 
@@ -166,9 +168,11 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
       maxChildSize: 0.96,
       expand: false,
       builder: (context, scrollController) {
-        return Container(
+        return GlassCard(borderRadius: BorderRadius.vertical(
+              top: Radius.circular(context.borderRadiusLarge),
+            ), child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(context.borderRadiusLarge),
             ),
@@ -186,7 +190,7 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
                       width: 45,
                       height: 5,
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
+                        color: context.tBg(Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(100),
                       ),
                     ),
@@ -203,23 +207,23 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
                             style: TextStyle(
                               fontSize: context.titleLarge,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.accent,
+                              color: context.tFg(AppColors.accent),
                             ),
                           ),
                         ),
                         IconButton(
                           onPressed: () => Navigator.pop(context),
-                          icon: Icon(
+                          icon: GlassClose(size: context.w(32), child: Icon(
                             Icons.close,
                             size: context.iconMedium,
-                            color: AppColors.accent,
-                          ),
+                            color: context.tFg(AppColors.accent),
+                          )),
                         ),
                       ],
                     ),
                   ),
 
-                  Divider(height: 1, color: Colors.grey.shade200),
+                  Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
 
                   // BODY
                   Expanded(
@@ -442,7 +446,7 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
               ),
             ),
           ),
-        );
+        ));
       },
     );
   }
@@ -456,15 +460,15 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
         required String title,
         required Widget child,
       }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius:
         BorderRadius.circular(context.borderRadiusMedium),
         border: Border.all(
-          color: Colors.grey.shade200,
+          color: context.tLine(Colors.grey.shade200),
         ),
         boxShadow: [
           BoxShadow(
@@ -482,14 +486,14 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
             style: TextStyle(
               fontSize: context.titleMedium,
               fontWeight: FontWeight.w700,
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
             ),
           ),
           SizedBox(height: context.gapMedium),
           child,
         ],
       ),
-    );
+    ));
   }
 
   // =======================================================
@@ -684,11 +688,11 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
       hintText: hintText,
       hintStyle: TextStyle(
         fontSize: context.bodySmall,
-        color: Colors.grey.shade500,
+        color: context.tFg(Colors.grey.shade500),
       ),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: Colors.grey.shade50,
+      fillColor: context.tBg(Colors.grey.shade50),
       contentPadding: EdgeInsets.symmetric(
         horizontal: context.gapMedium,
         vertical: context.gapMedium,
@@ -696,18 +700,18 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
       border: OutlineInputBorder(
         borderRadius:
         BorderRadius.circular(context.borderRadiusSmall),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius:
         BorderRadius.circular(context.borderRadiusSmall),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius:
         BorderRadius.circular(context.borderRadiusSmall),
         borderSide: BorderSide(
-          color: AppColors.accent,
+          color: context.tLine(AppColors.accent),
           width: 1.5,
         ),
       ),
@@ -727,15 +731,15 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
       text: TextSpan(
         style: TextStyle(
           fontSize: context.bodySmall,
-          color: Colors.grey.shade700,
+          color: context.tFg(Colors.grey.shade700),
           fontWeight: FontWeight.w600,
         ),
         children: [
           TextSpan(text: label),
           if (isRequired)
-            const TextSpan(
+             TextSpan(
               text: ' *',
-              style: TextStyle(color: Colors.red),
+              style: TextStyle(color: context.tFg(Colors.red)),
             ),
         ],
       ),
@@ -753,8 +757,8 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
       child: ElevatedButton(
         onPressed: _isLoading ? null : _saveTraveller,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.accent,
-          foregroundColor: Colors.white,
+          backgroundColor: context.tBg(AppColors.accent),
+          foregroundColor: context.tFg(Colors.white),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius:
@@ -762,12 +766,12 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
           ),
         ),
         child: _isLoading
-            ? const SizedBox(
+            ? SizedBox(
           height: 22,
           width: 22,
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: Colors.white,
+            color: context.tFg(Colors.white),
           ),
         )
             : Text(
@@ -792,7 +796,7 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
       child: OutlinedButton(
         onPressed: () => Navigator.pop(context),
         style: OutlinedButton.styleFrom(
-          side: BorderSide(color: Colors.grey.shade300),
+          side: BorderSide(color: context.tLine(Colors.grey.shade300)),
           shape: RoundedRectangleBorder(
             borderRadius:
             BorderRadius.circular(context.borderRadiusSmall),
@@ -803,7 +807,7 @@ class _AddTravellerModalState extends State<AddTravellerModal> {
           style: TextStyle(
             fontSize: context.bodyMedium,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
         ),
       ),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -155,7 +156,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e is String ? e : 'Could not detect your location.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
     }
@@ -244,7 +245,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
   Widget build(BuildContext context) {
     final showResults = _controller.text.trim().isNotEmpty;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -271,7 +272,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(10)),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.AppBlue, width: 1.4),
+        border: Border.all(color: context.tLine(AppColors.AppBlue), width: 1.4),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Row(
@@ -279,7 +280,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.of(context).pop(),
-            child: Icon(Icons.arrow_back_rounded, color: Colors.black54, size: context.w(22)),
+            child: Icon(Icons.arrow_back_rounded, color: context.tFg(Colors.black54), size: context.w(22)),
           ),
           SizedBox(width: context.w(14)),
           Expanded(
@@ -292,7 +293,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -303,12 +304,12 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
                   autofocus: true,
                   decoration: InputDecoration(
                     hintText: widget.hint,
-                    hintStyle: TextStyle(fontSize: context.fs(15), color: Colors.grey.shade400),
+                    hintStyle: TextStyle(fontSize: context.fs(15), color: context.tFg(Colors.grey.shade400)),
                     border: InputBorder.none,
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
                   ),
-                  style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w500, color: AppColors.black),
+                  style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w500, color: context.tFg(AppColors.black)),
                   onChanged: _onQueryChanged,
                 ),
               ],
@@ -334,13 +335,13 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
                     ? SizedBox(
                         width: context.w(20),
                         height: context.w(20),
-                        child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.AppBlue),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(AppColors.AppBlue)),
                       )
-                    : Icon(Icons.my_location_rounded, color: AppColors.AppBlue, size: context.w(20)),
+                    : Icon(Icons.my_location_rounded, color: context.tFg(AppColors.AppBlue), size: context.w(20)),
                 SizedBox(width: context.w(14)),
                 Text(
                   'Use current location',
-                  style: TextStyle(color: AppColors.AppBlue, fontSize: context.fs(14.5), fontWeight: FontWeight.w600),
+                  style: TextStyle(color: context.tFg(AppColors.AppBlue), fontSize: context.fs(14.5), fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -350,7 +351,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
         if (_recentLocations.isNotEmpty) ...[
           Text(
             'RECENT SEARCHES',
-            style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: Colors.grey.shade500, letterSpacing: 0.5),
+            style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: context.tFg(Colors.grey.shade500), letterSpacing: 0.5),
           ),
           SizedBox(height: context.h(10)),
           for (final location in _recentLocations) _recentTile(context, location),
@@ -371,8 +372,8 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
               width: context.w(36),
               height: context.w(36),
               alignment: Alignment.center,
-              decoration: const BoxDecoration(color: Color(0xFFF1F3F6), shape: BoxShape.circle),
-              child: Icon(Icons.history_rounded, size: context.w(18), color: Colors.black87),
+              decoration: BoxDecoration(color: context.tBg(Color(0xFFF1F3F6)), shape: BoxShape.circle),
+              child: Icon(Icons.history_rounded, size: context.w(18), color: context.tFg(Colors.black87)),
             ),
             SizedBox(width: context.w(12)),
             Expanded(
@@ -384,14 +385,14 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
                     location.name.isNotEmpty ? location.name : location.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w600, color: AppColors.black),
+                    style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w600, color: context.tFg(AppColors.black)),
                   ),
                   SizedBox(height: context.h(2)),
                   Text(
                     location.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(12), color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: context.fs(12), color: context.tFg(Colors.grey.shade600)),
                   ),
                 ],
               ),
@@ -416,7 +417,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
         return Center(
           child: Text(
             'No locations found',
-            style: TextStyle(color: Colors.grey.shade600, fontSize: context.fs(13)),
+            style: TextStyle(color: context.tFg(Colors.grey.shade600), fontSize: context.fs(13)),
           ),
         );
       }
@@ -431,17 +432,17 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
             leading: Icon(
               _iconForType(location.type),
               size: context.w(20),
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
             title: Text(
               location.name,
-              style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: AppColors.black),
+              style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(AppColors.black)),
             ),
             subtitle: Text(
               location.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: context.fs(12), color: Colors.grey.shade600),
+              style: TextStyle(fontSize: context.fs(12), color: context.tFg(Colors.grey.shade600)),
             ),
             onTap: () => _finish(location),
           );
@@ -455,7 +456,7 @@ class _TLocationSearchScreenState extends State<TLocationSearchScreen> {
           padding: EdgeInsets.all(context.w(24)),
           child: Text(
             state.message,
-            style: TextStyle(color: Colors.red.shade700, fontSize: context.fs(13)),
+            style: TextStyle(color: context.tFg(Colors.red.shade700), fontSize: context.fs(13)),
             textAlign: TextAlign.center,
           ),
         ),

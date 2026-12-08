@@ -7,6 +7,7 @@ import 'package:wander_nova/views/AKFlights/data/model/AKFlights_model.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/common_widgets/airline_logo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -46,6 +47,7 @@ import 'package:wander_nova/views/TrishaAI/presentation/screen/trisha_chat_scree
 import 'package:wander_nova/newUIWidgets/flight_offer_banner_carousel.dart';
 import 'package:wander_nova/newUIWidgets/bannerOffer.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // ---------------------------------------------------------------------------
 // Group model
 // ---------------------------------------------------------------------------
@@ -493,7 +495,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
       final message =
           result.error?.message ?? 'Failed to search flights for the selected date';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message), backgroundColor: Colors.red),
+        SnackBar(content: Text(message), backgroundColor: context.tBg(Colors.red)),
       );
     }
 
@@ -1254,7 +1256,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 ? _buildOneWayHeader(context)
                 : AppBar(
                     title: const WanderNovaLogo(scaleFactor: 0.6),
-                    backgroundColor: Colors.white,
+                    backgroundColor: context.tPage(Colors.white),
                     elevation: 0,
                     actions: [
                       Padding(
@@ -1266,7 +1268,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       ),
                     ],
                   ),
-            backgroundColor: AppColors.white,
+            backgroundColor: context.tPage(AppColors.white),
             body: _buildBody(),
             bottomNavigationBar: _usesOneWayChrome
                 ? null
@@ -1297,7 +1299,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
               child: Container(
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height,
-                color: Colors.black.withValues(alpha: 0.45),
+                color: context.tBg(Colors.black.withValues(alpha: 0.45)),
               ),
             ),
             // The search card sliding down
@@ -1322,7 +1324,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     width: double.infinity,
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.tBg(Colors.white),
                       borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(context.r(24)),
                         bottomRight: Radius.circular(context.r(24)),
@@ -1342,8 +1344,8 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           width: context.w(38),
                           height: context.w(38),
                           alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
+                          decoration:  BoxDecoration(
+                            color: context.tBg(Colors.white),
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
@@ -1353,11 +1355,11 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               ),
                             ],
                           ),
-                          child: Icon(
+                          child: GlassClose(child: Icon(
                             Icons.close_rounded,
                             size: context.w(20),
-                            color: Colors.black87,
-                          ),
+                            color: context.tFg(Colors.black87),
+                          )),
                         ),
                       ),
                     ),
@@ -1506,9 +1508,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
               vertical: context.h(10),
             ),
             decoration: BoxDecoration(
-              color: Color(0xFFFFFFFF).withValues(alpha: 0.84),
+              color: context.tBg(Color(0xFFFFFFFF).withValues(alpha: 0.84)),
               borderRadius: BorderRadius.circular(context.r(8)),
-              border: Border.all(color: const Color(0xFFCCCCCC)),
+              border: Border.all(color: context.tLine(Color(0xFFCCCCCC))),
             ),
             child: Row(
               children: [
@@ -1516,7 +1518,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   onTap: () => Navigator.of(context).maybePop(),
                   behavior: HitTestBehavior.opaque,
                   child: Icon(Icons.arrow_back_rounded,
-                      size: context.w(22), color: AppColors.subhead),
+                      size: context.w(22), color: context.tFg(AppColors.subhead)),
                 ),
                 SizedBox(width: context.w(12)),
                 Expanded(
@@ -1531,7 +1533,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w500,
-                          color: AppColors.black,
+                          color: context.tFg(AppColors.black),
                         ),
                       ),
                       SizedBox(height: context.h(4)),
@@ -1542,7 +1544,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         style: TextStyle(
                           fontSize: context.fs(8),
                           fontWeight: FontWeight.w500,
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                         ),
                       ),
                     ],
@@ -1556,7 +1558,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       'assets/NewIcons/edit.png',
                       width: context.w(15.83),
                       height: context.h(15.83),
-                      color: AppColors.subhead
+                      color: context.tFg(AppColors.subhead)
                   ),
                 ),
               ],
@@ -1583,19 +1585,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         child: Row(
           children: [
             Expanded(
-              child: Container(
-                height: context.h(44.8),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(context.r(30)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xff2B3A67).withValues(alpha: 0.12),
-                      blurRadius: context.w(15),
-                      offset: Offset(0, context.h(4)),
-                    ),
-                  ],
-                ),
+              child: _actionBarShell(
                 child: Row(
                   children: [
                     Expanded(
@@ -1680,27 +1670,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
               ),
-              child: Container(
-                width: context.fx(53),
-                height: context.fx(53),
-                padding: EdgeInsets.all(context.fx(8)),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 10,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: OverflowBox(
-                  maxWidth: context.fx(37),
-                  maxHeight: context.fx(37),
-                  child: AiScanIcon(size: context.fx(37)),
-                ),
-              ),
+              child: _aiButtonShell(),
             ),
           ],
         ),
@@ -1712,7 +1682,80 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     return Container(
       width: 1,
       height: context.h(20),
-      color: const Color(0xffE6ECFF),
+      color: context.isDarkMode
+          ? const Color(0x33FFFFFF)
+          : const Color(0xffE6ECFF),
+    );
+  }
+
+  /// Sort / Non Stop / Filter pill. Light: the white card as before.
+  /// Dark: real liquid glass (shader lens) like the home bottom nav; it
+  /// floats over the list, outside the scroll view, so the lens is safe.
+  Widget _actionBarShell({required Widget child}) {
+    final radius = BorderRadius.circular(context.r(30));
+    if (context.isDarkMode) {
+      return LiquidGlass(
+        refract: true,
+        frost: 8,
+        borderRadius: radius,
+        color: const Color(0xA61C1C1F),
+        child: SizedBox(height: context.h(44.8), child: child),
+      );
+    }
+    return Container(
+      height: context.h(44.8),
+      decoration: BoxDecoration(
+        color: context.tBg(AppColors.white),
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xff2B3A67).withValues(alpha: 0.12),
+            blurRadius: context.w(15),
+            offset: Offset(0, context.h(4)),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+
+  /// Floating AI (Trisha) button next to the action bar.
+  Widget _aiButtonShell() {
+    final size = context.fx(53);
+    final icon = OverflowBox(
+      maxWidth: context.fx(37),
+      maxHeight: context.fx(37),
+      child: AiScanIcon(size: context.fx(37)),
+    );
+    if (context.isDarkMode) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: LiquidGlass(
+          refract: true,
+          frost: 8,
+          borderRadius: BorderRadius.circular(size / 2),
+          color: const Color(0xA61C1C1F),
+          child: Padding(padding: EdgeInsets.all(context.fx(8)), child: icon),
+        ),
+      );
+    }
+    return Container(
+      width: size,
+      height: size,
+      padding: EdgeInsets.all(context.fx(8)),
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: icon,
     );
   }
 
@@ -1734,7 +1777,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             iconPath,
             width: context.w(16),
             height: context.w(16),
-            color: color,
+            color: context.tFg(color),
           ),
           SizedBox(width: context.w(6)),
           Text(
@@ -1742,7 +1785,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w600,
-              color: color,
+              color: context.tFg(color),
             ),
           ),
         ],
@@ -1780,7 +1823,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         height: context.w(34),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.tBg(Colors.white),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
@@ -1790,15 +1833,16 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                             ),
                           ],
                         ),
-                        child: Icon(Icons.close_rounded,
-                            size: context.w(19), color: AppColors.black),
+                        child: GlassClose(child: Icon(Icons.close_rounded,
+                            size: context.w(19), color: context.tFg(AppColors.black))),
                       ),
                     ),
                   ),
                 ),
-                Container(
+                GlassCard(borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(context.r(20))), child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.vertical(
                         top: Radius.circular(context.r(20))),
                   ),
@@ -1819,7 +1863,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       width: context.w(100),
                       height: context.h(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFD1D1D6),
+                        color: context.tBg(Color(0xFFD1D1D6)),
                         borderRadius: BorderRadius.circular(context.r(24)),
                       ),
                     ),
@@ -1836,7 +1880,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.black,
+                        color: context.tFg(AppColors.black),
                       ),
                     ),
                   ),
@@ -1860,7 +1904,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(15),
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.black,
+                                  color: context.tFg(AppColors.black),
                                 ),
                               ),
                               trailing: _sortRadio(selected),
@@ -1885,7 +1929,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 ],
               ),
                   ),
-                ),
+                )),
               ],
             );
           },
@@ -1905,7 +1949,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-              color: selected ? AppColors.AppBlue : const Color(0xffCCCCCC),
+              color: context.tLine(selected ? AppColors.AppBlue : const Color(0xffCCCCCC)),
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -1914,9 +1958,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   child: Container(
                     width: context.w(6),
                     height: context.w(6),
-                    decoration: const BoxDecoration(
+                    decoration:  BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.AppBlue,
+                      color: context.tBg(AppColors.AppBlue),
                     ),
                   ),
                 )
@@ -2003,7 +2047,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: context.fs(13),
-                            color: Colors.grey.shade600,
+                            color: context.tFg(Colors.grey.shade600),
                           ),
                         ),
                       ),
@@ -2087,10 +2131,10 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         curve: Curves.easeInOut,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(18)),
           border: Border.all(
-            color: isSelected ? AppColors.AppBlue : const Color(0xFFEDEEF1),
+            color: context.tLine(isSelected ? AppColors.AppBlue : const Color(0xFFEDEEF1)),
             width: isSelected ? 1.5 : 0.5,
           ),
           boxShadow: [
@@ -2126,7 +2170,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                             style: TextStyle(
                               fontSize: context.fs(14),
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xff07163B),
+                              color: context.tFg(Color(0xff07163B)),
                             ),
                           ),
                         ),
@@ -2139,7 +2183,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                             style: TextStyle(
                               fontSize: context.fs(13),
                               fontWeight: FontWeight.w500,
-                              color: const Color(0xff64748B),
+                              color: context.tFg(Color(0xff64748B)),
                             ),
                           ),
                         ),
@@ -2157,7 +2201,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           style: TextStyle(
                             fontSize: context.fs(11),
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xFF9CA3AF),
+                            color: context.tFg(Color(0xFF9CA3AF)),
                             decoration: TextDecoration.lineThrough,
                             decorationColor: const Color(0xFF9CA3AF),
                           ),
@@ -2168,7 +2212,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           style: TextStyle(
                             fontSize: context.fs(16),
                             fontWeight: FontWeight.w700,
-                            color: AppColors.AppBlue,
+                            color: context.tFg(AppColors.AppBlue),
                           ),
                           children: [
                             TextSpan(
@@ -2176,7 +2220,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(8),
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xff64748B),
+                                color: context.tFg(Color(0xff64748B)),
                               ),
                             ),
                           ],
@@ -2202,7 +2246,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           bottom: context.h(isLast ? 0 : 0)),
                       child: Container(
                         height: 0.6,
-                        color: const Color(0xFFCCCCCC),
+                        color: context.tBg(Color(0xFFCCCCCC)),
                       ),
                     ),
                     SizedBox(height: context.h(10)),
@@ -2211,7 +2255,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       padding: EdgeInsets.symmetric(
                           horizontal: context.w(10), vertical: context.h(3)),
                       decoration: BoxDecoration(
-                        color: labelBg,
+                        color: context.tBg(labelBg),
                         borderRadius: BorderRadius.circular(context.r(20)),
                       ),
                       child: Text(
@@ -2219,7 +2263,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: labelFg,
+                          color: context.tFg(labelFg),
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -2266,7 +2310,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: const Color(0xff64748B),
+                    color: context.tFg(Color(0xff64748B)),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -2276,14 +2320,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 style: TextStyle(
                   fontSize: context.fs(20),
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xff07163B),
+                  color: context.tFg(Color(0xff07163B)),
                 ),
               ),
               Text(
                 depCode,
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: const Color(0xff64748B),
+                  color: context.tFg(Color(0xff64748B)),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -2308,14 +2352,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 durationStr,
                 style: TextStyle(
                     fontSize: context.fs(10),
-                    color: const Color(0xff64748B)),
+                    color: context.tFg(Color(0xff64748B))),
               ),
               SizedBox(height: context.h(1)),
               Text(
                 stops,
                 style: TextStyle(
                     fontSize: context.fs(10),
-                    color: const Color(0xff64748B)),
+                    color: context.tFg(Color(0xff64748B))),
               ),
             ],
           ),
@@ -2335,7 +2379,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   textAlign: TextAlign.end,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: const Color(0xff64748B),
+                    color: context.tFg(Color(0xff64748B)),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -2345,14 +2389,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 style: TextStyle(
                   fontSize: context.fs(20),
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xff07163B),
+                  color: context.tFg(Color(0xff07163B)),
                 ),
               ),
               Text(
                 arrCode,
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: const Color(0xff64748B),
+                  color: context.tFg(Color(0xff64748B)),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -2370,19 +2414,19 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         .followedBy([legs.last.toCode])
         .join(' → ');
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(
           vertical: context.h(8), horizontal: context.w(16)),
       child: Row(
         children: [
-          Icon(Icons.flight_takeoff, size: context.w(16), color: AppColors.AppBlue),
+          Icon(Icons.flight_takeoff, size: context.w(16), color: context.tFg(AppColors.AppBlue)),
           SizedBox(width: context.w(8)),
           Text(
             routeText,
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w700,
-              color: const Color(0xff07163B),
+              color: context.tFg(Color(0xff07163B)),
             ),
           ),
           SizedBox(width: context.w(8)),
@@ -2390,14 +2434,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             padding: EdgeInsets.symmetric(
                 horizontal: context.w(8), vertical: context.h(2)),
             decoration: BoxDecoration(
-              color: AppColors.AppBlue.withValues(alpha: 0.10),
+              color: context.tBg(AppColors.AppBlue.withValues(alpha: 0.10)),
               borderRadius: BorderRadius.circular(context.r(20)),
             ),
             child: Text(
               'Select package',
               style: TextStyle(
                 fontSize: context.fs(10),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -2452,7 +2496,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: context.fs(13),
-                            color: Colors.grey.shade600,
+                            color: context.tFg(Colors.grey.shade600),
                           ),
                         ),
                       ),
@@ -2502,7 +2546,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
   Widget _buildMultiCityLegTabStrip(int legCount) {
     final legs = widget.multiCityLegs;
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(vertical: context.h(10), horizontal: context.w(16)),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -2553,9 +2597,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     vertical: context.h(8),
                   ),
                   decoration: BoxDecoration(
-                    color: bgColor,
+                    color: context.tBg(bgColor),
                     borderRadius: BorderRadius.circular(context.r(8)),
-                    border: Border.all(color: borderColor, width: isActive ? 1.5 : 1),
+                    border: Border.all(color: context.tLine(borderColor), width: isActive ? 1.5 : 1),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -2570,7 +2614,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                             style: TextStyle(
                               fontSize: context.fs(10),
                               fontWeight: FontWeight.w600,
-                              color: labelColor,
+                              color: context.tFg(labelColor),
                             ),
                           ),
                           if (subLabel != null) ...[
@@ -2580,11 +2624,11 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(10),
                                 fontWeight: FontWeight.w700,
-                                color: isDone
+                                color: context.tFg(isDone
                                     ? const Color(0xff16A34A)
                                     : isActive
                                         ? AppColors.black
-                                        : const Color(0xff6B7280),
+                                        : const Color(0xff6B7280)),
                               ),
                             ),
                           ],
@@ -2593,7 +2637,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       if (isDone) ...[
                         SizedBox(width: context.w(6)),
                         Icon(Icons.check_circle_rounded,
-                            size: context.fs(14), color: const Color(0xff16A34A)),
+                            size: context.fs(14), color: context.tFg(Color(0xff16A34A))),
                       ],
                     ],
                   ),
@@ -2629,7 +2673,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(18)),
           border: Border.all(
-            color: isSelected ? AppColors.AppBlue : Colors.transparent,
+            color: context.tLine(isSelected ? AppColors.AppBlue : Colors.transparent),
             width: 1.6,
           ),
           boxShadow: isSelected
@@ -2674,7 +2718,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
       children: [
         Container(
           width: double.infinity,
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           padding: EdgeInsets.symmetric(vertical: context.h(8), horizontal: context.w(6)),
           alignment: Alignment.center,
           child: Text(
@@ -2684,7 +2728,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w800,
-              color: const Color(0xff07163B),
+              color: context.tFg(Color(0xff07163B)),
             ),
           ),
         ),
@@ -2696,7 +2740,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     child: Text(
                       isCompleted ? 'No flights found' : 'Searching…',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: context.fs(11), color: Colors.grey.shade600),
+                      style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.grey.shade600)),
                     ),
                   ),
                 )
@@ -2752,10 +2796,10 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         child: Container(
           padding: EdgeInsets.all(context.w(8)),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.AppBlue.withValues(alpha: 0.06) : Colors.white,
+            color: context.tBg(isSelected ? AppColors.AppBlue.withValues(alpha: 0.06) : Colors.white),
             borderRadius: BorderRadius.circular(context.r(16)),
             border: Border.all(
-              color: isSelected ? AppColors.AppBlue : AppColors.white,
+              color: context.tLine(isSelected ? AppColors.AppBlue : AppColors.white),
               width: isSelected ? 1.6 : 1,
             ),
             boxShadow: [
@@ -2783,7 +2827,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           style: TextStyle(
                             fontSize: context.fs(10),
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xff3D3F4A),
+                            color: context.tFg(Color(0xff3D3F4A)),
                           ),
                         ),
                       ),
@@ -2802,7 +2846,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(13),
                                 fontWeight: FontWeight.w800,
-                                color: const Color(0xff07163B),
+                                color: context.tFg(Color(0xff07163B)),
                               ),
                             ),
                             SizedBox(height: context.h(2)),
@@ -2813,7 +2857,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(9),
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xffA0A6C2),
+                                color: context.tFg(Color(0xffA0A6C2)),
                               ),
                             ),
                           ],
@@ -2821,7 +2865,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       ),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: context.w(4)),
-                        child: Icon(Icons.arrow_forward, size: context.w(11), color: const Color(0xffB6BEDB)),
+                        child: Icon(Icons.arrow_forward, size: context.w(11), color: context.tFg(Color(0xffB6BEDB))),
                       ),
                       Expanded(
                         child: Column(
@@ -2832,7 +2876,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(13),
                                 fontWeight: FontWeight.w800,
-                                color: const Color(0xff07163B),
+                                color: context.tFg(Color(0xff07163B)),
                               ),
                             ),
                             SizedBox(height: context.h(2)),
@@ -2844,7 +2888,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(9),
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xffA0A6C2),
+                                color: context.tFg(Color(0xffA0A6C2)),
                               ),
                             ),
                           ],
@@ -2858,7 +2902,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       stopsLabel,
                       style: TextStyle(
                         fontSize: context.fs(9),
-                        color: const Color(0xff9AA2BF),
+                        color: context.tFg(Color(0xff9AA2BF)),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -2870,7 +2914,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xff1663F7),
+                      color: context.tFg(Color(0xff1663F7)),
                     ),
                   ),
                 ],
@@ -2882,8 +2926,8 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   child: Container(
                     width: context.w(16),
                     height: context.w(16),
-                    decoration: const BoxDecoration(color: Color(0xff16A34A), shape: BoxShape.circle),
-                    child: Icon(Icons.check, size: context.w(11), color: Colors.white),
+                    decoration:  BoxDecoration(color: context.tBg(Color(0xff16A34A)), shape: BoxShape.circle),
+                    child: Icon(Icons.check, size: context.w(11), color: context.tFg(Colors.white)),
                   ),
                 ),
             ],
@@ -2954,7 +2998,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     final total = _legSelections.fold<double>(0, (s, sel) => s + (sel?.amount ?? 0));
     final currency = _legSelections.first?.flight.currency;
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(10)),
       child: SafeArea(
         top: false,
@@ -2967,11 +3011,11 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 children: [
                   Text(
                     'Total',
-                    style: TextStyle(fontSize: context.fs(10), color: Colors.grey.shade600, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: context.fs(10), color: context.tFg(Colors.grey.shade600), fontWeight: FontWeight.w600),
                   ),
                   Text(
                     _convertFlightPrice(total, currency),
-                    style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: const Color(0xff07163B)),
+                    style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(Color(0xff07163B))),
                   ),
                 ],
               ),
@@ -2981,8 +3025,8 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
               child: ElevatedButton(
                 onPressed: _showMultiLegDetails,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.orange,
-                  foregroundColor: Colors.white,
+                  backgroundColor: context.tBg(AppColors.orange),
+                  foregroundColor: context.tFg(Colors.white),
                   elevation: 0,
                   padding: EdgeInsets.symmetric(horizontal: context.w(28)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
@@ -3048,7 +3092,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: context.fs(12),
-                            color: Colors.grey.shade600,
+                            color: context.tFg(Colors.grey.shade600),
                           ),
                         ),
                       ),
@@ -3123,18 +3167,17 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     // glide instead of an instant swap.
     final target = step == 1 ? 1.0 : 0.0;
 
-    return Container(
-      margin: EdgeInsets.fromLTRB(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), margin: EdgeInsets.fromLTRB(
         context.w(16),
         context.h(8),
         context.w(16),
         context.h(8),
-      ),
+      ), child: Container(
       height: context.h(45),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: const Color(0xFFCCCCCC), width: 0.5),
+        border: Border.all(color: context.tLine(Color(0xFFCCCCCC)), width: 0.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: TweenAnimationBuilder<double>(
@@ -3187,7 +3230,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           );
         },
       ),
-    );
+    ));
   }
 
   /// One step of the round trip stepper. [fillT] is this step's active
@@ -3228,14 +3271,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: circleColor,
+                  color: context.tBg(circleColor),
                 ),
                 child: Text(
                   '$index',
                   style: TextStyle(
                     fontSize: context.fs(ui.lerpDouble(9, 11, f)!),
                     fontWeight: FontWeight.w800,
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                   ),
                 ),
               ),
@@ -3252,7 +3295,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(ui.lerpDouble(9, 10, f)!),
                         fontWeight: FontWeight.w500,
-                        color: labelColor,
+                        color: context.tFg(labelColor),
                       ),
                     ),
                     if (subLabel != null && subLabel.isNotEmpty)
@@ -3271,7 +3314,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(10),
                                   fontWeight: FontWeight.w500,
-                                  color: const Color(0xFF8A8D94),
+                                  color: context.tFg(Color(0xFF8A8D94)),
                                 ),
                               ),
                             ),
@@ -3310,34 +3353,34 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     final codeStyle = TextStyle(
       fontSize: context.fs(12),
       fontWeight: FontWeight.w500,
-      color: AppColors.black,
+      color: context.tFg(AppColors.black),
     );
     final timeStyle = TextStyle(
       fontSize: context.fs(8),
       fontWeight: FontWeight.w500,
-      color: AppColors.subhead,
+      color: context.tFg(AppColors.subhead),
     );
     final metaStyle = TextStyle(
       fontSize: context.fs(8),
       fontWeight: FontWeight.w500,
-      color: AppColors.subhead,
+      color: context.tFg(AppColors.subhead),
     );
 
     return Container(
       width: double.infinity,
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.fromLTRB(
         context.w(14),
         context.h(8),
         context.w(14),
         context.h(4),
       ),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: AppColors.AppBlue, width: 1),
+          border: Border.all(color: context.tLine(AppColors.AppBlue), width: 1),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -3372,7 +3415,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               'assets/NewIcons/flightRound.png',
                               width: context.w(13.33),
                               height: context.w(13.1),
-                              color: AppColors.AppBlue,
+                              color: context.tFg(AppColors.AppBlue),
                             ),
                           ),
                         ),
@@ -3395,8 +3438,8 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         if (durStr != '0') TextSpan(text: '$durStr  |  '),
                         TextSpan(
                           text: stopStr,
-                          style: const TextStyle(
-                            color: Color(0xFFE23A2F),
+                          style:  TextStyle(
+                            color: context.tFg(Color(0xFFE23A2F)),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -3417,7 +3460,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                   decoration: TextDecoration.underline,
                   decorationColor: AppColors.AppBlue,
                 ),
@@ -3425,7 +3468,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -3463,7 +3506,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(18)),
           border: Border.all(
-            color: selected ? AppColors.AppBlue : Colors.transparent,
+            color: context.tLine(selected ? AppColors.AppBlue : Colors.transparent),
             width: 1,
           ),
           boxShadow: selected
@@ -3512,7 +3555,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           (_) => _scrollSelectedDateIntoView(),
     );
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.fromLTRB(6, 4, 6, 4),
       child: SizedBox(
         height: context.h(42),
@@ -3536,14 +3579,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 ),
                 margin: EdgeInsets.only(right: context.w(8)),
                 decoration: BoxDecoration(
-                  color: selected
+                  color: context.tBg(selected
                       ? AppColors.AppBlue.withOpacity(0.1)  // Light blue background when selected
-                      : Colors.white,
+                      : Colors.white),
                   borderRadius: BorderRadius.circular(context.r(8)),
                   border: Border.all(
-                    color: selected
+                    color: context.tLine(selected
                         ? AppColors.AppBlue  // Blue border when selected
-                        : const Color(0xFFCCCCCC),  // Light grey border when unselected
+                        : const Color(0xFFCCCCCC)),  // Light grey border when unselected
                     width: 1,
                   ),
                   // boxShadow: selected
@@ -3565,9 +3608,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: selected
+                        color: context.tFg(selected
                             ? AppColors.AppBlue  // Blue text when selected
-                            : AppColors.black,
+                            : AppColors.black),
                       ),
                     ),
                     SizedBox(width: context.w(4)),
@@ -3576,9 +3619,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: selected
+                        color: context.tFg(selected
                             ? AppColors.AppBlue  // Blue text when selected
-                            : AppColors.black,
+                            : AppColors.black),
                       ),
                     ),
                   ],
@@ -3596,7 +3639,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
   // ---------------------------------------------------------------------------
   Widget _buildSortBar() {
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.fromLTRB(
         context.w(14),
         context.h(8),
@@ -3614,14 +3657,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 vertical: context.h(7),
               ),
               decoration: BoxDecoration(
-                color: _hasActiveFilters()
+                color: context.tBg(_hasActiveFilters()
                     ? const Color(0xff1663F7)
-                    : Colors.grey.shade100,
+                    : Colors.grey.shade100),
                 borderRadius: BorderRadius.circular(context.r(20)),
                 border: Border.all(
-                  color: _hasActiveFilters()
+                  color: context.tLine(_hasActiveFilters()
                       ? const Color(0xff1663F7)
-                      : Colors.grey.shade300,
+                      : Colors.grey.shade300),
                 ),
               ),
               child: Row(
@@ -3630,7 +3673,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   Icon(
                     Icons.tune_rounded,
                     size: context.w(14),
-                    color: _hasActiveFilters() ? Colors.white : Colors.grey.shade700,
+                    color: context.tFg(_hasActiveFilters() ? Colors.white : Colors.grey.shade700),
                   ),
                   SizedBox(width: context.w(5)),
                   Text(
@@ -3638,9 +3681,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: _hasActiveFilters()
+                      color: context.tFg(_hasActiveFilters()
                           ? Colors.white
-                          : Colors.grey.shade700,
+                          : Colors.grey.shade700),
                     ),
                   ),
                 ],
@@ -3666,14 +3709,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           vertical: context.h(7),
                         ),
                         decoration: BoxDecoration(
-                          color: selected
+                          color: context.tBg(selected
                               ? const Color(0xff1663F7)
-                              : Colors.grey.shade100,
+                              : Colors.grey.shade100),
                           borderRadius: BorderRadius.circular(context.r(20)),
                           border: Border.all(
-                            color: selected
+                            color: context.tLine(selected
                                 ? const Color(0xff1663F7)
-                                : Colors.grey.shade300,
+                                : Colors.grey.shade300),
                           ),
                         ),
                         child: Text(
@@ -3681,9 +3724,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w500,
-                            color: selected
+                            color: context.tFg(selected
                                 ? Colors.white
-                                : Colors.grey.shade700,
+                                : Colors.grey.shade700),
                           ),
                         ),
                       ),
@@ -3824,7 +3867,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     final totalCount2 = 1 + groups.length + 1 + bannerCount + skeletonCount;
 
     return Container(
-      color: AppColors.white,
+      color: context.tBg(AppColors.white),
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -3869,7 +3912,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         width: width,
         height: context.h(height),
         decoration: BoxDecoration(
-          color: Colors.grey.shade300,
+          color: context.tBg(Colors.grey.shade300),
           borderRadius: BorderRadius.circular(context.r(radius)),
         ),
       );
@@ -3877,11 +3920,11 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
 
     return Padding(
       padding: EdgeInsets.only(bottom: context.h(12)),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: const Color(0xffE9EDF6)),
+          border: Border.all(color: context.tLine(Color(0xffE9EDF6))),
           boxShadow: [
             BoxShadow(
               color: AppColors.fieldBorder.withValues(alpha: 0.05),
@@ -3900,7 +3943,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   width: context.w(34),
                   height: context.w(34),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: context.tBg(Colors.grey.shade300),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -3935,7 +3978,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -3986,14 +4029,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             'assets/NewIcons/offerHD.png',
             width: context.w(14),
             height: context.w(14),
-            color: offerColor,
+            color: context.tFg(offerColor),
           ),
           SizedBox(width: context.w(6)),
           Expanded(
             child: Text(
               offer.title,
               style: TextStyle(
-                color: offerColor,
+                color: context.tFg(offerColor),
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
               ),
@@ -4015,7 +4058,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           style: TextStyle(
             fontSize: context.fs(10),
             fontWeight: FontWeight.w500,
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
         ),
         if (_hasActiveFilters())
@@ -4044,7 +4087,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
             ),
           ),
@@ -4133,10 +4176,10 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   vertical: context.h(7),
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.AppBlue.withValues(alpha: 0.06),
+                  color: context.tBg(AppColors.AppBlue.withValues(alpha: 0.06)),
                   borderRadius: BorderRadius.circular(context.r(10)),
                   border: Border.all(
-                    color: AppColors.AppBlue.withValues(alpha: 0.2),
+                    color: context.tLine(AppColors.AppBlue.withValues(alpha: 0.2)),
                   ),
                 ),
                 child: Row(
@@ -4149,7 +4192,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                     ),
                     SizedBox(width: context.w(5)),
@@ -4158,7 +4201,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           ? Icons.keyboard_arrow_up_rounded
                           : Icons.keyboard_arrow_down_rounded,
                       size: context.w(16),
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ],
                 ),
@@ -4230,11 +4273,11 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             ? flight.airlineName!.substring(0, 1).toUpperCase()
             : 'FL';
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: const Color(0xffE9EDF6)),
+        border: Border.all(color: context.tLine(Color(0xffE9EDF6))),
         boxShadow: [
           BoxShadow(
             color: const Color(0xff2B3A67).withValues(alpha: 0.05),
@@ -4266,7 +4309,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           Text(
                             flight.airlineName ?? 'Airline',
                             style: TextStyle(
-                              color: const Color(0xff3D3F4A),
+                              color: context.tFg(Color(0xff3D3F4A)),
                               fontSize: context.fs(13),
                               fontWeight: FontWeight.w700,
                             ),
@@ -4277,7 +4320,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                           Text(
                             _displayFlightNo(flight, codeOverride: airlineCode),
                             style: TextStyle(
-                              color: const Color(0xffA0A6C2),
+                              color: context.tFg(Color(0xffA0A6C2)),
                               fontSize: context.fs(10),
                               fontWeight: FontWeight.w500,
                             ),
@@ -4290,7 +4333,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                       (flight.totalFare ?? 0).toDouble(),
                       flight.currency,
                       style: TextStyle(
-                        color: const Color(0xff1663F7),
+                        color: context.tFg(Color(0xff1663F7)),
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w800,
                       ),
@@ -4316,7 +4359,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                             Text(
                               duration,
                               style: TextStyle(
-                                color: const Color(0xff9AA2BF),
+                                color: context.tFg(Color(0xff9AA2BF)),
                                 fontSize: context.fs(10),
                                 fontWeight: FontWeight.w600,
                               ),
@@ -4328,7 +4371,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                               Text(
                                 _formatStops(flight.stops),
                                 style: TextStyle(
-                                  color: const Color(0xff9AA2BF),
+                                  color: context.tFg(Color(0xff9AA2BF)),
                                   fontSize: context.fs(10),
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -4364,10 +4407,10 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                         vertical: context.h(7),
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xff1663F7).withValues(alpha: 0.06),
+                        color: context.tBg(const Color(0xff1663F7).withValues(alpha: 0.06)),
                         borderRadius: BorderRadius.circular(context.r(10)),
                         border: Border.all(
-                          color: const Color(0xff1663F7).withValues(alpha: 0.2),
+                          color: context.tLine(const Color(0xff1663F7).withValues(alpha: 0.2)),
                         ),
                       ),
                       child: Row(
@@ -4378,7 +4421,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                                 ? Icons.keyboard_arrow_up_rounded
                                 : Icons.keyboard_arrow_down_rounded,
                             size: context.w(16),
-                            color: const Color(0xff1663F7),
+                            color: context.tFg(Color(0xff1663F7)),
                           ),
                           SizedBox(width: context.w(5)),
                           Text(
@@ -4388,7 +4431,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xff1663F7),
+                              color: context.tFg(Color(0xff1663F7)),
                             ),
                           ),
                         ],
@@ -4401,7 +4444,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   /// Expanded flight card that uses the same FlightCard widget as primary cards
@@ -4462,7 +4505,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           Text(
             time,
             style: TextStyle(
-              color: const Color(0xff3D3F4A),
+              color: context.tFg(Color(0xff3D3F4A)),
               fontSize: context.fs(18),
               fontWeight: FontWeight.w700,
             ),
@@ -4471,7 +4514,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           Text(
             code,
             style: TextStyle(
-              color: const Color(0xffA0A6C2),
+              color: context.tFg(Color(0xffA0A6C2)),
               fontSize: context.fs(11),
               fontWeight: FontWeight.w600,
             ),
@@ -4489,17 +4532,17 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         _pathDot(color),
         Expanded(
           child: CustomPaint(
-            painter: _DashedLinePainter(color: const Color(0xffDDE3EF)),
+            painter: _DashedLinePainter(color: context.tLine(const Color(0xffDDE3EF))),
             child: SizedBox(height: context.h(1)),
           ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: context.w(6)),
-          child: Icon(Icons.flight, color: color, size: context.w(22)),
+          child: Icon(Icons.flight, color: context.tFg(color), size: context.w(22)),
         ),
         Expanded(
           child: CustomPaint(
-            painter: _DashedLinePainter(color: const Color(0xffDDE3EF)),
+            painter: _DashedLinePainter(color: context.tLine(const Color(0xffDDE3EF))),
             child: SizedBox(height: context.h(1)),
           ),
         ),
@@ -4514,7 +4557,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
       height: context.w(9),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color,
+        color: context.tBg(color),
         boxShadow: [
           BoxShadow(
             color: color.withValues(alpha: 0.28),
@@ -4528,7 +4571,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
 
   Widget _dashedDivider() {
     return CustomPaint(
-      painter: _DashedLinePainter(color: const Color(0xffDDE3EF)),
+      painter: _DashedLinePainter(color: context.tLine(const Color(0xffDDE3EF))),
       child: SizedBox(width: double.infinity, height: context.h(1)),
     );
   }
@@ -4540,31 +4583,31 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         Text(
           label,
           style: TextStyle(
-            color: const Color(0xffA0A6C2),
+            color: context.tFg(Color(0xffA0A6C2)),
             fontSize: context.fs(11),
             fontWeight: FontWeight.w500,
           ),
         ),
         SizedBox(height: context.h(4)),
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
           padding: EdgeInsets.symmetric(
             horizontal: context.w(10),
             vertical: context.h(4),
           ),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.r(14)),
-            border: Border.all(color: const Color(0xffE6ECFF)),
+            border: Border.all(color: context.tLine(Color(0xffE6ECFF))),
           ),
           child: Text(
             value.isEmpty ? '--' : value,
             style: TextStyle(
-              color: const Color(0xff3D3F4A),
+              color: context.tFg(Color(0xff3D3F4A)),
               fontSize: context.fs(11),
               fontWeight: FontWeight.w600,
             ),
           ),
-        ),
+        )),
       ],
     );
   }
@@ -4635,20 +4678,20 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         // Leg label with a divider line
         Row(
           children: [
-            Icon(icon, size: context.w(14), color: accentColor),
+            Icon(icon, size: context.w(14), color: context.tFg(accentColor)),
             SizedBox(width: context.w(6)),
             Text(
               label.toUpperCase(),
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w800,
-                color: accentColor,
+                color: context.tFg(accentColor),
                 letterSpacing: 0.6,
               ),
             ),
             SizedBox(width: context.w(8)),
             Expanded(
-              child: Container(height: 1, color: const Color(0xffEDF0F7)),
+              child: Container(height: 1, color: context.tBg(Color(0xffEDF0F7))),
             ),
           ],
         ),
@@ -4667,7 +4710,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                     Text(
                       stops,
                       style: TextStyle(
-                        color: const Color(0xff9AA2BF),
+                        color: context.tFg(Color(0xff9AA2BF)),
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w600,
                       ),
@@ -4813,7 +4856,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.search_off_rounded,
-              size: context.iconXLarge, color: Colors.grey.shade400),
+              size: context.iconXLarge, color: context.tFg(Colors.grey.shade400)),
           SizedBox(height: context.gapLarge),
           Text(
             'No flights match your filters',
@@ -4843,7 +4886,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             child: Text(
               'Clear all filters',
               style: TextStyle(
-                  fontSize: context.fs(14), color: const Color(0xff1663F7)),
+                  fontSize: context.fs(14), color: context.tFg(Color(0xff1663F7))),
             ),
           ),
         ],
@@ -4859,7 +4902,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.error_outline,
-                size: context.iconXLarge, color: Colors.red.shade400),
+                size: context.iconXLarge, color: context.tFg(Colors.red.shade400)),
             SizedBox(height: context.gapLarge),
             Text('Failed to load flights',
                 style: TextStyle(
@@ -4868,12 +4911,12 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
             Text(message,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: context.fs(14), color: Colors.grey.shade600)),
+                    fontSize: context.fs(14), color: context.tFg(Colors.grey.shade600))),
             SizedBox(height: context.gapXLarge),
             ElevatedButton(
               onPressed: _triggerFlightSearch,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF3B30),
+                backgroundColor: context.tBg(Color(0xFFFF3B30)),
                 padding: EdgeInsets.symmetric(
                   horizontal: context.buttonWidth,
                   vertical: context.gapMedium,
@@ -4882,9 +4925,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                   borderRadius: BorderRadius.circular(context.r(12)),
                 ),
               ),
-              child: const Text('Retry',
+              child:  Text('Retry',
                   style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.w600)),
+                      color: context.tFg(Colors.white), fontWeight: FontWeight.w600)),
             ),
           ],
         ),
@@ -4898,7 +4941,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.flight_takeoff,
-              size: context.iconXLarge * 1.5, color: Colors.grey.shade400),
+              size: context.iconXLarge * 1.5, color: context.tFg(Colors.grey.shade400)),
           SizedBox(height: context.gapLarge),
           Text('Search for flights',
               style: TextStyle(
@@ -4907,7 +4950,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
           Text('Enter your travel details to find the best flights',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: context.fs(14), color: Colors.grey.shade600)),
+                  fontSize: context.fs(14), color: context.tFg(Colors.grey.shade600))),
         ],
       ),
     );
@@ -5097,12 +5140,12 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         : 'FL');
 
     Widget initialsTile() => Container(
-      color: _airlineColor(initials),
+      color: context.tBg(_airlineColor(initials)),
       alignment: Alignment.center,
       child: Text(
         initials,
         style: TextStyle(
-          color: Colors.white,
+          color: context.tFg(Colors.white),
           fontSize: size * 0.32,
           fontWeight: FontWeight.w800,
         ),
@@ -5116,7 +5159,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         height: size,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: bg ?? AppColors.AppBlue,
+          color: context.tBg(bg ?? AppColors.AppBlue),
           borderRadius: BorderRadius.circular(radius ?? context.r(8)),
         ),
         child: code.isEmpty
@@ -5131,14 +5174,14 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
     }
 
     // Default style (white background with border) for other flight types
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       width: size,
       height: size,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
-        border: Border.all(color: const Color(0xFFCCCCCC), width: 0.5),
+        border: Border.all(color: context.tLine(Color(0xFFCCCCCC)), width: 0.5),
       ),
       child: code.isEmpty
           ? initialsTile()
@@ -5148,7 +5191,7 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         placeholder: (_, __) => initialsTile(),
         errorWidget: (_, __, ___) => initialsTile(),
       ),
-    );
+    ));
   }
 }
 

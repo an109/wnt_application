@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -134,6 +136,32 @@ class _PageDots extends StatelessWidget {
       children: [
         for (var i = 0; i < count; i++) ...[
           if (i > 0) SizedBox(width: context.fx(5)),
+          if (context.isDarkMode)
+            // Dark: liquid-glass dots; the current one is a blue glass pill.
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+              width: context.fx(i == current ? 32 : 12),
+              height: context.fx(12),
+              child: LiquidGlass(
+                borderRadius: BorderRadius.circular(context.fx(6)),
+                frost: 0,
+                intensity: i == current ? 0.9 : 0.7,
+                tint: i == current
+                    ? const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF8FD0FF), Color(0xFF3A9BEF)],
+                      )
+                    : const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x593A5A85), Color(0x800B1A30)],
+                      ),
+                child: const SizedBox.expand(),
+              ),
+            )
+          else
           AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             // width: context.fx(i == current ? 34 : 12),
@@ -178,8 +206,7 @@ class _InfoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: slide.onAction,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(context.fx(12)),
+      child: GlassFrame(
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -228,7 +255,9 @@ class HomeAdBanner extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset('$_assets/ad_banner4.png', fit: BoxFit.fill),
+            child: GlassFrame(
+              child: Image.asset('$_assets/ad_banner4.png', fit: BoxFit.fill),
+            ),
           ),
           // Positioned(
           //   left: context.fx(266.97),

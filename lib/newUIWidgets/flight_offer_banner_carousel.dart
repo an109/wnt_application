@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// ─────────────────────────────────────────────────────────────
 /// Offer data model
 /// ─────────────────────────────────────────────────────────────
@@ -146,7 +147,7 @@ class _OfferCardState extends State<_OfferCard> {
                       style: TextStyle(
                         fontSize: context.fs(12.5),
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1A2340),
+                        color: context.tFg(Color(0xFF1A2340)),
                       ),
                     ),
                     SizedBox(height: context.h(3)),
@@ -157,7 +158,7 @@ class _OfferCardState extends State<_OfferCard> {
                       style: TextStyle(
                         fontSize: context.fs(9.5),
                         fontWeight: FontWeight.w400,
-                        color: const Color(0xFF64748B),
+                        color: context.tFg(Color(0xFF64748B)),
                         height: 1.3,
                       ),
                     ),

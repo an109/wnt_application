@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../UI_helper/responsive_layout.dart';
 import '../../../domain/entities/service_selection_entity.dart';
@@ -39,7 +40,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.message),
-              backgroundColor: Colors.red.shade400,
+              backgroundColor: context.tBg(Colors.red.shade400),
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -77,13 +78,13 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
           Container(
             padding: EdgeInsets.all(context.gapLarge / 2),
             decoration: BoxDecoration(
-              color: Colors.red.shade50,
+              color: context.tBg(Colors.red.shade50),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.star_outline,
               size: context.iconLarge,
-              color: Colors.red.shade400,
+              color: context.tFg(Colors.red.shade400),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -102,7 +103,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
           ),
@@ -119,8 +120,8 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(Colors.green),
+              foregroundColor: context.tFg(Colors.white),
               padding: EdgeInsets.symmetric(
                 horizontal: context.buttonWidth * 0.3,
                 vertical: context.gapMedium / 2,
@@ -147,13 +148,13 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
           Container(
             padding: EdgeInsets.all(context.gapLarge / 2),
             decoration: BoxDecoration(
-              color: Colors.grey.shade100,
+              color: context.tBg(Colors.grey.shade100),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.star_outline,
               size: context.iconLarge,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -162,7 +163,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
             style: TextStyle(
               fontSize: context.titleMedium,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: context.tFg(Colors.grey.shade700),
             ),
           ),
           SizedBox(height: context.gapSmall),
@@ -171,7 +172,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: context.bodySmall,
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
             ),
           ),
         ],
@@ -207,7 +208,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                 'Enhance your travel experience',
                 style: TextStyle(
                   fontSize: context.bodySmall,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
             ],
@@ -260,10 +261,10 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
           child: Container(
             padding: EdgeInsets.all(context.w(12)),
             decoration: BoxDecoration(
-              color: isSelected ? Colors.green.shade50 : Colors.white,
+              color: context.tBg(isSelected ? Colors.green.shade50 : Colors.white),
               borderRadius: BorderRadius.circular(context.borderRadius),
               border: Border.all(
-                color: isSelected ? Colors.green.shade400 : Colors.grey.shade200,
+                color: context.tLine(isSelected ? Colors.green.shade400 : Colors.grey.shade200),
                 width: isSelected ? 1.5 : 1,
               ),
               boxShadow: [
@@ -280,12 +281,12 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                 Container(
                   padding: EdgeInsets.all(context.gapSmall),
                   decoration: BoxDecoration(
-                    color: service.iconBgColor,
+                    color: context.tBg(service.iconBgColor),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
                     service.serviceIcon,
-                    color: service.iconColor,
+                    color: context.tFg(service.iconColor),
                     size: 26,
                   ),
                 ),
@@ -307,7 +308,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                       Text(
                         service.displaySubtitle,
                         style: TextStyle(
-                          color: Colors.grey.shade600,
+                          color: context.tFg(Colors.grey.shade600),
                           fontSize: context.bodySmall,
                         ),
                       ),
@@ -320,14 +321,14 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
+                            color: context.tBg(Colors.grey.shade100),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             '${service.origin} → ${service.destination}',
                             style: TextStyle(
                               fontSize: context.labelSmall,
-                              color: Colors.grey.shade600,
+                              color: context.tFg(Colors.grey.shade600),
                             ),
                           ),
                         ),
@@ -345,9 +346,9 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: context.bodyLarge,
-                        color: service.isFree
+                        color: context.tFg(service.isFree
                             ? Colors.green.shade700
-                            : Colors.black87,
+                            : Colors.black87),
                       ),
                     ),
                     SizedBox(height: context.gapSmall / 2),
@@ -360,18 +361,18 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: isSelected
+                            color: context.tLine(isSelected
                                 ? Colors.green.shade600
-                                : Colors.grey.shade400,
+                                : Colors.grey.shade400),
                             width: 2,
                           ),
-                          color: isSelected ? Colors.green : Colors.transparent,
+                          color: context.tBg(isSelected ? Colors.green : Colors.transparent),
                         ),
                         child: isSelected
                             ? Icon(
                           Icons.check,
                           size: 16,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         )
                             : null,
                       ),
@@ -402,9 +403,9 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
       ),
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.green.shade50,
+        color: context.tBg(Colors.green.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.green.shade200),
+        border: Border.all(color: context.tLine(Colors.green.shade200)),
       ),
       child: Column(
         children: [
@@ -412,7 +413,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
             children: [
               Icon(
                 Icons.shopping_bag,
-                color: Colors.green.shade600,
+                color: context.tFg(Colors.green.shade600),
                 size: 20,
               ),
               SizedBox(width: context.gapSmall),
@@ -421,7 +422,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: context.bodyMedium,
-                  color: Colors.green.shade800,
+                  color: context.tFg(Colors.green.shade800),
                 ),
               ),
             ],
@@ -434,7 +435,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                 'Total:',
                 style: TextStyle(
                   fontSize: context.bodyMedium,
-                  color: Colors.green.shade700,
+                  color: context.tFg(Colors.green.shade700),
                 ),
               ),
               Text(
@@ -445,7 +446,7 @@ class _SpecialServiceScreenState extends State<SpecialServiceScreen> {
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: context.bodyLarge,
-                  color: Colors.green.shade800,
+                  color: context.tFg(Colors.green.shade800),
                 ),
               ),
             ],

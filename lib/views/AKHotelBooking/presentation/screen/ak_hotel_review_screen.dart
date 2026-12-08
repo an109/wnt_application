@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 
@@ -53,7 +54,7 @@ class AkHotelReviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -73,14 +74,14 @@ class AkHotelReviewScreen extends StatelessWidget {
                       width: double.infinity,
                       padding: EdgeInsets.all(context.w(14)),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF6F7FB),
+                        color: context.tBg(const Color(0xFFF6F7FB)),
                         borderRadius: BorderRadius.circular(context.r(10)),
                       ),
                       child: Text(
                         _hasGuestReview
                             ? 'This property\'s booking partner provides only an overall rating — individual guest reviews aren\'t available yet.'
                             : 'This property\'s booking partner hasn\'t provided guest reviews yet — the rating above reflects the hotel\'s own star classification.',
-                        style: TextStyle(fontSize: context.fs(12.5), color: _muted, height: 1.5),
+                        style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted), height: 1.5),
                       ),
                     ),
                   ],
@@ -97,7 +98,7 @@ class AkHotelReviewScreen extends StatelessWidget {
     return Container(
       height: context.h(90),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: context.r(10), offset: Offset(0, context.h(2))),
         ],
@@ -114,13 +115,13 @@ class AkHotelReviewScreen extends StatelessWidget {
                 'assets/NewIcons/arrowBack.png',
                 width: context.w(18),
                 height: context.h(18),
-                color: AppColors.black,
+                color: context.tFg(AppColors.black),
               ),
             ),
             SizedBox(width: context.gapLarge),
             Text(
               'Rating & Review',
-              style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: _navy),
+              style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
             ),
           ],
         ),
@@ -138,8 +139,8 @@ class AkHotelReviewScreen extends StatelessWidget {
             width: context.w(96),
             padding: EdgeInsets.symmetric(vertical: context.h(18)),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF17B4EF), Color(0xFF0E86C9)],
+              gradient: LinearGradient(
+                colors: [context.tBg(Color(0xFF17B4EF)), context.tBg(Color(0xFF0E86C9))],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -150,12 +151,12 @@ class AkHotelReviewScreen extends StatelessWidget {
               children: [
                 Text(
                   rating.toStringAsFixed(1),
-                  style: TextStyle(fontSize: context.fs(26), fontWeight: FontWeight.w800, color: Colors.white),
+                  style: TextStyle(fontSize: context.fs(26), fontWeight: FontWeight.w800, color: context.tFg(Colors.white)),
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
                   _sentimentLabel,
-                  style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: 0.4),
+                  style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: context.tFg(Colors.white), letterSpacing: 0.4),
                 ),
               ],
             ),
@@ -167,18 +168,18 @@ class AkHotelReviewScreen extends StatelessWidget {
               children: [
                 Text(
                   _hasGuestReview ? 'Overall guest sentiment' : 'Hotel star classification',
-                  style: TextStyle(fontSize: context.fs(13), color: _muted),
+                  style: TextStyle(fontSize: context.fs(13), color: context.tFg(_muted)),
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
                   _hasGuestReview ? '$reviewCount User Rating${reviewCount == 1 ? '' : 's'}' : '${rating.toStringAsFixed(0)}-Star Hotel',
-                  style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _navy),
+                  style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                 ),
                 SizedBox(height: context.h(6)),
                 Row(
                   children: List.generate(
                     5,
-                    (i) => Icon(_starIcon(i), color: Colors.amber, size: context.w(18)),
+                    (i) => Icon(_starIcon(i), color: context.tFg(Colors.amber), size: context.w(18)),
                   ),
                 ),
               ],

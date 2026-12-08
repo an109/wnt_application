@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -76,10 +78,10 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: context.tPage(_pageBg),
       appBar: AppBar(
         title: const WanderNovaLogo(scaleFactor: 0.6),
-        backgroundColor: _pageBg,
+        backgroundColor: context.tPage(_pageBg),
         elevation: 0,
         actions: [
           Padding(
@@ -100,7 +102,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.red,
+                backgroundColor: context.tBg(Colors.red),
               ),
             );
           }
@@ -114,7 +116,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.error_outline,
-                      size: context.w(56), color: Colors.red),
+                      size: context.w(56), color: context.tFg(Colors.red)),
                   SizedBox(height: context.h(16)),
                   Text(
                     'Error: ${state.message}',
@@ -186,7 +188,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
         context.responsivePadding.right,
         context.gapMedium,
       ),
-      color: _pageBg,
+      color: context.tBg(_pageBg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -195,7 +197,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w800,
-              color: _navy,
+              color: context.tFg(_navy),
               height: 1.15,
             ),
             maxLines: 3,
@@ -230,14 +232,14 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.location_on, size: context.w(16), color: _muted),
+              Icon(Icons.location_on, size: context.w(16), color: context.tFg(_muted)),
               SizedBox(width: context.w(8)),
               Expanded(
                 child: Text(
                   hotel.address,
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: _muted,
+                    color: context.tFg(_muted),
                     height: 1.35,
                     fontWeight: FontWeight.w600,
                   ),
@@ -257,7 +259,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
       children: List.generate(5, (index) {
         return Icon(
           index < rating ? Icons.star : Icons.star_border,
-          color: Colors.amber,
+          color: context.tFg(Colors.amber),
           size: context.w(15),
         );
       }),
@@ -265,12 +267,12 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
   }
 
   Widget _buildBookingInfo() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border.withValues(alpha: 0.5), width: 0.6),
+        border: Border.all(color: context.tLine(_border.withValues(alpha: 0.5)), width: 0.6),
         boxShadow: [
           BoxShadow(
             color: _navy.withValues(alpha: 0.05),
@@ -314,19 +316,19 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                     width: 0.6,
                     height: context.h(34),
                     margin: EdgeInsets.symmetric(horizontal: context.w(4)),
-                    color: _border.withValues(alpha: 0.5),
+                    color: context.tBg(_border.withValues(alpha: 0.5)),
                   ),
               ],
             ],
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _buildTabs() {
     return Container(
-      color: _pageBg,
+      color: context.tBg(_pageBg),
       padding: EdgeInsets.symmetric(
         horizontal: context.w(12),
         vertical: context.h(10),
@@ -357,10 +359,10 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                     vertical: context.h(9),
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected ? _blue : Colors.white,
+                    color: context.tBg(isSelected ? _blue : Colors.white),
                     borderRadius: BorderRadius.circular(context.r(12)),
                     border: Border.all(
-                      color: isSelected ? _blue : _border,
+                      color: context.tLine(isSelected ? _blue : _border),
                     ),
                     boxShadow: isSelected
                         ? [
@@ -377,7 +379,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w700,
-                      color: isSelected ? Colors.white : _muted,
+                      color: context.tFg(isSelected ? Colors.white : _muted),
                     ),
                   ),
                 ),
@@ -432,11 +434,11 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.location_off, size: context.w(44), color: Colors.grey[400]),
+            Icon(Icons.location_off, size: context.w(44), color: context.tFg(Colors.grey[400]!)),
             SizedBox(height: context.h(8)),
             Text(
               'Location not available',
-              style: TextStyle(color: Colors.grey[600]),
+              style: TextStyle(color: context.tFg(Colors.grey[600]!)),
             ),
           ],
         ),
@@ -445,7 +447,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
 
     return Container(
       padding: context.responsivePadding,
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -461,7 +463,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
             height: context.h(220),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.grey[200],
+              color: context.tBg(Colors.grey[200]!),
               borderRadius: BorderRadius.circular(context.r(12)),
               boxShadow: [
                 BoxShadow(
@@ -509,7 +511,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                       errorBuilder: (context, error, stackTrace) {
                         // Fallback to grey background if image fails to load
                         return Container(
-                          color: Colors.grey.shade200,
+                          color: context.tBg(Colors.grey.shade200),
                           child: Center(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -517,13 +519,13 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                                 Icon(
                                   Icons.map,
                                   size: context.w(48),
-                                  color: Colors.grey[400],
+                                  color: context.tFg(Colors.grey[400]!),
                                 ),
                                 SizedBox(height: context.h(8)),
                                 Text(
                                   'Map View',
                                   style: TextStyle(
-                                    color: Colors.grey[500],
+                                    color: context.tFg(Colors.grey[500]!),
                                     fontSize: context.fs(12),
                                   ),
                                 ),
@@ -565,7 +567,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                           vertical: context.h(5),
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.6),
+                          color: context.tBg(Colors.black.withValues(alpha: 0.6)),
                           borderRadius: BorderRadius.circular(context.r(6)),
                         ),
                         child: Row(
@@ -574,13 +576,13 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                             Icon(
                               Icons.open_in_new,
                               size: context.w(14),
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                             ),
                             SizedBox(width: context.w(4)),
                             Text(
                               'Open in Maps',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                                 fontSize: context.fs(10),
                                 fontWeight: FontWeight.w500,
                               ),
@@ -597,13 +599,13 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
           SizedBox(height: context.h(12)),
           Row(
             children: [
-              Icon(Icons.location_on, size: context.w(16), color: Colors.red[400]),
+              Icon(Icons.location_on, size: context.w(16), color: context.tFg(Colors.red[400]!)),
               SizedBox(width: context.w(4)),
               Expanded(
                 child: Text(
                   _cachedAddress ?? '',
                   style: TextStyle(
-                    color: Colors.grey[700],
+                    color: context.tFg(Colors.grey[700]!),
                     fontSize: context.sp(14),
                   ),
                 ),
@@ -673,7 +675,7 @@ class _BookingInfoItem extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: context.fs(10),
-              color: _HotelDetailsScreenState._muted,
+              color: context.tFg(_HotelDetailsScreenState._muted),
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -684,7 +686,7 @@ class _BookingInfoItem extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: context.fs(13),
-              color: _HotelDetailsScreenState._navy,
+              color: context.tFg(_HotelDetailsScreenState._navy),
               fontWeight: FontWeight.w800,
               height: 1.2,
             ),

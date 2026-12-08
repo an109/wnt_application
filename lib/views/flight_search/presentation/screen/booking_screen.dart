@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
@@ -35,6 +36,7 @@ import '../../../AKCreateItinerary/presentation/bloc/AKCreateItinerary_state.dar
 import '../../../flight_payment/presentation/screen/ak_trip_review_screen.dart';
 import 'seat_addons_screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class FlightRouteSegment {
   final String from;
   final String to;
@@ -540,10 +542,10 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           ),
           elevation: 0,
           backgroundColor: Colors.transparent,
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(20), child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
@@ -573,7 +575,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.titleLarge,
                     fontWeight: FontWeight.w700,
-                    color: _navy,
+                    color: context.tFg(_navy),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -582,7 +584,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.bodyLarge,
                     fontWeight: FontWeight.w600,
-                    color: Colors.green.shade700,
+                    color: context.tFg(Colors.green.shade700),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -590,7 +592,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   'Code: $promoCode',
                   style: TextStyle(
                     fontSize: context.bodyMedium,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -601,8 +603,8 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   child: ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _blue,
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(_blue),
+                      foregroundColor: context.tFg(Colors.white),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -619,7 +621,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 ),
               ],
             ),
-          ),
+          )),
         );
       },
     );
@@ -630,7 +632,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red,
+        backgroundColor: context.tBg(Colors.red),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -931,18 +933,18 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             decoration: InputDecoration(
               hintText: 'ENTER COUPON CODE',
               hintStyle: TextStyle(
-                  fontSize: context.bodySmall, color: Colors.grey.shade400),
+                  fontSize: context.bodySmall, color: context.tFg(Colors.grey.shade400)),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: BorderSide(color: Colors.grey.shade300),
+                borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: BorderSide(color: Colors.grey.shade300),
+                borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: const BorderSide(color: _blue, width: 2),
+                borderSide:  BorderSide(color: context.tLine(_blue), width: 2),
               ),
               contentPadding: EdgeInsets.symmetric(
                   horizontal: context.w(12), vertical: context.h(12)),
@@ -956,8 +958,8 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           child: ElevatedButton(
             onPressed: _applyPromoCode,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.AppBlue,
-              foregroundColor: Colors.white,
+              backgroundColor: context.tBg(AppColors.AppBlue),
+              foregroundColor: context.tFg(Colors.white),
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(8))),
@@ -981,7 +983,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
         BlocProvider<AkCreateItineraryBloc>.value(value: _createItineraryBloc),
       ],
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SingleChildScrollView(
           controller: _scrollController,
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
@@ -1109,10 +1111,10 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
       padding: EdgeInsets.only(bottom: context.h(24)),
       decoration: BoxDecoration(
         // Figma: linear-gradient(-76.78deg, #FFFFFF 25%, #80DAFF 182%)
-        gradient: const LinearGradient(
+        gradient:  LinearGradient(
           begin: Alignment(-1, 1),
           end: Alignment(1, -1),
-          colors: [Color(0xFF80DAFF), Color(0xFFFFFFFF)],
+          colors: [context.tBg(Color(0xFF80DAFF)), context.tBg(Color(0xFFFFFFFF))],
           stops: [0.0, 0.85],
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.r(24))),
@@ -1134,7 +1136,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       'assets/NewIcons/arrowBack.png',
                       width: context.w(18),
                       height: context.h(18),
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                   SizedBox(width: context.w(12)),
@@ -1144,14 +1146,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                         fontSize: context.fs(16),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                   SizedBox(width: context.w(8)),
-                  Icon(Icons.share, size: context.w(18), color: Colors.black),
+                  Icon(Icons.share, size: context.w(18), color: context.tFg(Colors.black)),
                 ],
               ),
             ),
@@ -1190,11 +1192,11 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
     String endpoint(String code, String terminal) =>
         terminal.trim().isEmpty ? code : '$code, Terminal ${terminal.trim()}';
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
@@ -1203,8 +1205,8 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           // ---- airline row ----
           Container(
             padding: EdgeInsets.only(top: context.h(16), bottom: context.h(17)),
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: _hairline)),
+            decoration:  BoxDecoration(
+              border: Border(bottom: BorderSide(color: context.tLine(_hairline))),
             ),
             child: Row(
               children: [
@@ -1233,7 +1235,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(14),
                                 fontWeight: FontWeight.w700,
-                                color: Colors.black,
+                                color: context.tFg(Colors.black),
                               ),
                             ),
                           ),
@@ -1243,7 +1245,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                             style: TextStyle(
                               fontSize: context.fs(14),
                               fontWeight: FontWeight.w500,
-                              color: _muted,
+                              color: context.tFg(_muted),
                               height: 1.43,
                             ),
                           ),
@@ -1254,7 +1256,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                           aircraft,
                           style: TextStyle(
                             fontSize: context.fs(12),
-                            color: _muted,
+                            color: context.tFg(_muted),
                             height: 1.33,
                           ),
                         ),
@@ -1266,7 +1268,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(4)),
                     decoration: BoxDecoration(
-                      color: _pri.withValues(alpha: 0.04),
+                      color: context.tBg(_pri.withValues(alpha: 0.04)),
                       borderRadius: BorderRadius.circular(context.r(999)),
                     ),
                     child: Text(
@@ -1275,7 +1277,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w700,
-                        color: _pri,
+                        color: context.tFg(_pri),
                         letterSpacing: 0.6,
                       ),
                     ),
@@ -1304,7 +1306,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.schedule_rounded, size: context.w(11.6), color: _muted),
+                          Icon(Icons.schedule_rounded, size: context.w(11.6), color: context.tFg(_muted)),
                           SizedBox(width: context.w(4)),
                           Flexible(
                             child: Text(
@@ -1318,7 +1320,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                               style: TextStyle(
                                 fontSize: context.fs(10),
                                 fontWeight: FontWeight.w700,
-                                color: _muted,
+                                color: context.tFg(_muted),
                                 height: 1.5,
                               ),
                             ),
@@ -1331,7 +1333,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            Container(height: 1, color: _pri),
+                            Container(height: 1, color: context.tBg(_pri)),
                             Align(
                               alignment: Alignment.centerLeft,
                               child: _dot(context),
@@ -1351,7 +1353,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: _muted,
+                          color: context.tFg(_muted),
                           letterSpacing: 1,
                           height: 1.5,
                         ),
@@ -1371,7 +1373,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   String _getFullCabinName(String code) {
@@ -1392,7 +1394,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
   Widget _dot(BuildContext context) => Container(
     width: context.w(8),
     height: context.w(8),
-    decoration: const BoxDecoration(color: _pri, shape: BoxShape.circle),
+    decoration:  BoxDecoration(color: context.tBg(_pri), shape: BoxShape.circle),
   );
 
   Widget _buildEndpointColumn(
@@ -1411,19 +1413,19 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w700,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         SizedBox(height: context.h(2)),
         if (date.isNotEmpty)
           Text(
             date,
-            style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w500, color: _muted),
+            style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w500, color: context.tFg(_muted)),
           ),
         SizedBox(height: context.h(2)),
         Text(
           place,
-          style: TextStyle(fontSize: context.fs(10), color: _muted),
+          style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted)),
         ),
       ],
     );
@@ -1470,16 +1472,16 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               alignment: Alignment.center,
               padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(4)),
               decoration: BoxDecoration(
-                color: active ? const Color(0xFF0066CB).withValues(alpha: 0.04) : Colors.white,
+                color: context.tBg(active ? const Color(0xFF0066CB).withValues(alpha: 0.04) : Colors.white),
                 borderRadius: BorderRadius.circular(context.r(6)),
-                border: Border.all(color: active ? _pri : _stroke, width: 0.5),
+                border: Border.all(color: context.tLine(active ? _pri : _stroke), width: 0.5),
               ),
               child: Text(
                 sections[i].label,
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: active ? FontWeight.w500 : FontWeight.w400,
-                  color: active ? _pri : _muted,
+                  color: context.tFg(active ? _pri : _muted),
                 ),
               ),
             ),
@@ -1500,7 +1502,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
               letterSpacing: -0.45,
             ),
           ),
@@ -1510,7 +1512,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: _muted,
+                color: context.tFg(_muted),
                 height: 1.33,
               ),
             ),
@@ -1531,13 +1533,13 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
         _sectionTitle(context, 'Traveller Details'),
         // trailing: '0/${widget.travellerCount} Added'),
         SizedBox(height: context.h(16)),
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(context.w(16)),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.r(12)),
-            border: Border.all(color: _stroke, width: 0.5),
+            border: Border.all(color: context.tLine(_stroke), width: 0.5),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.05),
@@ -1574,7 +1576,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               );
             },
           ),
-        ),
+        )),
       ],
     );
   }
@@ -1638,7 +1640,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w600,
-                          color: _pri,
+                          color: context.tFg(_pri),
                         ),
                       ),
                       SizedBox(width: context.w(4)),
@@ -1647,7 +1649,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                             ? Icons.keyboard_arrow_up_rounded
                             : Icons.keyboard_arrow_down_rounded,
                         size: context.w(14),
-                        color: _pri,
+                        color: context.tFg(_pri),
                       ),
                     ],
                   ),
@@ -1681,14 +1683,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
         ? promo.description
         : 'Apply this code to get $offLabel on your booking.'));
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(20)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: Border.all(
-          color: isApplied ? _pri : _stroke,
+          color: context.tLine(isApplied ? _pri : _stroke),
           width: isApplied ? 1 : 0.5,
         ),
         boxShadow: [
@@ -1723,7 +1725,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                     letterSpacing: -0.4,
                   ),
                 ),
@@ -1734,7 +1736,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 style: TextStyle(
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w600,
-                  color: _pri,
+                  color: context.tFg(_pri),
                   height: 1.56,
                 ),
               ),
@@ -1745,14 +1747,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             body,
             style: TextStyle(
                 fontSize: ! eligible ? context.fs(13): context.fs(12),
-                color: !eligible ? Colors.red : _muted),
+                color: context.tFg(!eligible ? Colors.red : _muted)),
           ),
           SizedBox(height: context.h(11)),
           Container(
             width: double.infinity,
             padding: EdgeInsets.only(top: context.h(12.5)),
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: _stroke, width: 0.5)),
+            decoration:  BoxDecoration(
+              border: Border(top: BorderSide(color: context.tLine(_stroke), width: 0.5)),
             ),
             child: Align(
               alignment: Alignment.centerRight,
@@ -1773,9 +1775,9 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w800,
-                    color: isApplied
+                    color: context.tFg(isApplied
                         ? const Color(0xFFFF383C)
-                        : (eligible ? _pri : _muted),
+                        : (eligible ? _pri : _muted)),
                     letterSpacing: 0.7,
                   ),
                 ),
@@ -1784,7 +1786,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   /// One bank/card offer, styled like [_buildOfferCard]. Applying only records
@@ -1802,14 +1804,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 ? offer.displayText
                 : 'Pay by card with $bank card to get this offer.');
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(20)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: Border.all(
-          color: isApplied ? _pri : _stroke,
+          color: context.tLine(isApplied ? _pri : _stroke),
           width: isApplied ? 1 : 0.5,
         ),
         boxShadow: [
@@ -1839,7 +1841,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                     letterSpacing: -0.4,
                   ),
                 ),
@@ -1849,7 +1851,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 padding: EdgeInsets.symmetric(
                     horizontal: context.w(8), vertical: context.h(3)),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECFDF5),
+                  color: context.tBg(Color(0xFFECFDF5)),
                   borderRadius: BorderRadius.circular(context.r(6)),
                 ),
                 child: Text(
@@ -1857,7 +1859,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF16A34A),
+                    color: context.tFg(Color(0xFF16A34A)),
                   ),
                 ),
               ),
@@ -1868,15 +1870,15 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             body,
             style: TextStyle(
               fontSize: below ? context.fs(13) : context.fs(12),
-              color: below ? Colors.red : _muted,
+              color: context.tFg(below ? Colors.red : _muted),
             ),
           ),
           SizedBox(height: context.h(11)),
           Container(
             width: double.infinity,
             padding: EdgeInsets.only(top: context.h(12.5)),
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: _stroke, width: 0.5)),
+            decoration:  BoxDecoration(
+              border: Border(top: BorderSide(color: context.tLine(_stroke), width: 0.5)),
             ),
             child: Align(
               alignment: Alignment.centerRight,
@@ -1894,9 +1896,9 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w800,
-                    color: isApplied
+                    color: context.tFg(isApplied
                         ? const Color(0xFFFF383C)
-                        : (below ? _muted : _pri),
+                        : (below ? _muted : _pri)),
                     letterSpacing: 0.7,
                   ),
                 ),
@@ -1905,7 +1907,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   // ---------------------------------------------------------------------------
@@ -1947,10 +1949,10 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           width: double.infinity,
           padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(24)),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient:  LinearGradient(
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
-              colors: [Colors.white, Color(0xFF80DAFF)],
+              colors: [context.tBg(Colors.white), context.tBg(Color(0xFF80DAFF))],
               stops: [0.1, 1.0],
             ),
             borderRadius: BorderRadius.circular(context.r(12)),
@@ -1961,18 +1963,18 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.health_and_safety_rounded, size: context.w(56), color: _pri),
+                  Icon(Icons.health_and_safety_rounded, size: context.w(56), color: context.tFg(_pri)),
                   SizedBox(width: context.w(12)),
                   Expanded(
                     child: Text.rich(
                       TextSpan(children: [
                         TextSpan(
                           text: 'International ',
-                          style: TextStyle(color: const Color(0xFF0B9D9D), fontSize: context.fs(18)),
+                          style: TextStyle(color: context.tFg(Color(0xFF0B9D9D)), fontSize: context.fs(18)),
                         ),
                         TextSpan(
                           text: 'Travel + Medical Insurance',
-                          style: TextStyle(color: Colors.black, fontSize: context.fs(18)),
+                          style: TextStyle(color: context.tFg(Colors.black), fontSize: context.fs(18)),
                         ),
                       ]),
                       style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: -0.45),
@@ -1989,13 +1991,13 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   separatorBuilder: (_, __) => SizedBox(width: context.w(12)),
                   itemBuilder: (context, i) {
                     final b = benefits[i];
-                    return Container(
+                    return GlassCard(borderRadius: BorderRadius.circular(context.r(16)), child: Container(
                       width: context.w(160),
                       padding: EdgeInsets.all(context.w(16)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(context.r(16)),
-                        border: Border.all(color: _hairline),
+                        border: Border.all(color: context.tLine(_hairline)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.05),
@@ -2013,10 +2015,10 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                             height: context.w(40),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: b.bg,
+                              color: context.tBg(b.bg),
                               borderRadius: BorderRadius.circular(context.r(12)),
                             ),
-                            child: Icon(b.icon, size: context.w(20), color: b.fg),
+                            child: Icon(b.icon, size: context.w(20), color: context.tFg(b.fg)),
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2029,7 +2031,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(12),
                                   fontWeight: FontWeight.w500,
-                                  color: const Color(0xFF64748B),
+                                  color: context.tFg(Color(0xFF64748B)),
                                 ),
                               ),
                               Text(
@@ -2037,14 +2039,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(18),
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF0F172A),
+                                  color: context.tFg(Color(0xFF0F172A)),
                                 ),
                               ),
                             ],
                           ),
                         ],
                       ),
-                    );
+                    ));
                   },
                 ),
               ),
@@ -2059,7 +2061,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(context.r(8)),
-                    border: Border.all(color: _sec),
+                    border: Border.all(color: context.tLine(_sec)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -2069,11 +2071,11 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
-                          color: _sec,
+                          color: context.tFg(_sec),
                         ),
                       ),
                       SizedBox(width: context.w(4)),
-                      Icon(Icons.arrow_forward_rounded, size: context.w(20), color: _sec),
+                      Icon(Icons.arrow_forward_rounded, size: context.w(20), color: context.tFg(_sec)),
                     ],
                   ),
                 ),
@@ -2096,14 +2098,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
 
     Widget bagRow(IconData icon, String label, String value) => Row(
       children: [
-        Icon(icon, size: context.w(13), color: AppColors.black),
+        Icon(icon, size: context.w(13), color: context.tFg(AppColors.black)),
         SizedBox(width: context.w(8)),
-        Text(label, style: TextStyle(fontSize: context.fs(10), color: _muted)),
+        Text(label, style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted))),
         SizedBox(width: context.w(8)),
         Text.rich(
           TextSpan(children: [
-            TextSpan(text: value, style: const TextStyle(color: Colors.black)),
-            TextSpan(text: ' /adult', style: TextStyle(color: _muted)),
+            TextSpan(text: value, style:  TextStyle(color: context.tFg(Colors.black))),
+            TextSpan(text: ' /adult', style: TextStyle(color: context.tFg(_muted))),
           ]),
           style: TextStyle(fontSize: context.fs(10)),
         ),
@@ -2120,7 +2122,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             child: Container(
               width: context.w(2),
               height: context.w(2),
-              decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+              decoration:  BoxDecoration(color: context.tBg(Colors.black), shape: BoxShape.circle),
             ),
           ),
           SizedBox(width: context.w(6)),
@@ -2129,9 +2131,9 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               TextSpan(children: [
                 TextSpan(
                   text: bold,
-                  style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black),
+                  style:  TextStyle(fontWeight: FontWeight.w600, color: context.tFg(Colors.black)),
                 ),
-                TextSpan(text: rest, style: TextStyle(color: _muted)),
+                TextSpan(text: rest, style: TextStyle(color: context.tFg(_muted))),
               ]),
               style: TextStyle(fontSize: context.fs(8)),
             ),
@@ -2146,13 +2148,13 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
       children: [
         _sectionTitle(context, 'Booking Policies'),
         SizedBox(height: context.h(16)),
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(context.w(12)),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.r(12)),
-            border: Border.all(color: _stroke, width: 0.5),
+            border: Border.all(color: context.tLine(_stroke), width: 0.5),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2172,7 +2174,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 decoration: BoxDecoration(
                   border: Border(
                     top: BorderSide(
-                      color: baggage != null ? _stroke : Colors.transparent,
+                      color: context.tLine(baggage != null ? _stroke : Colors.transparent),
                       width: 0.5,
                     ),
                   ),
@@ -2185,7 +2187,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                     bullet(
@@ -2237,7 +2239,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               // ),
             ],
           ),
-        ),
+        )),
       ],
     );
   }
@@ -2265,7 +2267,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
         height: context.h(80),
         padding: EdgeInsets.symmetric(horizontal: context.w(19), vertical: context.h(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           // borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.r(24))),
           boxShadow: [
             BoxShadow(
@@ -2298,14 +2300,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                             style: TextStyle(
                               fontSize: context.fs(24),
                               fontWeight: FontWeight.w800,
-                              color: Colors.black,
+                              color: context.tFg(Colors.black),
                               letterSpacing: -0.6,
                               height: 1.33,
                             ),
                           ),
                         ),
                         SizedBox(width: context.w(4)),
-                        Icon(Icons.info, size: context.w(12), color: AppColors.subhead),
+                        Icon(Icons.info, size: context.w(12), color: context.tFg(AppColors.subhead)),
                       ],
                     ),
                     Text(
@@ -2313,7 +2315,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       style: TextStyle(
                         fontSize: context.fs(9),
                         fontWeight: FontWeight.w700,
-                        color: AppColors.subhead,
+                        color: context.tFg(AppColors.subhead),
                       ),
                     ),
                   ],
@@ -2327,7 +2329,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               child: ElevatedButton(
                 onPressed: _submittingItinerary ? null : _validateAndProceed,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _sec,
+                  backgroundColor: context.tBg(_sec),
                   disabledBackgroundColor: _sec.withValues(alpha: 0.6),
                   elevation: 0,
                   padding: EdgeInsets.zero,
@@ -2339,15 +2341,15 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                     ? SizedBox(
                   width: context.w(18),
                   height: context.w(18),
-                  child: const CircularProgressIndicator(
-                      strokeWidth: 2, color: Colors.white),
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: context.tFg(Colors.white)),
                 )
                     : Text(
                   'CONTINUE',
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -2457,18 +2459,18 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
         width: double.infinity,
         padding: EdgeInsets.all(context.w(10)),
         decoration: BoxDecoration(
-          color: const Color(0xffFFF7E6),
+          color: context.tBg(Color(0xffFFF7E6)),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: const Color(0xffFACC15)),
+          border: Border.all(color: context.tLine(Color(0xffFACC15))),
         ),
         child: Row(
           children: [
-            Icon(Icons.info_outline, color: const Color(0xffB45309), size: context.w(14)),
+            Icon(Icons.info_outline, color: context.tFg(Color(0xffB45309)), size: context.w(14)),
             SizedBox(width: context.w(6)),
             Expanded(
               child: Text(
                 "Couldn't verify required travel documents — showing default requirements.",
-                style: TextStyle(color: const Color(0xffB45309), fontSize: context.fs(10), fontWeight: FontWeight.w700),
+                style: TextStyle(color: context.tFg(Color(0xffB45309)), fontSize: context.fs(10), fontWeight: FontWeight.w700),
               ),
             ),
             TextButton(
@@ -2492,12 +2494,12 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
       );
     }
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(8), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
         boxShadow: [
           BoxShadow(
             color: _navy.withValues(alpha: 0.06),
@@ -2511,14 +2513,14 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.receipt_long, color: _blue, size: context.iconMedium),
+              Icon(Icons.receipt_long, color: context.tFg(_blue), size: context.iconMedium),
               SizedBox(width: context.gapSmall),
               Text(
                 'Fare Breakdown',
                 style: TextStyle(
                   fontSize: context.titleMedium,
                   fontWeight: FontWeight.bold,
-                  color: _navy,
+                  color: context.tFg(_navy),
                 ),
               ),
             ],
@@ -2562,7 +2564,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 isDiscount: true,
               ),
             ],
-            Divider(height: context.gapLarge, color: Colors.grey.shade200),
+            Divider(height: context.gapLarge, color: context.tLine(Colors.grey.shade200)),
             _fareRow(
               context,
               'Total Fare',
@@ -2588,7 +2590,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             Text(
               '*Final price will be confirmed after booking',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
                 fontSize: context.labelSmall,
                 fontStyle: FontStyle.italic,
               ),
@@ -2596,7 +2598,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _fareRow(
@@ -2614,7 +2616,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           style: TextStyle(
             fontSize: isTotal ? context.bodyLarge : context.bodyMedium,
             fontWeight: isTotal ? FontWeight.bold : FontWeight.w500,
-            color: isDiscount ? Colors.green.shade700 : (isTotal ? _navy : Colors.grey.shade700),
+            color: context.tFg(isDiscount ? Colors.green.shade700 : (isTotal ? _navy : Colors.grey.shade700)),
           ),
         ),
         Text(
@@ -2622,7 +2624,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
           style: TextStyle(
             fontSize: isTotal ? context.bodyLarge : context.bodyMedium,
             fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
-            color: isDiscount ? Colors.green.shade700 : (isTotal ? _blue : _navy),
+            color: context.tFg(isDiscount ? Colors.green.shade700 : (isTotal ? _blue : _navy)),
           ),
         ),
       ],
@@ -2633,15 +2635,15 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.orange.shade50,
+        color: context.tBg(Colors.orange.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.orange.shade200),
+        border: Border.all(color: context.tLine(Colors.orange.shade200)),
       ),
       child: Row(
         children: [
           Icon(
             Icons.warning_amber_rounded,
-            color: Colors.orange.shade700,
+            color: context.tFg(Colors.orange.shade700),
             size: context.iconMedium,
           ),
           SizedBox(width: context.gapMedium),
@@ -2649,7 +2651,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
             child: Text(
               message,
               style: TextStyle(
-                color: Colors.orange.shade800,
+                color: context.tFg(Colors.orange.shade800),
                 fontSize: context.bodyMedium,
               ),
             ),
@@ -2663,15 +2665,15 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF8E8),
+        color: context.tBg(Color(0xFFFFF8E8)),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.orange.shade200),
+        border: Border.all(color: context.tLine(Colors.orange.shade200)),
       ),
       child: Row(
         children: [
           Icon(
             Icons.info_outline,
-            color: Colors.orange.shade700,
+            color: context.tFg(Colors.orange.shade700),
             size: context.iconSmall,
           ),
           SizedBox(width: context.gapMedium),
@@ -2680,7 +2682,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
               "Login to auto-fill traveller details and manage your bookings easily.",
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: AppColors.subhead,
+                color: context.tFg(AppColors.subhead),
               ),
             ),
           ),
@@ -2691,7 +2693,7 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                 MaterialPageRoute(builder: (_) => const LoginSignupScreen()),
               );
             },
-            child: Text("Login", style: TextStyle(color: AppColors.AppBlue, fontSize: context.fs(12),),),
+            child: Text("Login", style: TextStyle(color: context.tFg(AppColors.AppBlue), fontSize: context.fs(12),),),
           ),
         ],
       ),

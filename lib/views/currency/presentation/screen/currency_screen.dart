@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/currency_converter.dart';
 import '../../../../UI_helper/responsive_layout.dart';
@@ -153,9 +155,9 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Could not change the currency. Please try again.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -170,7 +172,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
   Widget build(BuildContext context) {
     final visible = _visible;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -206,7 +208,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
   Widget _header(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -246,23 +248,23 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 onChanged: (v) => setState(() => _query = v),
                 style: TextStyle(
                   fontSize: context.fs(16),
-                  color: AppColors.navy,
+                  color: context.tFg(AppColors.navy),
                 ),
                 decoration: InputDecoration(
                   hintText: 'Search Currency',
                   hintStyle: TextStyle(
                     fontSize: context.fs(13),
-                    color: const Color(0xFF9AA4B2),
+                    color: context.tFg(const Color(0xFF9AA4B2)),
                   ),
                   isDense: true,
                   contentPadding: EdgeInsets.symmetric(
                     vertical: context.h(8),
                   ),
-                  enabledBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFFD9DEE5)),
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: context.tLine(Color(0xFFD9DEE5))),
                   ),
-                  focusedBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFFD9DEE5)),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: context.tLine(Color(0xFFD9DEE5))),
                   ),
                 ),
               ),
@@ -280,7 +282,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w500,
-                  color: AppColors.navy,
+                  color: context.tFg(AppColors.navy),
                 ),
               ),
             ),
@@ -305,7 +307,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
       onTap: onTap,
       child: Padding(
         padding: EdgeInsets.all(context.w(8)),
-        child: Icon(icon, size: context.w(18), color: AppColors.navy),
+        child: Icon(icon, size: context.w(18), color: context.tFg(AppColors.navy)),
       ),
     );
   }
@@ -323,13 +325,13 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         height: context.h(32),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: const Color(0xFFEAF6FD),
+          color: context.tBg(const Color(0xFFEAF6FD)),
           borderRadius: BorderRadius.circular(context.r(6)),
         ),
         child: Icon(
           Icons.my_location_rounded,
           size: context.w(18),
-          color: AppColors.AppBlue,
+          color: context.tFg(AppColors.AppBlue),
         ),
       ),
       title: 'Auto',
@@ -349,12 +351,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
   }
 
   Widget _flag(BuildContext context, String code) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
       width: context.w(46),
       height: context.h(32),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(6)),
       ),
       child: ClipRRect(
@@ -374,7 +376,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _card(
@@ -385,13 +387,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
     required String title,
     required String detail,
   }) {
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(12)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: Border.all(
-          color: selected ? AppColors.AppBlue : AppColors.lightsubhead,
+          color: context.tLine(selected ? AppColors.AppBlue : AppColors.lightsubhead),
           width: selected ? 1 : 0.5,
         ),
       ),
@@ -415,7 +416,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.navy,
+                    color: context.tFg(AppColors.navy),
                   ),
                 ),
               ),
@@ -429,7 +430,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.subhead,
+                    color: context.tFg(AppColors.subhead),
                   ),
                 ),
               ),
@@ -439,14 +440,14 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   'assets/NewIcons/tick.png',
                   width: context.w(24),
                   height: context.w(24),
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ],
             ],
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _empty(BuildContext context) {
@@ -459,7 +460,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
             Icon(
               Icons.search_off_rounded,
               size: context.w(40),
-              color: const Color(0xFFC6CDD6),
+              color: context.tFg(const Color(0xFFC6CDD6)),
             ),
             SizedBox(height: context.h(12)),
             Text(
@@ -467,7 +468,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.fs(14),
-                color: const Color(0xFF7A8798),
+                color: context.tFg(const Color(0xFF7A8798)),
               ),
             ),
           ],
@@ -487,7 +488,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         context.h(0),
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
@@ -501,8 +502,8 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         child: ElevatedButton(
           onPressed: _saving ? null : _save,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.OrangeColor,
-            foregroundColor: Colors.white,
+            backgroundColor: context.tBg(AppColors.OrangeColor),
+            foregroundColor: context.tFg(Colors.white),
             disabledBackgroundColor: AppColors.OrangeColor.withOpacity(0.6),
             disabledForegroundColor: Colors.white,
             elevation: 0,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../data/models/diy_models.dart';
@@ -63,7 +65,7 @@ class DiyItinerary extends StatelessWidget {
               vertical: context.h(4),
             ),
             decoration: BoxDecoration(
-              color: DiyTokens.blue,
+              color: context.tBg(DiyTokens.blue),
               borderRadius: BorderRadius.circular(context.r(20)),
             ),
             child: Text(
@@ -72,7 +74,7 @@ class DiyItinerary extends StatelessWidget {
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.6,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
           ),
@@ -85,7 +87,7 @@ class DiyItinerary extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w700,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ),
@@ -93,7 +95,7 @@ class DiyItinerary extends StatelessWidget {
             diyDayDate(day.date),
             style: TextStyle(
               fontSize: context.fs(11),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
         ],
@@ -125,15 +127,15 @@ class DiyItinerary extends StatelessWidget {
   Widget _shell(BuildContext context, {required Widget child}) {
     return Padding(
       padding: EdgeInsets.only(bottom: context.h(8)),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: DiyTokens.line),
+          border: Border.all(color: context.tLine(DiyTokens.line)),
         ),
         child: child,
-      ),
+      )),
     );
   }
 
@@ -142,14 +144,14 @@ class DiyItinerary extends StatelessWidget {
       context,
       child: Row(
         children: [
-          Icon(icon, size: context.w(17), color: DiyTokens.blue),
+          Icon(icon, size: context.w(17), color: context.tFg(DiyTokens.blue)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Text(
               row.title,
               style: TextStyle(
                 fontSize: context.fs(12.5),
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ),
@@ -171,7 +173,7 @@ class DiyItinerary extends StatelessWidget {
                     ? Icons.flight_takeoff_rounded
                     : Icons.flight_land_rounded,
                 size: context.w(17),
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
               SizedBox(width: context.w(10)),
               Expanded(
@@ -180,7 +182,7 @@ class DiyItinerary extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
               ),
@@ -199,18 +201,18 @@ class DiyItinerary extends StatelessWidget {
                       diyDuration(row.flightDurationMinutes),
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: context.h(3)),
-                      child: const Divider(height: 1, color: DiyTokens.line),
+                      child: Divider(height: 1, color: context.tLine(DiyTokens.line)),
                     ),
                     Text(
                       row.stops == 0 ? 'Non-stop' : '${row.stops} stop',
                       style: TextStyle(
                         fontSize: context.fs(10),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ],
@@ -229,7 +231,7 @@ class DiyItinerary extends StatelessWidget {
             ].where((s) => s.isNotEmpty).join(' · '),
             style: TextStyle(
               fontSize: context.fs(11),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
         ],
@@ -246,14 +248,14 @@ class DiyItinerary extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(15),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.navy,
+            color: context.tFg(DiyTokens.navy),
           ),
         ),
         Text(
           caption,
           style: TextStyle(
             fontSize: context.fs(10),
-            color: DiyTokens.labelGrey,
+            color: context.tFg(DiyTokens.labelGrey),
           ),
         ),
       ],
@@ -287,7 +289,7 @@ class DiyItinerary extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                     SizedBox(height: context.h(3)),
@@ -297,14 +299,14 @@ class DiyItinerary extends StatelessWidget {
                           Icon(
                             Icons.star_rounded,
                             size: context.w(13),
-                            color: const Color(0xFFFFC107),
+                            color: context.tFg(const Color(0xFFFFC107)),
                           ),
                           SizedBox(width: context.w(3)),
                           Text(
                             row.starRating,
                             style: TextStyle(
                               fontSize: context.fs(11),
-                              color: DiyTokens.subGrey,
+                              color: context.tFg(DiyTokens.subGrey),
                             ),
                           ),
                           SizedBox(width: context.w(8)),
@@ -316,7 +318,7 @@ class DiyItinerary extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: context.fs(11),
-                              color: DiyTokens.subGrey,
+                              color: context.tFg(DiyTokens.subGrey),
                             ),
                           ),
                         ),
@@ -334,7 +336,7 @@ class DiyItinerary extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: context.fs(10.5),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                   ],
@@ -367,7 +369,7 @@ class DiyItinerary extends StatelessWidget {
           Icon(
             Icons.local_activity_rounded,
             size: context.w(17),
-            color: DiyTokens.orange,
+            color: context.tFg(DiyTokens.orange),
           ),
           SizedBox(width: context.w(10)),
           Expanded(
@@ -379,7 +381,7 @@ class DiyItinerary extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(12.5),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 if (row.durationMinutes > 0 || row.complimentary)
@@ -391,7 +393,7 @@ class DiyItinerary extends StatelessWidget {
                     ].join(' · '),
                     style: TextStyle(
                       fontSize: context.fs(10.5),
-                      color: DiyTokens.subGrey,
+                      color: context.tFg(DiyTokens.subGrey),
                     ),
                   ),
               ],
@@ -406,7 +408,7 @@ class DiyItinerary extends StatelessWidget {
                 child: Icon(
                   Icons.delete_outline_rounded,
                   size: context.w(18),
-                  color: Colors.red.shade400,
+                  color: context.tFg(Colors.red.shade400),
                 ),
               ),
             ),
@@ -426,7 +428,7 @@ class DiyItinerary extends StatelessWidget {
               Icon(
                 Icons.photo_camera_back_rounded,
                 size: context.w(17),
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
               SizedBox(width: context.w(10)),
               Expanded(
@@ -435,7 +437,7 @@ class DiyItinerary extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(12.5),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
               ),
@@ -444,7 +446,7 @@ class DiyItinerary extends StatelessWidget {
                   diyDuration(row.durationMinutes),
                   style: TextStyle(
                     fontSize: context.fs(10.5),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
             ],
@@ -478,7 +480,7 @@ class DiyItinerary extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: context.fs(9.5),
-                              color: DiyTokens.subGrey,
+                              color: context.tFg(DiyTokens.subGrey),
                             ),
                           ),
                         ),
@@ -494,7 +496,7 @@ class DiyItinerary extends StatelessWidget {
               row.places,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
           ],
@@ -518,14 +520,14 @@ class DiyItinerary extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(context.r(20)),
-          border: Border.all(color: DiyTokens.blue),
+          border: Border.all(color: context.tLine(DiyTokens.blue)),
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: context.fs(11),
             fontWeight: FontWeight.w700,
-            color: DiyTokens.blue,
+            color: context.tFg(DiyTokens.blue),
           ),
         ),
       ),

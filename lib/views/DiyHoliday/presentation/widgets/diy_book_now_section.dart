@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -93,7 +95,7 @@ class _DiyBookNowSectionState extends State<DiyBookNowSection> {
                 style: TextStyle(
                   fontSize: context.fs(24),
                   fontWeight: FontWeight.w700,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
               SizedBox(height: context.h(2)),
@@ -101,7 +103,7 @@ class _DiyBookNowSectionState extends State<DiyBookNowSection> {
                 'Lock package price now to avoid price surge',
                 style: TextStyle(
                   fontSize: context.fs(12.5),
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
             ],
@@ -124,11 +126,21 @@ class _DiyBookNowSectionState extends State<DiyBookNowSection> {
                   width: context.w(104),
                   child: Column(
                     children: [
-                      ClipOval(
-                        child: DiyImage(
-                          url: destination.image,
-                          width: context.w(104),
-                          height: context.w(104),
+                      // Dark: round glass frame around the photo.
+                      SizedBox(
+                        width: context.w(104),
+                        height: context.w(104),
+                        child: GlassFrame.dark(
+                          context,
+                          radius: 48,
+                          rim: 4,
+                          child: ClipOval(
+                            child: DiyImage(
+                              url: destination.image,
+                              width: context.w(104),
+                              height: context.w(104),
+                            ),
+                          ),
                         ),
                       ),
                       SizedBox(height: context.h(7)),
@@ -139,7 +151,7 @@ class _DiyBookNowSectionState extends State<DiyBookNowSection> {
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w600,
-                          color: DiyTokens.navy,
+                          color: context.tFg(DiyTokens.navy),
                         ),
                       ),
                       Text(
@@ -148,7 +160,7 @@ class _DiyBookNowSectionState extends State<DiyBookNowSection> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.fs(10.5),
-                          color: DiyTokens.subGrey,
+                          color: context.tFg(DiyTokens.subGrey),
                         ),
                       ),
                     ],

@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/services/bank_offer_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 const Color _cardBg = Color(0xFFF7F8FC);
 const Color _borderColor = Color(0xFFE8EAF0);
 const Color _titleColor = Color(0xFF1A1D26);
@@ -101,9 +103,9 @@ class _BankOfferCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: _cardBg,
+        color: context.tBg(_cardBg),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _borderColor, width: 1),
+        border: Border.all(color: context.tLine(_borderColor), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -118,17 +120,17 @@ class _BankOfferCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
             width: context.w(42),
             height: context.w(42),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(10)),
-              border: Border.all(color: _borderColor, width: 0.5),
+              border: Border.all(color: context.tLine(_borderColor), width: 0.5),
             ),
             padding: EdgeInsets.all(context.w(6)),
             child: _buildLogo(context),
-          ),
+          )),
           SizedBox(width: context.w(12)),
           Expanded(
             child: Column(
@@ -143,7 +145,7 @@ class _BankOfferCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(9),
                     fontWeight: FontWeight.w700,
-                    color: _bankNameColor,
+                    color: context.tFg(_bankNameColor),
                     letterSpacing: 0.8,
                   ),
                 ),
@@ -155,7 +157,7 @@ class _BankOfferCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w700,
-                    color: _titleColor,
+                    color: context.tFg(_titleColor),
                     height: 1.2,
                   ),
                 ),
@@ -167,7 +169,7 @@ class _BankOfferCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w400,
-                    color: _subtitleColor,
+                    color: context.tFg(_subtitleColor),
                     height: 1.3,
                   ),
                 ),
@@ -190,9 +192,9 @@ class _BankOfferCard extends StatelessWidget {
                         vertical: context.h(3),
                       ),
                       decoration: BoxDecoration(
-                        color: _couponBg,
+                        color: context.tBg(_couponBg),
                         borderRadius: BorderRadius.circular(context.r(4)),
-                        border: Border.all(color: _couponBorder, width: 0.8),
+                        border: Border.all(color: context.tLine(_couponBorder), width: 0.8),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -202,7 +204,7 @@ class _BankOfferCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(9),
                               fontWeight: FontWeight.w800,
-                              color: _couponText,
+                              color: context.tFg(_couponText),
                               letterSpacing: 1.0,
                             ),
                           ),
@@ -210,7 +212,7 @@ class _BankOfferCard extends StatelessWidget {
                           Icon(
                             Icons.copy_rounded,
                             size: context.fs(9),
-                            color: _couponText.withValues(alpha: 0.60),
+                            color: context.tFg(_couponText.withValues(alpha: 0.60)),
                           ),
                         ],
                       ),
@@ -233,14 +235,14 @@ class _BankOfferCard extends StatelessWidget {
         errorWidget: (_, __, ___) => Icon(
           Icons.account_balance_rounded,
           size: context.fs(20),
-          color: _bankNameColor,
+          color: context.tFg(_bankNameColor),
         ),
       );
     }
     return Icon(
       Icons.account_balance_rounded,
       size: context.fs(20),
-      color: _bankNameColor,
+      color: context.tFg(_bankNameColor),
     );
   }
 }

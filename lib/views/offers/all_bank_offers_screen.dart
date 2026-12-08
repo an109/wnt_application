@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/services/bank_offer_service.dart';
@@ -12,11 +14,11 @@ class AllBankOffersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
         title: const Text('Bank Offers'),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1A1A1A),
+        backgroundColor: context.tPage(Colors.white),
+        foregroundColor: context.tFg(const Color(0xFF1A1A1A)),
         elevation: 0.5,
       ),
       body: offers.isEmpty
@@ -39,9 +41,9 @@ class _OfferTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F8FC),
+        color: context.tBg(const Color(0xFFF7F8FC)),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: const Color(0xFFE8EAF0)),
+        border: Border.all(color: context.tLine(const Color(0xFFE8EAF0))),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -56,17 +58,17 @@ class _OfferTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
+              GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
                 width: context.w(42),
                 height: context.w(42),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(context.r(10)),
-                  border: Border.all(color: const Color(0xFFE8EAF0), width: 0.5),
+                  border: Border.all(color: context.tLine(const Color(0xFFE8EAF0)), width: 0.5),
                 ),
                 padding: EdgeInsets.all(context.w(6)),
                 child: _buildLogo(context),
-              ),
+              )),
               SizedBox(width: context.w(12)),
               Expanded(
                 child: Column(
@@ -77,7 +79,7 @@ class _OfferTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF6B7082),
+                        color: context.tFg(const Color(0xFF6B7082)),
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -87,7 +89,7 @@ class _OfferTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1A1D26),
+                        color: context.tFg(const Color(0xFF1A1D26)),
                       ),
                     ),
                   ],
@@ -100,7 +102,7 @@ class _OfferTile extends StatelessWidget {
             offer.displayText,
             style: TextStyle(
               fontSize: context.fs(12),
-              color: const Color(0xFF5C6070),
+              color: context.tFg(const Color(0xFF5C6070)),
             ),
           ),
           if (offer.terms.isNotEmpty) ...[
@@ -109,7 +111,7 @@ class _OfferTile extends StatelessWidget {
               offer.terms,
               style: TextStyle(
                 fontSize: context.fs(10),
-                color: const Color(0xFF9197A6),
+                color: context.tFg(const Color(0xFF9197A6)),
               ),
             ),
           ],
@@ -119,7 +121,7 @@ class _OfferTile extends StatelessWidget {
               'Min. booking amount: ₹${offer.minAmount.toStringAsFixed(0)}',
               style: TextStyle(
                 fontSize: context.fs(10),
-                color: const Color(0xFF9197A6),
+                color: context.tFg(const Color(0xFF9197A6)),
               ),
             ),
           ],
@@ -142,9 +144,9 @@ class _OfferTile extends StatelessWidget {
                   vertical: context.h(6),
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEEF1FF),
+                  color: context.tBg(const Color(0xFFEEF1FF)),
                   borderRadius: BorderRadius.circular(context.r(6)),
-                  border: Border.all(color: const Color(0xFFCDD3F0), width: 0.8),
+                  border: Border.all(color: context.tLine(const Color(0xFFCDD3F0)), width: 0.8),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -154,7 +156,7 @@ class _OfferTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF3B4FC4),
+                        color: context.tFg(const Color(0xFF3B4FC4)),
                         letterSpacing: 1.0,
                       ),
                     ),
@@ -162,7 +164,7 @@ class _OfferTile extends StatelessWidget {
                     Icon(
                       Icons.copy_rounded,
                       size: context.fs(11),
-                      color: const Color(0xFF3B4FC4).withValues(alpha: 0.6),
+                      color: context.tFg(const Color(0xFF3B4FC4).withValues(alpha: 0.6)),
                     ),
                   ],
                 ),
@@ -196,13 +198,13 @@ class _OfferTile extends StatelessWidget {
                     }
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: applied
+                    foregroundColor: context.tFg(applied
                         ? const Color(0xFFDC2626)
-                        : const Color(0xFF3B4FC4),
+                        : const Color(0xFF3B4FC4)),
                     side: BorderSide(
-                      color: applied
+                      color: context.tLine(applied
                           ? const Color(0xFFDC2626)
-                          : const Color(0xFF3B4FC4),
+                          : const Color(0xFF3B4FC4)),
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(8)),
@@ -227,14 +229,14 @@ class _OfferTile extends StatelessWidget {
         errorWidget: (_, __, ___) => Icon(
           Icons.account_balance_rounded,
           size: context.fs(20),
-          color: const Color(0xFF6B7082),
+          color: context.tFg(const Color(0xFF6B7082)),
         ),
       );
     }
     return Icon(
       Icons.account_balance_rounded,
       size: context.fs(20),
-      color: const Color(0xFF6B7082),
+      color: context.tFg(const Color(0xFF6B7082)),
     );
   }
 }

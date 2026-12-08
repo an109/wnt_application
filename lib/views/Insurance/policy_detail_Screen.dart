@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../core/error/data_state.dart';
@@ -112,10 +114,10 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
   @override
   Widget build(BuildContext context) {
     final fmt = NumberFormat('#,##0');
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
       height: MediaQuery.of(context).size.height * 0.92,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius:
         BorderRadius.vertical(top: Radius.circular(context.r(20))),
       ),
@@ -126,7 +128,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
           width: context.w(44),
           height: 4,
           decoration: BoxDecoration(
-            color: Colors.grey.shade300,
+            color: context.tBg(Colors.grey.shade300),
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -140,7 +142,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                   style: TextStyle(
                       fontSize: context.titleMedium,
                       fontWeight: FontWeight.w800,
-                      color: Colors.black87)),
+                      color: context.tFg(Colors.black87))),
             ),
             GestureDetector(
               onTap: () {
@@ -152,17 +154,17 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                 padding: EdgeInsets.symmetric(
                     horizontal: context.w(14), vertical: context.h(8)),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [Color(0xFF8BD418), Color(0xFF6FB500)]),
+                  gradient: LinearGradient(
+                      colors: [context.tBg(Color(0xFF8BD418)), context.tBg(Color(0xFF6FB500))]),
                   borderRadius: BorderRadius.circular(context.r(20)),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.download_rounded,
-                      size: context.iconXSmall + 4, color: Colors.white),
+                      size: context.iconXSmall + 4, color: context.tFg(Colors.white)),
                   SizedBox(width: context.w(4)),
                   Text('Download',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           fontSize: context.labelLarge,
                           fontWeight: FontWeight.w700)),
                 ]),
@@ -175,15 +177,15 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                 padding: EdgeInsets.all(context.w(5)),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.grey.shade300),
+                  border: Border.all(color: context.tLine(Colors.grey.shade300)),
                 ),
-                child: Icon(Icons.close_rounded,
-                    size: context.iconSmall, color: Colors.grey.shade600),
+                child: GlassClose(size: context.w(30), child: Icon(Icons.close_rounded,
+                    size: context.iconSmall, color: context.tFg(Colors.grey.shade600))),
               ),
             ),
           ]),
         ),
-        Divider(height: 1, color: Colors.grey.shade200),
+        Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
         // scrollable body
         Expanded(
           child: SingleChildScrollView(
@@ -208,7 +210,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
         ),
         // sticky CONTINUE (replaces web's Close)
         Container(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           padding: EdgeInsets.fromLTRB(
               context.w(16), context.h(10), context.w(16), context.h(12)),
           child: GestureDetector(
@@ -220,8 +222,8 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
               width: double.infinity,
               padding: EdgeInsets.symmetric(vertical: context.h(14)),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                    colors: [PolicyDetailsSheet._brandTeal, Color(0xFF044A56)]),
+                gradient: LinearGradient(
+                    colors: [context.tBg(PolicyDetailsSheet._brandTeal), context.tBg(Color(0xFF044A56))]),
                 borderRadius: BorderRadius.circular(context.r(12)),
                 boxShadow: [
                   BoxShadow(
@@ -235,19 +237,19 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                   children: [
                     Text('CONTINUE',
                         style: TextStyle(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             fontSize: context.bodyLarge,
                             fontWeight: FontWeight.w800,
                             letterSpacing: context.letterSpacingWider)),
                     SizedBox(width: context.w(6)),
                     Icon(Icons.arrow_forward_rounded,
-                        size: context.iconSmall, color: Colors.white),
+                        size: context.iconSmall, color: context.tFg(Colors.white)),
                   ]),
             ),
           ),
         ),
       ]),
-    );
+    ));
   }
 
   // ── Benefits / Deductibles — live from PlanDetails (step 4/7) ──────────
@@ -259,8 +261,8 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
         Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: context.h(24)),
-            child: const CircularProgressIndicator(
-                color: PolicyDetailsSheet._brandBlue),
+            child: CircularProgressIndicator(
+                color: context.tFg(PolicyDetailsSheet._brandBlue)),
           ),
         ),
       ];
@@ -274,9 +276,9 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
           width: double.infinity,
           padding: EdgeInsets.all(context.w(12)),
           decoration: BoxDecoration(
-            color: const Color(0xFFF6F8FB),
+            color: context.tBg(const Color(0xFFF6F8FB)),
             borderRadius: BorderRadius.circular(context.r(10)),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.tLine(Colors.grey.shade200)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,7 +286,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
               Text('Could not load full benefit details right now.',
                   style: TextStyle(
                       fontSize: context.labelLarge,
-                      color: Colors.grey.shade700)),
+                      color: context.tFg(Colors.grey.shade700))),
               SizedBox(height: context.h(8)),
               GestureDetector(
                 onTap: _load,
@@ -292,7 +294,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                     style: TextStyle(
                         fontSize: context.labelLarge,
                         fontWeight: FontWeight.w700,
-                        color: PolicyDetailsSheet._brandBlue,
+                        color: context.tFg(PolicyDetailsSheet._brandBlue),
                         decoration: TextDecoration.underline)),
               ),
             ],
@@ -338,9 +340,9 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
           width: double.infinity,
           padding: EdgeInsets.all(context.w(12)),
           decoration: BoxDecoration(
-            color: const Color(0xFFF6F8FB),
+            color: context.tBg(const Color(0xFFF6F8FB)),
             borderRadius: BorderRadius.circular(context.r(10)),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.tLine(Colors.grey.shade200)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -352,7 +354,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                       style: TextStyle(
                           fontSize: context.labelLarge,
                           height: 1.5,
-                          color: Colors.grey.shade700)),
+                          color: context.tFg(Colors.grey.shade700))),
                 ),
             ],
           ),
@@ -367,13 +369,13 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
         width: double.infinity,
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: const Color(0xFFF6F8FB),
+          color: context.tBg(const Color(0xFFF6F8FB)),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: Colors.grey.shade200),
+          border: Border.all(color: context.tLine(Colors.grey.shade200)),
         ),
         child: Text(text,
             style: TextStyle(
-                fontSize: context.labelLarge, color: Colors.grey.shade700)),
+                fontSize: context.labelLarge, color: context.tFg(Colors.grey.shade700))),
       );
 
   // ── Summary card (logo + name + Plan Type / Coverage / Premium) ────────
@@ -381,9 +383,9 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.tBg(const Color(0xFFF8FAFC)),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
       ),
       child: Column(children: [
         Row(children: [
@@ -396,11 +398,11 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                 style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w800,
-                    color: Colors.black87)),
+                    color: context.tFg(Colors.black87))),
           ),
         ]),
         SizedBox(height: context.h(10)),
-        Divider(height: 1, color: Colors.grey.shade200),
+        Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
         SizedBox(height: context.h(8)),
         Row(children: [
           _stat(context, 'Plan Type', widget.request.insuranceType),
@@ -424,7 +426,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
               style: TextStyle(
                   fontSize: context.overline,
                   fontWeight: FontWeight.w700,
-                  color: Colors.grey.shade500,
+                  color: context.tFg(Colors.grey.shade500),
                   letterSpacing: context.letterSpacingWider)),
           SizedBox(height: context.h(2)),
           Text(value,
@@ -433,7 +435,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
               style: TextStyle(
                   fontSize: context.bodyMedium,
                   fontWeight: FontWeight.w800,
-                  color: color ?? Colors.black87)),
+                  color: context.tFg(color ?? Colors.black87))),
         ],
       ),
     );
@@ -443,7 +445,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
     width: 1,
     height: context.h(26),
     margin: EdgeInsets.symmetric(horizontal: context.w(10)),
-    color: Colors.grey.shade200,
+    color: context.tBg(Colors.grey.shade200),
   );
 
   // ── Premium Distributions (SELF / per-traveller + grand total) ─────────
@@ -453,13 +455,13 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
       _tableRow(context, ['Relation', 'Total Premium'],
           flexes: const [3, 2], header: true),
       for (int i = 0; i < widget.request.travellers; i++) ...[
-        Divider(height: 1, color: Colors.grey.shade200),
+        Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
         _tableRow(context, [
           widget.request.travellers == 1 ? 'SELF' : 'Traveller ${i + 1}',
           '₹${fmt.format(widget.policy.premiumInr)}'
         ], flexes: const [3, 2]),
       ],
-      Divider(height: 1, color: Colors.grey.shade200),
+      Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
       _tableRow(context, ['Grand Total', '₹${fmt.format(total)}'],
           flexes: const [3, 2], bold: true, shaded: true),
     ]);
@@ -469,13 +471,13 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
     // PlanDetails sends the notes and the wording separately now; this
     // legacy screen only has one slot, so it shows the notes.
     final terms = (_details?.notes ?? const <String>[]).join('\n');
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -485,7 +487,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                 style: TextStyle(
                     fontSize: context.labelLarge,
                     height: 1.5,
-                    color: Colors.grey.shade700)),
+                    color: context.tFg(Colors.grey.shade700))),
             SizedBox(height: context.h(8)),
           ],
           Text(
@@ -493,16 +495,16 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
               style: TextStyle(
                   fontSize: context.labelLarge,
                   height: 1.5,
-                  color: Colors.grey.shade700)),
+                  color: context.tFg(Colors.grey.shade700))),
           SizedBox(height: context.h(8)),
           Text('These Premium are inclusive of @18% GST and in INR.',
               style: TextStyle(
                   fontSize: context.labelLarge,
                   height: 1.5,
-                  color: Colors.grey.shade700)),
+                  color: context.tFg(Colors.grey.shade700))),
         ],
       ),
-    );
+    ));
   }
 
   // ── Generic table helpers ───────────────────────────────────────────────
@@ -510,12 +512,12 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
       style: TextStyle(
           fontSize: context.titleSmall,
           fontWeight: FontWeight.w800,
-          color: Colors.black87));
+          color: context.tFg(Colors.black87)));
 
   Widget _tableBox(BuildContext context, List<Widget> rows) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       clipBehavior: Clip.antiAlias,
@@ -529,7 +531,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
     return _tableBox(context, [
       _tableRow(context, header, flexes: flexes, header: true),
       for (final r in rows) ...[
-        Divider(height: 1, color: Colors.grey.shade200),
+        Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
         _tableRow(context, r, flexes: flexes),
       ],
     ]);
@@ -541,7 +543,7 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
         bool bold = false,
         bool shaded = false}) {
     return Container(
-      color: header || shaded ? PolicyDetailsSheet._tableHead : Colors.white,
+      color: context.tBg(header || shaded ? PolicyDetailsSheet._tableHead : Colors.white),
       padding: EdgeInsets.symmetric(
           horizontal: context.w(12), vertical: context.h(10)),
       child: Row(
@@ -557,9 +559,9 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
                           : context.labelMedium,
                       fontWeight:
                       header || bold ? FontWeight.w800 : FontWeight.w500,
-                      color: header
+                      color: context.tFg(header
                           ? Colors.grey.shade700
-                          : Colors.black87)),
+                          : Colors.black87))),
             ),
         ],
       ),
@@ -577,16 +579,16 @@ class _PolicyDetailsSheetState extends State<PolicyDetailsSheet> {
       width: context.w(44),
       height: context.w(44),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1A4FA0), PolicyDetailsSheet._brandBlue]),
+            colors: [context.tBg(Color(0xFF1A4FA0)), context.tBg(PolicyDetailsSheet._brandBlue)]),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Center(
         child: Text(initials,
             style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontWeight: FontWeight.w800,
                 fontSize: context.bodyLarge)),
       ),

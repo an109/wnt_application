@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 extension FormValidationHelper on BuildContext {
@@ -41,7 +42,7 @@ class ValidatedTextField extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.bodySmall,
                 fontWeight: FontWeight.w600,
-                color: hasError ? context.errorBorderColor : const Color(0xff0D1B3D),
+                color: context.tFg(hasError ? context.errorBorderColor : const Color(0xff0D1B3D)),
               ),
             ),
             if (label.contains('*'))
@@ -52,7 +53,7 @@ class ValidatedTextField extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.bodySmall,
                     fontWeight: FontWeight.w700,
-                    color: hasError ? context.errorBorderColor : const Color(0xffF97316),
+                    color: context.tFg(hasError ? context.errorBorderColor : const Color(0xffF97316)),
                   ),
                 ),
               ),
@@ -67,24 +68,24 @@ class ValidatedTextField extends StatelessWidget {
             hintText: hintText,
             hintStyle: TextStyle(
               fontSize: context.bodySmall,
-              color: Colors.grey.shade400,
+              color: context.tFg(Colors.grey.shade400),
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(
-                color: hasError ? context.errorBorderColor : Colors.grey.shade300,
+                color: context.tLine(hasError ? context.errorBorderColor : Colors.grey.shade300),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(
-                color: hasError ? context.errorBorderColor : Colors.grey.shade300,
+                color: context.tLine(hasError ? context.errorBorderColor : Colors.grey.shade300),
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(
-                color: hasError ? context.errorBorderColor : const Color(0xff1663F7),
+                color: context.tLine(hasError ? context.errorBorderColor : const Color(0xff1663F7)),
                 width: 2,
               ),
             ),

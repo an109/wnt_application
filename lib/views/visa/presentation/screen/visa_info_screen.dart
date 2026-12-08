@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../Visa_popularDestinaton/domain/entities/visa_destination_entity.dart';
@@ -37,13 +39,13 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
     final requirements = _d.requiredDocuments.isNotEmpty ? _d.requiredDocumentLabels : _d.requirementsItems;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: VisaColors.title),
+          icon: Icon(Icons.arrow_back, color: context.tFg(VisaColors.title)),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -92,10 +94,10 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Colors.white, Colors.white, Color(0xFFF3E8FF), Color(0xFFE0F2FE)],
+          colors: [context.tBg(Colors.white), context.tBg(Colors.white), context.tBg(Color(0xFFF3E8FF)), context.tBg(Color(0xFFE0F2FE))],
           stops: [0, 0.6, 0.85, 1],
         ),
         boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 10, offset: Offset(0, 3))],
@@ -105,7 +107,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
           Text(
             '${_d.shortName}\n$_formName',
             textAlign: TextAlign.center,
-            style: GoogleFonts.goblinOne(fontSize: 18, color: VisaColors.cta, height: 1.25, letterSpacing: 0.5),
+            style: GoogleFonts.goblinOne(fontSize: 18, color: context.tFg(VisaColors.cta), height: 1.25, letterSpacing: 0.5),
           ),
           const SizedBox(height: 10),
           Text(
@@ -130,7 +132,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
     );
   }
 
-  Widget _divider() => Container(width: 0.6, height: 28, color: VisaColors.stroke);
+  Widget _divider() => Container(width: 0.6, height: 28, color: context.tBg(VisaColors.stroke));
 
   Widget _stat(IconData icon, String label, String value) {
     return Expanded(
@@ -138,7 +140,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: Row(
           children: [
-            Icon(icon, size: 14, color: VisaColors.title),
+            Icon(icon, size: 14, color: context.tFg(VisaColors.title)),
             const SizedBox(width: 4),
             Expanded(
               child: Column(
@@ -164,10 +166,10 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
         height: 110,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(6),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFF5FAFF), Color(0xFFDCEBFA)],
+            colors: [context.tBg(Color(0xFFF5FAFF)), context.tBg(Color(0xFFDCEBFA))],
           ),
           boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, 2))],
         ),
@@ -176,10 +178,10 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.flight, size: 22, color: VisaColors.primary),
+              Icon(Icons.flight, size: 22, color: context.tFg(VisaColors.primary)),
               Text(
                 _formName,
-                style: const TextStyle(fontFamily: 'CaveatBrush', fontSize: 30, color: VisaColors.primary, height: 1.1),
+                style: TextStyle(fontFamily: 'CaveatBrush', fontSize: 30, color: context.tFg(VisaColors.primary), height: 1.1),
               ),
               Text(
                 '${_d.shortName.toUpperCase()} ${_free ? 'TRAVELER DECLARATION' : 'VISA APPLICATION'}',
@@ -208,9 +210,9 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
               width: 170,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: selected ? VisaColors.primarySoft : Colors.white,
+                color: context.tBg(selected ? VisaColors.primarySoft : Colors.white),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: selected ? VisaColors.primary : VisaColors.stroke),
+                border: Border.all(color: context.tLine(selected ? VisaColors.primary : VisaColors.stroke)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,21 +256,20 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
                     : t.contains('passport')
                         ? Icons.badge_outlined
                         : Icons.description_outlined;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
+    return GlassCard(borderRadius: BorderRadius.circular(8), margin: const EdgeInsets.only(bottom: 8), child: Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: Row(
         children: [
           Container(
             width: 32,
             height: 32,
-            decoration: BoxDecoration(color: VisaColors.primarySoft, borderRadius: BorderRadius.circular(6)),
-            child: Icon(icon, size: 18, color: VisaColors.primary),
+            decoration: BoxDecoration(color: context.tBg(VisaColors.primarySoft), borderRadius: BorderRadius.circular(6)),
+            child: Icon(icon, size: 18, color: context.tFg(VisaColors.primary)),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -282,7 +283,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _timeline(VisaProcessing? processing) {
@@ -291,7 +292,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: Column(
         children: [
@@ -299,7 +300,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
             children: [
               Text('TOTAL TIME', style: visaText(9, weight: FontWeight.w600, color: VisaColors.text)),
               const Spacer(),
-              const Icon(Icons.circle, size: 7, color: VisaColors.green),
+              Icon(Icons.circle, size: 7, color: context.tFg(VisaColors.green)),
               const SizedBox(width: 6),
               Text(total, style: visaText(14, weight: FontWeight.w700, color: VisaColors.title)),
             ],
@@ -309,15 +310,15 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
             children: [
               Expanded(
                 flex: 3,
-                child: Container(height: 5, decoration: BoxDecoration(color: const Color(0xFFBFE6F8), borderRadius: BorderRadius.circular(4))),
+                child: Container(height: 5, decoration: BoxDecoration(color: context.tBg(const Color(0xFFBFE6F8)), borderRadius: BorderRadius.circular(4))),
               ),
               const SizedBox(width: 6),
               Expanded(
                 flex: 2,
-                child: Container(height: 5, decoration: BoxDecoration(color: VisaColors.primary, borderRadius: BorderRadius.circular(4))),
+                child: Container(height: 5, decoration: BoxDecoration(color: context.tBg(VisaColors.primary), borderRadius: BorderRadius.circular(4))),
               ),
               const SizedBox(width: 6),
-              const Icon(Icons.check_circle, size: 16, color: VisaColors.green),
+              Icon(Icons.check_circle, size: 16, color: context.tFg(VisaColors.green)),
             ],
           ),
           const SizedBox(height: 8),
@@ -364,11 +365,10 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
     final type = _type;
     return SafeArea(
       top: false,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: GlassCard(borderRadius: BorderRadius.circular(8), margin: const EdgeInsets.fromLTRB(16, 4, 16, 12), child: Container(
         padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(8),
           boxShadow: const [BoxShadow(color: Color(0x26000000), blurRadius: 12, offset: Offset(0, 2))],
         ),
@@ -407,7 +407,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
                           ),
                         ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: VisaColors.cta,
+                  backgroundColor: context.tBg(VisaColors.cta),
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                 ),
@@ -416,7 +416,7 @@ class _VisaInfoScreenState extends State<VisaInfoScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

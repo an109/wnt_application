@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
 import '../models/holiday_package.dart';
@@ -11,7 +12,7 @@ class PackageDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightBg,
+      backgroundColor: context.tPage(AppColors.lightBg),
       body: CustomScrollView(
         slivers: [
           // App Bar with Image
@@ -26,7 +27,7 @@ class PackageDetailsScreen extends StatelessWidget {
                     package.imageUrl,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(
-                      color: AppColors.primary,
+                      color: context.tBg(AppColors.primary),
                     ),
                   ),
                   Container(
@@ -35,8 +36,8 @@ class PackageDetailsScreen extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.7),
+                          context.tBg(Colors.transparent),
+                          context.tBg(Colors.black.withOpacity(0.7)),
                         ],
                       ),
                     ),
@@ -51,7 +52,7 @@ class PackageDetailsScreen extends StatelessWidget {
                         Text(
                           package.title,
                           style: TextStyle(
-                            color: AppColors.white,
+                            color: context.tFg(AppColors.white),
                             fontSize: context.headlineMedium,
                             fontWeight: FontWeight.bold,
                           ),
@@ -61,14 +62,14 @@ class PackageDetailsScreen extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.location_on,
-                              color: AppColors.white,
+                              color: context.tFg(AppColors.white),
                               size: context.iconSmall,
                             ),
                             SizedBox(width: context.gapXXSmall),
                             Text(
                               package.location,
                               style: TextStyle(
-                                color: AppColors.white,
+                                color: context.tFg(AppColors.white),
                                 fontSize: context.bodyMedium,
                               ),
                             ),
@@ -81,16 +82,16 @@ class PackageDetailsScreen extends StatelessWidget {
               ),
             ),
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: AppColors.white),
+              icon: Icon(Icons.arrow_back, color: context.tFg(AppColors.white)),
               onPressed: () => Navigator.pop(context),
             ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.favorite_border, color: AppColors.white),
+                icon: Icon(Icons.favorite_border, color: context.tFg(AppColors.white)),
                 onPressed: () {},
               ),
               IconButton(
-                icon: const Icon(Icons.share, color: AppColors.white),
+                icon: Icon(Icons.share, color: context.tFg(AppColors.white)),
                 onPressed: () {},
               ),
             ],
@@ -115,7 +116,7 @@ class PackageDetailsScreen extends StatelessWidget {
                               '₹${package.originalPrice}',
                               style: TextStyle(
                                 fontSize: context.bodyMedium,
-                                color: AppColors.textLight,
+                                color: context.tFg(AppColors.textLight),
                                 decoration: TextDecoration.lineThrough,
                               ),
                             ),
@@ -124,14 +125,14 @@ class PackageDetailsScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.headlineSmall,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
+                              color: context.tFg(AppColors.primary),
                             ),
                           ),
                           Text(
                             'per person',
                             style: TextStyle(
                               fontSize: context.labelSmall,
-                              color: AppColors.textSecondary,
+                              color: context.tFg(AppColors.textSecondary),
                             ),
                           ),
                         ],
@@ -142,14 +143,14 @@ class PackageDetailsScreen extends StatelessWidget {
                           vertical: context.hp(1),
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.amber.withOpacity(0.2),
+                          color: context.tBg(Colors.amber.withOpacity(0.2)),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
                           children: [
                             Icon(
                               Icons.star,
-                              color: Colors.amber,
+                              color: context.tFg(Colors.amber),
                               size: context.iconSmall,
                             ),
                             SizedBox(width: context.gapXXSmall),
@@ -158,7 +159,7 @@ class PackageDetailsScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: context.bodyMedium,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.textPrimary,
+                                color: context.tFg(AppColors.textPrimary),
                               ),
                             ),
                           ],
@@ -174,7 +175,7 @@ class PackageDetailsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.titleMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                      color: context.tFg(AppColors.textPrimary),
                     ),
                   ),
                   SizedBox(height: context.gapSmall),
@@ -186,7 +187,7 @@ class PackageDetailsScreen extends StatelessWidget {
                         highlight,
                         style: TextStyle(fontSize: context.labelSmall),
                       ),
-                      backgroundColor: AppColors.white,
+                      backgroundColor: context.tBg(AppColors.white),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -200,7 +201,7 @@ class PackageDetailsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.titleMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                      color: context.tFg(AppColors.textPrimary),
                     ),
                   ),
                   SizedBox(height: context.gapSmall),
@@ -208,7 +209,7 @@ class PackageDetailsScreen extends StatelessWidget {
                     package.description,
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: AppColors.textSecondary,
+                      color: context.tFg(AppColors.textSecondary),
                       height: 1.5,
                     ),
                   ),
@@ -226,7 +227,7 @@ class PackageDetailsScreen extends StatelessWidget {
           vertical: context.gapMedium,
         ),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.tBg(AppColors.white),
           boxShadow: [
             BoxShadow(
               color: AppColors.shadow,
@@ -241,7 +242,7 @@ class PackageDetailsScreen extends StatelessWidget {
               // Handle booking
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: context.tBg(AppColors.primary),
               padding: EdgeInsets.symmetric(vertical: context.hp(2)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.borderRadiusMedium),
@@ -255,7 +256,7 @@ class PackageDetailsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.titleMedium,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                   ),
                 ),
               ],

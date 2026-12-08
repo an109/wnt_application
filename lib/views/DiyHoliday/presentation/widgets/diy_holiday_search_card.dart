@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/app_surface.dart';
@@ -192,7 +194,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
               onTap: () => Navigator.of(context).maybePop(),
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: context.fx(6)),
-                child: Icon(Icons.arrow_back, size: context.fx(24), color: Colors.black),
+                child: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(Colors.black)),
               ),
             ),
           ),
@@ -202,7 +204,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             style: TextStyle(
               fontSize: context.ffs(20),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           const Spacer(),
@@ -212,16 +214,23 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _openFilters,
-              child: Icon(Icons.tune_rounded, size: context.fx(24), color: Colors.black),
+              child: Icon(Icons.tune_rounded, size: context.fx(24), color: context.tFg(Colors.black)),
             ),
           ),
           SizedBox(width: context.fx(16)),
           const CurrencyChip(),
           SizedBox(width: context.fx(16)),
-          SvgPicture.asset(
+          context.isDarkMode
+                // Dark: dedicated dark-mode bell (orange dot built in).
+                ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(24), height: context.fx(24))
+                : SvgPicture.asset(
             'assets/home/notification.svg',
             width: context.fx(24),
             height: context.fx(24),
+            // Dark mode: black bell → white, orange dot kept.
+            colorMapper: context.isDarkMode
+                ? const _InkColorMapper(Colors.white)
+                : null,
           ),
         ],
       ),
@@ -231,9 +240,10 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
   // ------------------------------------------------------------- fields
 
   BoxDecoration get _fieldDecoration => BoxDecoration(
-    color: Colors.white,
+    color: context.tBg(Colors.white),
     borderRadius: BorderRadius.circular(context.fx(12)),
-    boxShadow: kRaisedCardShadow,
+    // Dark mode: glass rim (GlassCard) instead of the drop shadow.
+    boxShadow: context.isDarkMode ? kRaisedCardShadowDark : kRaisedCardShadow,
   );
 
   static const Color _muted = Color(0xFF757575);
@@ -247,7 +257,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
           style: TextStyle(
             fontSize: context.ffs(9),
             fontWeight: FontWeight.w600,
-            color: _muted,
+            color: context.tFg(_muted),
             letterSpacing: 0.6,
           ),
         ),
@@ -256,7 +266,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
           Icon(
             Icons.keyboard_arrow_down_rounded,
             size: context.fx(14),
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ],
       ],
@@ -267,7 +277,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
     return GestureDetector(
       onTap: _pickOrigin,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _fieldDecoration,
         child: Column(
@@ -296,7 +306,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                     style: TextStyle(
                       fontSize: context.ffs(14),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                 ),
@@ -304,7 +314,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -313,7 +323,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
     return GestureDetector(
       onTap: _pickDestination,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _fieldDecoration,
         child: Column(
@@ -338,9 +348,9 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                     style: TextStyle(
                       fontSize: context.ffs(14),
                       fontWeight: FontWeight.w600,
-                      color: destination == null
+                      color: context.tFg(destination == null
                           ? Colors.grey.shade400
-                          : Colors.black,
+                          : Colors.black),
                     ),
                   ),
                 ),
@@ -354,13 +364,13 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                     child: Container(
                       padding: EdgeInsets.all(context.fx(6)),
                       decoration: BoxDecoration(
-                        color: DiyTokens.orange,
+                        color: context.tBg(DiyTokens.orange),
                         borderRadius: BorderRadius.circular(context.fx(8)),
                       ),
                       child: Icon(
                         Icons.photo_camera_rounded,
                         size: context.fx(16),
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                       ),
                     ),
                   ),
@@ -369,7 +379,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -378,7 +388,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
     return GestureDetector(
       onTap: _pickDate,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _fieldDecoration,
         child: Column(
@@ -394,7 +404,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                   width: context.fx(26),
                   height: context.fx(26),
                   fit: BoxFit.contain,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
                 SizedBox(width: context.fx(8)),
                 Expanded(
@@ -409,7 +419,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                         style: TextStyle(
                           fontSize: context.ffs(12),
                           fontWeight: FontWeight.w600,
-                          color: date == null ? Colors.grey.shade400 : Colors.black,
+                          color: context.tFg(date == null ? Colors.grey.shade400 : Colors.black),
                         ),
                       ),
                       SizedBox(height: context.fx(2)),
@@ -419,7 +429,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: context.ffs(10),
-                          color: _muted,
+                          color: context.tFg(_muted),
                         ),
                       ),
                     ],
@@ -429,7 +439,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -437,7 +447,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
     return GestureDetector(
       onTap: _openRoomSheet,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.fx(12)), child: Container(
         padding: EdgeInsets.all(context.fx(12)),
         decoration: _fieldDecoration,
         child: Column(
@@ -462,7 +472,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -470,7 +480,7 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
     width: 0.5,
     height: context.fx(20),
     margin: EdgeInsets.symmetric(horizontal: context.fx(9)),
-    color: const Color(0xFFCCCCCC),
+    color: context.tBg(const Color(0xFFCCCCCC)),
   );
 
   Widget _countChip({IconData? icon, String? asset, required int count}) {
@@ -483,17 +493,17 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             width: context.fx(16),
             height: context.fx(16),
             fit: BoxFit.contain,
-            color: AppColors.AppBlue,
+            color: context.tFg(AppColors.AppBlue),
           )
         else
-          Icon(icon, size: context.fx(16), color: AppColors.AppBlue),
+          Icon(icon, size: context.fx(16), color: context.tFg(AppColors.AppBlue)),
         SizedBox(width: context.fx(8)),
         Text(
           '$count',
           style: TextStyle(
             fontSize: context.ffs(12),
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
       ],
@@ -507,8 +517,8 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
         height: context.fx(42),
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.orange,
-            foregroundColor: Colors.white,
+            backgroundColor: context.tBg(AppColors.orange),
+            foregroundColor: context.tFg(Colors.white),
             elevation: 6,
             shadowColor: AppColors.orange.withValues(alpha: 0.45),
             shape: RoundedRectangleBorder(
@@ -527,11 +537,11 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
                   style: TextStyle(
                     fontSize: context.ffs(14),
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
                 SizedBox(width: context.fx(10)),
-                Icon(Icons.arrow_forward, size: context.fx(18), color: Colors.white),
+                Icon(Icons.arrow_forward, size: context.fx(18), color: context.tFg(Colors.white)),
               ],
             ),
           ),
@@ -551,5 +561,24 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
       _children = edited.children;
       _childAges = edited.childAgesFilled;
     });
+  }
+}
+
+
+/// Recolours the black parts of an SVG (keeps accent colours).
+class _InkColorMapper extends ColorMapper {
+  const _InkColorMapper(this.ink);
+
+  final Color ink;
+
+  @override
+  Color substitute(
+    String? id,
+    String elementName,
+    String attributeName,
+    Color color,
+  ) {
+    final isBlack = color.r < 0.1 && color.g < 0.1 && color.b < 0.1;
+    return isBlack ? ink.withValues(alpha: color.a) : color;
   }
 }

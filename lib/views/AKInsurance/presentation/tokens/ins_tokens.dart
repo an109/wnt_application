@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -126,15 +127,20 @@ BoxDecoration insCard(
   bool border = false,
   bool shadow = true,
 }) {
+  // Dark mode: dark glass card + hairline, deeper shadow (see AppPaletteX).
   return BoxDecoration(
-    color: InsTokens.cardBg,
+    color: context.tBg(InsTokens.cardBg),
     borderRadius: BorderRadius.circular(context.r(radius)),
-    border: border ? Border.all(color: InsTokens.line) : null,
+    border: border
+        ? Border.all(color: context.tLine(InsTokens.line))
+        : (context.isDarkMode ? Border.all(color: const Color(0x1FFFFFFF)) : null),
     boxShadow: shadow
         ? [
             BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 14,
+              color: context.isDarkMode
+                  ? Colors.black.withOpacity(0.45)
+                  : Colors.black.withOpacity(0.06),
+              blurRadius: context.isDarkMode ? 20 : 14,
               offset: const Offset(0, 4),
             ),
           ]

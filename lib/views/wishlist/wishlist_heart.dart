@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../UI_helper/responsive_layout.dart';
 import 'wishlist_store.dart';
@@ -42,7 +43,10 @@ class WishlistHeart extends StatelessWidget {
         final icon = Icon(
           saved ? Icons.favorite : Icons.favorite_border,
           size: context.w(size),
-          color: saved ? _heartRed : outlineColor,
+          // The badge is always white, so its icon keeps the light colours.
+          color: badge
+              ? (saved ? _heartRed : outlineColor)
+              : context.tFg(saved ? _heartRed : outlineColor),
         );
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -51,6 +55,7 @@ class WishlistHeart extends StatelessWidget {
               ? Container(
                   padding: EdgeInsets.all(context.w(size * 0.35)),
                   decoration: const BoxDecoration(
+                    // keep-light: white heart badge in both themes.
                     color: Colors.white,
                     shape: BoxShape.circle,
                   ),
@@ -94,7 +99,7 @@ class WishlistHeartImage extends StatelessWidget {
               // ));
           },
           child: saved
-              ? Icon(Icons.favorite, size: context.w(size), color: _heartRed)
+              ? Icon(Icons.favorite, size: context.w(size), color: context.tFg(_heartRed))
               : Image.asset(asset, width: context.w(size), height: context.h(size)),
         );
       },

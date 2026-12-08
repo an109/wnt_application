@@ -14,6 +14,7 @@ import '../../trending_route/presentation/screen/trending_routes.dart';
 import '../../../common_widgets/custom_drawer.dart';
 
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class FlightScreen extends StatelessWidget {
   const FlightScreen({super.key});
 
@@ -21,10 +22,10 @@ class FlightScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // White page now (no hero photo), so the status bar icons go dark.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: context.isDarkMode ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
       drawer: const CustomDrawer(),
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       extendBodyBehindAppBar: true,
       body: Stack(
         children: [

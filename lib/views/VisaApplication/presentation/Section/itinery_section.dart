@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class ItinerarySection extends StatefulWidget {
@@ -97,9 +99,9 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: context.w(8), offset: Offset(0, context.h(2)))],
       ),
@@ -113,7 +115,7 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
             child: Container(
               padding: EdgeInsets.all(context.w(12)),
               decoration: BoxDecoration(
-                color: widget.isActive ? const Color(0xffE3F2FD) : widget.isCompleted ? Colors.green.shade50 : Colors.white,
+                color: context.tBg(widget.isActive ? const Color(0xffE3F2FD) : widget.isCompleted ? Colors.green.shade50 : Colors.white),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
               ),
               child: Row(
@@ -122,13 +124,13 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
                     width: context.w(24),
                     height: context.w(24),
                     decoration: BoxDecoration(
-                      color: widget.isCompleted ? Colors.green : widget.isActive ? const Color(0xff0D47A1) : Colors.grey.shade300,
+                      color: context.tBg(widget.isCompleted ? Colors.green : widget.isActive ? const Color(0xff0D47A1) : Colors.grey.shade300),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
                       child: widget.isCompleted
-                          ? Icon(Icons.check, size: context.iconXSmall, color: Colors.white)
-                          : Text('${widget.stepNumber}', style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: Colors.white)),
+                          ? Icon(Icons.check, size: context.iconXSmall, color: context.tFg(Colors.white))
+                          : Text('${widget.stepNumber}', style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: context.tFg(Colors.white))),
                     ),
                   ),
                   SizedBox(width: context.w(8)),
@@ -137,7 +139,7 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
                     turns: _isExpanded ? 0.5 : 0.0,
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeInOut,
-                    child: Icon(Icons.keyboard_arrow_down, size: context.iconMedium, color: Colors.grey.shade600),
+                    child: Icon(Icons.keyboard_arrow_down, size: context.iconMedium, color: context.tFg(Colors.grey.shade600)),
                   ),
                 ],
               ),
@@ -152,7 +154,7 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildForm() {
@@ -180,11 +182,11 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
               child: ElevatedButton(
                 onPressed: _onContinue,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff0D47A1),
+                  backgroundColor: context.tBg(const Color(0xff0D47A1)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(6))),
                   padding: EdgeInsets.symmetric(vertical: context.h(10)),
                 ),
-                child: Text('CONTINUE', style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: Colors.white)),
+                child: Text('CONTINUE', style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: context.tFg(Colors.white))),
               ),
             ),
           ],
@@ -201,7 +203,7 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
         SizedBox(height: context.h(4)),
         Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(10)),
-          decoration: BoxDecoration(color: Colors.grey.shade50, borderRadius: BorderRadius.circular(context.r(6)), border: Border.all(color: Colors.grey.shade200)),
+          decoration: BoxDecoration(color: context.tBg(Colors.grey.shade50), borderRadius: BorderRadius.circular(context.r(6)), border: Border.all(color: context.tLine(Colors.grey.shade200))),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _selectedVisaType,
@@ -228,12 +230,12 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
           onTap: onTap,
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(8)),
-            decoration: BoxDecoration(color: Colors.grey.shade50, borderRadius: BorderRadius.circular(context.r(6)), border: Border.all(color: Colors.grey.shade200)),
+            decoration: BoxDecoration(color: context.tBg(Colors.grey.shade50), borderRadius: BorderRadius.circular(context.r(6)), border: Border.all(color: context.tLine(Colors.grey.shade200))),
             child: Row(
               children: [
-                Icon(Icons.calendar_today, size: context.iconSmall, color: Colors.grey.shade600),
+                Icon(Icons.calendar_today, size: context.iconSmall, color: context.tFg(Colors.grey.shade600)),
                 SizedBox(width: context.w(6)),
-                Expanded(child: Text(date != null ? '${date.day}/${date.month}/${date.year}' : 'dd/mm/yyyy', style: TextStyle(fontSize: context.fs(11), color: date != null ? Colors.black87 : Colors.grey.shade500))),
+                Expanded(child: Text(date != null ? '${date.day}/${date.month}/${date.year}' : 'dd/mm/yyyy', style: TextStyle(fontSize: context.fs(11), color: context.tFg(date != null ? Colors.black87 : Colors.grey.shade500)))),
               ],
             ),
           ),
@@ -250,7 +252,7 @@ class _ItinerarySectionState extends State<ItinerarySection> with SingleTickerPr
         SizedBox(height: context.h(4)),
         Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(10)),
-          decoration: BoxDecoration(color: Colors.grey.shade50, borderRadius: BorderRadius.circular(context.r(6)), border: Border.all(color: Colors.grey.shade200)),
+          decoration: BoxDecoration(color: context.tBg(Colors.grey.shade50), borderRadius: BorderRadius.circular(context.r(6)), border: Border.all(color: context.tLine(Colors.grey.shade200))),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _travellers,

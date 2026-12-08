@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/views/VisaDestination/presentation/bloc/visaDestin_event.dart';
@@ -170,12 +172,12 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                       child: Material(
                         elevation: 8,
                         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
-                        child: Container(
+                        child: GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), child: Container(
                           constraints: BoxConstraints(maxHeight: context.hp(25)),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: context.tBg(Colors.white),
                             borderRadius: BorderRadius.circular(context.borderRadiusMedium),
-                            border: Border.all(color: Colors.grey.shade300),
+                            border: Border.all(color: context.tLine(Colors.grey.shade300)),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.08),
@@ -185,7 +187,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                             ],
                           ),
                           child: _buildDropdownContent(),
-                        ),
+                        )),
                       ),
                     ),
                   ),
@@ -237,7 +239,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                 child: Text(
                   query.isEmpty ? 'No destinations available' : 'No countries found',
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                     fontSize: context.bodyMedium,
                   ),
                 ),
@@ -262,7 +264,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xff0D1B3D),
+                    color: context.tFg(const Color(0xff0D1B3D)),
                   ),
                 ),
                 onTap: () => _selectDestination(destination),
@@ -281,13 +283,13 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                   Icon(
                     Icons.error_outline,
                     size: context.iconLarge,
-                    color: Colors.red.shade400,
+                    color: context.tFg(Colors.red.shade400),
                   ),
                   SizedBox(height: context.hp(1)),
                   Text(
                     state.message,
                     style: TextStyle(
-                      color: Colors.red.shade700,
+                      color: context.tFg(Colors.red.shade700),
                       fontSize: context.bodySmall,
                     ),
                     textAlign: TextAlign.center,
@@ -298,8 +300,8 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                       _bloc.add(const LoadVisaDestinations());
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xff00A19A),
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.tBg(const Color(0xff00A19A)),
+                      foregroundColor: context.tFg(Colors.white),
                       padding: EdgeInsets.symmetric(
                         horizontal: context.wp(4),
                         vertical: context.hp(1),
@@ -319,7 +321,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
             child: Text(
               'Start typing to search countries...',
               style: TextStyle(
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
                 fontSize: context.bodyMedium,
               ),
             ),
@@ -342,7 +344,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
               widget.title,
               style: TextStyle(
                 fontSize: context.labelLarge,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
                 fontWeight: FontWeight.w700,
                 letterSpacing: context.letterSpacingWide,
               ),
@@ -354,7 +356,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
               Icon(
                 Icons.flag_outlined,
                 size: context.iconLarge,
-                color: const Color(0xff0D1B3D),
+                color: context.tFg(const Color(0xff0D1B3D)),
               ),
               SizedBox(width: context.wp(3)),
               Expanded(
@@ -376,7 +378,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                             hintStyle: TextStyle(
                               fontSize: context.titleSmall,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xff0D1B3D),
+                              color: context.tFg(const Color(0xff0D1B3D)),
                             ),
                             border: InputBorder.none,
                             isDense: true,
@@ -393,7 +395,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                           style: TextStyle(
                             fontSize: context.titleSmall,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xff0D1B3D),
+                            color: context.tFg(const Color(0xff0D1B3D)),
                           ),
                           onChanged: _onSearchChanged,
                         ),
@@ -405,7 +407,7 @@ class _VisaDestinationSearchTileState extends State<VisaDestinationSearchTile> {
                       SizedBox(
                         height: 2,
                         child: LinearProgressIndicator(
-                          backgroundColor: Colors.grey.shade200,
+                          backgroundColor: context.tBg(Colors.grey.shade200),
                           valueColor: const AlwaysStoppedAnimation<Color>(Color(0xff00A19A)),
                         ),
                       ),

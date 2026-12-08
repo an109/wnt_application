@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/views/flight_payment/data/razorpay_custom_checkout_service.dart';
@@ -81,19 +82,19 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
-        foregroundColor: Colors.black,
+        foregroundColor: context.tFg(Colors.black),
         title: Text(
           'UPI Payment',
-          style: TextStyle(color: Colors.black, fontSize: context.fs(18), fontWeight: FontWeight.w600),
+          style: TextStyle(color: context.tFg(Colors.black), fontSize: context.fs(18), fontWeight: FontWeight.w600),
         ),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: _pri,
-          unselectedLabelColor: _muted,
+          labelColor: context.tFg(_pri),
+          unselectedLabelColor: context.tFg(_muted),
           indicatorColor: _pri,
           labelStyle: TextStyle(fontSize: context.fs(13.5), fontWeight: FontWeight.w700),
           tabs: const [
@@ -122,10 +123,10 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
         children: [
           Text(
             'Pay ${_amountLabel()}',
-            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: _ink),
+            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: context.tFg(_ink)),
           ),
           SizedBox(height: context.h(4)),
-          Text(widget.args.description, style: TextStyle(fontSize: context.fs(12.5), color: _muted)),
+          Text(widget.args.description, style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted))),
           SizedBox(height: context.h(24)),
           if (_errorMessage != null) ...[
             _errorBanner(context, _errorMessage!),
@@ -133,28 +134,28 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
           ],
           Text(
             'UPI ID',
-            style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: _ink),
+            style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: context.tFg(_ink)),
           ),
           SizedBox(height: context.h(6)),
           TextField(
             controller: _vpaCtrl,
             keyboardType: TextInputType.emailAddress,
-            style: TextStyle(fontSize: context.fs(14), color: _ink),
+            style: TextStyle(fontSize: context.fs(14), color: context.tFg(_ink)),
             decoration: InputDecoration(
               hintText: 'yourname@bank',
-              hintStyle: TextStyle(fontSize: context.fs(14), color: _muted),
+              hintStyle: TextStyle(fontSize: context.fs(14), color: context.tFg(_muted)),
               contentPadding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: const BorderSide(color: _stroke),
+                borderSide: BorderSide(color: context.tLine(_stroke)),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: const BorderSide(color: _stroke),
+                borderSide: BorderSide(color: context.tLine(_stroke)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
-                borderSide: const BorderSide(color: _pri),
+                borderSide: BorderSide(color: context.tLine(_pri)),
               ),
             ),
           ),
@@ -165,18 +166,18 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
             child: ElevatedButton(
               onPressed: _processing ? null : _payWithVpa,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _pri,
+                backgroundColor: context.tBg(_pri),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
               ),
               child: _processing
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.4),
+                      child: CircularProgressIndicator(color: context.tFg(Colors.white), strokeWidth: 2.4),
                     )
                   : Text(
                       'Pay ${_amountLabel()}',
-                      style: TextStyle(color: Colors.white, fontSize: context.fs(15), fontWeight: FontWeight.w700),
+                      style: TextStyle(color: context.tFg(Colors.white), fontSize: context.fs(15), fontWeight: FontWeight.w700),
                     ),
             ),
           ),
@@ -193,25 +194,25 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
         children: [
           Text(
             'Pay ${_amountLabel()}',
-            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: _ink),
+            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: context.tFg(_ink)),
           ),
           SizedBox(height: context.h(24)),
           Container(
             width: context.w(220),
             height: context.w(220),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.tBg(const Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.circular(context.r(16)),
-              border: Border.all(color: _stroke, width: 1.2),
+              border: Border.all(color: context.tLine(_stroke), width: 1.2),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.qr_code_2_rounded, size: context.w(72), color: _muted),
+                Icon(Icons.qr_code_2_rounded, size: context.w(72), color: context.tFg(_muted)),
                 SizedBox(height: context.h(10)),
                 Text(
                   'QR coming soon',
-                  style: TextStyle(fontSize: context.fs(12.5), color: _muted, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted), fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -220,7 +221,7 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
           Text(
             'Scan with any UPI app to pay ${_amountLabel()}',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: context.fs(12.5), color: _muted),
+            style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted)),
           ),
         ],
       ),
@@ -234,19 +235,19 @@ class _AkUpiPaymentScreenState extends State<AkUpiPaymentScreen> with SingleTick
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: context.w(16), color: const Color(0xffB42318)),
+          Icon(Icons.error_outline_rounded, size: context.w(16), color: context.tFg(const Color(0xffB42318))),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: const Color(0xffB42318), fontSize: context.fs(12)),
+              style: TextStyle(color: context.tFg(const Color(0xffB42318)), fontSize: context.fs(12)),
             ),
           ),
         ],

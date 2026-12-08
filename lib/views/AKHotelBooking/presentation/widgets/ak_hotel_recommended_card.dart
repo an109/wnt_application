@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/wishlist/wishlist_heart.dart';
 import 'package:wander_nova/views/wishlist/wishlist_store.dart';
 import 'package:shimmer/shimmer.dart';
@@ -39,13 +41,13 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
 
     return GestureDetector(
       onTap: widget.onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: context.w(250),
         padding: EdgeInsets.all(context.w(10)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
-          border: Border.all(color: _border, width: 0.5),
+          border: Border.all(color: context.tLine(_border), width: 0.5),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +61,7 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(context.r(10)),
                     child: imageUrl.isEmpty
-                        ? Container(color: Colors.grey.shade200)
+                        ? Container(color: context.tBg(Colors.grey.shade200))
                         : CachedNetworkImage(
                             imageUrl: imageUrl,
                             cacheManager: FastNetworkImageCacheManager.instance,
@@ -69,9 +71,9 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
                             placeholder: (context, url) => Shimmer.fromColors(
                               baseColor: Colors.grey.shade200,
                               highlightColor: Colors.grey.shade100,
-                              child: Container(color: Colors.white),
+                              child: Container(color: context.tBg(Colors.white)),
                             ),
-                            errorWidget: (context, url, error) => Container(color: Colors.grey.shade200),
+                            errorWidget: (context, url, error) => Container(color: context.tBg(Colors.grey.shade200)),
                           ),
                   ),
                   Positioned(
@@ -109,15 +111,15 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
                                 hotel.hotelName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: _navy),
+                                style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
                               ),
                             ),
                             if (hotel.rating > 0) ...[
                               SizedBox(width: context.w(4)),
-                              Icon(Icons.star_rounded, size: context.w(12), color: Colors.amber),
+                              Icon(Icons.star_rounded, size: context.w(12), color: context.tFg(Colors.amber)),
                               Text(
                                 hotel.rating.toDouble().toStringAsFixed(1),
-                                style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: _navy),
+                                style: TextStyle(fontSize: context.fs(10), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
                               ),
                             ],
                           ],
@@ -125,7 +127,7 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
                         SizedBox(height: context.h(4)),
                         Row(
                           children: [
-                            Icon(Icons.location_on, size: context.w(10), color: _muted),
+                            Icon(Icons.location_on, size: context.w(10), color: context.tFg(_muted)),
                             SizedBox(width: context.w(3)),
                             Expanded(
                               child: Text(
@@ -137,7 +139,7 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: context.fs(8),
-                                  color: _muted,
+                                  color: context.tFg(_muted),
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -152,12 +154,12 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
                       children: [
                         Text(
                           hotel.price,
-                          style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: AppColors.AppBlue),
+                          style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(AppColors.AppBlue)),
                         ),
                         SizedBox(width: context.w(3)),
                         Text(
                           '/night',
-                          style: TextStyle(fontSize: context.fs(6), color: _muted, fontWeight: FontWeight.w600),
+                          style: TextStyle(fontSize: context.fs(6), color: context.tFg(_muted), fontWeight: FontWeight.w600),
                         ),
                       ],
                     ),
@@ -167,7 +169,7 @@ class _AkHotelRecommendedCardState extends State<AkHotelRecommendedCard> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

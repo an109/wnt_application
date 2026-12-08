@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
@@ -7,6 +8,7 @@ import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
 import '../../../core/services/pdf_generator.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 const Color kInk = Color(0xFF111527);
 const Color kMuted = Color(0xFF6B7280);
 const Color kLine = Color(0xFFE5E7EB);
@@ -65,7 +67,7 @@ Future<void> saveAndOfferPdf(
     if (!context.mounted) return;
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (sheet) => SafeArea(
@@ -78,7 +80,7 @@ Future<void> saveAndOfferPdf(
             children: [
               Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded, color: kGreen),
+                  Icon(Icons.check_circle_rounded, color: context.tFg(kGreen)),
                   SizedBox(width: sheet.fx(8)),
                   Expanded(
                     child: Text(
@@ -86,19 +88,19 @@ Future<void> saveAndOfferPdf(
                       style: TextStyle(
                           fontSize: sheet.ffs(16),
                           fontWeight: FontWeight.w600,
-                          color: kInk),
+                          color: context.tFg(kInk)),
                     ),
                   ),
                 ],
               ),
               SizedBox(height: sheet.fx(4)),
               Text(filename,
-                  style: TextStyle(fontSize: sheet.ffs(12), color: kMuted)),
+                  style: TextStyle(fontSize: sheet.ffs(12), color: context.tFg(kMuted))),
               SizedBox(height: sheet.fx(12)),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading:
-                    const Icon(Icons.share_rounded, color: AppColors.AppBlue),
+                     Icon(Icons.share_rounded, color: context.tFg(AppColors.AppBlue)),
                 title: const Text('Share / Save to Files'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -108,7 +110,7 @@ Future<void> saveAndOfferPdf(
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading:
-                    const Icon(Icons.print_rounded, color: AppColors.AppBlue),
+                     Icon(Icons.print_rounded, color: context.tFg(AppColors.AppBlue)),
                 title: const Text('Open / Print'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -126,7 +128,7 @@ Future<void> saveAndOfferPdf(
       ..showSnackBar(
         SnackBar(
             content: Text("Couldn't create the PDF: $e"),
-            backgroundColor: kRed,
+            backgroundColor: context.tBg(kRed),
             behavior: SnackBarBehavior.floating),
       );
   }
@@ -156,12 +158,12 @@ class TripSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final card = Container(
+    final card = GlassCard(borderRadius: BorderRadius.circular(context.fx(14)), child: Container(
       padding: padding ?? EdgeInsets.all(context.fx(compact ? 12 : 14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(14)),
-        border: Border.all(color: kLine),
+        border: Border.all(color: context.tLine(kLine)),
         boxShadow: const [
           BoxShadow(
               color: Color(0x0D000000), blurRadius: 10, offset: Offset(0, 3))
@@ -181,7 +183,7 @@ class TripSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.ffs(compact ? 13 : 14.5),
                       fontWeight: FontWeight.w600,
-                      color: kInk,
+                      color: context.tFg(kInk),
                     ),
                   ),
                 ),
@@ -193,7 +195,7 @@ class TripSection extends StatelessWidget {
           child,
         ],
       ),
-    );
+    ));
     if (cornerTag == null) return card;
     return Stack(
       clipBehavior: Clip.none,
@@ -206,7 +208,7 @@ class TripSection extends StatelessWidget {
             padding: EdgeInsets.symmetric(
                 horizontal: context.fx(10), vertical: context.fx(3)),
             decoration: BoxDecoration(
-              color: cornerTag!.$2,
+              color: context.tBg(cornerTag!.$2),
               borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(context.fx(8))),
             ),
@@ -215,7 +217,7 @@ class TripSection extends StatelessWidget {
               style: TextStyle(
                   fontSize: context.ffs(10.5),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white),
+                  color: context.tFg(Colors.white)),
             ),
           ),
         ),
@@ -242,10 +244,10 @@ class TripInset extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
-        color: tinted ? const Color(0xFFF3FAFE) : Colors.white,
+        color: context.tBg(tinted ? const Color(0xFFF3FAFE) : Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
         border:
-            Border.all(color: tinted ? const Color(0xFFD6ECF8) : kLine),
+            Border.all(color: context.tLine(tinted ? const Color(0xFFD6ECF8) : kLine)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -253,13 +255,13 @@ class TripInset extends StatelessWidget {
           if (title != null) ...[
             Row(
               children: [
-                Icon(titleIcon, size: context.fx(16), color: kGreen),
+                Icon(titleIcon, size: context.fx(16), color: context.tFg(kGreen)),
                 SizedBox(width: context.fx(8)),
                 Text(title!,
                     style: TextStyle(
                         fontSize: context.ffs(12.5),
                         fontWeight: FontWeight.w600,
-                        color: kInk)),
+                        color: context.tFg(kInk))),
               ],
             ),
             SizedBox(height: context.fx(6)),
@@ -311,8 +313,8 @@ class TripActionButton extends StatelessWidget {
         ? OutlinedButton(
             onPressed: onPressed,
             style: OutlinedButton.styleFrom(
-              foregroundColor: kOrange,
-              side: const BorderSide(color: kOrange),
+              foregroundColor: context.tFg(kOrange),
+              side: BorderSide(color: context.tLine(kOrange)),
               shape: shape,
               minimumSize: size,
               padding: EdgeInsets.symmetric(horizontal: context.fx(8)),
@@ -322,7 +324,7 @@ class TripActionButton extends StatelessWidget {
         : FilledButton(
             onPressed: onPressed,
             style: FilledButton.styleFrom(
-              backgroundColor: kOrange,
+              backgroundColor: context.tBg(kOrange),
               disabledBackgroundColor: const Color(0xFFF5C3A6),
               disabledForegroundColor: Colors.white,
               shape: shape,
@@ -353,10 +355,10 @@ class TripStat extends StatelessWidget {
           width: context.fx(30),
           height: context.fx(30),
           decoration: BoxDecoration(
-            color: const Color(0xFFE3F2FD),
+            color: context.tBg(Color(0xFFE3F2FD)),
             borderRadius: BorderRadius.circular(context.fx(6)),
           ),
-          child: Icon(icon, size: context.fx(17), color: const Color(0xFF3B9BE0)),
+          child: Icon(icon, size: context.fx(17), color: context.tFg(Color(0xFF3B9BE0))),
         ),
         SizedBox(width: context.fx(6)),
         Expanded(
@@ -366,7 +368,7 @@ class TripStat extends StatelessWidget {
               Text(label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(10.5), color: kMuted)),
+                  style: TextStyle(fontSize: context.ffs(10.5), color: context.tFg(kMuted))),
               Text(
                 value,
                 maxLines: 1,
@@ -374,7 +376,7 @@ class TripStat extends StatelessWidget {
                 style: TextStyle(
                     fontSize: context.ffs(13),
                     fontWeight: FontWeight.w600,
-                    color: kInk),
+                    color: context.tFg(kInk)),
               ),
             ],
           ),
@@ -397,7 +399,7 @@ Widget tripKv(BuildContext context, String label, String value,
             label,
             style: TextStyle(
                 fontSize: context.ffs(12.5),
-                color: muted ? kMuted : const Color(0xFF4B5563)),
+                color: context.tFg(muted ? kMuted : const Color(0xFF4B5563))),
           ),
         ),
         SizedBox(width: context.fx(8)),
@@ -410,12 +412,12 @@ Widget tripKv(BuildContext context, String label, String value,
                     padding: EdgeInsets.symmetric(
                         horizontal: context.fx(10), vertical: context.fx(3)),
                     decoration: BoxDecoration(
-                      color: chip.$2.withValues(alpha: 0.12),
+                      color: context.tBg(chip.$2.withValues(alpha: 0.12)),
                       borderRadius: BorderRadius.circular(context.fx(20)),
                     ),
                     child: Text(chip.$1,
                         style: TextStyle(
-                            fontSize: context.ffs(11.5), color: chip.$2)),
+                            fontSize: context.ffs(11.5), color: context.tFg(chip.$2))),
                   )
                 : Text(
                     value,
@@ -423,7 +425,7 @@ Widget tripKv(BuildContext context, String label, String value,
                     style: TextStyle(
                         fontSize: context.ffs(12.5),
                         fontWeight: FontWeight.w500,
-                        color: kInk),
+                        color: context.tFg(kInk)),
                   ),
           ),
         ),
@@ -448,7 +450,7 @@ Widget tripTopBar(
         IconButton(
           tooltip: 'Back',
           onPressed: () => Navigator.of(context).maybePop(),
-          icon: Icon(Icons.arrow_back, size: context.fx(24), color: kInk),
+          icon: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(kInk)),
         ),
         Expanded(
           child: Column(
@@ -461,14 +463,14 @@ Widget tripTopBar(
                     style: TextStyle(
                         fontSize: context.ffs(18),
                         fontWeight: FontWeight.w600,
-                        color: kInk),
+                        color: context.tFg(kInk)),
                   ),
                   SizedBox(width: context.fx(8)),
                   Container(
                     padding: EdgeInsets.symmetric(
                         horizontal: context.fx(8), vertical: context.fx(2)),
                     decoration: BoxDecoration(
-                        color: statusColor,
+                        color: context.tBg(statusColor),
                         borderRadius:
                             BorderRadius.circular(context.fx(20))),
                     child: Text(
@@ -476,7 +478,7 @@ Widget tripTopBar(
                       style: TextStyle(
                           fontSize: context.ffs(10.5),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white),
+                          color: context.tFg(Colors.white)),
                     ),
                   ),
                 ],
@@ -485,7 +487,7 @@ Widget tripTopBar(
                 subtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.ffs(11), color: kMuted),
+                style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kMuted)),
               ),
             ],
           ),
@@ -495,7 +497,7 @@ Widget tripTopBar(
             tooltip: 'Share',
             onPressed: onShare,
             icon:
-                Icon(Icons.share_rounded, size: context.fx(20), color: kInk),
+                Icon(Icons.share_rounded, size: context.fx(20), color: context.tFg(kInk)),
           ),
       ],
     ),
@@ -504,8 +506,8 @@ Widget tripTopBar(
 
 Widget tripBottomBar(BuildContext context, List<Widget> buttons) {
   return Container(
-    decoration: const BoxDecoration(
-      color: Colors.white,
+    decoration:  BoxDecoration(
+      color: context.tBg(Colors.white),
       boxShadow: [
         BoxShadow(
             color: Color(0x14000000), blurRadius: 12, offset: Offset(0, -3))

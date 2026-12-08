@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import '../../../../UI_helper/currency_converter.dart';
 import '../../../../UI_helper/responsive_layout.dart';
@@ -133,12 +135,12 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
     final facilities = widget.content?.facilities ?? const <String>[];
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       appBar: AppBar(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         elevation: 0,
         // iconTheme: const IconThemeData(color: _navy),
-        title: Text('Details', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w600, color: _navy)),
+        title: Text('Details', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w600, color: context.tFg(_navy))),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -157,11 +159,11 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
                   children: [
                     Text(
                       widget.roomTitle,
-                      style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _navy),
+                      style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                     ),
                     if (_view != null) ...[
                       SizedBox(height: context.h(2)),
-                      Text(_view!, style: TextStyle(fontSize: context.fs(12), color: _blue, fontWeight: FontWeight.w600)),
+                      Text(_view!, style: TextStyle(fontSize: context.fs(12), color: context.tFg(_blue), fontWeight: FontWeight.w600)),
                     ],
                     if (_area != null || _maxSleeps > 0 || _bedTypes.isNotEmpty) ...[
                       SizedBox(height: context.h(6)),
@@ -185,7 +187,7 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Rate Only', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _navy)),
+                    Text('Rate Only', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(_navy))),
                     SizedBox(height: context.gapSmall),
                     for (var i = 0; i < widget.options.length; i++)
                       Padding(
@@ -209,19 +211,19 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
     final isSelected = index == _selected;
     final roomCount = rg.roomCount > 0 ? rg.roomCount : 1;
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: isSelected ? _blue : _border, width: isSelected ? 1.4 : 1),
+        border: Border.all(color: context.tLine(isSelected ? _blue : _border), width: isSelected ? 1.4 : 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             rg.boardBasisDescription.isEmpty ? 'Room Only' : rg.boardBasisDescription,
-            style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w800, color: _navy),
+            style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
           ),
           SizedBox(height: context.h(6)),
           _bullet(context, rg.refundable ? 'Refundable' : 'Non-refundable', color: rg.refundable ? Colors.green : Colors.red),
@@ -243,11 +245,11 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(price, style: TextStyle(fontSize: context.fs(17), fontWeight: FontWeight.w900, color: _navy)),
+                        Text(price, style: TextStyle(fontSize: context.fs(17), fontWeight: FontWeight.w900, color: context.tFg(_navy))),
                         if (_nights > 0)
                           Text(
                             'For $_nights Night${_nights == 1 ? '' : 's'}, $roomCount Room${roomCount == 1 ? '' : 's'}',
-                            style: TextStyle(fontSize: context.fs(9.5), color: _muted),
+                            style: TextStyle(fontSize: context.fs(9.5), color: context.tFg(_muted)),
                           ),
                       ],
                     );
@@ -257,8 +259,8 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
               OutlinedButton(
                 onPressed: () => setState(() => _selected = index),
                 style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: isSelected ? _blue : _border),
-                  foregroundColor: isSelected ? _blue : _navy,
+                  side: BorderSide(color: context.tLine(isSelected ? _blue : _border)),
+                  foregroundColor: context.tFg(isSelected ? _blue : _navy),
                   padding: EdgeInsets.symmetric(horizontal: context.w(20), vertical: context.h(10)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(8))),
                 ),
@@ -271,16 +273,16 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _specChip(BuildContext context, IconData icon, String label) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.w(14), color: _muted),
+        Icon(icon, size: context.w(14), color: context.tFg(_muted)),
         SizedBox(width: context.w(4)),
-        Text(label, style: TextStyle(fontSize: context.fs(11), color: _muted, fontWeight: FontWeight.w600)),
+        Text(label, style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted), fontWeight: FontWeight.w600)),
       ],
     );
   }
@@ -293,11 +295,11 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
         children: [
           Padding(
             padding: EdgeInsets.only(top: context.h(3)),
-            child: Icon(Icons.circle, size: context.w(5), color: color ?? _muted),
+            child: Icon(Icons.circle, size: context.w(5), color: context.tFg(color ?? _muted)),
           ),
           SizedBox(width: context.w(6)),
           Expanded(
-            child: Text(text, style: TextStyle(fontSize: context.fs(11.5), color: color ?? _muted, fontWeight: FontWeight.w500)),
+            child: Text(text, style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(color ?? _muted), fontWeight: FontWeight.w500)),
           ),
         ],
       ),
@@ -307,7 +309,7 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
   Widget _buildBottomBar(BuildContext context, int roomCount, double taxesTotal) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 16, offset: const Offset(0, -4))],
       ),
       child: SafeArea(
@@ -332,13 +334,13 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(price, style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w900, color: _navy)),
+                      Text(price, style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w900, color: context.tFg(_navy))),
                       if (taxes != null)
-                        Text('+ $taxes taxes & fees', style: TextStyle(fontSize: context.fs(10), color: _muted)),
+                        Text('+ $taxes taxes & fees', style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted))),
                       if (_nights > 0)
                         Text(
                           'For $_nights Night${_nights == 1 ? '' : 's'}, $roomCount Room${roomCount == 1 ? '' : 's'}',
-                          style: TextStyle(fontSize: context.fs(10), color: _muted),
+                          style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted)),
                         ),
                     ],
                   );
@@ -349,14 +351,14 @@ class _AkHotelRoomRateDetailsScreenState extends State<AkHotelRoomRateDetailsScr
             ElevatedButton(
               onPressed: _continue,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
                 elevation: 0,
                 padding: EdgeInsets.symmetric(horizontal: context.w(32), vertical: context.h(14)),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
               ),
               child: Text(
                 'CONTINUE',
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: context.fs(13), letterSpacing: 0.4),
+                style: TextStyle(color: context.tFg(Colors.white), fontWeight: FontWeight.w800, fontSize: context.fs(13), letterSpacing: 0.4),
               ),
             ),
           ],
@@ -398,7 +400,7 @@ class _AmenitiesAccordionState extends State<_AmenitiesAccordion> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Amenities', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _navy)),
+          Text('Amenities', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(_navy))),
           SizedBox(height: context.gapSmall),
           for (final entry in _categories.entries) ...[
             _buildCategory(context, entry.key, entry.value),
@@ -423,8 +425,8 @@ class _AmenitiesAccordionState extends State<_AmenitiesAccordion> {
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.all(context.w(12)),
         decoration: BoxDecoration(
-          color: isExpanded ? _blue.withValues(alpha: 0.04) : Colors.white,
-          border: Border.all(color: isExpanded ? _blue : AppColors.white, width: 0.2),
+          color: context.tBg(isExpanded ? _blue.withValues(alpha: 0.04) : Colors.white),
+          border: Border.all(color: context.tLine(isExpanded ? _blue : AppColors.white), width: 0.2),
           borderRadius: BorderRadius.circular(context.r(12)),
         ),
         child: Column(
@@ -436,16 +438,16 @@ class _AmenitiesAccordionState extends State<_AmenitiesAccordion> {
                   child: RichText(
                     text: TextSpan(
                       children: [
-                        TextSpan(text: name, style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: _navy)),
+                        TextSpan(text: name, style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w600, color: context.tFg(_navy))),
                         TextSpan(
                           text: '  (${items.length} Facilities)',
-                          style: TextStyle(fontSize: context.fs(8), color: _muted, fontWeight: FontWeight.w500),
+                          style: TextStyle(fontSize: context.fs(8), color: context.tFg(_muted), fontWeight: FontWeight.w500),
                         ),
                       ],
                     ),
                   ),
                 ),
-                Icon(isExpanded ? Icons.remove : Icons.add, size: context.w(18), color: _navy),
+                Icon(isExpanded ? Icons.remove : Icons.add, size: context.w(18), color: context.tFg(_navy)),
               ],
             ),
             if (isExpanded) ...[
@@ -455,10 +457,10 @@ class _AmenitiesAccordionState extends State<_AmenitiesAccordion> {
                   padding: EdgeInsets.only(bottom: context.h(10)),
                   child: Row(
                     children: [
-                      Icon(iconForAkHotelAmenity(item), size: context.w(18), color: _muted),
+                      Icon(iconForAkHotelAmenity(item), size: context.w(18), color: context.tFg(_muted)),
                       SizedBox(width: context.w(10)),
                       Expanded(
-                        child: Text(item, style: TextStyle(fontSize: context.fs(12.5), color: _navy, fontWeight: FontWeight.w500)),
+                        child: Text(item, style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_navy), fontWeight: FontWeight.w500)),
                       ),
                     ],
                   ),

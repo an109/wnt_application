@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -127,22 +129,25 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                 width: context.w(34),
                 height: context.w(34),
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
+                child: GlassClose(child: Icon(
                   Icons.close_rounded,
                   size: context.w(19),
-                  color: Colors.black87,
-                ),
+                  color: context.tFg(Colors.black87),
+                )),
               ),
             ),
           ),
-          Container(
+          GlassCard(borderRadius: BorderRadius.only(
+                topLeft: radius,
+                topRight: radius,
+              ), child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.only(
                 topLeft: radius,
                 topRight: radius,
@@ -163,7 +168,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                     width: context.w(48),
                     height: context.h(4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFD9DDE4),
+                      color: context.tBg(const Color(0xFFD9DDE4)),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -174,7 +179,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                   style: TextStyle(
                     fontSize: context.fs(20),
                     fontWeight: FontWeight.w800,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 SizedBox(height: context.h(12)),
@@ -182,7 +187,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                   'Please select an option',
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
                 SizedBox(height: context.h(16)),
@@ -191,7 +196,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                 _withoutFlightOption(),
               ],
             ),
-          ),
+          )),
         ],
       ),
     );
@@ -214,7 +219,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
             'Searching flights…',
             style: TextStyle(
               fontSize: context.fs(10.5),
-              color: DiyTokens.labelGrey,
+              color: context.tFg(DiyTokens.labelGrey),
             ),
           ),
         ],
@@ -293,7 +298,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
             style: TextStyle(
               fontSize: context.fs(19),
               fontWeight: FontWeight.w800,
-              color: DiyTokens.blue,
+              color: context.tFg(DiyTokens.blue),
             ),
             children: [
               TextSpan(
@@ -301,7 +306,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w500,
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
             ],
@@ -312,7 +317,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
           'Total ${diyMoney(total, currency: currency)}',
           style: TextStyle(
             fontSize: context.fs(10.5),
-            color: DiyTokens.labelGrey,
+            color: context.tFg(DiyTokens.labelGrey),
           ),
         ),
       ],
@@ -329,7 +334,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
           style: TextStyle(
             fontSize: context.fs(15),
             fontWeight: FontWeight.w800,
-            color: DiyTokens.blue,
+            color: context.tFg(DiyTokens.blue),
           ),
         ),
         if (caption.isNotEmpty) ...[
@@ -338,7 +343,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
             caption,
             style: TextStyle(
               fontSize: context.fs(10.5),
-              color: DiyTokens.labelGrey,
+              color: context.tFg(DiyTokens.labelGrey),
             ),
           ),
         ],
@@ -354,7 +359,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
     String? footer,
   }) {
     return Material(
-      color: const Color(0xFFFAFBFC),
+      color: context.tBg(const Color(0xFFFAFBFC)),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
@@ -380,7 +385,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: context.fs(12),
-                            color: DiyTokens.subGrey,
+                            color: context.tFg(DiyTokens.subGrey),
                           ),
                         ),
                         SizedBox(height: context.h(8)),
@@ -396,7 +401,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                                 style: TextStyle(
                                   fontSize: context.fs(17),
                                   fontWeight: FontWeight.w800,
-                                  color: DiyTokens.navy,
+                                  color: context.tFg(DiyTokens.navy),
                                 ),
                               ),
                             ),
@@ -415,7 +420,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
                   footer,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
@@ -431,7 +436,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
     final plane = Icon(
       Icons.flight_takeoff_rounded,
       size: context.w(22),
-      color: DiyTokens.blue,
+      color: context.tFg(DiyTokens.blue),
     );
     if (withFlight) return plane;
 
@@ -447,7 +452,7 @@ class _DiyFlightChoiceSheetState extends State<_DiyFlightChoiceSheet> {
             child: Container(
               width: context.w(26),
               height: 1.6,
-              color: const Color(0xFFE23744),
+              color: context.tBg(const Color(0xFFE23744)),
             ),
           ),
         ],

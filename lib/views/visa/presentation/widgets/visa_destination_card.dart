@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../Visa_popularDestinaton/domain/entities/visa_destination_entity.dart';
 import '../utils/visa_rules.dart';
@@ -27,10 +29,11 @@ class VisaDestinationCard extends StatelessWidget {
         children: [
           AspectRatio(
             aspectRatio: 3 / 4,
-            child: Container(
+            child: _rim(context, Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: const [
+                // Dark: the glass rim replaces the drop shadow.
+                boxShadow: context.isDarkMode ? null : const [
                   BoxShadow(color: Color(0x1A000000), offset: Offset(0, 4), blurRadius: 6, spreadRadius: -1),
                   BoxShadow(color: Color(0x1A000000), offset: Offset(0, 2), blurRadius: 4, spreadRadius: -2),
                 ],
@@ -40,12 +43,12 @@ class VisaDestinationCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   _image(destination.cardImage),
-                  const DecoratedBox(
+                  DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
-                        colors: [Color(0xCC000000), Color(0x4D000000), Color(0x00000000)],
+                        colors: [context.tBg(Color(0xCC000000)), context.tBg(Color(0x4D000000)), context.tBg(Color(0x00000000))],
                         stops: [0, 0.5, 1],
                       ),
                     ),
@@ -61,8 +64,8 @@ class VisaDestinationCard extends StatelessWidget {
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.only(bottom: 8),
-                            decoration: const BoxDecoration(
-                              border: Border(bottom: BorderSide(color: VisaColors.divider, width: 0.2)),
+                            decoration: BoxDecoration(
+                              border: Border(bottom: BorderSide(color: context.tLine(VisaColors.divider), width: 0.2)),
                             ),
                             child: Column(
                               children: [
@@ -109,7 +112,7 @@ class VisaDestinationCard extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
+            )),
           ),
           const SizedBox(height: 8),
           Padding(
@@ -135,6 +138,13 @@ class VisaDestinationCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Dark: thick liquid-glass frame around the photo card (visa dark
+  /// design). Light: card unchanged.
+  Widget _rim(BuildContext context, Widget card) {
+    if (!context.isDarkMode) return card;
+    return GlassFrame(radius: 16, rim: 6, child: card);
   }
 
   Widget _stat(String label, String value, {bool end = false}) {

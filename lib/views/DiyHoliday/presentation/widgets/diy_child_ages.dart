@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'diy_common.dart';
@@ -37,7 +39,7 @@ class DiyChildAgesPanel extends StatelessWidget {
         context.h(6),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F8FA),
+        color: context.tBg(const Color(0xFFF7F8FA)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Column(
@@ -47,7 +49,7 @@ class DiyChildAgesPanel extends StatelessWidget {
             'Age of children',
             style: TextStyle(
               fontSize: context.fs(11),
-              color: DiyTokens.subGrey,
+              color: context.tFg(DiyTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(4)),
@@ -62,7 +64,7 @@ class DiyChildAgesPanel extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w600,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                   ),
@@ -80,7 +82,7 @@ class DiyChildAgesPanel extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                   ),
@@ -112,20 +114,20 @@ class DiyChildAgesPanel extends StatelessWidget {
   }) {
     return GestureDetector(
       onTap: enabled ? onTap : null,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
         width: context.w(26),
         height: context.w(26),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(6)),
-          border: Border.all(color: DiyTokens.line),
+          border: Border.all(color: context.tLine(DiyTokens.line)),
         ),
         child: Icon(
           icon,
           size: context.w(14),
-          color: enabled ? DiyTokens.blue : const Color(0xFFC7CCD6),
+          color: context.tFg(enabled ? DiyTokens.blue : const Color(0xFFC7CCD6)),
         ),
-      ),
+      )),
     );
   }
 }

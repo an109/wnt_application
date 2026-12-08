@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -53,12 +54,12 @@ class _NewHolidayScreenState extends State<NewHolidayScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightBg,
+      backgroundColor: context.tPage(AppColors.lightBg),
       appBar: AppBar(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          icon: Icon(Icons.arrow_back, color: context.tFg(AppColors.textPrimary)),
           onPressed: () {},
         ),
         title: Column(
@@ -69,14 +70,14 @@ class _NewHolidayScreenState extends State<NewHolidayScreen> {
               style: TextStyle(
                 fontSize: context.titleMedium,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
             ),
             Text(
               'India and International',
               style: TextStyle(
                 fontSize: context.labelSmall,
-                color: AppColors.textSecondary,
+                color: context.tFg(AppColors.textSecondary),
               ),
             ),
           ],
@@ -177,8 +178,8 @@ class _NewHolidayScreenState extends State<NewHolidayScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color(0xFF9C27B0),
-            Color(0xFF673AB7),
+            context.tBg(Color(0xFF9C27B0)),
+            context.tBg(Color(0xFF673AB7)),
           ],
         ),
         borderRadius: BorderRadius.circular(30),
@@ -208,12 +209,12 @@ class _NewHolidayScreenState extends State<NewHolidayScreen> {
                 Container(
                   padding: EdgeInsets.all(context.gapSmall),
                   decoration: BoxDecoration(
-                    color: AppColors.white.withOpacity(0.3),
+                    color: context.tBg(AppColors.white.withOpacity(0.3)),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.chat_bubble_outline,
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                     size: context.iconSmall,
                   ),
                 ),
@@ -221,7 +222,7 @@ class _NewHolidayScreenState extends State<NewHolidayScreen> {
                 Text(
                   'Customise my trip',
                   style: TextStyle(
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
                   ),
@@ -244,7 +245,7 @@ class _NewHolidayScreenState extends State<NewHolidayScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Searching packages from $origin to $destination...'),
-        backgroundColor: AppColors.primary,
+        backgroundColor: context.tBg(AppColors.primary),
         behavior: SnackBarBehavior.floating,
       ),
     );

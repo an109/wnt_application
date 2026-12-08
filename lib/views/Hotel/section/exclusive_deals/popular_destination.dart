@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class HotelPopularDestinationsSection extends StatefulWidget {
@@ -33,7 +34,7 @@ class _HotelPopularDestinationsSectionState
             style: TextStyle(
               fontSize: context.titleLarge,
               fontWeight: FontWeight.w800,
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
             ),
           ),
 
@@ -62,9 +63,9 @@ class _HotelPopularDestinationsSectionState
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: isSelected
+                          color: context.tLine(isSelected
                               ? const Color(0xffD62828)
-                              : Colors.transparent,
+                              : Colors.transparent),
                           width: 3,
                         ),
                       ),
@@ -74,9 +75,9 @@ class _HotelPopularDestinationsSectionState
                       style: TextStyle(
                         fontSize: context.bodyMedium,
                         fontWeight: FontWeight.w500,
-                        color: isSelected
+                        color: context.tFg(isSelected
                             ? const Color(0xffD62828)
-                            : Colors.black87,
+                            : Colors.black87),
                       ),
                     ),
                   ),
@@ -92,7 +93,7 @@ class _HotelPopularDestinationsSectionState
             width: double.infinity,
             padding: EdgeInsets.all(context.gapSmall),
             decoration: BoxDecoration(
-              color: Colors.grey.shade50,
+              color: context.tBg(Colors.grey.shade50),
               // borderRadius: BorderRadius.circular(
               //   context.borderRadius,
               // ),
@@ -111,7 +112,7 @@ class _HotelPopularDestinationsSectionState
                   style: TextStyle(
                     fontSize: context.titleMedium,
                     fontWeight: FontWeight.w700,
-                    color: Colors.black87,
+                    color: context.tFg(Colors.black87),
                   ),
                 ),
 
@@ -121,7 +122,7 @@ class _HotelPopularDestinationsSectionState
                   _getDescription(),
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.blueGrey,
+                    color: context.tFg(Colors.blueGrey),
                     height: 1.6,
                   ),
                 ),

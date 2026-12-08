@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import '../../../../UI_helper/currency_converter.dart';
 import '../../../../UI_helper/responsive_layout.dart';
@@ -62,14 +64,14 @@ class AkHotelTopBar extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(10)),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(context.r(8)),
-                  border: Border.all(color: AppColors.lightsubhead),
+                  border: Border.all(color: context.tLine(AppColors.lightsubhead)),
                 ),
                 child: Row(
                   children: [
                     GestureDetector(
                       onTap: onBack,
                       behavior: HitTestBehavior.opaque,
-                      child: Icon(Icons.arrow_back, size: context.w(20), color: AppColors.subhead),
+                      child: Icon(Icons.arrow_back, size: context.w(20), color: context.tFg(AppColors.subhead)),
                     ),
                     SizedBox(width: context.w(13)),
                     Expanded(
@@ -84,7 +86,7 @@ class AkHotelTopBar extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w500,
-                              color: AppColors.navy,
+                              color: context.tFg(AppColors.navy),
                             ),
                           ),
                           SizedBox(height: context.h(2)),
@@ -94,7 +96,7 @@ class AkHotelTopBar extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: context.fs(8),
-                              color: AppColors.subhead,
+                              color: context.tFg(AppColors.subhead),
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -109,7 +111,7 @@ class AkHotelTopBar extends StatelessWidget {
                           'assets/NewIcons/edit.png',
                           width: context.w(15.83),
                           height: context.h(15.83),
-                          color: AppColors.AppBlue
+                          color: context.tFg(AppColors.AppBlue)
                       ),
                     ),
                   ],
@@ -138,7 +140,7 @@ class _CurrencyChip extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(10)),
             decoration: BoxDecoration(
-              color: AppColors.AppBlue,
+              color: context.tBg(AppColors.AppBlue),
               borderRadius: BorderRadius.circular(context.r(10)),
             ),
             child: Row(
@@ -148,9 +150,9 @@ class _CurrencyChip extends StatelessWidget {
                 SizedBox(width: context.w(5)),
                 Text(
                   CurrencyConverter.getSymbol(currency),
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: context.fs(13)),
+                  style: TextStyle(color: context.tFg(Colors.white), fontWeight: FontWeight.w800, fontSize: context.fs(13)),
                 ),
-                Icon(Icons.keyboard_arrow_down_rounded, color: Colors.white, size: context.w(16)),
+                Icon(Icons.keyboard_arrow_down_rounded, color: context.tFg(Colors.white), size: context.w(16)),
               ],
             ),
           ),
@@ -166,18 +168,17 @@ class _CurrencyChip extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (sheetContext) {
         return SafeArea(
-          child: Container(
-            margin: EdgeInsets.all(sheetContext.gapMedium),
+          child: GlassCard(borderRadius: BorderRadius.circular(sheetContext.r(16)), margin: EdgeInsets.all(sheetContext.gapMedium), child: Container(
             padding: EdgeInsets.symmetric(horizontal: sheetContext.gapLarge, vertical: sheetContext.gapMedium),
             constraints: BoxConstraints(maxHeight: sheetContext.screenHeight * 0.6),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(sheetContext.r(16))),
+            decoration: BoxDecoration(color: context.tBg(Colors.white), borderRadius: BorderRadius.circular(sheetContext.r(16))),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Choose currency',
-                  style: TextStyle(fontSize: sheetContext.titleLarge, fontWeight: FontWeight.w800, color: AppColors.navy),
+                  style: TextStyle(fontSize: sheetContext.titleLarge, fontWeight: FontWeight.w800, color: context.tFg(AppColors.navy)),
                 ),
                 SizedBox(height: sheetContext.gapSmall),
                 Flexible(
@@ -214,7 +215,7 @@ class _CurrencyChip extends StatelessWidget {
                 ),
               ],
             ),
-          ),
+          )),
         );
       },
     );
@@ -231,7 +232,7 @@ class _FlagGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (currency != 'INR') {
-      return Icon(Icons.public, color: Colors.white, size: context.w(14));
+      return Icon(Icons.public, color: context.tFg(Colors.white), size: context.w(14));
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(context.r(2)),
@@ -240,9 +241,9 @@ class _FlagGlyph extends StatelessWidget {
         height: context.w(11),
         child: Column(
           children: [
-            Expanded(child: Container(color: const Color(0xFFFF9933))),
-            Expanded(child: Container(color: Colors.white)),
-            Expanded(child: Container(color: const Color(0xFF138808))),
+            Expanded(child: Container(color: context.tBg(const Color(0xFFFF9933)))),
+            Expanded(child: Container(color: context.tBg(Colors.white))),
+            Expanded(child: Container(color: context.tBg(const Color(0xFF138808)))),
           ],
         ),
       ),

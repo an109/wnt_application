@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
@@ -114,7 +116,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
           return Container(
             margin: EdgeInsets.all(context.gapMedium), // Add margin all around
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.tBg(AppColors.white),
               borderRadius: BorderRadius.circular(context.borderRadiusLarge), // Make all corners rounded
               boxShadow: [
                 BoxShadow(
@@ -133,7 +135,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                   width: context.wp(10),
                   height: context.hp(0.5),
                   decoration: BoxDecoration(
-                    color: AppColors.divider,
+                    color: context.tBg(AppColors.divider),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -154,7 +156,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                         child: Text(
                           'Cancel',
                           style: TextStyle(
-                            color: Colors.grey,
+                            color: context.tFg(Colors.grey),
                             fontSize: context.bodyMedium,
                           ),
                         ),
@@ -164,7 +166,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                         style: TextStyle(
                           fontSize: context.titleMedium,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
+                          color: context.tFg(AppColors.textPrimary),
                         ),
                       ),
                       TextButton(
@@ -178,7 +180,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                         child: Text(
                           'Done',
                           style: TextStyle(
-                            color: AppColors.primary,
+                            color: context.tFg(AppColors.primary),
                             fontWeight: FontWeight.w600,
                             fontSize: context.bodyMedium,
                           ),
@@ -188,7 +190,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                   ),
                 ),
 
-                Divider(color: AppColors.divider, height: 1),
+                Divider(color: context.tLine(AppColors.divider), height: 1),
 
                 // Content with padding all around
                 Padding(
@@ -229,16 +231,16 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                                 localRooms++;
                               });
                             },
-                            icon: Icon(Icons.add, size: context.iconSmall, color: AppColors.primary),
+                            icon: Icon(Icons.add, size: context.iconSmall, color: context.tFg(AppColors.primary)),
                             label: Text(
                               'Add another room',
                               style: TextStyle(
-                                color: AppColors.primary,
+                                color: context.tFg(AppColors.primary),
                                 fontSize: context.bodyMedium,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: AppColors.primary.withOpacity(0.3)),
+                              side: BorderSide(color: context.tLine(AppColors.primary.withOpacity(0.3))),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(context.borderRadiusSmall),
                               ),
@@ -266,11 +268,11 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
     required Function(int) onAdultsChanged,
     VoidCallback? onRemove,
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border.all(color: AppColors.divider),
+        color: context.tBg(AppColors.white),
+        border: Border.all(color: context.tLine(AppColors.divider)),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
       ),
       child: Column(
@@ -284,7 +286,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                 style: TextStyle(
                   fontSize: context.bodyMedium,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               if (onRemove != null)
@@ -295,7 +297,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                     child: Icon(
                       Icons.close,
                       size: context.iconSmall,
-                      color: Colors.grey,
+                      color: context.tFg(Colors.grey),
                     ),
                   ),
                 ),
@@ -310,7 +312,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                 style: TextStyle(
                   fontSize: context.bodyMedium,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               Row(
@@ -335,7 +337,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildCircleButton(IconData icon, VoidCallback onTap, {bool isPrimary = false}) {
@@ -346,13 +348,13 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
         height: context.wp(7),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isPrimary ? AppColors.primary : Colors.transparent,
-          border: isPrimary ? null : Border.all(color: AppColors.divider),
+          color: context.tBg(isPrimary ? AppColors.primary : Colors.transparent),
+          border: isPrimary ? null : Border.all(color: context.tLine(AppColors.divider)),
         ),
         child: Icon(
           icon,
           size: context.iconSmall,
-          color: isPrimary ? AppColors.white : AppColors.primary,
+          color: context.tFg(isPrimary ? AppColors.white : AppColors.primary),
         ),
       ),
     );
@@ -382,14 +384,13 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
   }
 
   Widget _buildCollapsedView() {
-    return Container(
-      margin: EdgeInsets.symmetric(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), margin: EdgeInsets.symmetric(
         horizontal: context.wp(4),
         vertical: context.gapSmall,
-      ),
+      ), child: Container(
       padding: context.responsivePadding,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
         boxShadow: [
           BoxShadow(
@@ -407,7 +408,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
             style: TextStyle(
               fontSize: context.titleMedium,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: context.tFg(AppColors.textPrimary),
             ),
           ),
           SizedBox(height: context.gapXXSmall),
@@ -415,14 +416,14 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
             '${DateFormat('dd MMM yyyy, EEEE').format(_startDate).toUpperCase()} | $_adults ADULTS',
             style: TextStyle(
               fontSize: context.labelMedium,
-              color: AppColors.textSecondary,
+              color: context.tFg(AppColors.textSecondary),
             ),
           ),
           SizedBox(height: context.gapMedium),
           ElevatedButton(
             onPressed: _handleSearch,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: context.tBg(AppColors.primary),
               minimumSize: Size(double.infinity, context.buttonHeightMedium),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.borderRadiusMedium),
@@ -433,25 +434,24 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
               style: TextStyle(
                 fontSize: context.bodyMedium,
                 fontWeight: FontWeight.w600,
-                color: AppColors.white,
+                color: context.tFg(AppColors.white),
                 letterSpacing: 1,
               ),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildExpandedView() {
-    return Container(
-      margin: EdgeInsets.symmetric(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), margin: EdgeInsets.symmetric(
         horizontal: context.wp(4),
         vertical: context.gapMedium,
-      ),
+      ), child: Container(
       padding: context.responsivePadding,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.borderRadiusMedium),
         boxShadow: [
           BoxShadow(
@@ -473,7 +473,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
             context: context,
           ),
           SizedBox(height: context.gapSmall),
-          Divider(color: AppColors.divider, height: 1),
+          Divider(color: context.tLine(AppColors.divider), height: 1),
           SizedBox(height: context.gapSmall),
 
           // Travelling To
@@ -486,7 +486,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
             context: context,
           ),
           SizedBox(height: context.gapSmall),
-          Divider(color: AppColors.divider, height: 1),
+          Divider(color: context.tLine(AppColors.divider), height: 1),
           SizedBox(height: context.gapSmall),
 
           // Date & Rooms Row
@@ -521,7 +521,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
             'CHOOSE FILTERS (OPTIONAL)',
             style: TextStyle(
               fontSize: context.labelSmall,
-              color: AppColors.textSecondary,
+              color: context.tFg(AppColors.textSecondary),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -536,8 +536,8 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Color(0xFF4FC3F7),
-                  AppColors.primary,
+                  context.tBg(Color(0xFF4FC3F7)),
+                  context.tBg(AppColors.primary),
                 ],
               ),
               borderRadius: BorderRadius.circular(context.borderRadiusMedium),
@@ -556,7 +556,7 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
                 style: TextStyle(
                   fontSize: context.titleMedium,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.white,
+                  color: context.tFg(AppColors.white),
                   letterSpacing: 1.2,
                 ),
               ),
@@ -564,6 +564,6 @@ class _HolidaySearchCardState extends State<HolidaySearchCard> {
           ),
         ],
       ),
-    );
+    ));
   }
 }

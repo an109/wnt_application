@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../common_widgets/fast_network_image_cache_manager.dart';
@@ -41,11 +42,11 @@ class _AkHotelImageCarouselState extends State<AkHotelImageCarousel> {
           height: widget.height,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.grey.shade200,
+            color: context.tBg(Colors.grey.shade200),
             borderRadius: BorderRadius.circular(12),
           ),
           alignment: Alignment.center,
-          child: Icon(Icons.hotel, size: context.w(36), color: Colors.grey.shade400),
+          child: Icon(Icons.hotel, size: context.w(36), color: context.tFg(Colors.grey.shade400)),
         ),
       );
     }
@@ -75,9 +76,9 @@ class _AkHotelImageCarouselState extends State<AkHotelImageCarousel> {
                       placeholder: (context, url) => Shimmer.fromColors(
                         baseColor: Colors.grey.shade300,
                         highlightColor: Colors.grey.shade200,
-                        child: Container(color: Colors.white),
+                        child: Container(color: context.tBg(Colors.white)),
                       ),
-                      errorWidget: (context, url, error) => Container(color: Colors.grey.shade200),
+                      errorWidget: (context, url, error) => Container(color: context.tBg(Colors.grey.shade200)),
                     ),
                   )
                   .toList(),
@@ -100,7 +101,7 @@ class _AkHotelImageCarouselState extends State<AkHotelImageCarousel> {
                             margin: EdgeInsets.symmetric(horizontal: context.w(2)),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: i == _index ? AppColors.AppBlue : Colors.white.withValues(alpha: 0.75),
+                              color: context.tBg(i == _index ? AppColors.AppBlue : Colors.white.withValues(alpha: 0.75)),
                             ),
                           ),
                         ),
@@ -108,12 +109,12 @@ class _AkHotelImageCarouselState extends State<AkHotelImageCarousel> {
                     : Container(
                         padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(3)),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
+                          color: context.tBg(Colors.black.withValues(alpha: 0.5)),
                           borderRadius: BorderRadius.circular(context.r(10)),
                         ),
                         child: Text(
                           '${_index + 1}/${images.length}',
-                          style: TextStyle(color: Colors.white, fontSize: context.fs(10), fontWeight: FontWeight.w700),
+                          style: TextStyle(color: context.tFg(Colors.white), fontSize: context.fs(10), fontWeight: FontWeight.w700),
                         ),
                       ),
               ),

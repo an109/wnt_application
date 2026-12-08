@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -110,7 +112,7 @@ class _NomodCheckoutScreenState extends State<NomodCheckoutScreen> {
         Navigator.of(context).pop(null);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(result.error ?? 'Payment verification failed'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ));
       }
     } on NomodCheckoutException catch (e) {
@@ -118,7 +120,7 @@ class _NomodCheckoutScreenState extends State<NomodCheckoutScreen> {
       Navigator.of(context).pop(null);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(e.message),
-        backgroundColor: Colors.red,
+        backgroundColor: context.tBg(Colors.red),
       ));
     }
   }
@@ -137,18 +139,18 @@ class _NomodCheckoutScreenState extends State<NomodCheckoutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black),
+          icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(Colors.black))),
           onPressed: () => Navigator.of(context).pop(null),
         ),
         title: Text(
           'Complete Payment',
           style: TextStyle(
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
           ),
@@ -159,18 +161,18 @@ class _NomodCheckoutScreenState extends State<NomodCheckoutScreen> {
           WebViewWidget(controller: _controller),
           if (_loading || _processing)
             Container(
-              color: Colors.white.withValues(alpha: 0.7),
+              color: context.tBg(Colors.white.withValues(alpha: 0.7)),
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircularProgressIndicator(color: AppColors.AppBlue),
+                    CircularProgressIndicator(color: context.tFg(AppColors.AppBlue)),
                     SizedBox(height: context.h(16)),
                     Text(
                       _processing ? 'Verifying payment...' : 'Loading checkout...',
                       style: TextStyle(
                         fontSize: context.fs(14),
-                        color: AppColors.subhead,
+                        color: context.tFg(AppColors.subhead),
                       ),
                     ),
                   ],

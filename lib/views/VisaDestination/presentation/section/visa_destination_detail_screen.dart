@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../domain/entity/visaDestin_Entity.dart';
 import 'package:wander_nova/views/VisaDestination/presentation/section/visa_apply_screen.dart';
 import '../../../../UI_helper/currency_converter.dart';
@@ -81,14 +83,14 @@ class _VisaDestinationDetailPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF4F6F9),
+      backgroundColor: context.tPage(const Color(0xffF4F6F9)),
 
       /// ================= APP BAR =================
       appBar: AppBar(
         title: WanderNovaLogo(
           scaleFactor: context.isMobile ? 0.6 : (context.isTablet ? 0.8 : 1.0),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         actions: [
           Padding(
             padding: EdgeInsets.all(context.w(2)), // Was: context.wp(2)
@@ -103,8 +105,8 @@ class _VisaDestinationDetailPageState
       /// ================= BOTTOM BUTTON =================
       bottomNavigationBar: Container(
         padding: EdgeInsets.fromLTRB(context.w(12), context.h(8), context.w(12), context.h(12)),
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               blurRadius: 10,
@@ -136,7 +138,7 @@ class _VisaDestinationDetailPageState
               },
               style: ElevatedButton.styleFrom(
                 elevation: 0,
-                backgroundColor: const Color(0xff0D47A1),
+                backgroundColor: context.tBg(const Color(0xff0D47A1)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
@@ -146,7 +148,7 @@ class _VisaDestinationDetailPageState
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               ),
             ),
@@ -180,7 +182,7 @@ class _VisaDestinationDetailPageState
                     style: TextStyle(
                       fontSize: context.fs(12),
                       height: 1.5,
-                      color: const Color(0xff4B5563),
+                      color: context.tFg(const Color(0xff4B5563)),
                     ),
                   ),
                 ),
@@ -200,7 +202,7 @@ class _VisaDestinationDetailPageState
                 title: "Required Documents",
                 icon: Icons.description_outlined,
                 items: widget.destination.requirementsItems,
-                iconColor: const Color(0xff6366F1),
+                iconColor: context.tFg(const Color(0xff6366F1)),
               ),
             ),
 
@@ -221,7 +223,7 @@ class _VisaDestinationDetailPageState
                   "Application review",
                   "Receive approved visa",
                 ],
-                iconColor: const Color(0xff0D47A1),
+                iconColor: context.tFg(const Color(0xff0D47A1)),
               ),
             ),
 
@@ -238,7 +240,7 @@ class _VisaDestinationDetailPageState
                   "Can I track my application?",
                   "Will I get refund if rejected?",
                 ],
-                iconColor: const Color(0xffFF6B00),
+                iconColor: context.tFg(const Color(0xffFF6B00)),
               ),
             ),
 
@@ -250,7 +252,7 @@ class _VisaDestinationDetailPageState
                     : "Price Includes",
                 icon: Icons.check_circle_outline_rounded,
                 items: widget.destination.priceIncludesItems,
-                iconColor: const Color(0xff10B981),
+                iconColor: context.tFg(const Color(0xff10B981)),
               ),
             ),
 
@@ -271,7 +273,7 @@ class _VisaDestinationDetailPageState
 
 
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -296,8 +298,8 @@ class _VisaDestinationDetailPageState
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withOpacity(0.15),
-                      Colors.black.withOpacity(0.65),
+                      context.tBg(Colors.black.withOpacity(0.15)),
+                      context.tBg(Colors.black.withOpacity(0.65)),
                     ],
                   ),
                 ),
@@ -316,7 +318,7 @@ class _VisaDestinationDetailPageState
                     Text(
                       "${widget.destination.name} Visa",
                       style: TextStyle(
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         fontSize: context.fs(24),
                         fontWeight: FontWeight.w800,
                         height: 1.1,
@@ -329,7 +331,7 @@ class _VisaDestinationDetailPageState
                     Text(
                       widget.destination.region,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
+                        color: context.tFg(Colors.white.withOpacity(0.9)),
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
                       ),
@@ -384,10 +386,10 @@ class _VisaDestinationDetailPageState
         vertical: context.h(10),
       ),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.14),
+        color: context.tBg(Colors.white.withOpacity(0.14)),
         borderRadius: BorderRadius.circular(context.r(14)),
         border: Border.all(
-          color: Colors.white.withOpacity(0.15),
+          color: context.tLine(Colors.white.withOpacity(0.15)),
         ),
       ),
       child: Row(
@@ -397,12 +399,12 @@ class _VisaDestinationDetailPageState
             width: context.w(30),
             height: context.w(30),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.16),
+              color: context.tBg(Colors.white.withOpacity(0.16)),
               borderRadius: BorderRadius.circular(context.r(10)),
             ),
             child: Icon(
               icon,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
               size: context.iconSmall,
             ),
           ),
@@ -419,7 +421,7 @@ class _VisaDestinationDetailPageState
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.8),
+                    color: context.tFg(Colors.white.withOpacity(0.8)),
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w500,
                   ),
@@ -432,7 +434,7 @@ class _VisaDestinationDetailPageState
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w700,
                   ),
@@ -455,7 +457,7 @@ class _VisaDestinationDetailPageState
 
     return Container(
       height: context.h(46),
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: EdgeInsets.symmetric(horizontal: context.w(10)),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
@@ -477,9 +479,9 @@ class _VisaDestinationDetailPageState
                 vertical: context.h(6),
               ),
               decoration: BoxDecoration(
-                color: selected
+                color: context.tBg(selected
                     ? const Color(0xff0D47A1)
-                    : const Color(0xffF1F5F9),
+                    : const Color(0xffF1F5F9)),
                 borderRadius: BorderRadius.circular(context.r(20)),
               ),
               child: Center(
@@ -488,9 +490,9 @@ class _VisaDestinationDetailPageState
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w600,
-                    color: selected
+                    color: context.tFg(selected
                         ? Colors.white
-                        : const Color(0xff475569),
+                        : const Color(0xff475569)),
                   ),
                 ),
               ),
@@ -513,7 +515,7 @@ class _VisaDestinationDetailPageState
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w700,
-              color: const Color(0xff0D1B3D),
+              color: context.tFg(const Color(0xff0D1B3D)),
             ),
           ),
 
@@ -532,15 +534,15 @@ class _VisaDestinationDetailPageState
 
 
   Widget _compactVisaCard(VisaTypeEntity visa) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         border: Border.all(
-          color: visa.popular
+          color: context.tLine(visa.popular
               ? const Color(0xff0D47A1)
-              : Colors.grey.shade200,
+              : Colors.grey.shade200),
         ),
       ),
       child: Column(
@@ -559,7 +561,7 @@ class _VisaDestinationDetailPageState
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xff0D1B3D),
+                    color: context.tFg(const Color(0xff0D1B3D)),
                   ),
                 ),
               ),
@@ -571,14 +573,14 @@ class _VisaDestinationDetailPageState
                     vertical: context.h(3),
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xff0D47A1),
+                    color: context.tBg(const Color(0xff0D47A1)),
                     borderRadius: BorderRadius.circular(context.r(20)),
                   ),
                   child: Text(
                     "Popular",
                     style: TextStyle(
                       fontSize: context.fs(9),
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -613,7 +615,7 @@ class _VisaDestinationDetailPageState
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xffFF6B00),
+                    color: context.tFg(const Color(0xffFF6B00)),
                   ),
                 ),
               ),
@@ -622,7 +624,7 @@ class _VisaDestinationDetailPageState
           )
         ],
       ),
-    );
+    ));
   }
 
   /// =========================================================
@@ -638,7 +640,7 @@ class _VisaDestinationDetailPageState
             text: "$title: ",
             style: TextStyle(
               fontSize: context.fs(11),
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -647,7 +649,7 @@ class _VisaDestinationDetailPageState
             text: value,
             style: TextStyle(
               fontSize: context.fs(11),
-              color: const Color(0xff0D1B3D),
+              color: context.tFg(const Color(0xff0D1B3D)),
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -666,11 +668,10 @@ class _VisaDestinationDetailPageState
     required List<String> items,
     required Color iconColor,
   }) {
-    return Container(
-      margin: EdgeInsets.fromLTRB(context.w(12), context.h(10), context.w(12), 0),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.fromLTRB(context.w(12), context.h(10), context.w(12), 0), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
@@ -683,7 +684,7 @@ class _VisaDestinationDetailPageState
               Icon(
                 icon,
                 size: context.iconMedium,
-                color: iconColor,
+                color: context.tFg(iconColor),
               ),
 
               SizedBox(width: context.w(8)),
@@ -693,7 +694,7 @@ class _VisaDestinationDetailPageState
                 style: TextStyle(
                   fontSize: context.fs(15),
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xff0D1B3D),
+                  color: context.tFg(const Color(0xff0D1B3D)),
                 ),
               ),
             ],
@@ -713,7 +714,7 @@ class _VisaDestinationDetailPageState
                     child: Icon(
                       Icons.check_circle,
                       size: context.iconSmall,
-                      color: iconColor,
+                      color: context.tFg(iconColor),
                     ),
                   ),
 
@@ -725,7 +726,7 @@ class _VisaDestinationDetailPageState
                       style: TextStyle(
                         fontSize: context.fs(12),
                         height: 1.4,
-                        color: const Color(0xff374151),
+                        color: context.tFg(const Color(0xff374151)),
                       ),
                     ),
                   ),
@@ -735,7 +736,7 @@ class _VisaDestinationDetailPageState
           ),
         ],
       ),
-    );
+    ));
   }
 
   /// =========================================================
@@ -750,10 +751,10 @@ class _VisaDestinationDetailPageState
 
     if (!isValid) {
       return Container(
-        color: Colors.grey.shade200,
-        child: const Icon(
+        color: context.tBg(Colors.grey.shade200),
+        child: Icon(
           Icons.image_not_supported_outlined,
-          color: Colors.grey,
+          color: context.tFg(Colors.grey),
         ),
       );
     }
@@ -764,10 +765,10 @@ class _VisaDestinationDetailPageState
       fit: BoxFit.cover,
       errorWidget: (_, __, ___) {
         return Container(
-          color: Colors.grey.shade200,
-          child: const Icon(
+          color: context.tBg(Colors.grey.shade200),
+          child: Icon(
             Icons.broken_image_outlined,
-            color: Colors.grey,
+            color: context.tFg(Colors.grey),
           ),
         );
       },

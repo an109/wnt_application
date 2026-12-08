@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class AboutHotelSection extends StatefulWidget {
@@ -30,9 +32,9 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
     // Strip HTML tags and clean the description
     final String cleanDescription = _stripHtmlTags(widget.description);
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
         boxShadow: [
           BoxShadow(
@@ -54,7 +56,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey[800],
+                    color: context.tFg(Colors.grey[800]!),
                     letterSpacing: context.w(0.5),
                   ),
                 ),
@@ -66,7 +68,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: context.tFg(Colors.black87),
               ),
             ),
             SizedBox(height: context.h(12)),
@@ -78,7 +80,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildDescriptionText(String description) {
@@ -86,7 +88,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
       text: description,
       style: TextStyle(
         fontSize: context.fs(14),
-        color: Colors.grey[700],
+        color: context.tFg(Colors.grey[700]!),
         height: 1.6,
       ),
     );
@@ -117,7 +119,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
                 TextSpan(
                   text: '...',
                   style: textSpan.style?.copyWith(
-                    color: Colors.grey[600],
+                    color: context.tFg(Colors.grey[600]!),
                   ),
                 ),
               ],
@@ -152,7 +154,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
               _isExpanded ? 'Read Less' : 'Read More',
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: Colors.blue.shade700,
+                color: context.tFg(Colors.blue.shade700),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -160,7 +162,7 @@ class _AboutHotelSectionState extends State<AboutHotelSection> {
             Icon(
               _isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
               size: context.w(16),
-              color: Colors.blue.shade700,
+              color: context.tFg(Colors.blue.shade700),
             ),
           ],
         ),

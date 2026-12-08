@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/rendering.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -149,7 +151,7 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
   Widget build(BuildContext context) {
     final visible = _visibleCategories;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -172,7 +174,7 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
                             ? Center(
                                 child: Text(
                                   'No rules match "$_query"',
-                                  style: TextStyle(color: _muted, fontSize: context.fs(13)),
+                                  style: TextStyle(color: context.tFg(_muted), fontSize: context.fs(13)),
                                 ),
                               )
                             : SingleChildScrollView(
@@ -204,7 +206,7 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
     return Container(
       height: context.h(100),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: context.r(10), offset: Offset(0, context.h(2))),
         ],
@@ -221,7 +223,7 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
                 'assets/NewIcons/arrowBack.png',
                 width: context.w(18),
                 height: context.h(18),
-                color: AppColors.black,
+                color: context.tFg(AppColors.black),
               ),
             ),
             SizedBox(width: context.gapLarge),
@@ -231,21 +233,21 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
                       controller: _searchController,
                       autofocus: true,
                       onChanged: (v) => setState(() => _query = v),
-                      style: TextStyle(fontSize: context.fs(15), color: _navy),
+                      style: TextStyle(fontSize: context.fs(15), color: context.tFg(_navy)),
                       decoration: InputDecoration(
                         hintText: 'Search property rules...',
-                        hintStyle: TextStyle(fontSize: context.fs(14), color: Colors.grey.shade400),
+                        hintStyle: TextStyle(fontSize: context.fs(14), color: context.tFg(Colors.grey.shade400)),
                         border: InputBorder.none,
                         isDense: true,
                       ),
                     )
                   : Text(
                       'Property Rules',
-                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: _navy),
+                      style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
                     ),
             ),
             IconButton(
-              icon: Icon(_searching ? Icons.close : Icons.search, color: _border, size: context.w(24)),
+              icon: Icon(_searching ? Icons.close : Icons.search, color: context.tFg(_border), size: context.w(24)),
               onPressed: () => setState(() {
                 _searching = !_searching;
                 if (!_searching) {
@@ -272,13 +274,13 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
         children: [
           Text(
             'Popular Searches',
-            style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: _navy),
+            style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
           ),
           SizedBox(height: context.gapSmall),
           if (suggestions.isEmpty)
             Text(
               'Type to search property rules...',
-              style: TextStyle(fontSize: context.fs(12.5), color: _muted),
+              style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted)),
             )
           else
             Wrap(
@@ -288,18 +290,18 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
                 for (final term in suggestions)
                   GestureDetector(
                     onTap: () => _applyPopularSearch(term),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
                       padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(4)),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(context.r(6)),
-                        border: Border.all(color: _border),
-                        color: Colors.white,
+                        border: Border.all(color: context.tLine(_border)),
+                        color: context.tBg(Colors.white),
                       ),
                       child: Text(
                         term,
-                        style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: _navy),
+                        style: TextStyle(fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: context.tFg(_navy)),
                       ),
-                    ),
+                    )),
                   ),
               ],
             ),
@@ -326,15 +328,15 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
                     padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(4)),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(context.r(6)),
-                      border: Border.all(color: _activeCategory == category ? _blue : _border, width: 0.5),
-                      color: _activeCategory == category ? _blue.withValues(alpha: 0.04) : Colors.white,
+                      border: Border.all(color: context.tLine(_activeCategory == category ? _blue : _border), width: 0.5),
+                      color: context.tBg(_activeCategory == category ? _blue.withValues(alpha: 0.04) : Colors.white),
                     ),
                     child: Text(
                       _shortRuleCategoryLabel(category),
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: _activeCategory == category ? _blue : _muted,
+                        color: context.tFg(_activeCategory == category ? _blue : _muted),
                       ),
                     ),
                   ),
@@ -352,13 +354,13 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
       width: double.infinity,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        border: Border.all(color: _border, width: 0.5),
+        border: Border.all(color: context.tLine(_border), width: 0.5),
         borderRadius: BorderRadius.circular(context.r(12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(name, style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: _navy)),
+          Text(name, style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(_navy))),
           SizedBox(height: context.gapSmall),
           for (final item in items) _bulletLine(context, item),
         ],
@@ -377,12 +379,12 @@ class _AkHotelPropertyRulesScreenState extends State<AkHotelPropertyRulesScreen>
             child: Container(
               width: context.w(4),
               height: context.w(4),
-              decoration: const BoxDecoration(color: _muted, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(_muted), shape: BoxShape.circle),
             ),
           ),
           SizedBox(width: context.w(10)),
           Expanded(
-            child: Text(text, style: TextStyle(fontSize: context.fs(13), color: _navy, height: 1.5)),
+            child: Text(text, style: TextStyle(fontSize: context.fs(13), color: context.tFg(_navy), height: 1.5)),
           ),
         ],
       ),

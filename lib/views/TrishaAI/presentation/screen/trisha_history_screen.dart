@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -112,12 +113,12 @@ class _TrishaHistoryScreenState extends State<TrishaHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 0,
-        foregroundColor: TrishaStyle.text,
+        foregroundColor: context.tFg(TrishaStyle.text),
         title: Text('Recent chats', style: TrishaStyle.body(context, 16, weight: FontWeight.w600)),
         actions: [
           TextButton.icon(
@@ -145,7 +146,7 @@ class _TrishaHistoryScreenState extends State<TrishaHistoryScreen> {
     if (_chats.isEmpty) {
       return ListView(children: [
         SizedBox(height: context.fx(140)),
-        Icon(Icons.forum_outlined, size: context.fx(48), color: TrishaStyle.hint),
+        Icon(Icons.forum_outlined, size: context.fx(48), color: context.tFg(TrishaStyle.hint)),
         SizedBox(height: context.fx(12)),
         Center(
           child: Text('No chats yet. Ask Thrisha anything!',
@@ -158,7 +159,7 @@ class _TrishaHistoryScreenState extends State<TrishaHistoryScreen> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.symmetric(vertical: context.fx(8)),
       itemCount: _chats.length + (_more ? 1 : 0),
-      separatorBuilder: (_, __) => Divider(height: 1, indent: context.fx(68), color: TrishaStyle.cardBorder),
+      separatorBuilder: (_, __) => Divider(height: 1, indent: context.fx(68), color: context.tLine(TrishaStyle.cardBorder)),
       itemBuilder: (context, i) {
         if (i == _chats.length) {
           return Padding(
@@ -174,10 +175,10 @@ class _TrishaHistoryScreenState extends State<TrishaHistoryScreen> {
           confirmDismiss: (_) => _confirmDelete(chat),
           onDismissed: (_) => setState(() => _chats.removeWhere((c) => c.sessionId == chat.sessionId)),
           background: Container(
-            color: Colors.red.shade400,
+            color: context.tBg(Colors.red.shade400),
             alignment: Alignment.centerRight,
             padding: EdgeInsets.only(right: context.fx(20)),
-            child: const Icon(Icons.delete_outline_rounded, color: Colors.white),
+            child: Icon(Icons.delete_outline_rounded, color: context.tFg(Colors.white)),
           ),
           child: ListTile(
             onTap: () => Navigator.of(context).pop(chat.sessionId),
@@ -186,9 +187,9 @@ class _TrishaHistoryScreenState extends State<TrishaHistoryScreen> {
               width: context.fx(40),
               height: context.fx(40),
               alignment: Alignment.center,
-              decoration: const BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
+              decoration: BoxDecoration(color: context.tBg(Color(0xFFEFF6FF)), shape: BoxShape.circle),
               child: Icon(_flowIcons[chat.flow] ?? Icons.chat_bubble_outline_rounded,
-                  size: context.fx(20), color: TrishaStyle.brandBlue),
+                  size: context.fx(20), color: context.tFg(TrishaStyle.brandBlue)),
             ),
             title: Row(children: [
               Expanded(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/views/home/presentation/widgets/home_top_widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,9 +57,9 @@ class _HotelBookingScreenState extends State<HotelBookingScreen> {
     return BlocProvider<ExclusiveDealsBloc>(
       create: (context) => sl<ExclusiveDealsBloc>(),
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: context.isDarkMode ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       drawer: const CustomDrawer(),
       extendBodyBehindAppBar: true,
       body: Stack(
@@ -144,7 +145,7 @@ class _StickySearchHeader extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.only(top: context.statusBarHeight),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
           boxShadow: visible
               ? [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 8, offset: const Offset(0, 2))]
@@ -163,7 +164,7 @@ class _StickySearchHeader extends StatelessWidget {
                       GestureDetector(
                         onTap: onBack,
                         behavior: HitTestBehavior.opaque,
-                        child: Icon(Icons.arrow_back, size: context.fx(22), color: Colors.black),
+                        child: Icon(Icons.arrow_back, size: context.fx(22), color: context.tFg(Colors.black)),
                       ),
                       SizedBox(width: context.fx(12)),
                       Text(
@@ -171,7 +172,7 @@ class _StickySearchHeader extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.ffs(18),
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                     ],
@@ -182,12 +183,12 @@ class _StickySearchHeader extends StatelessWidget {
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(10)),
                       decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xFFE0E0E0)),
+                        border: Border.all(color: context.tLine(const Color(0xFFE0E0E0))),
                         borderRadius: BorderRadius.circular(context.fx(12)),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.arrow_back, size: context.fx(18), color: Colors.grey.shade600),
+                          Icon(Icons.arrow_back, size: context.fx(18), color: context.tFg(Colors.grey.shade600)),
                           SizedBox(width: context.fx(10)),
                           Expanded(
                             child: Column(
@@ -198,7 +199,7 @@ class _StickySearchHeader extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: context.ffs(14),
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.black,
+                                    color: context.tFg(Colors.black),
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -208,7 +209,7 @@ class _StickySearchHeader extends StatelessWidget {
                                   '${summary?.dates ?? ''} | ${summary?.guests ?? ''}',
                                   style: TextStyle(
                                     fontSize: context.ffs(11),
-                                    color: Colors.grey.shade600,
+                                    color: context.tFg(Colors.grey.shade600),
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -221,7 +222,7 @@ class _StickySearchHeader extends StatelessWidget {
                             'assets/NewIcons/edit.png',
                             width: context.w(16),
                             height: context.w(16),
-                            color: AppColors.AppBlue,
+                            color: context.tFg(AppColors.AppBlue),
                           ),
                         ],
                       ),
@@ -233,8 +234,8 @@ class _StickySearchHeader extends StatelessWidget {
                     height: context.fx(44),
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.orange,
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.tBg(AppColors.orange),
+                        foregroundColor: context.tFg(Colors.white),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(context.fx(22)),

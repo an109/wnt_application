@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -136,7 +138,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
     final matches = _matches;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.tPage(AppColors.white),
       body: SafeArea(
         child: Column(
           children: [
@@ -185,7 +187,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
       // Full-bleed: fills the whole width, touching both edges.
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         // Shadow only on the bottom edge so it lifts off the list.
         boxShadow: [
           BoxShadow(
@@ -211,8 +213,8 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
                 behavior: HitTestBehavior.opaque,
                 child: Padding(
                   padding: EdgeInsets.all(context.w(4)),
-                  child: Icon(Icons.close_rounded,
-                      size: context.w(18), color: InsTokens.navy),
+                  child: GlassClose(size: context.w(30), child: Icon(Icons.close_rounded,
+                      size: context.w(18), color: context.tFg(InsTokens.navy))),
                 ),
               ),
               SizedBox(width: context.w(10)),
@@ -225,7 +227,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: InsTokens.navy,
+                        color: context.tFg(InsTokens.navy),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -234,7 +236,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
                       style: TextStyle(
                         fontSize: context.fs(10),
                         fontWeight: FontWeight.w400,
-                        color: InsTokens.subGrey,
+                        color: context.tFg(InsTokens.subGrey),
                       ),
                     ),
                   ],
@@ -246,13 +248,13 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
           TextField(
             controller: _search,
             onChanged: (_) => setState(() {}),
-            style: TextStyle(fontSize: context.fs(12), color: InsTokens.navy),
+            style: TextStyle(fontSize: context.fs(12), color: context.tFg(InsTokens.navy)),
             decoration: InputDecoration(
               hintText: 'Search Region/Country',
               hintStyle: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w500,
-                color: InsTokens.labelGrey,
+                color: context.tFg(InsTokens.labelGrey),
               ),
               isDense: true,
               contentPadding: EdgeInsets.symmetric(
@@ -267,15 +269,15 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: const BorderSide(color: InsTokens.line),
+                borderSide: BorderSide(color: context.tLine(InsTokens.line)),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: const BorderSide(color: InsTokens.line),
+                borderSide: BorderSide(color: context.tLine(InsTokens.line)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(context.r(8)),
-                borderSide: const BorderSide(color: InsTokens.blue),
+                borderSide: BorderSide(color: context.tLine(InsTokens.blue)),
               ),
             ),
           ),
@@ -292,7 +294,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
         style: TextStyle(
           fontSize: context.fs(12),
           fontWeight: FontWeight.w700,
-          color: InsTokens.navy,
+          color: context.tFg(InsTokens.navy),
         ),
       ),
     );
@@ -315,7 +317,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w400,
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
             ),
@@ -330,7 +332,7 @@ class _InsDestinationScreenState extends State<InsDestinationScreen> {
       // Full-bleed: fills the whole width, touching both edges.
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         // Shadow only on the top edge so it lifts off the list.
         boxShadow: [
           BoxShadow(

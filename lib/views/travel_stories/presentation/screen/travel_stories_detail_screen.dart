@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:html/parser.dart' as html_parser;
@@ -47,7 +49,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
     return BlocProvider.value(
       value: _bloc,
       child: Scaffold(
-        backgroundColor: Colors.grey.shade50,
+        backgroundColor: context.tPage(Colors.grey.shade50),
         body: BlocBuilder<TravelStoriesBloc, TravelStoriesState>(
           builder: (context, state) {
             if (state is TravelStoriesLoading) {
@@ -73,14 +75,14 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade400),
+          Icon(Icons.error_outline, size: 64, color: context.tFg(Colors.red.shade400)),
           SizedBox(height: context.hp(2)),
           Text(
             'Failed to load story',
             style: TextStyle(fontSize: context.titleLarge, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: context.hp(1)),
-          Text(message, style: TextStyle(fontSize: context.bodyMedium, color: Colors.grey.shade600)),
+          Text(message, style: TextStyle(fontSize: context.bodyMedium, color: context.tFg(Colors.grey.shade600))),
           SizedBox(height: context.hp(3)),
           ElevatedButton(
             onPressed: () {
@@ -152,7 +154,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
               loadingBuilder: (context, child, loadingProgress) {
                 if (loadingProgress == null) return child;
                 return Container(
-                  color: Colors.grey.shade300,
+                  color: context.tBg(Colors.grey.shade300),
                   child: Center(
                     child: CircularProgressIndicator(
                       value: loadingProgress.expectedTotalBytes != null
@@ -164,10 +166,10 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                 );
               },
               errorBuilder: (context, error, stackTrace) {
-                return Container(color: Colors.grey.shade400);
+                return Container(color: context.tBg(Colors.grey.shade400));
               },
             )
-                : Container(color: Colors.grey.shade400),
+                : Container(color: context.tBg(Colors.grey.shade400)),
           ),
 
           // Gradient Overlay
@@ -178,8 +180,8 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withOpacity(0.3),
-                  Colors.black.withOpacity(0.7),
+                  context.tBg(Colors.black.withOpacity(0.3)),
+                  context.tBg(Colors.black.withOpacity(0.7)),
                 ],
               ),
             ),
@@ -207,7 +209,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                     child: Text(
                       story.category!.toUpperCase(),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         fontSize: context.bodySmall,
                         fontWeight: FontWeight.w600,
                       ),
@@ -220,7 +222,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                 Text(
                   story.title,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     fontSize: context.isMobile ? context.headlineMedium : context.headlineLarge,
                     fontWeight: FontWeight.bold,
                     height: 1.2,
@@ -242,10 +244,10 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
               icon: Container(
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.9),
+                  color: context.tBg(Colors.white.withOpacity(0.9)),
                   borderRadius: BorderRadius.circular(50),
                 ),
-                child: Icon(Icons.arrow_back, color: Colors.black87),
+                child: Icon(Icons.arrow_back, color: context.tFg(Colors.black87)),
               ),
             ),
           ),
@@ -270,10 +272,10 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
       child: Container(
         padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: color,
+          color: context.tBg(color),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: Colors.white, size: 18),
+        child: Icon(icon, color: context.tFg(Colors.white), size: 18),
       ),
     );
   }
@@ -291,15 +293,15 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
           Container(
             padding: EdgeInsets.all(context.isMobile ? context.wp(4) : context.wp(6)),
             decoration: BoxDecoration(
-              color: Colors.blue.shade50,
+              color: context.tBg(Colors.blue.shade50),
               borderRadius: BorderRadius.circular(context.borderRadius),
-              border: Border.all(color: Colors.blue.shade100),
+              border: Border.all(color: context.tLine(Colors.blue.shade100)),
             ),
             child: Text(
               story.excerpt!,
               style: TextStyle(
                 fontSize: context.bodyLarge,
-                color: Colors.grey.shade800,
+                color: context.tFg(Colors.grey.shade800),
                 height: 1.6,
                 fontStyle: FontStyle.italic,
               ),
@@ -346,14 +348,14 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                   vertical: context.hp(0.8),
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
+                  color: context.tBg(Colors.grey.shade200),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   tag.trim(),
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.grey.shade700,
+                    color: context.tFg(Colors.grey.shade700),
                   ),
                 ),
               );
@@ -375,7 +377,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
         style: TextStyle(
           fontSize: fontSize,
           fontWeight: fontWeight,
-          color: Colors.black87,
+          color: context.tFg(Colors.black87),
           height: 1.3,
         ),
       ),
@@ -389,7 +391,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
         text,
         style: TextStyle(
           fontSize: context.bodyMedium,
-          color: Colors.grey.shade700,
+          color: context.tFg(Colors.grey.shade700),
           height: 1.8,
         ),
       ),
@@ -408,13 +410,13 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('• ', style: TextStyle(fontSize: context.bodyLarge, color: Colors.grey.shade700)),
+                Text('• ', style: TextStyle(fontSize: context.bodyLarge, color: context.tFg(Colors.grey.shade700))),
                 Expanded(
                   child: Text(
                     item,
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.6,
                     ),
                   ),
@@ -453,7 +455,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                     style: TextStyle(
                       fontSize: context.bodyMedium,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      color: context.tFg(Colors.black87),
                       height: 1.4,
                     ),
                   ),
@@ -465,7 +467,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                       answer,
                       style: TextStyle(
                         fontSize: context.bodyMedium,
-                        color: Colors.grey.shade700,
+                        color: context.tFg(Colors.grey.shade700),
                         height: 1.6,
                       ),
                     ),
@@ -496,7 +498,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey.shade700,
+                    color: context.tFg(Colors.grey.shade700),
                   ),
                 ),
                 Expanded(
@@ -504,7 +506,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                     item,
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.grey.shade700,
+                      color: context.tFg(Colors.grey.shade700),
                       height: 1.6,
                     ),
                   ),
@@ -526,16 +528,16 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
           style: TextStyle(
             fontSize: context.titleLarge,
             fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
         ),
         SizedBox(height: context.hp(2)),
 
         // Comment Input
-        Container(
+        GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), child: Container(
           padding: EdgeInsets.all(context.isMobile ? context.wp(4) : context.wp(6)),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.circular(context.borderRadius),
             boxShadow: [
               BoxShadow(
@@ -552,7 +554,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                 'Share your thoughts about this story',
                 style: TextStyle(
                   fontSize: context.bodyMedium,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
               SizedBox(height: context.hp(2)),
@@ -563,18 +565,18 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                 maxLines: 5,
                 decoration: InputDecoration(
                   hintText: 'Write your comment here...',
-                  hintStyle: TextStyle(color: Colors.grey.shade400),
+                  hintStyle: TextStyle(color: context.tFg(Colors.grey.shade400)),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(context.borderRadius),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(context.borderRadius),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: context.tLine(Colors.grey.shade300)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(context.borderRadius),
-                    borderSide: BorderSide(color: Colors.black, width: 1),
+                    borderSide: BorderSide(color: context.tLine(Colors.black), width: 1),
                   ),
                   contentPadding: EdgeInsets.all(context.wp(3)),
                 ),
@@ -592,7 +594,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                     _postComment();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
+                    backgroundColor: context.tBg(AppColors.accent),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.borderRadius),
                     ),
@@ -602,14 +604,14 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
                     style: TextStyle(
                       fontSize: context.bodyLarge,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ),
               ),
             ],
           ),
-        ),
+        )),
       ],
     );
   }
@@ -620,7 +622,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Please enter a comment'),
-          backgroundColor: Colors.red.shade400,
+          backgroundColor: context.tBg(Colors.red.shade400),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -630,7 +632,7 @@ class _TravelStoryDetailScreenState extends State<TravelStoryDetailScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Comment posted successfully!'),
-        backgroundColor: Colors.green.shade600,
+        backgroundColor: context.tBg(Colors.green.shade600),
         behavior: SnackBarBehavior.floating,
       ),
     );

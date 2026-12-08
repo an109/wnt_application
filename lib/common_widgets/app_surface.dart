@@ -12,3 +12,25 @@ const List<BoxShadow> kRaisedCardShadow = [
     blurRadius: 24,
   ),
 ];
+
+/// Dark-mode counterpart of [kRaisedCardShadow]: the pale #E2F6FF glow
+/// would read as a white halo on the dark page, so cards get a deep, soft
+/// shadow plus a faint cool rim light instead.
+const List<BoxShadow> kRaisedCardShadowDark = [
+  BoxShadow(
+    color: Color(0x99000000),
+    offset: Offset(0, 8),
+    blurRadius: 24,
+  ),
+  BoxShadow(
+    color: Color(0x1456B0FF),
+    offset: Offset(0, 0),
+    blurRadius: 12,
+  ),
+];
+
+/// [kRaisedCardShadow] in light mode, [kRaisedCardShadowDark] in dark mode.
+List<BoxShadow> raisedCardShadow(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? kRaisedCardShadowDark
+        : kRaisedCardShadow;

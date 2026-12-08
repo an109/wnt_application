@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../data/diy_traveller.dart';
@@ -42,23 +44,26 @@ Future<T?> showDiyCloseSheet<T>(
                   child: Container(
                     width: context.w(32),
                     height: context.w(32),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
+                    decoration: BoxDecoration(
+                      color: context.tBg(Colors.white),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: GlassClose(child: Icon(
                       Icons.close_rounded,
                       size: context.w(18),
-                      color: Colors.black87,
-                    ),
+                      color: context.tFg(Colors.black87),
+                    )),
                   ),
                 ),
               ),
               Flexible(
-                child: Container(
+                child: GlassCard(borderRadius: BorderRadius.only(
+                      topLeft: radius,
+                      topRight: radius,
+                    ), child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.only(
                       topLeft: radius,
                       topRight: radius,
@@ -74,7 +79,7 @@ Future<T?> showDiyCloseSheet<T>(
                           width: context.w(64),
                           height: context.h(5),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFD5D8DE),
+                            color: context.tBg(const Color(0xFFD5D8DE)),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -82,7 +87,7 @@ Future<T?> showDiyCloseSheet<T>(
                       Flexible(child: builder(sheetContext)),
                     ],
                   ),
-                ),
+                )),
               ),
             ],
           ),
@@ -104,7 +109,7 @@ Widget _sheetTitle(BuildContext context, String title) => Padding(
     style: TextStyle(
       fontSize: context.fs(15),
       fontWeight: FontWeight.w600,
-      color: Colors.black,
+      color: context.tFg(Colors.black),
     ),
   ),
 );
@@ -147,9 +152,9 @@ Future<String?> showDiySelectSheet(
                               fontWeight: o == selected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
-                              color: o == selected
+                              color: context.tFg(o == selected
                                   ? DiyTokens.blue
-                                  : Colors.black87,
+                                  : Colors.black87),
                             ),
                           ),
                         ),
@@ -157,7 +162,7 @@ Future<String?> showDiySelectSheet(
                           Icon(
                             Icons.check_rounded,
                             size: context.w(17),
-                            color: DiyTokens.blue,
+                            color: context.tFg(DiyTokens.blue),
                           ),
                       ],
                     ),
@@ -197,7 +202,7 @@ Future<DiyTraveller?> showDiySavedTravellers(
               'for your next booking.',
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
           )
@@ -213,7 +218,7 @@ Future<DiyTraveller?> showDiySavedTravellers(
               ),
               itemCount: saved.length,
               separatorBuilder: (_, __) =>
-                  const Divider(height: 1, color: DiyTokens.line),
+                  Divider(height: 1, color: context.tLine(DiyTokens.line)),
               itemBuilder: (_, i) => InkWell(
                 onTap: () => Navigator.of(sheetContext).pop(saved[i]),
                 child: Padding(
@@ -228,14 +233,14 @@ Future<DiyTraveller?> showDiySavedTravellers(
                           saved[i].fullName,
                           style: TextStyle(
                             fontSize: context.fs(12.5),
-                            color: Colors.black87,
+                            color: context.tFg(Colors.black87),
                           ),
                         ),
                       ),
                       Icon(
                         Icons.edit_square,
                         size: context.w(16),
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                     ],
                   ),
@@ -349,10 +354,10 @@ class _DobWheelsState extends State<_DobWheels> {
             right: context.w(14),
             child: SizedBox(
               height: extent,
-              child: const DecoratedBox(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border.symmetric(
-                    horizontal: BorderSide(color: DiyTokens.line),
+                    horizontal: BorderSide(color: context.tLine(DiyTokens.line)),
                   ),
                 ),
               ),
@@ -374,9 +379,9 @@ class _DobWheelsState extends State<_DobWheels> {
                     fontWeight: i == selected
                         ? FontWeight.w600
                         : FontWeight.w400,
-                    color: i == selected
+                    color: context.tFg(i == selected
                         ? DiyTokens.blue
-                        : const Color(0xFF8C93A1),
+                        : const Color(0xFF8C93A1)),
                   ),
                 ),
               ),
@@ -434,8 +439,8 @@ class _DobWheelsState extends State<_DobWheels> {
             child: ElevatedButton(
               onPressed: () => Navigator.of(context).pop(_value),
               style: ElevatedButton.styleFrom(
-                backgroundColor: DiyTokens.orange,
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(DiyTokens.orange),
+                foregroundColor: context.tFg(Colors.white),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.r(8)),
@@ -494,7 +499,7 @@ Future<void> showDiyFareBreakup(
                   style: TextStyle(
                     fontSize: context.fs(13.5),
                     fontWeight: FontWeight.w500,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
@@ -503,7 +508,7 @@ Future<void> showDiyFareBreakup(
                 style: TextStyle(
                   fontSize: context.fs(13.5),
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             ],
@@ -516,7 +521,7 @@ Future<void> showDiyFareBreakup(
                   caption,
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ),
@@ -524,7 +529,7 @@ Future<void> showDiyFareBreakup(
                 money(captionAmount),
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
             ],
@@ -553,7 +558,7 @@ Future<void> showDiyFareBreakup(
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w700,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -568,7 +573,7 @@ Future<void> showDiyFareBreakup(
               height: 1,
               indent: context.w(18),
               endIndent: context.w(18),
-              color: DiyTokens.line,
+              color: context.tLine(DiyTokens.line),
             ),
             row(
               'Taxes & Surcharges',
@@ -582,7 +587,7 @@ Future<void> showDiyFareBreakup(
               height: 1,
               indent: context.w(18),
               endIndent: context.w(18),
-              color: DiyTokens.line,
+              color: context.tLine(DiyTokens.line),
             ),
             Padding(
               padding: EdgeInsets.symmetric(
@@ -597,7 +602,7 @@ Future<void> showDiyFareBreakup(
                       style: TextStyle(
                         fontSize: context.fs(13.5),
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xff10B981),
+                        color: context.tFg(const Color(0xff10B981)),
                       ),
                     ),
                   ),
@@ -606,21 +611,20 @@ Future<void> showDiyFareBreakup(
                     style: TextStyle(
                       fontSize: context.fs(13.5),
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xff10B981),
+                      color: context.tFg(const Color(0xff10B981)),
                     ),
                   ),
                 ],
               ),
             ),
           ],
-          Container(
-            margin: EdgeInsets.only(top: context.h(8)),
+          GlassCard(borderRadius: BorderRadius.circular(context.r(18)), margin: EdgeInsets.only(top: context.h(8)), child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: context.w(18),
               vertical: context.h(20),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(18)),
               boxShadow: [
                 BoxShadow(
@@ -638,7 +642,7 @@ Future<void> showDiyFareBreakup(
                     style: TextStyle(
                       fontSize: context.fs(14.5),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                 ),
@@ -647,12 +651,12 @@ Future<void> showDiyFareBreakup(
                   style: TextStyle(
                     fontSize: context.fs(19),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.blue,
+                    color: context.tFg(DiyTokens.blue),
                   ),
                 ),
               ],
             ),
-          ),
+          )),
         ],
       ),
     ),

@@ -1,4 +1,6 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 // import 'package:wander_nova/UI_helper/responsive_layout.dart';
 // import '../../../domain/entities/hotel_details_entity.dart';
 //
@@ -167,9 +169,9 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
       margin: context.responsivePadding,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.amber.shade50,
+        color: context.tBg(Colors.amber.shade50),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: Colors.amber.shade200),
+        border: Border.all(color: context.tLine(Colors.amber.shade200)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,14 +179,14 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
           Row(
             children: [
               Icon(Icons.info_outline,
-                  color: Colors.amber.shade700, size: context.w(18)),
+                  color: context.tFg(Colors.amber.shade700), size: context.w(18)),
               SizedBox(width: context.w(8)),
               Text(
                 'Hotel Fees & Add-ons',
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.bold,
-                  color: Colors.amber.shade900,
+                  color: context.tFg(Colors.amber.shade900),
                 ),
               ),
             ],
@@ -192,7 +194,7 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
           SizedBox(height: context.h(4)),
           Text(
             'Optional extras can be added to your total before checkout.',
-            style: TextStyle(fontSize: context.fs(11), color: Colors.amber.shade800),
+            style: TextStyle(fontSize: context.fs(11), color: context.tFg(Colors.amber.shade800)),
           ),
           SizedBox(height: context.h(16)),
           Text(
@@ -200,7 +202,7 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
             style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade700),
+                color: context.tFg(Colors.grey.shade700)),
           ),
           SizedBox(height: context.h(12)),
           ...widget.hotelFees.optional.map((fee) => _buildAddOnItem(fee)),
@@ -253,14 +255,13 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
   Widget _buildAddOnItem(HotelFeeEntity fee) {
     final isSelected = _selectedAddOns[fee.feesType] ?? false;
 
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(12)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(8)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(8)),
         border: Border.all(
-          color: isSelected ? Colors.amber.shade400 : Colors.grey.shade200,
+          color: context.tLine(isSelected ? Colors.amber.shade400 : Colors.grey.shade200),
           width: isSelected ? 2 : 1,
         ),
       ),
@@ -285,7 +286,7 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
                 Text(
                   '${fee.chargeType} | ${fee.feesCategory}',
                   style: TextStyle(
-                      fontSize: context.fs(11), color: Colors.grey.shade600),
+                      fontSize: context.fs(11), color: context.tFg(Colors.grey.shade600)),
                 ),
               ],
             ),
@@ -296,12 +297,12 @@ class _HotelFeesWidgetState extends State<HotelFeesWidget> {
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.bold,
-              color: Colors.amber.shade900,
+              color: context.tFg(Colors.amber.shade900),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }
 

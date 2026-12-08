@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ProfileTextField extends StatelessWidget {
   final String label;
   final String hint;
@@ -34,7 +35,7 @@ class ProfileTextField extends StatelessWidget {
           style: TextStyle(
             fontSize: context.bodySmall,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
         ),
 
@@ -54,13 +55,13 @@ class ProfileTextField extends StatelessWidget {
 
             hintStyle: TextStyle(
               fontSize: context.bodySmall,
-              color: Colors.grey.shade500,
+              color: context.tFg(Colors.grey.shade500),
             ),
 
             suffixIcon: suffixIcon,
 
             filled: true,
-            fillColor: Colors.white,
+            fillColor: context.tBg(Colors.white),
 
             contentPadding: EdgeInsets.symmetric(
               horizontal: context.gapMedium,
@@ -72,7 +73,7 @@ class ProfileTextField extends StatelessWidget {
                 context.borderRadiusMedium,
               ),
               borderSide: BorderSide(
-                color: Colors.grey.shade300,
+                color: context.tLine(Colors.grey.shade300),
               ),
             ),
 
@@ -81,7 +82,7 @@ class ProfileTextField extends StatelessWidget {
                 context.borderRadiusMedium,
               ),
               borderSide: BorderSide(
-                color: Colors.grey.shade300,
+                color: context.tLine(Colors.grey.shade300),
               ),
             ),
 
@@ -89,8 +90,8 @@ class ProfileTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(
                 context.borderRadiusMedium,
               ),
-              borderSide: const BorderSide(
-                color: Color(0xFF0054A0),
+              borderSide:  BorderSide(
+                color: context.tLine(Color(0xFF0054A0)),
                 width: 1.4,
               ),
             ),

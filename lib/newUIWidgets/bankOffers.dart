@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/services/bank_offer_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Single offer card (Icon left, Text middle, Chevron right)
 class _bankOfferCard extends StatefulWidget {
   final BankOffer item;
@@ -55,8 +56,8 @@ class _bankOfferCardState extends State<_bankOfferCard> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    const Color(0xFF000000).withValues(alpha: 0.06),
-                    Colors.transparent,
+                    context.tBg(Color(0xFF000000).withValues(alpha: 0.06)),
+                    context.tBg(Colors.transparent),
                   ],
                 ),
               )
@@ -68,8 +69,8 @@ class _bankOfferCardState extends State<_bankOfferCard> {
               Container(
                 width: context.w(32),
                 height: context.w(32),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration:  BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                 ),
                 padding: EdgeInsets.all(context.w(6)),
@@ -88,7 +89,7 @@ class _bankOfferCardState extends State<_bankOfferCard> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF1A1A1A),
+                        color: context.tFg(Color(0xFF1A1A1A)),
                       ),
                     ),
                     SizedBox(height: context.h(2)),
@@ -99,7 +100,7 @@ class _bankOfferCardState extends State<_bankOfferCard> {
                       style: TextStyle(
                         fontSize: context.fs(11),
                         fontWeight: FontWeight.w400,
-                        color: const Color(0xFF717171),
+                        color: context.tFg(Color(0xFF717171)),
                       ),
                     ),
                   ],
@@ -109,7 +110,7 @@ class _bankOfferCardState extends State<_bankOfferCard> {
               Icon(
                 Icons.chevron_right_rounded,
                 size: context.w(22),
-                color: const Color(0xFF0071C2),
+                color: context.tFg(Color(0xFF0071C2)),
               ),
             ],
           ),
@@ -124,17 +125,17 @@ class _bankOfferCardState extends State<_bankOfferCard> {
       return CachedNetworkImage(
         imageUrl: url,
         fit: BoxFit.contain,
-        errorWidget: (_, __, ___) => const Icon(
+        errorWidget: (_, __, ___) =>  Icon(
           Icons.account_balance,
           size: 16,
-          color: Color(0xFF1E6FE0),
+          color: context.tFg(Color(0xFF1E6FE0)),
         ),
       );
     }
-    return const Icon(
+    return  Icon(
       Icons.account_balance,
       size: 16,
-      color: Color(0xFF1E6FE0),
+      color: context.tFg(Color(0xFF1E6FE0)),
     );
   }
 }

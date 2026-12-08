@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class AmenitiesSection extends StatefulWidget {
@@ -24,7 +25,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
     print('AmenitiesSection: Building with ${widget.hotelFacilities.length} facilities');
 
     return Container(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       padding: context.responsivePadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +35,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
             style: TextStyle(
               fontSize: context.headlineSmall,
               fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              color: context.tFg(Colors.black87),
             ),
           ),
           SizedBox(height: context.h(16)),
@@ -63,14 +64,14 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
             Icon(
               Icons.check,
               size: context.sp(16),
-              color: Colors.green[600],
+              color: context.tFg(Colors.green[600]!),
             ),
             SizedBox(width: context.w(4)),
             Text(
               amenity,
               style: TextStyle(
                 fontSize: context.sp(14),
-                color: Colors.grey[800],
+                color: context.tFg(Colors.grey[800]!),
               ),
             ),
           ],
@@ -106,7 +107,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
                 style: TextStyle(
                   fontSize: context.sp(14),
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: context.tFg(Colors.black87),
                 ),
               ),
               SizedBox(height: context.h(12)),
@@ -131,14 +132,14 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
                           style: TextStyle(
                             fontSize: context.sp(13),
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xff005B7F),
+                            color: context.tFg(const Color(0xff005B7F)),
                           ),
                         ),
                         SizedBox(width: context.w(4)),
                         Icon(
                           isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                           size: context.sp(16),
-                          color: const Color(0xff005B7F),
+                          color: context.tFg(const Color(0xff005B7F)),
                         ),
                       ],
                     ),
@@ -188,7 +189,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
           Icon(
             Icons.check_circle_outline,
             size: context.sp(16),
-            color: Colors.green[600],
+            color: context.tFg(Colors.green[600]!),
           ),
           SizedBox(width: context.w(12)),
           Expanded(
@@ -196,7 +197,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
               amenity,
               style: TextStyle(
                 fontSize: context.sp(14),
-                color: Colors.grey[700],
+                color: context.tFg(Colors.grey[700]!),
               ),
             ),
           ),
@@ -214,7 +215,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
           style: TextStyle(
             fontSize: context.headlineSmall,
             fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            color: context.tFg(Colors.black87),
           ),
         ),
         SizedBox(height: context.h(12)),
@@ -226,7 +227,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
                 Icon(
                   Icons.location_on,
                   size: context.sp(16),
-                  color: Colors.red[400],
+                  color: context.tFg(Colors.red[400]!),
                 ),
                 SizedBox(width: context.w(12)),
                 Expanded(
@@ -234,7 +235,7 @@ class _AmenitiesSectionState extends State<AmenitiesSection> {
                     '${entry.key} ${entry.value}',
                     style: TextStyle(
                       fontSize: context.sp(13),
-                      color: Colors.grey[700],
+                      color: context.tFg(Colors.grey[700]!),
                     ),
                   ),
                 ),

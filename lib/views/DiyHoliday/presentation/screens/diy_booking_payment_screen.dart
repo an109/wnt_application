@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -154,13 +156,13 @@ class _DiyBookingPaymentScreenState extends State<DiyBookingPaymentScreen> {
         if (!didPop) _close();
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: context.tPage(Colors.white),
           surfaceTintColor: Colors.white,
           elevation: 1,
           leading: IconButton(
-            icon: Icon(Icons.close, color: Colors.black, size: context.w(22)),
+            icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(Colors.black), size: context.w(22))),
             onPressed: _close,
           ),
           titleSpacing: 0,
@@ -172,14 +174,14 @@ class _DiyBookingPaymentScreenState extends State<DiyBookingPaymentScreen> {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w700,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               Text(
                 'Booking ${widget.booking.reference} · secured by Razorpay',
                 style: TextStyle(
                   fontSize: context.fs(10),
-                  color: DiyTokens.subGrey,
+                  color: context.tFg(DiyTokens.subGrey),
                 ),
               ),
             ],

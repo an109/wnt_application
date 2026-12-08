@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -132,7 +133,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
@@ -148,8 +149,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
   Widget _topBar() {
     return Container(
       padding: EdgeInsets.fromLTRB(context.fx(16), context.fx(8), context.fx(12), context.fx(8)),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.tBg(Colors.white),
         boxShadow: [BoxShadow(color: Color(0x0F000000), blurRadius: 10, offset: Offset(0, 4))],
       ),
       child: Row(
@@ -216,7 +217,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
                     padding: EdgeInsets.only(top: context.fx(16), bottom: context.fx(12)),
                     child: Text(
                       g.label,
-                      style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+                      style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted)),
                     ),
                   ),
                   for (final n in g.items) ...[
@@ -327,9 +328,9 @@ class _NotificationCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.fx(14)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5FAFF),
+        color: context.tBg(const Color(0xFFF5FAFF)),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: item.isRead ? null : Border.all(color: const Color(0xFFCDE8FA)),
+        border: item.isRead ? null : Border.all(color: context.tLine(const Color(0xFFCDE8FA))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,10 +339,10 @@ class _NotificationCard extends StatelessWidget {
             width: context.fx(46),
             height: context.fx(46),
             decoration: BoxDecoration(
-              color: const Color(0xFFDDEFFC),
+              color: context.tBg(const Color(0xFFDDEFFC)),
               borderRadius: BorderRadius.circular(context.fx(8)),
             ),
-            child: Icon(_icon, size: context.fx(22), color: AppColors.AppBlue),
+            child: Icon(_icon, size: context.fx(22), color: context.tFg(AppColors.AppBlue)),
           ),
           SizedBox(width: context.fx(14)),
           Expanded(
@@ -357,23 +358,23 @@ class _NotificationCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.ffs(14),
                           fontWeight: item.isRead ? FontWeight.w500 : FontWeight.w600,
-                          color: kAccountInk,
+                          color: context.tFg(kAccountInk),
                         ),
                       ),
                     ),
                     SizedBox(width: context.fx(8)),
-                    Icon(Icons.schedule_rounded, size: context.fx(13), color: kAccountMuted),
+                    Icon(Icons.schedule_rounded, size: context.fx(13), color: context.tFg(kAccountMuted)),
                     SizedBox(width: context.fx(3)),
                     Text(
                       _timeAgo(item.created),
-                      style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted),
+                      style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted)),
                     ),
                   ],
                 ),
                 SizedBox(height: context.fx(4)),
                 Text(
                   item.message,
-                  style: TextStyle(fontSize: context.ffs(11.5), color: kAccountMuted, height: 1.35),
+                  style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(kAccountMuted), height: 1.35),
                 ),
                 if (image != null) ...[
                   SizedBox(height: context.fx(10)),
@@ -384,7 +385,7 @@ class _NotificationCard extends StatelessWidget {
                       child: CachedNetworkImage(
                         imageUrl: image,
                         fit: BoxFit.cover,
-                        placeholder: (_, _) => Container(color: const Color(0xFFDDEFFC)),
+                        placeholder: (_, _) => Container(color: context.tBg(const Color(0xFFDDEFFC))),
                         // A broken banner just disappears; the text still says it all.
                         errorWidget: (_, _, _) => const SizedBox.shrink(),
                       ),
@@ -398,7 +399,7 @@ class _NotificationCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.ffs(12),
                       fontWeight: FontWeight.w600,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ),
                 ],
@@ -406,14 +407,14 @@ class _NotificationCard extends StatelessWidget {
                   SizedBox(height: context.fx(6)),
                   Row(
                     children: [
-                      Icon(Icons.confirmation_number_outlined, size: context.fx(12), color: kAccountMuted),
+                      Icon(Icons.confirmation_number_outlined, size: context.fx(12), color: context.tFg(kAccountMuted)),
                       SizedBox(width: context.fx(4)),
                       Flexible(
                         child: Text(
                           footer,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: context.ffs(10.5), color: kAccountMuted),
+                          style: TextStyle(fontSize: context.ffs(10.5), color: context.tFg(kAccountMuted)),
                         ),
                       ),
                     ],
@@ -444,13 +445,13 @@ class _NotificationsOffScreen extends StatelessWidget {
               width: context.fx(90),
               height: context.fx(90),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.tBg(const Color(0xFFF1F5F9)),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.notifications_off_outlined,
                 size: context.fx(42),
-                color: const Color(0xFF94A3B8),
+                color: context.tFg(const Color(0xFF94A3B8)),
               ),
             ),
             SizedBox(height: context.fx(20)),
@@ -459,7 +460,7 @@ class _NotificationsOffScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.ffs(18),
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF0F172A),
+                color: context.tFg(const Color(0xFF0F172A)),
               ),
             ),
             SizedBox(height: context.fx(8)),
@@ -469,7 +470,7 @@ class _NotificationsOffScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.ffs(14),
                 height: 1.5,
-                color: const Color(0xFF64748B),
+                color: context.tFg(const Color(0xFF64748B)),
               ),
             ),
             SizedBox(height: context.fx(24)),
@@ -478,7 +479,7 @@ class _NotificationsOffScreen extends StatelessWidget {
               icon: const Icon(Icons.settings_outlined, size: 18),
               label: const Text('Enable in Settings'),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.AppBlue,
+                backgroundColor: context.tBg(AppColors.AppBlue),
                 padding: EdgeInsets.symmetric(
                   horizontal: context.fx(28),
                   vertical: context.fx(14),
@@ -520,44 +521,44 @@ class _EmptyState extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [const Color(0xFFE3F2FD), Colors.white.withValues(alpha: 0)],
+                    colors: [context.tBg(Color(0xFFE3F2FD)), context.tBg(Colors.white.withValues(alpha: 0))],
                   ),
                 ),
               ),
               Container(
                 width: size * 0.45,
                 height: size * 0.45,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF5DB4F5), Color(0xFF2F6FE0)],
+                    colors: [context.tBg(Color(0xFF5DB4F5)), context.tBg(Color(0xFF2F6FE0))],
                   ),
                 ),
-                child: Icon(Icons.public_rounded, size: size * 0.36, color: const Color(0x8C8EE59B)),
+                child: Icon(Icons.public_rounded, size: size * 0.36, color: context.tFg(const Color(0x8C8EE59B))),
               ),
               Positioned(
                 top: size * 0.08,
-                child: Icon(Icons.location_on_rounded, size: size * 0.16, color: const Color(0xFFE5484D)),
+                child: Icon(Icons.location_on_rounded, size: size * 0.16, color: context.tFg(const Color(0xFFE5484D))),
               ),
               Positioned(
                 top: size * 0.1,
                 right: size * 0.16,
                 child: Transform.rotate(
                   angle: 0.5,
-                  child: Icon(Icons.flight_rounded, size: size * 0.11, color: const Color(0xFF3D7BE0)),
+                  child: Icon(Icons.flight_rounded, size: size * 0.11, color: context.tFg(const Color(0xFF3D7BE0))),
                 ),
               ),
               Positioned(
                 bottom: size * 0.08,
                 left: size * 0.2,
-                child: Icon(Icons.cloud_rounded, size: size * 0.24, color: Colors.white),
+                child: Icon(Icons.cloud_rounded, size: size * 0.24, color: context.tFg(Colors.white)),
               ),
               Positioned(
                 bottom: size * 0.06,
                 right: size * 0.22,
-                child: Icon(Icons.cloud_rounded, size: size * 0.2, color: Colors.white),
+                child: Icon(Icons.cloud_rounded, size: size * 0.2, color: context.tFg(Colors.white)),
               ),
             ],
           ),
@@ -565,7 +566,7 @@ class _EmptyState extends StatelessWidget {
         SizedBox(height: context.fx(8)),
         Text(
           'No new notifications',
-          style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600, color: kAccountInk),
+          style: TextStyle(fontSize: context.ffs(16), fontWeight: FontWeight.w600, color: context.tFg(kAccountInk)),
         ),
         SizedBox(height: context.fx(6)),
         Padding(
@@ -573,7 +574,7 @@ class _EmptyState extends StatelessWidget {
           child: Text(
             'You\'re all caught up! Check back later for travel updates, offers and booking alerts.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted, height: 1.4),
+            style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted), height: 1.4),
           ),
         ),
       ],
@@ -597,11 +598,11 @@ class _Message extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: context.fx(40), color: kAccountMuted),
+            Icon(icon, size: context.fx(40), color: context.tFg(kAccountMuted)),
             SizedBox(height: context.fx(12)),
             Text(title, style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600)),
             SizedBox(height: context.fx(6)),
-            Text(body, textAlign: TextAlign.center, style: TextStyle(fontSize: context.ffs(12), color: kAccountMuted)),
+            Text(body, textAlign: TextAlign.center, style: TextStyle(fontSize: context.ffs(12), color: context.tFg(kAccountMuted))),
             if (action != null) ...[SizedBox(height: context.fx(16)), action!],
           ],
         ),

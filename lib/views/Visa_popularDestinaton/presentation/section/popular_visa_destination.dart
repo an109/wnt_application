@@ -1,4 +1,5 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 // import 'package:wander_nova/UI_helper/responsive_layout.dart';
 //
 // import '../widget/destinaiton_card.dart';
@@ -167,7 +168,7 @@ class PopularVisaDestinations extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w700,
-              color: _textDark,
+              color: context.tFg(_textDark),
             ),
           ),
           SizedBox(height: context.h(14)),
@@ -175,7 +176,7 @@ class PopularVisaDestinations extends StatelessWidget {
             height: context.isMobile ? context.h(282) : context.h(330),
             child: Center(
               child: CircularProgressIndicator(
-                color: _primaryBlue,
+                color: context.tFg(_primaryBlue),
                 strokeWidth: 2,
               ),
             ),
@@ -198,7 +199,7 @@ class PopularVisaDestinations extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(20),
               fontWeight: FontWeight.w700,
-              color: _textDark,
+              color: context.tFg(_textDark),
             ),
           ),
           SizedBox(height: context.h(14)),
@@ -210,7 +211,7 @@ class PopularVisaDestinations extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.error_outline_rounded,
-                    color: Colors.red.shade400,
+                    color: context.tFg(Colors.red.shade400),
                     size: context.iconMedium,
                   ),
                   SizedBox(height: context.gapSmall),
@@ -218,7 +219,7 @@ class PopularVisaDestinations extends StatelessWidget {
                     'Failed to load destinations',
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.black54,
+                      color: context.tFg(Colors.black54),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -228,7 +229,7 @@ class PopularVisaDestinations extends StatelessWidget {
                       message,
                       style: TextStyle(
                         fontSize: context.bodySmall,
-                        color: Colors.black38,
+                        color: context.tFg(Colors.black38),
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -269,7 +270,7 @@ class PopularVisaDestinations extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(22),
               fontWeight: FontWeight.w800,
-              color: _textDark,
+              color: context.tFg(_textDark),
             ),
           ),
           SizedBox(height: context.h(14)),
@@ -281,7 +282,7 @@ class PopularVisaDestinations extends StatelessWidget {
                       'No popular destinations available',
                       style: TextStyle(
                         fontSize: context.bodyMedium,
-                        color: Colors.black54,
+                        color: context.tFg(Colors.black54),
                         fontWeight: FontWeight.w500,
                       ),
                     ),

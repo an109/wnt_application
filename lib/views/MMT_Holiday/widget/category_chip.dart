@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -31,7 +32,7 @@ class CategoryChip extends StatelessWidget {
           gradient: isSelected ? AppColors.chipGradient : null,
           color: isSelected ? null : AppColors.white,
           borderRadius: BorderRadius.circular(20),
-          border: isSelected ? null : Border.all(color: AppColors.divider),
+          border: isSelected ? null : Border.all(color: context.tLine(AppColors.divider)),
           boxShadow: isSelected
               ? [
             BoxShadow(
@@ -48,7 +49,7 @@ class CategoryChip extends StatelessWidget {
             if (category.icon != null) ...[
               Icon(
                 category.icon,
-                color: isSelected ? AppColors.white : AppColors.primary,
+                color: context.tFg(isSelected ? AppColors.white : AppColors.primary),
                 size: context.iconXSmall,
               ),
               SizedBox(width: context.gapXXSmall),
@@ -58,7 +59,7 @@ class CategoryChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.labelMedium,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                color: isSelected ? AppColors.white : AppColors.textPrimary,
+                color: context.tFg(isSelected ? AppColors.white : AppColors.textPrimary),
               ),
             ),
           ],

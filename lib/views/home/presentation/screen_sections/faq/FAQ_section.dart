@@ -8,6 +8,7 @@ import '../../../../MainApi/presentation/bloc/general_settings_event.dart';
 import '../../../../MainApi/presentation/bloc/general_settings_state.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class FAQSection extends StatefulWidget {
   const FAQSection({super.key});
 
@@ -52,7 +53,7 @@ class _FAQSectionState extends State<FAQSection> with TickerProviderStateMixin {
             child: Text(
               'Failed to load FAQs: ${state.message}',
               style: TextStyle(
-                color: Colors.red,
+                color: context.tFg(Colors.red),
                 fontSize: context.bodySmall,
               ),
             ),
@@ -76,7 +77,7 @@ class _FAQSectionState extends State<FAQSection> with TickerProviderStateMixin {
               'No FAQs available at the moment.',
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.grey[600],
+                color: context.tFg(Colors.grey[600]!),
               ),
             ),
           );
@@ -158,7 +159,7 @@ class _FAQSectionState extends State<FAQSection> with TickerProviderStateMixin {
                               faq.answer,
                               style: TextStyle(
                                 fontSize: context.bodySmall,
-                                color: Colors.grey[700],
+                                color: context.tFg(Colors.grey[700]!),
                                 height: 1.5,
                               ),
                             ),
@@ -170,7 +171,7 @@ class _FAQSectionState extends State<FAQSection> with TickerProviderStateMixin {
                     Divider(
                       height: 1,
                       thickness: 1,
-                      color: Colors.grey[300],
+                      color: context.tLine(Colors.grey[300]!),
                     ),
                   ],
                 );

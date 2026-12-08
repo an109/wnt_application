@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -16,7 +18,7 @@ PreferredSizeWidget insAppBar(
   String? subtitle,
 }) {
   return AppBar(
-    backgroundColor: Colors.white,
+    backgroundColor: context.tPage(Colors.white),
     surfaceTintColor: Colors.white,
     elevation: 0,
     scrolledUnderElevation: 0.5,
@@ -27,7 +29,7 @@ PreferredSizeWidget insAppBar(
       icon: Icon(
         closeIcon ? Icons.close_rounded : Icons.arrow_back_rounded,
         size: context.w(18),
-        color: InsTokens.navy,
+        color: context.tFg(InsTokens.navy),
       ),
     ),
     title: Column(
@@ -39,7 +41,7 @@ PreferredSizeWidget insAppBar(
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w600,
-            color: InsTokens.navy,
+            color: context.tFg(InsTokens.navy),
           ),
         ),
         if (subtitle != null)
@@ -47,7 +49,7 @@ PreferredSizeWidget insAppBar(
             subtitle,
             style: TextStyle(
               fontSize: context.fs(11.5),
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
       ],
@@ -94,7 +96,7 @@ class InsEmpty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: context.w(46), color: InsTokens.labelGrey),
+            Icon(icon, size: context.w(46), color: context.tFg(InsTokens.labelGrey)),
             SizedBox(height: context.h(14)),
             Text(
               title,
@@ -102,7 +104,7 @@ class InsEmpty extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w700,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
             ),
             if (message != null && message!.isNotEmpty) ...[
@@ -113,7 +115,7 @@ class InsEmpty extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   height: 1.45,
-                  color: InsTokens.subGrey,
+                  color: context.tFg(InsTokens.subGrey),
                 ),
               ),
             ],
@@ -124,8 +126,8 @@ class InsEmpty extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: onAction,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: InsTokens.orange,
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.tBg(InsTokens.orange),
+                    foregroundColor: context.tFg(Colors.white),
                     elevation: 0,
                     padding:
                         EdgeInsets.symmetric(horizontal: context.w(26)),
@@ -163,14 +165,14 @@ class InsErrorCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: InsTokens.errorBg,
+        color: context.tBg(InsTokens.errorBg),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.error_outline_rounded,
-              size: context.w(17), color: InsTokens.errorIcon),
+              size: context.w(17), color: context.tFg(InsTokens.errorIcon)),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
@@ -178,7 +180,7 @@ class InsErrorCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(11.5),
                 height: 1.4,
-                color: InsTokens.errorFg,
+                color: context.tFg(InsTokens.errorFg),
               ),
             ),
           ),
@@ -216,8 +218,8 @@ class InsPrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: busy ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.OrangeColor,
-          foregroundColor: AppColors.white,
+          backgroundColor: context.tBg(AppColors.OrangeColor),
+          foregroundColor: context.tFg(AppColors.white),
           disabledBackgroundColor: InsTokens.orange.withOpacity(0.5),
           disabledForegroundColor: Colors.white,
           elevation: 0,
@@ -286,16 +288,16 @@ class InsCheckbox extends StatelessWidget {
         height: context.w(22),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: value ? InsTokens.blue : Colors.white,
+          color: context.tBg(value ? InsTokens.blue : Colors.white),
           borderRadius: BorderRadius.circular(context.r(5)),
           border: Border.all(
-            color: value ? InsTokens.blue : const Color(0xFFCBD2DD),
+            color: context.tLine(value ? InsTokens.blue : const Color(0xFFCBD2DD)),
             width: 1.4,
           ),
         ),
         child: value
             ? Icon(Icons.check_rounded,
-                size: context.w(15), color: Colors.white)
+                size: context.w(15), color: context.tFg(Colors.white))
             : null,
       ),
     );
@@ -321,7 +323,7 @@ class InsRadio extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: selected ? InsTokens.blue : const Color(0xFFCBD2DD),
+            color: context.tLine(selected ? InsTokens.blue : const Color(0xFFCBD2DD)),
             width: selected ? 5.5 : 1.4,
           ),
         ),
@@ -350,7 +352,7 @@ class InsStepper extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.w(3)),
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F5F9),
+        color: context.tBg(const Color(0xFFF3F5F9)),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Row(
@@ -366,7 +368,7 @@ class InsStepper extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w700,
-                color: InsTokens.navy,
+                color: context.tFg(InsTokens.navy),
               ),
             ),
           ),
@@ -386,20 +388,20 @@ class InsStepper extends StatelessWidget {
     return GestureDetector(
       onTap: enabled ? onTap : null,
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         width: context.w(30),
         height: context.w(30),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
         ),
         child: Icon(
           icon,
           size: context.w(17),
-          color: enabled ? InsTokens.blue : const Color(0xFFCBD2DD),
+          color: context.tFg(enabled ? InsTokens.blue : const Color(0xFFCBD2DD)),
         ),
-      ),
+      )),
     );
   }
 }
@@ -416,7 +418,7 @@ class InsSheetHandle extends StatelessWidget {
         height: context.h(8),
         margin: EdgeInsets.only(top: context.h(12), bottom: context.h(6)),
         decoration: BoxDecoration(
-          color: const Color(0xFFD1D1D6),
+          color: context.tBg(const Color(0xFFD1D1D6)),
           borderRadius: BorderRadius.circular(context.r(24)),
         ),
       ),
@@ -431,7 +433,7 @@ void insSnack(BuildContext context, String message, {bool isError = false}) {
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isError ? InsTokens.errorFg : InsTokens.navy,
+        backgroundColor: context.tBg(isError ? InsTokens.errorFg : InsTokens.navy),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.r(10)),
         ),
@@ -471,12 +473,12 @@ class InsProviderLogo extends StatelessWidget {
     // The insurer artwork is a JPEG drawn on white, so it is laid on a white
     // tile and contained rather than cropped — stretching a logo is worse
     // than showing it small.
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(6)), child: Container(
       width: w,
       height: h,
       padding: EdgeInsets.all(context.w(2)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(6)),
       ),
       clipBehavior: Clip.antiAlias,
@@ -489,7 +491,7 @@ class InsProviderLogo extends StatelessWidget {
             progress == null ? child : const SizedBox.shrink(),
         errorBuilder: (_, __, ___) => _initials(context, w, h),
       ),
-    );
+    ));
   }
 
   Widget _initials(BuildContext context, double w, double h) {
@@ -505,7 +507,7 @@ class InsProviderLogo extends StatelessWidget {
       height: h,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: InsTokens.blue.withOpacity(0.10),
+        color: context.tBg(InsTokens.blue.withOpacity(0.10)),
         borderRadius: BorderRadius.circular(context.r(6)),
       ),
       child: Text(
@@ -513,7 +515,7 @@ class InsProviderLogo extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(14),
           fontWeight: FontWeight.w800,
-          color: InsTokens.blue,
+          color: context.tFg(InsTokens.blue),
         ),
       ),
     );

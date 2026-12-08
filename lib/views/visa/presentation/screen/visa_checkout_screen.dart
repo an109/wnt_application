@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
@@ -449,16 +451,16 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         appBar: widget.header != null
             ? null
             : AppBar(
-                backgroundColor: Colors.white,
+                backgroundColor: context.tPage(Colors.white),
                 surfaceTintColor: Colors.white,
                 elevation: 0,
                 titleSpacing: 0,
                 leading: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: VisaColors.title),
+                  icon: Icon(Icons.arrow_back, color: context.tFg(VisaColors.title)),
                   onPressed: _busy ? null : () => Navigator.pop(context),
                 ),
                 title: Text(
@@ -554,15 +556,15 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
     required Widget child,
     EdgeInsets padding = const EdgeInsets.all(12),
   }) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(8), child: Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: child,
-    );
+    ));
   }
 
   Widget _insuranceDates() {
@@ -590,7 +592,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: VisaColors.surface,
+        color: context.tBg(VisaColors.surface),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
@@ -600,19 +602,19 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: Container(height: 1, color: const Color(0xFFF5C9A8)),
+                  child: Container(height: 1, color: context.tBg(const Color(0xFFF5C9A8))),
                 ),
                 Container(
                   width: 18,
                   height: 18,
-                  decoration: const BoxDecoration(
-                    color: VisaColors.cta,
+                  decoration: BoxDecoration(
+                    color: context.tBg(VisaColors.cta),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.add, size: 12, color: Colors.white),
+                  child: Icon(Icons.add, size: 12, color: context.tFg(Colors.white)),
                 ),
                 Expanded(
-                  child: Container(height: 1, color: const Color(0xFFF5C9A8)),
+                  child: Container(height: 1, color: context.tBg(const Color(0xFFF5C9A8))),
                 ),
               ],
             ),
@@ -641,15 +643,15 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: added ? VisaColors.primarySoft : Colors.white,
+              color: context.tBg(added ? VisaColors.primarySoft : Colors.white),
               borderRadius: BorderRadius.circular(6),
               border: Border.all(
-                color: added ? VisaColors.primary : const Color(0xFFE5E7EB),
+                color: context.tLine(added ? VisaColors.primary : const Color(0xFFE5E7EB)),
               ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.shield, size: 22, color: VisaColors.primary),
+                Icon(Icons.shield, size: 22, color: context.tFg(VisaColors.primary)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -706,14 +708,14 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                         width: 20,
                         height: 20,
                         decoration: BoxDecoration(
-                          color: added ? Colors.white : VisaColors.primary,
+                          color: context.tBg(added ? Colors.white : VisaColors.primary),
                           borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: VisaColors.primary),
+                          border: Border.all(color: context.tLine(VisaColors.primary)),
                         ),
                         child: Icon(
                           added ? Icons.delete_outline : Icons.add,
                           size: 14,
-                          color: added ? VisaColors.red : Colors.white,
+                          color: context.tFg(added ? VisaColors.red : Colors.white),
                         ),
                       ),
                     ),
@@ -760,7 +762,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.local_offer_outlined, size: 14, color: VisaColors.primary),
+              Icon(Icons.local_offer_outlined, size: 14, color: context.tFg(VisaColors.primary)),
               const SizedBox(width: 6),
               Text('Coupons', style: visaText(11, weight: FontWeight.w600, color: VisaColors.title)),
             ],
@@ -770,13 +772,13 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: VisaColors.greenSoft,
+                color: context.tBg(VisaColors.greenSoft),
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: VisaColors.green),
+                border: Border.all(color: context.tLine(VisaColors.green)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.check_circle, size: 18, color: VisaColors.green),
+                  Icon(Icons.check_circle, size: 18, color: context.tFg(VisaColors.green)),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -816,15 +818,15 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                          borderSide: BorderSide(color: context.tLine(Color(0xFFE5E7EB))),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                          borderSide: BorderSide(color: context.tLine(Color(0xFFE5E7EB))),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(6),
-                          borderSide: const BorderSide(color: VisaColors.primary),
+                          borderSide: BorderSide(color: context.tLine(VisaColors.primary)),
                         ),
                       ),
                     ),
@@ -836,15 +838,15 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                   child: FilledButton(
                     onPressed: _couponBusy ? null : () => _applyCoupon(_couponCtrl.text),
                     style: FilledButton.styleFrom(
-                      backgroundColor: VisaColors.primary,
+                      backgroundColor: context.tBg(VisaColors.primary),
                       padding: const EdgeInsets.symmetric(horizontal: 18),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                     ),
                     child: _couponBusy
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 14,
                             height: 14,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
                           )
                         : Text('Apply', style: visaText(11, weight: FontWeight.w600, color: Colors.white)),
                   ),
@@ -880,9 +882,9 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: VisaColors.surface,
+        color: context.tBg(VisaColors.surface),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
       ),
       child: Row(
         children: [
@@ -944,7 +946,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
               ],
             ),
           ),
-          const Divider(height: 1, color: VisaColors.divider),
+          Divider(height: 1, color: context.tLine(VisaColors.divider)),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
             child: Column(
@@ -967,10 +969,10 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                           style: _value,
                         ),
                         const SizedBox(width: 4),
-                        const Icon(
+                        Icon(
                           Icons.edit,
                           size: 12,
-                          color: VisaColors.primary,
+                          color: context.tFg(VisaColors.primary),
                         ),
                       ],
                     ),
@@ -984,7 +986,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
               ],
             ),
           ),
-          const Divider(height: 1, color: VisaColors.divider),
+          Divider(height: 1, color: context.tLine(VisaColors.divider)),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -1000,10 +1002,10 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                       ),
                     ),
                     const Spacer(),
-                    const Icon(
+                    Icon(
                       Icons.auto_awesome,
                       size: 11,
-                      color: VisaColors.green,
+                      color: context.tFg(VisaColors.green),
                     ),
                     const SizedBox(width: 3),
                     Text(
@@ -1036,7 +1038,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
                     '− ${_money(_discountInr)}',
                     free: true,
                   ),
-                const Divider(height: 18, color: VisaColors.divider),
+                Divider(height: 18, color: context.tLine(VisaColors.divider)),
                 Row(
                   children: [
                     Expanded(
@@ -1084,7 +1086,7 @@ class _VisaCheckoutScreenState extends State<VisaCheckoutScreen> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Icon(icon, size: 13, color: VisaColors.text),
+          Icon(icon, size: 13, color: context.tFg(VisaColors.text)),
           const SizedBox(width: 6),
           Text(label, style: visaText(10, color: VisaColors.text)),
           const Spacer(),

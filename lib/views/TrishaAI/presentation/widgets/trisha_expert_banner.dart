@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 
 import '../../../../UI_helper/responsive_layout.dart';
 import 'trisha_style.dart';
@@ -15,13 +16,13 @@ class TrishaExpertBanner extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: context.fx(16), vertical: context.fx(4)),
       padding: EdgeInsets.symmetric(horizontal: context.fx(12), vertical: context.fx(10)),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: context.isDarkMode ? const Color(0x1A3D8BE8) : const Color(0xFFEFF6FF), // dark: blue-tinted glass
         borderRadius: BorderRadius.circular(context.fx(12)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.headset_mic_rounded, size: context.fx(16), color: TrishaStyle.brandBlue),
+          Icon(Icons.headset_mic_rounded, size: context.fx(16), color: context.tFg(TrishaStyle.brandBlue)),
           SizedBox(width: context.fx(8)),
           Expanded(
             child: Text.rich(
@@ -57,13 +58,13 @@ class TrishaExpertLink extends StatelessWidget {
       onTap: busy ? null : onTap,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: context.fx(8)),
-        decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: Color(0xFFF1F5F9))),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: context.tLine(Color(0xFFF1F5F9)))),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.headset_mic_rounded, size: context.fx(14), color: const Color(0xFF64748B)),
+            Icon(Icons.headset_mic_rounded, size: context.fx(14), color: context.tFg(const Color(0xFF64748B))),
             SizedBox(width: context.fx(6)),
             Text(
               'Talk to a travel expert instead',

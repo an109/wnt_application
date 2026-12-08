@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -44,7 +45,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w700,
-                  color: Colors.black87,
+                  color: context.tFg(Colors.black87),
                 ),
               ),
               const Spacer(),
@@ -59,7 +60,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                   duration: const Duration(milliseconds: 250),
                   child: Icon(
                     Icons.keyboard_arrow_up,
-                    color: const Color(0xFF2196F3),
+                    color: context.tFg(const Color(0xFF2196F3)),
                     size: context.iconMedium,
                   ),
                 ),
@@ -71,7 +72,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
             'Day Wise Details of your package',
             style: TextStyle(
               fontSize: 13,
-              color: Colors.black54,
+              color: context.tFg(Colors.black54),
             ),
           ),
           SizedBox(height: context.hp(1.6)),
@@ -100,7 +101,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
     return Container(
       padding: EdgeInsets.all(context.wp(2)),
       decoration: BoxDecoration(
-        color: const Color(0xFFEAF5FF),
+        color: context.tBg(const Color(0xFFEAF5FF)),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -122,10 +123,10 @@ class _ItinerarySectionState extends State<ItinerarySection>
       duration: const Duration(milliseconds: 250),
       height: context.hp(5),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: selected ? const Color(0xFF2196F3) : Colors.black12,
+          color: context.tLine(selected ? const Color(0xFF2196F3) : Colors.black12),
           width: selected ? 1.5 : 1,
         ),
       ),
@@ -135,7 +136,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
         style: TextStyle(
           fontSize: 12,
           fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          color: selected ? const Color(0xFF2196F3) : Colors.black87,
+          color: context.tFg(selected ? const Color(0xFF2196F3) : Colors.black87),
         ),
       ),
     );
@@ -145,7 +146,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
     return Container(
       padding: EdgeInsets.all(context.wp(2)),
       decoration: BoxDecoration(
-        color: const Color(0xFFEAF5FF),
+        color: context.tBg(const Color(0xFFEAF5FF)),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -167,10 +168,10 @@ class _ItinerarySectionState extends State<ItinerarySection>
                 ),
                 padding: EdgeInsets.symmetric(vertical: context.hp(1)),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: isSelected ? const Color(0xFF2196F3) : Colors.black12,
+                    color: context.tLine(isSelected ? const Color(0xFF2196F3) : Colors.black12),
                     width: isSelected ? 1.5 : 1,
                   ),
                   boxShadow: isSelected
@@ -190,16 +191,16 @@ class _ItinerarySectionState extends State<ItinerarySection>
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: isSelected ? const Color(0xFF2196F3) : Colors.black54,
+                        color: context.tFg(isSelected ? const Color(0xFF2196F3) : Colors.black54),
                       ),
                     ),
                     SizedBox(height: context.hp(0.3)),
                     Text(
                       DateFormat('dd').format(date),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Colors.black87,
+                        color: context.tFg(Colors.black87),
                       ),
                     ),
                   ],
@@ -225,18 +226,18 @@ class _ItinerarySectionState extends State<ItinerarySection>
                   vertical: context.hp(0.7),
                 ),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [
-                      Color(0xFFFF6B57),
-                      Color(0xFFFF856D),
+                      context.tBg(Color(0xFFFF6B57)),
+                      context.tBg(Color(0xFFFF856D)),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(50),
                 ),
                 child: Text(
                   'Day ${_selectedDay + 1}',
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: context.tFg(Colors.white),
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                   ),
@@ -248,7 +249,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                   'Includes: Transfer • Hotel',
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.black54,
+                    color: context.tFg(Colors.black54),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -280,7 +281,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
     return Padding(
       padding: EdgeInsets.symmetric(vertical: context.hp(1.5)),
       child: Divider(
-        color: Colors.grey.shade300,
+        color: context.tLine(Colors.grey.shade300),
         thickness: 1,
       ),
     );
@@ -302,25 +303,25 @@ class _ItinerarySectionState extends State<ItinerarySection>
             padding: EdgeInsets.symmetric(vertical: context.hp(0.5)),
             child: Row(
               children: [
-                Icon(Icons.flight, size: 20, color: Colors.black54),
+                Icon(Icons.flight, size: 20, color: context.tFg(Colors.black54)),
                 SizedBox(width: context.wp(2)),
                 Expanded(
                   child: Text(
                     'Flight',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: Colors.black87,
+                      color: context.tFg(Colors.black87),
                     ),
                   ),
                 ),
                 AnimatedRotation(
                   turns: _isFlightExpanded ? 0 : 0.5,
                   duration: const Duration(milliseconds: 220),
-                  child: const Icon(
+                  child: Icon(
                     Icons.keyboard_arrow_up,
                     size: 22,
-                    color: Colors.black54,
+                    color: context.tFg(Colors.black54),
                   ),
                 ),
               ],
@@ -339,7 +340,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: Colors.black87,
+                  color: context.tFg(Colors.black87),
                 ),
               ),
               SizedBox(height: context.hp(0.4)),
@@ -361,14 +362,14 @@ class _ItinerarySectionState extends State<ItinerarySection>
                             TextSpan(
                               text: 'Please Note : ',
                               style: TextStyle(
-                                color: Colors.red.shade700,
+                                color: context.tFg(Colors.red.shade700),
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             TextSpan(
                               text: 'You need to reach Goa on your own',
                               style: TextStyle(
-                                color: Colors.red.shade700,
+                                color: context.tFg(Colors.red.shade700),
                               ),
                             ),
                           ],
@@ -389,7 +390,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                   vertical: context.hp(1.5),
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE3F2FD),
+                  color: context.tBg(const Color(0xFFE3F2FD)),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -399,16 +400,16 @@ class _ItinerarySectionState extends State<ItinerarySection>
                       'There are more ways to reach your destination',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.black54,
+                        color: context.tFg(Colors.black54),
                       ),
                     ),
                     const SizedBox(height: 3),
-                    const Text(
+                    Text(
                       'VIEW TRANSPORT OPTION(S)',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF1E88E5),
+                        color: context.tFg(Color(0xFF1E88E5)),
                       ),
                     ),
                   ],
@@ -435,25 +436,25 @@ class _ItinerarySectionState extends State<ItinerarySection>
           },
           child: Row(
             children: [
-              Icon(Icons.directions_car, size: 20, color: Colors.black54),
+              Icon(Icons.directions_car, size: 20, color: context.tFg(Colors.black54)),
               SizedBox(width: context.wp(2)),
               Expanded(
                 child: Text(
                   'TRANSFER',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ),
               AnimatedRotation(
                 turns: _isTransferExpanded ? 0 : 0.5,
                 duration: const Duration(milliseconds: 220),
-                child: const Icon(
+                child: Icon(
                   Icons.keyboard_arrow_up,
                   size: 22,
-                  color: Colors.black54,
+                  color: context.tFg(Colors.black54),
                 ),
               ),
             ],
@@ -470,7 +471,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                 'Transfer From Airport to hotel in Goa',
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.black54,
+                  color: context.tFg(Colors.black54),
                 ),
               ),
               // SizedBox(height: context.hp(1.5)),
@@ -493,7 +494,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                               style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.black87,
+                                color: context.tFg(Colors.black87),
                               ),
                             ),
                           ),
@@ -506,7 +507,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                               return Icon(
                                 Icons.directions_car,
                                 size: context.wp(18),
-                                color: Colors.grey.shade400,
+                                color: context.tFg(Colors.grey.shade400),
                               );
                             },
                           ),
@@ -515,11 +516,11 @@ class _ItinerarySectionState extends State<ItinerarySection>
                       SizedBox(height: context.hp(1.2)),
                       Row(
                         children: [
-                          const Text(
+                          Text(
                             'Remove',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF1E88E5),
+                              color: context.tFg(Color(0xFF1E88E5)),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -528,23 +529,23 @@ class _ItinerarySectionState extends State<ItinerarySection>
                             child: Container(
                               height: 14,
                               width: 1,
-                              color: Colors.black26,
+                              color: context.tBg(Colors.black26),
                             ),
                           ),
-                          const Text(
+                          Text(
                             'Change',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF1E88E5),
+                              color: context.tFg(Color(0xFF1E88E5)),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const Spacer(),
-                          const Text(
+                          Text(
                             'View Details',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF1E88E5),
+                              color: context.tFg(Color(0xFF1E88E5)),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -578,24 +579,24 @@ class _ItinerarySectionState extends State<ItinerarySection>
             padding: EdgeInsets.symmetric(vertical: context.hp(0.5)),
             child: Row(
               children: [
-                Icon(Icons.apartment, size: 20, color: Colors.black54),
+                Icon(Icons.apartment, size: 20, color: context.tFg(Colors.black54)),
                 SizedBox(width: context.wp(2)),
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: Colors.black87,
+                        color: context.tFg(Colors.black87),
                       ),
-                      children: const [
+                      children: [
                         TextSpan(text: 'RESORT'),
                         TextSpan(
                           text: ' • 4 Nights • In Goa',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: Colors.grey,
+                            color: context.tFg(Colors.grey),
                           ),
                         ),
                       ],
@@ -605,10 +606,10 @@ class _ItinerarySectionState extends State<ItinerarySection>
                 AnimatedRotation(
                   turns: _isHotelExpanded ? 0 : 0.5,
                   duration: const Duration(milliseconds: 220),
-                  child: const Icon(
+                  child: Icon(
                     Icons.keyboard_arrow_up,
                     size: 22,
-                    color: Colors.black54,
+                    color: context.tFg(Colors.black54),
                   ),
                 ),
               ],
@@ -643,23 +644,23 @@ class _ItinerarySectionState extends State<ItinerarySection>
                                     vertical: 3,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF0B5ED7),
+                                    color: context.tBg(const Color(0xFF0B5ED7)),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
-                                  child: const Text(
+                                  child: Text(
                                     '4.1',
                                     style: TextStyle(
-                                      color: Colors.white,
+                                      color: context.tFg(Colors.white),
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ),
                                 const SizedBox(width: 6),
-                                const Text(
+                                Text(
                                   'Very Good',
                                   style: TextStyle(
-                                    color: Color(0xFF0B5ED7),
+                                    color: context.tFg(Color(0xFF0B5ED7)),
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -669,18 +670,18 @@ class _ItinerarySectionState extends State<ItinerarySection>
                                   '(506 Ratings)',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.black54,
+                                    color: context.tFg(Colors.black54),
                                   ),
                                 ),
                               ],
                             ),
                             SizedBox(height: context.hp(1)),
-                            const Text(
+                            Text(
                               'Sharanam Greens Resort',
                               style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.black87,
+                                color: context.tFg(Colors.black87),
                               ),
                             ),
                             SizedBox(height: context.hp(0.8)),
@@ -688,7 +689,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                               'Calangute, 7 minutes walk to Calangute Beach',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colors.black54,
+                                color: context.tFg(Colors.black54),
                               ),
                             ),
                           ],
@@ -706,7 +707,7 @@ class _ItinerarySectionState extends State<ItinerarySection>
                             return Container(
                               width: context.wp(24),
                               height: context.wp(24),
-                              color: Colors.grey.shade200,
+                              color: context.tBg(Colors.grey.shade200),
                               child: const Icon(Icons.hotel, size: 40),
                             );
                           },
@@ -718,14 +719,14 @@ class _ItinerarySectionState extends State<ItinerarySection>
                   Container(
                     padding: EdgeInsets.all(context.wp(3)),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF5F3FF),
+                      color: context.tBg(const Color(0xFFF5F3FF)),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Sharanam Green Resort is appreciated for its prime location near Calangute Beach.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.black87,
+                        color: context.tFg(Colors.black87),
                         height: 1.3,
                       ),
                     ),
@@ -733,20 +734,20 @@ class _ItinerarySectionState extends State<ItinerarySection>
                   SizedBox(height: context.hp(1.3)),
                   Row(
                     children: [
-                      const Text(
+                      Text(
                         'Change Hotel',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF1E88E5),
+                          color: context.tFg(Color(0xFF1E88E5)),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const Spacer(),
-                      const Text(
+                      Text(
                         'More Details',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF1E88E5),
+                          color: context.tFg(Color(0xFF1E88E5)),
                           fontWeight: FontWeight.w700,
                         ),
                       ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
@@ -22,7 +24,7 @@ class TransportMultiCityPromoSection extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.all(context.w(14)),
             decoration: BoxDecoration(
-              color: const Color(0xFFEAF3FF),
+              color: context.tBg(const Color(0xFFEAF3FF)),
               borderRadius: BorderRadius.circular(context.r(16)),
             ),
             child: Row(
@@ -32,10 +34,10 @@ class TransportMultiCityPromoSection extends StatelessWidget {
                   height: context.w(48),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.map_outlined, color: AppColors.AppBlue, size: context.w(24)),
+                  child: Icon(Icons.map_outlined, color: context.tFg(AppColors.AppBlue), size: context.w(24)),
                 ),
                 SizedBox(width: context.w(14)),
                 Expanded(
@@ -48,13 +50,13 @@ class TransportMultiCityPromoSection extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(14.5),
                           fontWeight: FontWeight.w700,
-                          color: AppColors.navy,
+                          color: context.tFg(AppColors.navy),
                         ),
                       ),
                       SizedBox(height: context.h(3)),
                       Text(
                         'Add stops, explore routes & create your perfect journey',
-                        style: TextStyle(fontSize: context.fs(11.5), color: AppColors.subhead),
+                        style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(AppColors.subhead)),
                       ),
                     ],
                   ),
@@ -63,8 +65,8 @@ class TransportMultiCityPromoSection extends StatelessWidget {
                   width: context.w(32),
                   height: context.w(32),
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                  child: Icon(Icons.chevron_right_rounded, size: context.w(20), color: AppColors.AppBlue),
+                  decoration: BoxDecoration(color: context.tBg(Colors.white), shape: BoxShape.circle),
+                  child: Icon(Icons.chevron_right_rounded, size: context.w(20), color: context.tFg(AppColors.AppBlue)),
                 ),
               ],
             ),
@@ -80,7 +82,7 @@ class TransportMultiCityPromoSection extends StatelessWidget {
                 height: context.w(7),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: active ? AppColors.AppBlue : const Color(0xFFD9DEE7),
+                  color: context.tBg(active ? AppColors.AppBlue : const Color(0xFFD9DEE7)),
                 ),
               );
             }),
@@ -109,7 +111,7 @@ class TransportWhatsNewSection extends StatelessWidget {
         children: [
           Text(
             "What's New",
-            style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: AppColors.black),
+            style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(AppColors.black)),
           ),
           SizedBox(height: context.h(12)),
           Row(
@@ -130,12 +132,12 @@ class TransportWhatsNewSection extends StatelessWidget {
   }
 
   Widget _whatsNewCard(BuildContext context, String title) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(10)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: const Color(0xFFEFEFEF)),
+        border: Border.all(color: context.tLine(const Color(0xFFEFEFEF))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,10 +146,10 @@ class TransportWhatsNewSection extends StatelessWidget {
             width: context.w(40),
             height: context.w(40),
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F0FF),
+              color: context.tBg(const Color(0xFFF3F0FF)),
               borderRadius: BorderRadius.circular(context.r(10)),
             ),
-            child: Icon(Icons.person_outline, color: AppColors.AppBlue, size: context.w(20)),
+            child: Icon(Icons.person_outline, color: context.tFg(AppColors.AppBlue), size: context.w(20)),
           ),
           SizedBox(width: context.w(8)),
           Expanded(
@@ -159,21 +161,21 @@ class TransportWhatsNewSection extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: AppColors.black),
+                  style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w700, color: context.tFg(AppColors.black)),
                 ),
                 SizedBox(height: context.h(3)),
                 Text(
                   'With book now Pay Later, No-Cost EMI & amazing bank offers.',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(10), color: AppColors.subhead),
+                  style: TextStyle(fontSize: context.fs(10), color: context.tFg(AppColors.subhead)),
                 ),
               ],
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -192,7 +194,7 @@ class TransportOffersSection extends StatelessWidget {
             padding: EdgeInsets.only(right: context.w(16)),
             child: Text(
               'Offers',
-              style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: AppColors.black),
+              style: TextStyle(fontSize: context.fs(20), fontWeight: FontWeight.w600, color: context.tFg(AppColors.black)),
             ),
           ),
           SizedBox(height: context.h(4)),
@@ -240,18 +242,18 @@ class TransportOffersSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Icon(Icons.flight_takeoff_rounded, color: Colors.white.withValues(alpha: 0.9), size: context.w(22)),
+          Icon(Icons.flight_takeoff_rounded, color: context.tFg(Colors.white.withValues(alpha: 0.9)), size: context.w(22)),
           Text(
             title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.white, fontSize: context.fs(15), fontWeight: FontWeight.w800),
+            style: TextStyle(color: context.tFg(Colors.white), fontSize: context.fs(15), fontWeight: FontWeight.w800),
           ),
           Text(
             subtitle,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: context.fs(11)),
+            style: TextStyle(color: context.tFg(Colors.white.withValues(alpha: 0.9)), fontSize: context.fs(11)),
           ),
         ],
       ),

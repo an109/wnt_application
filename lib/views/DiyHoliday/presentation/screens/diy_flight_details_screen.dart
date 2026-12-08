@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/common_widgets/airline_logo.dart';
@@ -51,16 +52,16 @@ class DiyFlightDetailsScreen extends StatelessWidget {
     final (from, to) = _ends;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -74,7 +75,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(18),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             Text(
@@ -84,7 +85,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               ].join(', '),
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],
@@ -105,7 +106,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(15),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(12)),
@@ -113,7 +114,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
             padding: EdgeInsets.all(context.w(14)),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.r(12)),
-              border: Border.all(color: DiyTripStyle.border),
+              border: Border.all(color: context.tLine(DiyTripStyle.border)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +125,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 SizedBox(height: context.h(12)),
@@ -153,7 +154,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(14),
           fontWeight: FontWeight.w600,
-          color: DiyTokens.blue,
+          color: context.tFg(DiyTokens.blue),
         ),
       ),
     );
@@ -167,8 +168,8 @@ class DiyFlightDetailsScreen extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(10)),
-        gradient: const LinearGradient(
-          colors: [Color(0xFFCBEBFA), Color(0xFFEFF9FE)],
+        gradient: LinearGradient(
+          colors: [context.tBg(Color(0xFFCBEBFA)), context.tBg(Color(0xFFEFF9FE))],
         ),
       ),
       child: Row(
@@ -182,7 +183,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
                   'Flight from',
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
                 SizedBox(height: context.h(4)),
@@ -191,7 +192,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(17),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
               ],
@@ -203,7 +204,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               width: 1,
               height: context.h(18),
               margin: EdgeInsets.symmetric(horizontal: context.w(8)),
-              color: DiyTripStyle.border,
+              color: context.tBg(DiyTripStyle.border),
             ),
           link('Change', DiyFlightAction.change),
         ],
@@ -235,7 +236,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             Text(
@@ -243,7 +244,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(24),
                 fontWeight: FontWeight.w800,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             SizedBox(height: context.h(4)),
@@ -251,7 +252,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               date,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
             Text(
@@ -260,7 +261,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ],
@@ -272,14 +273,14 @@ class DiyFlightDetailsScreen extends StatelessWidget {
     final checked = f.baggageChecked;
     TextSpan label(String text) => TextSpan(
       text: text,
-      style: TextStyle(fontSize: context.fs(13), color: DiyTripStyle.grey),
+      style: TextStyle(fontSize: context.fs(13), color: context.tFg(DiyTripStyle.grey)),
     );
     TextSpan value(String text) => TextSpan(
       text: text,
       style: TextStyle(
         fontSize: context.fs(13),
         fontWeight: FontWeight.w600,
-        color: Colors.black,
+        color: context.tFg(Colors.black),
       ),
     );
 
@@ -303,14 +304,14 @@ class DiyFlightDetailsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w500,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 Text(
                   f.flightNumber,
                   style: TextStyle(
                     fontSize: context.fs(10),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                 ),
               ],
@@ -340,7 +341,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(11),
                       fontWeight: FontWeight.w600,
-                      color: DiyTripStyle.slate,
+                      color: context.tFg(DiyTripStyle.slate),
                     ),
                   ),
                 ],
@@ -362,7 +363,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(8)),
@@ -371,7 +372,7 @@ class DiyFlightDetailsScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.h(4)),

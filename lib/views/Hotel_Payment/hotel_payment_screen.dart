@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../../core/services/payment_gateway_service.dart';
 import '../flight_payment/data/nomod_checkout_service.dart';
@@ -456,10 +458,10 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: context.tPage(const Color(0xFFF5F7FA)),
       appBar: AppBar(
         title: const WanderNovaLogo(scaleFactor: 0.6),
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
         actions: [
           Padding(
@@ -522,14 +524,14 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
           Text(widget.hotelName, style: TextStyle(fontSize: context.titleMedium, fontWeight: FontWeight.w600)),
           SizedBox(height: context.gapSmall),
           if (widget.roomName.isNotEmpty)
-            Text(widget.roomName, style: TextStyle(color: Colors.grey.shade600, fontSize: context.bodySmall)),
+            Text(widget.roomName, style: TextStyle(color: context.tFg(Colors.grey.shade600), fontSize: context.bodySmall)),
           SizedBox(height: context.gapSmall),
           Row(
             children: [
-              Icon(Icons.calendar_today, size: 14, color: Colors.grey.shade500),
+              Icon(Icons.calendar_today, size: 14, color: context.tFg(Colors.grey.shade500)),
               SizedBox(width: context.gapSmall),
               Text('${widget.checkIn}  →  ${widget.checkOut}',
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: context.bodySmall)),
+                  style: TextStyle(color: context.tFg(Colors.grey.shade600), fontSize: context.bodySmall)),
             ],
           ),
         ],
@@ -545,7 +547,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.receipt_long, color: Colors.indigo, size: context.iconMedium),
+              Icon(Icons.receipt_long, color: context.tFg(Colors.indigo), size: context.iconMedium),
               SizedBox(width: context.gapSmall),
               Text('Fare Breakdown', style: TextStyle(fontSize: context.titleMedium, fontWeight: FontWeight.bold)),
             ],
@@ -558,7 +560,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
               Text(
                 '${_getCurrencySymbol(widget.currency)}${widget.totalFare.toStringAsFixed(2)}',
                 // '${widget.totalFare.toStringAsFixed(2)}',
-                style: TextStyle(fontSize: context.bodyLarge, fontWeight: FontWeight.bold, color: const Color(0xFFE71D36)),
+                style: TextStyle(fontSize: context.bodyLarge, fontWeight: FontWeight.bold, color: context.tFg(const Color(0xFFE71D36))),
               ),
             ],
           ),
@@ -574,8 +576,8 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
       child: Row(
         children: [
           CircleAvatar(
-            backgroundColor: Colors.indigo.shade50,
-            child: Icon(Icons.person, color: Colors.indigo),
+            backgroundColor: context.tBg(Colors.indigo.shade50),
+            child: Icon(Icons.person, color: context.tFg(Colors.indigo)),
           ),
           SizedBox(width: context.gapMedium),
           Expanded(
@@ -586,8 +588,8 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
                   name.isNotEmpty ? name : 'Guest',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: context.bodyMedium),
                 ),
-                Text(widget.email, style: TextStyle(color: Colors.grey.shade600, fontSize: context.bodySmall)),
-                Text(widget.phone, style: TextStyle(color: Colors.grey.shade600, fontSize: context.bodySmall)),
+                Text(widget.email, style: TextStyle(color: context.tFg(Colors.grey.shade600), fontSize: context.bodySmall)),
+                Text(widget.phone, style: TextStyle(color: context.tFg(Colors.grey.shade600), fontSize: context.bodySmall)),
               ],
             ),
           ),
@@ -600,16 +602,16 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.red.shade50,
+        color: context.tBg(Colors.red.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.red.shade200),
+        border: Border.all(color: context.tLine(Colors.red.shade200)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline, color: Colors.red.shade700, size: context.iconMedium),
+          Icon(Icons.error_outline, color: context.tFg(Colors.red.shade700), size: context.iconMedium),
           SizedBox(width: context.gapMedium),
-          Expanded(child: Text(_error!, style: TextStyle(color: Colors.red.shade800, fontSize: context.bodySmall))),
+          Expanded(child: Text(_error!, style: TextStyle(color: context.tFg(Colors.red.shade800), fontSize: context.bodySmall))),
           TextButton(onPressed: () => setState(() => _error = null), child: const Text('Dismiss')),
         ],
       ),
@@ -620,19 +622,19 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: context.tBg(Colors.blue.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: context.tLine(Colors.blue.shade200)),
       ),
       child: Row(
         children: [
           SizedBox(
             width: 20,
             height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.blue.shade700),
+            child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.blue.shade700)),
           ),
           SizedBox(width: context.gapMedium),
-          Text(_processingMessage, style: TextStyle(color: Colors.blue.shade800, fontSize: context.bodySmall)),
+          Text(_processingMessage, style: TextStyle(color: context.tFg(Colors.blue.shade800), fontSize: context.bodySmall)),
         ],
       ),
     );
@@ -645,7 +647,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
       child: ElevatedButton(
         onPressed: _isProcessing ? null : _initiatePayment,
         style: ElevatedButton.styleFrom(
-          backgroundColor: _isProcessing ? Colors.grey : const Color(0xFFE71D36),
+          backgroundColor: context.tBg(_isProcessing ? Colors.grey : const Color(0xFFE71D36)),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.borderRadius)),
           elevation: 2,
         ),
@@ -658,22 +660,22 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
             : Text(
           'Pay  ${_getCurrencySymbol(widget.currency)}${widget.totalFare.toStringAsFixed(2)}',
           // 'Pay  ${widget.totalFare.toStringAsFixed(2)}',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: context.bodyLarge),
+          style: TextStyle(color: context.tFg(Colors.white), fontWeight: FontWeight.bold, fontSize: context.bodyLarge),
         ),
       ),
     );
   }
 
   Widget _card(BuildContext context, {required Widget child}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 2))],
       ),
       child: child,
-    );
+    ));
   }
 }

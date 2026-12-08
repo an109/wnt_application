@@ -4,6 +4,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:wander_nova/views/ReferCode/presentation/widget/reward_tick.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
@@ -391,12 +393,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
       } else {
         print('Reservation failed: ${result.error?.message}');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
               'Payment succeeded but the booking could not be created. '
               'Please contact support with your payment reference.',
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -405,12 +407,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
       if (!mounted) return;
       print('Reservation error: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
             'Payment succeeded but the booking could not be created. '
             'Please contact support.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -425,12 +427,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
     print('PAYMENT SCREEN BUILD CALLED');
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
             _header(context),
-            Divider(height: 1, color: _stroke),
+            Divider(height: 1, color: context.tLine(_stroke)),
             Expanded(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(
@@ -460,7 +462,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           tileId: 'wallet',
                           method: 'wallet',
                           icon: Icons.account_balance_wallet_rounded,
-                          iconColor: const Color(0xFF16A34A),
+                          iconColor: context.tFg(const Color(0xFF16A34A)),
                           iconBg: const Color(0xFFECFDF5),
                           title: 'My Wallet',
                           subtitle: 'Pay using your wallet balance',
@@ -590,7 +592,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _isProcessing ? null : () => Navigator.of(context).maybePop(),
-            child: Icon(Icons.arrow_back_rounded, size: context.w(22), color: Colors.black),
+            child: Icon(Icons.arrow_back_rounded, size: context.w(22), color: context.tFg(Colors.black)),
           ),
           SizedBox(width: context.w(15)),
           Expanded(
@@ -599,18 +601,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
-          Icon(Icons.timer, size: context.w(16), color: _pri),
+          Icon(Icons.timer, size: context.w(16), color: context.tFg(_pri)),
           SizedBox(width: context.w(4)),
           Text(
             '$_minutes:$_seconds',
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w600,
-              color: _pri,
+              color: context.tFg(_pri),
             ),
           ),
         ],
@@ -632,7 +634,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: _offer,
+                color: context.tFg(_offer),
               ),
             ),
           ),
@@ -652,7 +654,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(22),
                 fontWeight: FontWeight.w700,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -661,11 +663,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
             style: TextStyle(
               fontSize: context.fs(22),
               fontWeight: FontWeight.w800,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(width: context.w(4)),
-          Icon(Icons.keyboard_arrow_down_rounded, size: context.w(22), color: _pri),
+          Icon(Icons.keyboard_arrow_down_rounded, size: context.w(22), color: context.tFg(_pri)),
         ],
       ),
     );
@@ -716,10 +718,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFFFFF), Color(0xFF80DAFF)],
+                colors: [context.tBg(Color(0xFFFFFFFF)), context.tBg(Color(0xFF80DAFF))],
               ),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(context.r(24)),
@@ -754,7 +756,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 behavior: HitTestBehavior.opaque,
                                 onTap: () => Navigator.of(context).maybePop(),
                                 child: Icon(Icons.arrow_back_rounded,
-                                    size: context.w(20), color: Colors.black),
+                                    size: context.w(20), color: context.tFg(Colors.black)),
                               ),
                               SizedBox(width: context.w(15)),
                               Expanded(
@@ -763,18 +765,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(20),
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.black,
+                                    color: context.tFg(Colors.black),
                                   ),
                                 ),
                               ),
-                              Icon(Icons.timer, size: context.w(16), color: _pri),
+                              Icon(Icons.timer, size: context.w(16), color: context.tFg(_pri)),
                               SizedBox(width: context.w(4)),
                               Text(
                                 '$_minutes:$_seconds',
                                 style: TextStyle(
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w600,
-                                  color: _pri,
+                                  color: context.tFg(_pri),
                                 ),
                               ),
                             ],
@@ -788,7 +790,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(22),
                                     fontWeight: FontWeight.w800,
-                                    color: _ink,
+                                    color: context.tFg(_ink),
                                   ),
                                 ),
                               ),
@@ -797,12 +799,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(22),
                                   fontWeight: FontWeight.w800,
-                                  color: _ink,
+                                  color: context.tFg(_ink),
                                 ),
                               ),
                               SizedBox(width: context.w(4)),
                               Icon(Icons.keyboard_arrow_up_rounded,
-                                  size: context.w(22), color: _pri),
+                                  size: context.w(22), color: context.tFg(_pri)),
                             ],
                           ),
                         ],
@@ -842,24 +844,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     SizedBox(height: context.h(14)),
                     Align(
                       alignment: Alignment.center,
-                      child: Container(
+                      child: GlassCard(borderRadius: BorderRadius.circular(context.r(999)), child: Container(
                         padding: EdgeInsets.symmetric(
                             horizontal: context.w(10), vertical: context.h(3)),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.tBg(Colors.white),
                           borderRadius: BorderRadius.circular(context.r(999)),
-                          border: Border.all(color: _pri),
+                          border: Border.all(color: context.tLine(_pri)),
                         ),
                         child: Text(
                           _tripType == 'round_trip' ? 'Airport Round Trip' : 'Airport One Way',
                           style: TextStyle(
                             fontSize: context.fs(9),
                             fontWeight: FontWeight.w700,
-                            color: _pri,
+                            color: context.tFg(_pri),
                             letterSpacing: 0.5,
                           ),
                         ),
-                      ),
+                      )),
                     ),
                     SizedBox(height: context.h(14)),
                     _rideDetailCard(context, includePassenger: false),
@@ -882,7 +884,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             height: context.w(38),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -892,7 +894,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 ),
               ],
             ),
-            child: Icon(Icons.close_rounded, size: context.w(20), color: _ink),
+            child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(20), color: context.tFg(_ink))),
           ),
         ),
       ],
@@ -904,17 +906,17 @@ class _PaymentScreenState extends State<PaymentScreen> {
       children: [
         Text(
           label,
-          style: TextStyle(color: _ink, fontSize: context.fs(13), fontWeight: FontWeight.w500),
+          style: TextStyle(color: context.tFg(_ink), fontSize: context.fs(13), fontWeight: FontWeight.w500),
         ),
         Expanded(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
-            child: Container(height: 0.6, color: AppColors.lightsubhead),
+            child: Container(height: 0.6, color: context.tBg(AppColors.lightsubhead)),
           ),
         ),
         Text(
           amount,
-          style: TextStyle(color: _ink, fontSize: context.fs(13), fontWeight: FontWeight.w700),
+          style: TextStyle(color: context.tFg(_ink), fontSize: context.fs(13), fontWeight: FontWeight.w700),
         ),
       ],
     );
@@ -927,13 +929,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
   /// without the passenger row (that becomes its own [_passengerCard] there).
   Widget _rideDetailCard(BuildContext context, {required bool includePassenger}) {
     final dropOn = _tripType == 'round_trip' ? _returnDate : null;
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -953,19 +955,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 height: context.w(48),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF4F5F7),
+                  color: context.tBg(const Color(0xFFF4F5F7)),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: widget.vehicleImageUrl.isEmpty
                     ? Icon(Icons.directions_car_rounded,
-                        size: context.w(26), color: Colors.grey.shade400)
+                        size: context.w(26), color: context.tFg(Colors.grey.shade400))
                     : ClipRRect(
                         borderRadius: BorderRadius.circular(context.r(10)),
                         child: CachedNetworkImage(
                           imageUrl: widget.vehicleImageUrl,
                           fit: BoxFit.contain,
                           errorWidget: (_, __, ___) => Icon(Icons.directions_car_rounded,
-                              size: context.w(26), color: Colors.grey.shade400),
+                              size: context.w(26), color: context.tFg(Colors.grey.shade400)),
                         ),
                       ),
               ),
@@ -982,17 +984,17 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               style: TextStyle(
                                   fontSize: context.fs(13),
                                   fontWeight: FontWeight.w700,
-                                  color: _ink)),
+                                  color: context.tFg(_ink))),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: context.w(6)),
                             child: Icon(Icons.swap_horiz_rounded,
-                                size: context.w(15), color: _pri),
+                                size: context.w(15), color: context.tFg(_pri)),
                           ),
                           Text(widget.dropoffLocation,
                               style: TextStyle(
                                   fontSize: context.fs(13),
                                   fontWeight: FontWeight.w700,
-                                  color: _ink)),
+                                  color: context.tFg(_ink))),
                         ],
                       ),
                     ),
@@ -1006,7 +1008,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ],
           ),
           SizedBox(height: context.h(10)),
-          Divider(height: 1, color: _stroke),
+          Divider(height: 1, color: context.tLine(_stroke)),
           SizedBox(height: context.h(10)),
           _bulletDateLine(context, 'Pickup on', widget.pickupDate),
           if (dropOn != null) ...[
@@ -1015,21 +1017,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ],
           if (includePassenger) ...[
             SizedBox(height: context.h(10)),
-            Divider(height: 1, color: _stroke),
+            Divider(height: 1, color: context.tLine(_stroke)),
             SizedBox(height: context.h(8)),
             Text(
               _passengerLine,
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w600,
-                color: _muted,
+                color: context.tFg(_muted),
                 letterSpacing: 0.3,
               ),
             ),
           ],
         ],
       ),
-    );
+    ));
   }
 
   String get _passengerLine {
@@ -1043,11 +1045,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
       padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(4)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(20)),
-        gradient: const LinearGradient(colors: [Color(0xff7AD3F7), AppColors.AppBlue]),
+        gradient: LinearGradient(colors: [context.tBg(Color(0xff7AD3F7)), context.tBg(AppColors.AppBlue)]),
       ),
       child: Text(
         widget.vehicleType.toUpperCase(),
-        style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w600, color: Colors.white),
+        style: TextStyle(fontSize: context.fs(9), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
       ),
     );
   }
@@ -1061,7 +1063,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           child: Container(
             width: context.w(4),
             height: context.w(4),
-            decoration: BoxDecoration(color: _muted, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: context.tBg(_muted), shape: BoxShape.circle),
           ),
         ),
         SizedBox(width: context.w(6)),
@@ -1071,12 +1073,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
               children: [
                 TextSpan(
                   text: '$label: ',
-                  style: TextStyle(fontSize: context.fs(11), color: _muted),
+                  style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
                 ),
                 TextSpan(
                   text: _formatDateTime(date),
                   style: TextStyle(
-                      fontSize: context.fs(11), color: _ink, fontWeight: FontWeight.w600),
+                      fontSize: context.fs(11), color: context.tFg(_ink), fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -1108,20 +1110,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(startLabel,
-                    style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: _ink)),
+                    style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: context.tFg(_ink))),
                 SizedBox(height: context.h(2)),
                 Text(widget.pickupLocation,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(11), color: _muted)),
+                    style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
                 SizedBox(height: context.h(14)),
                 Text(endLabel,
-                    style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: _ink)),
+                    style: TextStyle(fontSize: context.fs(11), fontWeight: FontWeight.w700, color: context.tFg(_ink))),
                 SizedBox(height: context.h(2)),
                 Text(widget.dropoffLocation,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.fs(11), color: _muted)),
+                    style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
               ],
             ),
           ),
@@ -1142,7 +1144,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: Colors.white, width: 0.8),
+        border: Border.all(color: context.tLine(Colors.white), width: 0.8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1153,11 +1155,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-                fontSize: context.fs(13), fontWeight: FontWeight.w800, color: _ink, letterSpacing: 0.3),
+                fontSize: context.fs(13), fontWeight: FontWeight.w800, color: context.tFg(_ink), letterSpacing: 0.3),
           ),
           if (contact.isNotEmpty) ...[
             SizedBox(height: context.h(3)),
-            Text(contact, style: TextStyle(fontSize: context.fs(11), color: _muted)),
+            Text(contact, style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted))),
           ],
         ],
       ),
@@ -1196,19 +1198,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Widget _buildTripTypeSection() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Trip Type',
-            style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: _ink),
+            style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: context.tFg(_ink)),
           ),
           SizedBox(height: context.h(10)),
           Row(
@@ -1237,7 +1239,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w700,
-                color: _muted,
+                color: context.tFg(_muted),
                 letterSpacing: 0.5,
               ),
             ),
@@ -1250,12 +1252,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(context.r(8)),
                   border: Border.all(
-                    color: _returnDate == null ? _stroke : _pri,
+                    color: context.tLine(_returnDate == null ? _stroke : _pri),
                   ),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.calendar_today, size: context.w(15), color: _pri),
+                    Icon(Icons.calendar_today, size: context.w(15), color: context.tFg(_pri)),
                     SizedBox(width: context.w(10)),
                     Expanded(
                       child: Text(
@@ -1264,12 +1266,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             : _formatDateTime(_returnDate!),
                         style: TextStyle(
                           fontSize: context.fs(13),
-                          color: _returnDate == null ? _muted : _ink,
+                          color: context.tFg(_returnDate == null ? _muted : _ink),
                           fontWeight: _returnDate == null ? FontWeight.w400 : FontWeight.w600,
                         ),
                       ),
                     ),
-                    Icon(Icons.chevron_right, size: context.w(16), color: _muted),
+                    Icon(Icons.chevron_right, size: context.w(16), color: context.tFg(_muted)),
                   ],
                 ),
               ),
@@ -1277,7 +1279,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildTripTypeOption({
@@ -1296,24 +1298,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: context.h(10)),
         decoration: BoxDecoration(
-          color: isSelected ? _pri.withValues(alpha: 0.05) : Colors.grey.shade50,
+          color: context.tBg(isSelected ? _pri.withValues(alpha: 0.05) : Colors.grey.shade50),
           borderRadius: BorderRadius.circular(context.r(8)),
           border: Border.all(
-            color: isSelected ? _pri : _stroke,
+            color: context.tLine(isSelected ? _pri : _stroke),
             width: isSelected ? 1.5 : 1,
           ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: context.w(14), color: isSelected ? _pri : Colors.grey.shade600),
+            Icon(icon, size: context.w(14), color: context.tFg(isSelected ? _pri : Colors.grey.shade600)),
             SizedBox(width: context.w(6)),
             Text(
               label,
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
-                color: isSelected ? _pri : _ink,
+                color: context.tFg(isSelected ? _pri : _ink),
               ),
             ),
           ],
@@ -1325,17 +1327,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
   // ==================== OPTIONS ====================
   Widget _sectionLabel(BuildContext context, String text) => Text(
         text,
-        style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w600, color: Colors.black),
+        style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w600, color: context.tFg(Colors.black)),
       );
 
   Widget _emiPromoCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(0)), child: Container(
       width: double.infinity,
-      margin: EdgeInsets.only(bottom: context.h(0)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -1343,16 +1344,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(12)),
-            color: _offer.withValues(alpha: 0.06),
+            color: context.tBg(_offer.withValues(alpha: 0.06)),
             child: Row(
               children: [
-                Icon(Icons.percent_rounded, size: context.w(16), color: _offer),
+                Icon(Icons.percent_rounded, size: context.w(16), color: context.tFg(_offer)),
                 SizedBox(width: context.w(10)),
                 Expanded(
                   child: Text(
                     'Get an additional Rs 300 off with HDFCEMI on 6 month EMI.',
                     style: TextStyle(
-                        fontSize: context.fs(12), fontWeight: FontWeight.w600, color: _ink, height: 1.35),
+                        fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(_ink), height: 1.35),
                   ),
                 ),
               ],
@@ -1363,7 +1364,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             tileId: 'emi',
             interactive: false,
             icon: Icons.calendar_view_week_rounded,
-            iconColor: _pri,
+            iconColor: context.tFg(_pri),
             iconBg: const Color(0xFFEFF6FF),
             title: 'EMI',
             subtitle: 'Credit/Debit Card & Cardless EMI available',
@@ -1372,21 +1373,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _optionCard(BuildContext context, {required List<Widget> children}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       width: double.infinity,
-      margin: EdgeInsets.only(bottom: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(children: children),
-    );
+    ));
   }
 
   Widget _promoStrip(BuildContext context, String text) {
@@ -1395,19 +1395,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
       margin: EdgeInsets.only(bottom: context.h(12)),
       padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: _offer.withValues(alpha: 0.06),
+        color: context.tBg(_offer.withValues(alpha: 0.06)),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _offer.withValues(alpha: 0.18)),
+        border: Border.all(color: context.tLine(_offer.withValues(alpha: 0.18))),
       ),
       child: Row(
         children: [
-          Icon(Icons.discount_rounded, size: context.w(18), color: _offer),
+          Icon(Icons.discount_rounded, size: context.w(18), color: context.tFg(_offer)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Text(
               text,
               style: TextStyle(
-                  fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: _ink, height: 1.35),
+                  fontSize: context.fs(12.5), fontWeight: FontWeight.w600, color: context.tFg(_ink), height: 1.35),
             ),
           ),
         ],
@@ -1438,7 +1438,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final content = AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
-      color: isSelected ? _pri.withValues(alpha: 0.05) : Colors.white,
+      color: context.tBg(isSelected ? _pri.withValues(alpha: 0.05) : Colors.white),
       child: Row(
         children: [
           iconAsset != null
@@ -1447,8 +1447,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   width: context.w(34),
                   height: context.w(34),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(context.r(8))),
-                  child: Icon(icon, size: context.w(18), color: iconColor == Colors.transparent ? _ink : iconColor),
+                  decoration: BoxDecoration(color: context.tBg(iconBg), borderRadius: BorderRadius.circular(context.r(8))),
+                  child: Icon(icon, size: context.w(18), color: context.tFg(iconColor == Colors.transparent ? _ink : iconColor)),
                 ),
           SizedBox(width: context.w(14)),
           Expanded(
@@ -1463,7 +1463,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: _ink),
+                        style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(_ink)),
                       ),
                     ),
                     if (tag != null) ...[
@@ -1472,7 +1472,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         child: Container(
                           padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(2)),
                           decoration: BoxDecoration(
-                            color: tagColor.withValues(alpha: 0.12),
+                            color: context.tBg(tagColor.withValues(alpha: 0.12)),
                             borderRadius: BorderRadius.circular(context.r(4)),
                           ),
                           child: Text(
@@ -1480,7 +1480,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                                fontSize: context.fs(9), fontWeight: FontWeight.w800, color: tagColor, letterSpacing: 0.3),
+                                fontSize: context.fs(9), fontWeight: FontWeight.w800, color: context.tFg(tagColor), letterSpacing: 0.3),
                           ),
                         ),
                       ),
@@ -1492,7 +1492,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   subtitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(12), color: _muted),
+                  style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
                 ),
               ],
             ),
@@ -1502,7 +1502,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             Icon(
               isSelected ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
               size: context.w(22),
-              color: isSelected ? _pri : AppColors.AppBlue,
+              color: context.tFg(isSelected ? _pri : AppColors.AppBlue),
             ),
         ],
       ),
@@ -1524,9 +1524,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
     if (_isProcessing) return;
     if (_tripType == 'round_trip' && _returnDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please select a return date & time for your round trip'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1541,28 +1541,28 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   Widget _emiIcon(BuildContext context) => Container(
     width: context.w(34), height: context.w(34),
-    decoration: BoxDecoration(color: const Color(0xFFFFF4E5), borderRadius: BorderRadius.circular(context.r(8))),
-    child: Icon(Icons.calendar_month_rounded, size: context.w(20), color: const Color(0xFFF59E0B)),
+    decoration: BoxDecoration(color: context.tBg(const Color(0xFFFFF4E5)), borderRadius: BorderRadius.circular(context.r(8))),
+    child: Icon(Icons.calendar_month_rounded, size: context.w(20), color: context.tFg(const Color(0xFFF59E0B))),
   );
 
   Widget _googlePayTile(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
         onTap: _isProcessing ? null : _payWithGooglePay,
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(context.r(14)), border: Border.all(color: const Color(0xFFE2E8F0))),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(context.r(14)), border: Border.all(color: context.tLine(const Color(0xFFE2E8F0)))),
           child: Row(children: [
             const CheckoutIcon('assets/NewIcons/gpay.png'),
             SizedBox(width: context.w(12)),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text('Google Pay', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: const Color(0xFF0F172A))),
+              Text('Google Pay', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(const Color(0xFF0F172A)))),
               SizedBox(height: context.h(2)),
               Text('Pay instantly from the Google Pay app', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.fs(12), color: AppColors.subhead)),
+                style: TextStyle(fontSize: context.fs(12), color: context.tFg(AppColors.subhead))),
             ])),
             SizedBox(width: context.w(8)),
             // Container(
@@ -1581,17 +1581,17 @@ class _PaymentScreenState extends State<PaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: context.w(16), color: const Color(0xffB42318)),
+          Icon(Icons.error_outline_rounded, size: context.w(16), color: context.tFg(const Color(0xffB42318))),
           SizedBox(width: context.w(8)),
           Expanded(
-            child: Text(message, style: TextStyle(color: const Color(0xffB42318), fontSize: context.fs(12))),
+            child: Text(message, style: TextStyle(color: context.tFg(const Color(0xffB42318)), fontSize: context.fs(12))),
           ),
         ],
       ),
@@ -1612,9 +1612,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
     // Wallet payment requires a logged-in user.
     if (!di.sl<PreferencesManager>().isLoggedIn()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please log in to pay with your wallet'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1673,7 +1673,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('Insufficient wallet balance (INR ${balance.toStringAsFixed(2)} available). Tick the reward option or add money.'),
-                backgroundColor: Colors.red,
+                backgroundColor: context.tBg(Colors.red),
                 behavior: SnackBarBehavior.floating,
               ),
             );
@@ -1686,7 +1686,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: const Text('Payment successful from wallet!'),
-            backgroundColor: _successGreen,
+            backgroundColor: context.tBg(_successGreen),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -1704,7 +1704,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               'Insufficient wallet balance '
               '(INR ${balance.toStringAsFixed(2)} available)',
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -1713,9 +1713,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       if (!mounted) return;
       setState(() => _isProcessing = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Could not fetch wallet balance. Please try again.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1755,7 +1755,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Please select a payment method'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
@@ -1767,7 +1767,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Please select a return date & time for your round trip'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
@@ -1832,9 +1832,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       if (orderId == null || keyId == null) {
         setState(() => _isProcessing = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text('Could not create payment order. Please try again.'),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -1853,9 +1853,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() => _isProcessing = false);
       print('Razorpay order error: ${e.message}');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Could not create payment order. Please try again.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1865,9 +1865,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() => _isProcessing = false);
       print('Razorpay checkout error: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Could not start payment. Please try again.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -2105,9 +2105,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       } else {
         setState(() => _isProcessing = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text('Payment verification failed. Please contact support.'),
-            backgroundColor: Colors.red,
+            backgroundColor: context.tBg(Colors.red),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -2117,9 +2117,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() => _isProcessing = false);
       print('Razorpay verify error: ${e.message}');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Could not verify payment. Please contact support.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
           behavior: SnackBarBehavior.floating,
         ),
       );

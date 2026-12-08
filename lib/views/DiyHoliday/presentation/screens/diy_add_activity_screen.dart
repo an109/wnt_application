@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -197,16 +199,16 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
     ].join(', ');
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         surfaceTintColor: Colors.white,
         elevation: 2,
         shadowColor: Colors.black.withValues(alpha: 0.15),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
             size: context.w(24),
           ),
           onPressed: () => Navigator.of(context).pop(),
@@ -221,7 +223,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                   hintText: 'Search by Activity Name',
                   hintStyle: TextStyle(
                     fontSize: context.fs(12),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                   ),
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: context.w(12),
@@ -229,11 +231,11 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(context.r(8)),
-                    borderSide: const BorderSide(color: DiyTokens.blue),
+                    borderSide: BorderSide(color: context.tLine(DiyTokens.blue)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(context.r(8)),
-                    borderSide: const BorderSide(color: DiyTokens.blue),
+                    borderSide: BorderSide(color: context.tLine(DiyTokens.blue)),
                   ),
                 ),
               )
@@ -245,7 +247,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                     style: TextStyle(
                       fontSize: context.fs(17),
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: context.tFg(Colors.black),
                     ),
                   ),
                   Text(
@@ -255,7 +257,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                     ].join(', '),
                     style: TextStyle(
                       fontSize: context.fs(10),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                 ],
@@ -264,7 +266,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
           IconButton(
             icon: Icon(
               _searching ? Icons.close_rounded : Icons.search_rounded,
-              color: DiyTripStyle.grey,
+              color: context.tFg(DiyTripStyle.grey),
             ),
             onPressed: () => setState(() {
               _searching = !_searching;
@@ -305,7 +307,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: selected ? DiyTokens.blue : DiyTripStyle.divider,
+                  color: context.tLine(selected ? DiyTokens.blue : DiyTripStyle.divider),
                   width: selected ? 2 : 1,
                 ),
               ),
@@ -316,7 +318,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w500,
-                color: selected ? DiyTokens.blue : DiyTripStyle.grey,
+                color: context.tFg(selected ? DiyTokens.blue : DiyTripStyle.grey),
               ),
             ),
           ),
@@ -363,7 +365,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: DiyTripStyle.border),
+        border: Border.all(color: context.tLine(DiyTripStyle.border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -372,7 +374,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
             children: [
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF5F6FB),
+                  color: context.tBg(const Color(0xFFF5F6FB)),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: DiyImage(
@@ -393,9 +395,9 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       vertical: context.h(3),
                     ),
                     decoration: BoxDecoration(
-                      color: a.isTransfer
+                      color: context.tBg(a.isTransfer
                           ? const Color(0xFFF8E6F3)
-                          : Colors.white.withValues(alpha: 0.75),
+                          : Colors.white.withValues(alpha: 0.75)),
                       borderRadius: BorderRadius.circular(context.r(10)),
                     ),
                     child: Text(
@@ -403,7 +405,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       style: TextStyle(
                         fontSize: context.fs(9),
                         fontWeight: FontWeight.w500,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ),
@@ -416,7 +418,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
             style: TextStyle(
               fontSize: context.fs(16),
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           if (a.shortDescription.isNotEmpty) ...[
@@ -427,7 +429,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(12),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
                 height: 1.35,
               ),
             ),
@@ -440,7 +442,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                 'Know More  >',
                 style: TextStyle(
                   fontSize: context.fs(11),
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
             ),
@@ -467,7 +469,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
               child: ElevatedButton(
                 onPressed: added ? null : () => _toggle(a),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: DiyTripStyle.orange,
+                  backgroundColor: context.tBg(DiyTripStyle.orange),
                   disabledBackgroundColor: DiyTripStyle.orange,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -479,7 +481,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -496,14 +498,14 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                         style: TextStyle(
                           fontSize: context.fs(20),
                           fontWeight: FontWeight.w700,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       Text(
                         'price/person',
                         style: TextStyle(
                           fontSize: context.fs(10),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ],
@@ -515,7 +517,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                   child: OutlinedButton(
                     onPressed: () => _toggle(a),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: DiyTripStyle.orange),
+                      side: BorderSide(color: context.tLine(DiyTripStyle.orange)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.r(8)),
                       ),
@@ -525,7 +527,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w600,
-                        color: DiyTripStyle.orange,
+                        color: context.tFg(DiyTripStyle.orange),
                       ),
                     ),
                   ),
@@ -548,7 +550,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                 width: 4,
                 height: 1,
                 margin: const EdgeInsets.only(right: 4),
-                color: DiyTripStyle.border,
+                color: context.tBg(DiyTripStyle.border),
               ),
           ],
         );
@@ -561,14 +563,14 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
       padding: EdgeInsets.only(bottom: context.h(6)),
       child: Row(
         children: [
-          Icon(icon, size: context.w(14), color: DiyTripStyle.grey),
+          Icon(icon, size: context.w(14), color: context.tFg(DiyTripStyle.grey)),
           SizedBox(width: context.w(6)),
           Expanded(
             child: Text(
               text,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
           ),
@@ -585,7 +587,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
       children: [
         Container(
           width: double.infinity,
-          color: const Color(0xFFE6F6FD),
+          color: context.tBg(const Color(0xFFE6F6FD)),
           padding: EdgeInsets.symmetric(
             horizontal: context.w(16),
             vertical: context.h(8),
@@ -598,7 +600,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                 style: TextStyle(
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.blue,
+                  color: context.tFg(DiyTokens.blue),
                 ),
               ),
               for (final a in _picked)
@@ -609,7 +611,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       Icon(
                         Icons.local_activity_rounded,
                         size: context.w(11),
-                        color: DiyTokens.blue,
+                        color: context.tFg(DiyTokens.blue),
                       ),
                       SizedBox(width: context.w(5)),
                       Expanded(
@@ -619,7 +621,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: context.fs(10),
-                            color: DiyTripStyle.slate,
+                            color: context.tFg(DiyTripStyle.slate),
                           ),
                         ),
                       ),
@@ -628,7 +630,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                         child: Icon(
                           Icons.close_rounded,
                           size: context.w(14),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ],
@@ -644,7 +646,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
             context.w(16),
             context.h(12) + MediaQuery.of(context).padding.bottom,
           ),
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           child: Row(
             children: [
               Expanded(
@@ -663,14 +665,14 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                             style: TextStyle(
                               fontSize: context.fs(20),
                               fontWeight: FontWeight.w800,
-                              color: Colors.black,
+                              color: context.tFg(Colors.black),
                             ),
                           ),
                           TextSpan(
                             text: '/person',
                             style: TextStyle(
                               fontSize: context.fs(11),
-                              color: DiyTripStyle.grey,
+                              color: context.tFg(DiyTripStyle.grey),
                             ),
                           ),
                         ],
@@ -680,7 +682,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       'Total Price ${diyMoney(newTotal, currency: widget.trip.currency)}',
                       style: TextStyle(
                         fontSize: context.fs(9),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                   ],
@@ -692,7 +694,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                 child: ElevatedButton(
                   onPressed: _updating ? null : _update,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: DiyTripStyle.orange,
+                    backgroundColor: context.tBg(DiyTripStyle.orange),
                     disabledBackgroundColor: const Color(0xFFFFC299),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -703,9 +705,9 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       ? SizedBox(
                           width: context.w(18),
                           height: context.w(18),
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         )
                       : Text(
@@ -713,7 +715,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                           style: TextStyle(
                             fontSize: context.fs(15),
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                 ),
@@ -740,14 +742,14 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: context.w(17), color: Colors.black),
+              Icon(icon, size: context.w(17), color: context.tFg(Colors.black)),
               SizedBox(width: context.w(8)),
               Text(
                 label,
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w500,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
               if (dot) ...[
@@ -755,8 +757,8 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                 Container(
                   width: context.w(6),
                   height: context.w(6),
-                  decoration: const BoxDecoration(
-                    color: DiyTripStyle.orange,
+                  decoration: BoxDecoration(
+                    color: context.tBg(DiyTripStyle.orange),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -767,9 +769,11 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
       );
     }
 
-    return Material(
-      color: Colors.white,
-      elevation: 6,
+    return GlassBar(
+      borderRadius: BorderRadius.circular(context.r(30)),
+      child: Material(
+      color: context.isDarkMode ? Colors.transparent : Colors.white,
+      elevation: context.isDarkMode ? 0 : 6,
       shadowColor: Colors.black.withValues(alpha: 0.2),
       borderRadius: BorderRadius.circular(context.r(30)),
       child: Row(
@@ -779,11 +783,12 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
           Container(
             width: 1,
             height: context.h(22),
-            color: DiyTripStyle.divider,
+            color: context.tBg(DiyTripStyle.divider),
           ),
           half(Icons.tune_rounded, 'Filter', _categories.isNotEmpty),
         ],
       ),
+    ),
     );
   }
 
@@ -804,7 +809,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
 
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
@@ -826,10 +831,10 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: context.h(10)),
                   decoration: BoxDecoration(
-                    color: selected ? const Color(0xFFE8F4FC) : Colors.white,
+                    color: context.tBg(selected ? const Color(0xFFE8F4FC) : Colors.white),
                     borderRadius: BorderRadius.circular(context.r(8)),
                     border: Border.all(
-                      color: selected ? DiyTokens.blue : DiyTripStyle.border,
+                      color: context.tLine(selected ? DiyTokens.blue : DiyTripStyle.border),
                     ),
                   ),
                   child: Column(
@@ -837,21 +842,21 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       Icon(
                         icon,
                         size: context.w(18),
-                        color: selected ? DiyTokens.blue : Colors.black,
+                        color: context.tFg(selected ? DiyTokens.blue : Colors.black),
                       ),
                       Text(
                         title,
                         style: TextStyle(
                           fontSize: context.fs(12),
                           fontWeight: FontWeight.w600,
-                          color: selected ? DiyTokens.blue : Colors.black,
+                          color: context.tFg(selected ? DiyTokens.blue : Colors.black),
                         ),
                       ),
                       Text(
                         caption,
                         style: TextStyle(
                           fontSize: context.fs(9),
-                          color: DiyTripStyle.grey,
+                          color: context.tFg(DiyTripStyle.grey),
                         ),
                       ),
                     ],
@@ -892,7 +897,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                     'Sort By',
                     style: TextStyle(
                       fontSize: context.fs(13),
-                      color: DiyTripStyle.grey,
+                      color: context.tFg(DiyTripStyle.grey),
                     ),
                   ),
                   SizedBox(height: context.h(10)),
@@ -926,7 +931,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                       'Category',
                       style: TextStyle(
                         fontSize: context.fs(13),
-                        color: DiyTripStyle.grey,
+                        color: context.tFg(DiyTripStyle.grey),
                       ),
                     ),
                     SizedBox(height: context.h(10)),
@@ -947,16 +952,16 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                                 vertical: context.h(6),
                               ),
                               decoration: BoxDecoration(
-                                color: picked.contains(c)
+                                color: context.tBg(picked.contains(c)
                                     ? const Color(0xFFE8F4FC)
-                                    : Colors.white,
+                                    : Colors.white),
                                 borderRadius: BorderRadius.circular(
                                   context.r(4),
                                 ),
                                 border: Border.all(
-                                  color: picked.contains(c)
+                                  color: context.tLine(picked.contains(c)
                                       ? DiyTokens.blue
-                                      : DiyTripStyle.border,
+                                      : DiyTripStyle.border),
                                 ),
                               ),
                               child: Text(
@@ -983,7 +988,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                         Navigator.of(sheetContext).pop();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DiyTripStyle.orange,
+                        backgroundColor: context.tBg(DiyTripStyle.orange),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(context.r(10)),
@@ -994,7 +999,7 @@ class _DiyAddActivityScreenState extends State<DiyAddActivityScreen> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ),

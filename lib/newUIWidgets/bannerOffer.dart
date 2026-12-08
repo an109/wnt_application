@@ -4,6 +4,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class _BannerOffer {
   final String imagePath;
   final String headline;
@@ -107,7 +108,7 @@ static const Color _novaOrange   = Color(0xFFF97316);
           Image.asset(
             offer.imagePath,
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Container(color: _overlayStart),
+            errorBuilder: (_, __, ___) => Container(color: context.tBg(_overlayStart)),
           ),
           // Gradient overlay (same for every slide) so text stays readable
           Container(
@@ -147,7 +148,7 @@ static const Color _novaOrange   = Color(0xFFF97316);
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     letterSpacing: 0.2,
                   ),
                 ),
@@ -177,7 +178,7 @@ static const Color _novaOrange   = Color(0xFFF97316);
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w800,
-                          color: _wanderBlue,
+                          color: context.tFg(_wanderBlue),
                           letterSpacing: 0.2,
                         ),
                       ),
@@ -186,7 +187,7 @@ static const Color _novaOrange   = Color(0xFFF97316);
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w800,
-                          color: _novaOrange,
+                          color: context.tFg(_novaOrange),
                           letterSpacing: 0.2,
                         ),
                       ),
@@ -224,7 +225,7 @@ static const Color _novaOrange   = Color(0xFFF97316);
                         style: TextStyle(
                           fontSize: context.fs(9),
                           fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           letterSpacing: 1.0,
                         ),
                       ),

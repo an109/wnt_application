@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 class RoomData {
@@ -46,11 +48,10 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: context.gapMedium),
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), margin: EdgeInsets.only(top: context.gapMedium), child: Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
         boxShadow: [
           BoxShadow(
@@ -74,7 +75,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
 
           Divider(
             height: 1,
-            color: Colors.grey.shade300,
+            color: context.tLine(Colors.grey.shade300),
           ),
 
           InkWell(
@@ -86,7 +87,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
                   Text(
                     '+ Add Another Room',
                     style: TextStyle(
-                      color: Colors.redAccent,
+                      color: context.tFg(Colors.redAccent),
                       fontWeight: FontWeight.bold,
                       fontSize: context.titleSmall,
                     ),
@@ -103,7 +104,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
               height: context.buttonHeight + 8,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.redAccent,
+                  backgroundColor: context.tBg(Colors.redAccent),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius:
@@ -118,7 +119,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
                   style: TextStyle(
                     fontSize: context.labelLarge,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -126,7 +127,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildRoomCard(int index) {
@@ -136,9 +137,9 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
       margin: EdgeInsets.only(bottom: context.gapMedium),
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: index != rooms.length - 1
+        color: context.tBg(index != rooms.length - 1
             ? Colors.grey.shade100
-            : Colors.white,
+            : Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
       ),
       child: Column(
@@ -165,7 +166,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
                           '${room.adults} Adults ${room.children} Children',
                           style: TextStyle(
                             fontSize: context.bodyMedium,
-                            color: Colors.grey.shade700,
+                            color: context.tFg(Colors.grey.shade700),
                           ),
                         ),
                       ),
@@ -176,7 +177,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
               if (index != rooms.length - 1)
                 Icon(
                   Icons.edit_outlined,
-                  color: Colors.grey.shade700,
+                  color: context.tFg(Colors.grey.shade700),
                 ),
 
               SizedBox(width: context.gapMedium),
@@ -191,7 +192,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
                 },
                 child: Icon(
                   Icons.close,
-                  color: Colors.grey.shade600,
+                  color: context.tFg(Colors.grey.shade600),
                 ),
               ),
             ],
@@ -267,7 +268,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
                           ),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.grey.shade300,
+                              color: context.tLine(Colors.grey.shade300),
                             ),
                             borderRadius: BorderRadius.circular(
                               context.borderRadius,
@@ -333,7 +334,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
                     subtitle,
                     style: TextStyle(
                       fontSize: context.bodyMedium,
-                      color: Colors.grey.shade600,
+                      color: context.tFg(Colors.grey.shade600),
                     ),
                   ),
                 ),
@@ -353,7 +354,7 @@ class _RoomGuestSelectorState extends State<RoomGuestSelector> {
 
         Container(
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.shade300),
+            border: Border.all(color: context.tLine(Colors.grey.shade300)),
             borderRadius:
             BorderRadius.circular(context.borderRadius),
           ),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -11,6 +12,7 @@ import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/injection_container.dart';
 import 'package:wander_nova/views/Dashboard/Section/data/support_api_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Palette lifted from the Customer Support design.
 const _kBlue = AppColors.AppBlue; // #00A1E4
 const _kOrange = AppColors.OrangeColor; // #FF6600
@@ -128,7 +130,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       height: height,
       padding: EdgeInsets.all(context.w(8)),
       decoration: BoxDecoration(
-        color: _kToggleTrack,
+        color: context.tBg(_kToggleTrack),
         borderRadius: BorderRadius.circular(radius),
       ),
       child: Row(
@@ -171,7 +173,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
         curve: Curves.easeOutCubic,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
+          color: context.tBg(isSelected ? Colors.white : Colors.transparent),
           borderRadius: BorderRadius.circular(radius),
         ),
         child: Row(
@@ -184,7 +186,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
               child: Icon(
                 icon,
                 size: context.w(18),
-                color: isSelected ? _kBlue : _kToggleIdle,
+                color: context.tFg(isSelected ? _kBlue : _kToggleIdle),
               ),
             ),
             SizedBox(width: context.w(8)),
@@ -193,7 +195,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w600,
-                color: isSelected ? _kBlue : _kToggleIdle,
+                color: context.tFg(isSelected ? _kBlue : _kToggleIdle),
               ),
             ),
           ],
@@ -280,13 +282,13 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       controller: controller,
       keyboardType: keyboardType,
       maxLines: maxLines,
-      cursorColor: _kBlue,
+      cursorColor: context.tFg(_kBlue),
       textAlignVertical:
       isMultiline ? TextAlignVertical.top : TextAlignVertical.center,
       style: TextStyle(
         fontSize: context.fs(11),
         fontWeight: FontWeight.w500,
-        color: _kInk,
+        color: context.tFg(_kInk),
         // height: 1.3,
       ),
       decoration: _fieldDecoration(
@@ -309,12 +311,12 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       fontSize: context.fs(10),
       fontWeight: FontWeight.w600,
       // letterSpacing: 0.6,
-      color: _kLabel,
+      color: context.tFg(_kLabel),
     );
 
     OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.w(8)),
-      borderSide: BorderSide(color: color, width: 0.5),
+      borderSide: BorderSide(color: context.tLine(color), width: 0.5),
     );
 
     // Reserve consistent top padding for the floating label.
@@ -329,14 +331,14 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       hintStyle: TextStyle(
         fontSize: context.fs(11),
         fontWeight: FontWeight.w500,
-        color: _kHint,
+        color: context.tFg(_kHint),
       ),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: context.tBg(Colors.white),
       isDense: false,
       prefixIcon: icon == null
           ? null
-          : Icon(icon, size: context.w(18), color: _kFieldIcon),
+          : Icon(icon, size: context.w(18), color: context.tFg(_kFieldIcon)),
       prefixIconConstraints: BoxConstraints(
         minWidth: context.w(44),
         minHeight: 0,
@@ -365,13 +367,13 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       children: [
         GestureDetector(
           onTap: _showDialPicker,
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(context.w(8)), child: Container(
             height: fieldHeight,
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.w(8)),
-              border: Border.all(color: _kBorder),
+              border: Border.all(color: context.tLine(_kBorder)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -389,18 +391,18 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w500,
-                    color: _kInk,
+                    color: context.tFg(_kInk),
                   ),
                 ),
                 SizedBox(width: context.w(2)),
                 Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: context.w(20),
-                  color: _kFieldIcon,
+                  color: context.tFg(_kFieldIcon),
                 ),
               ],
             ),
-          ),
+          )),
         ),
         SizedBox(width: context.w(10)),
         Expanded(
@@ -410,12 +412,12 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
             child: TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
-              cursorColor: _kBlue,
+              cursorColor: context.tFg(_kBlue),
               textAlignVertical: TextAlignVertical.center,
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w500,
-                color: _kInk,
+                color: context.tFg(_kInk),
               ),
               decoration: _fieldDecoration(hintText: '9999999999'),
               validator: (value) {
@@ -439,7 +441,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
 
     final picked = await showModalBottomSheet<_Dial>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.w(20)),
@@ -464,7 +466,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w500,
-                    color: _kInk,
+                    color: context.tFg(_kInk),
                   ),
                 ),
                 trailing: Text(
@@ -472,7 +474,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   style: TextStyle(
                     fontSize: context.fs(14.5),
                     fontWeight: FontWeight.w600,
-                    color: _kSubtle,
+                    color: context.tFg(_kSubtle),
                   ),
                 ),
               );
@@ -494,7 +496,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
         vertical: context.w(11),
       ),
       decoration: BoxDecoration(
-        color: _kScopeBg,
+        color: context.tBg(_kScopeBg),
         borderRadius: BorderRadius.circular(context.w(8)),
       ),
       child: Row(
@@ -504,7 +506,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
             style: TextStyle(
               fontSize: context.fs(12),
               fontWeight: FontWeight.w500,
-              color: _kInk,
+              color: context.tFg(_kInk),
             ),
           ),
           const Spacer(),
@@ -531,19 +533,19 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
             height: context.w(17),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: isSelected ? _kBlue : Colors.transparent,
+              color: context.tBg(isSelected ? _kBlue : Colors.transparent),
               border: isSelected
                   ? null
-                  : Border.all(color: _kHint, width: 1.6),
+                  : Border.all(color: context.tLine(_kHint), width: 1.6),
             ),
             child: isSelected
                 ? Center(
                     child: Container(
                       width: context.w(7),
                       height: context.w(7),
-                      decoration: const BoxDecoration(
+                      decoration:  BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                       ),
                     ),
                   )
@@ -555,7 +557,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w500,
-              color: isSelected ? _kInk : _kSubtle,
+              color: context.tFg(isSelected ? _kInk : _kSubtle),
             ),
           ),
         ],
@@ -570,7 +572,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       fontSize: context.fs(8),
       fontWeight: FontWeight.w600,
       // letterSpacing: 0.6,
-      color: _kLabel,
+      color: context.tFg(_kLabel),
     );
 
     // Measure the notch label so the dashed stroke can be interrupted behind
@@ -587,7 +589,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       children: [
         CustomPaint(
           painter: _DashedBorderPainter(
-            color: _kDash,
+            color: context.tLine(_kDash),
             radius: context.w(12),
             dashWidth: context.w(3),
             dashGap: context.w(6),
@@ -606,22 +608,22 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                 Container(
                   width: context.w(40),
                   height: context.w(40),
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     shape: BoxShape.circle,
-                    color: _kUploadCircle,
+                    color: context.tBg(_kUploadCircle),
                   ),
                   child: _isPickingFile
                       ? Padding(
                           padding: EdgeInsets.all(context.w(14)),
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: _kBlue,
+                            color: context.tFg(_kBlue),
                           ),
                         )
                       : Icon(
                           Icons.cloud_upload_outlined,
                           size: context.w(20),
-                          color: _kBlue,
+                          color: context.tFg(_kBlue),
                         ),
                 ),
                 SizedBox(height: context.w(14)),
@@ -635,7 +637,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w600,
-                    color: _kInk,
+                    color: context.tFg(_kInk),
                   ),
                 ),
                 SizedBox(height: context.w(2)),
@@ -644,7 +646,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   style: TextStyle(
                     fontSize: context.fs(11),
                     fontWeight: FontWeight.w500,
-                    color: _kSubtle,
+                    color: context.tFg(_kSubtle),
                   ),
                 ),
                 SizedBox(height: context.w(13)),
@@ -656,13 +658,13 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                     icon: Icon(
                       Icons.close_rounded,
                       size: context.w(14),
-                      color: AppColors.accent,
+                      color: context.tFg(AppColors.accent),
                     ),
                     label: Text(
                       'Remove File',
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: AppColors.accent,
+                        color: context.tFg(AppColors.accent),
                       ),
                     ),
                   ),
@@ -683,33 +685,33 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
   Widget _buildUploadButton(bool hasFile) {
     return GestureDetector(
       onTap: _isPickingFile ? null : _pickFile,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.w(8)), child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: context.w(12),
           vertical: context.w(6),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.w(8)),
-          border: Border.all(color: _kOrange, width: 1),
+          border: Border.all(color: context.tLine(_kOrange), width: 1),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.add_rounded, size: context.w(12), color: _kOrange),
+            Icon(Icons.add_rounded, size: context.w(12), color: context.tFg(_kOrange)),
             SizedBox(width: context.w(8)),
             Text(
               hasFile ? 'Change File' : 'Upload File',
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w600,
-                color: _kOrange,
+                color: context.tFg(_kOrange),
               ),
             ),
             SizedBox(width: context.w(2)),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -720,7 +722,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
       child: ElevatedButton(
         onPressed: _isSubmitting ? null : _submitSupportForm,
         style: ElevatedButton.styleFrom(
-          backgroundColor: _kOrange,
+          backgroundColor: context.tBg(_kOrange),
           disabledBackgroundColor: _kOrange.withOpacity(0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -731,9 +733,9 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
             ? SizedBox(
                 height: context.w(20),
                 width: context.w(20),
-                child: const CircularProgressIndicator(
+                child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                 ),
               )
             : Row(
@@ -744,7 +746,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                     child: Icon(
                       Icons.send,
                       size: context.w(16),
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                   SizedBox(width: context.w(12)),
@@ -754,7 +756,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
                       // letterSpacing: 0.5,
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                     ),
                   ),
                 ],
@@ -777,10 +779,10 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
   }
 
   Widget _buildPhoneStatusCard() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.w(12)), child: Container(
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.w(12)),
         boxShadow: [
           BoxShadow(
@@ -797,8 +799,8 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
             height: context.w(11),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const RadialGradient(
-                colors: [Colors.white, _kBlue],
+              gradient:  RadialGradient(
+                colors: [context.tBg(Colors.white), context.tBg(_kBlue)],
                 stops: [0.15, 1.0],
               ),
               boxShadow: [
@@ -825,7 +827,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: _kInk,
+                      color: context.tFg(_kInk),
                     ),
                   ),
                 ),
@@ -835,7 +837,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w400,
-                    color: _kSubtle,
+                    color: context.tFg(_kSubtle),
                   ),
                 ),
               ],
@@ -848,7 +850,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
               vertical: context.w(4),
             ),
             decoration: BoxDecoration(
-              color: _kPeach,
+              color: context.tBg(_kPeach),
               borderRadius: BorderRadius.circular(context.w(20)),
             ),
             child: Text(
@@ -856,22 +858,22 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
               style: TextStyle(
                 fontSize: context.fs(11),
                 fontWeight: FontWeight.w500,
-                color: _kOrange,
+                color: context.tFg(_kOrange),
               ),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildContactCard() {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.w(12)), child: Container(
       padding: EdgeInsets.all(context.w(16)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.w(12)),
-        border: Border.all(color: _kCardStroke, width: 0.5),
+        border: Border.all(color: context.tLine(_kCardStroke), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -883,13 +885,13 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                 width: context.w(44),
                 height: context.w(44),
                 decoration: BoxDecoration(
-                  color: _kPeach,
+                  color: context.tBg(_kPeach),
                   borderRadius: BorderRadius.circular(context.w(8)),
                 ),
                 child: Icon(
                   Icons.headset_mic_outlined,
                   size: context.w(20),
-                  color: _kOrange,
+                  color: context.tFg(_kOrange),
                 ),
               ),
               SizedBox(width: context.w(14)),
@@ -903,7 +905,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                         vertical: context.w(2),
                       ),
                       decoration: BoxDecoration(
-                        color: _kGreenBg,
+                        color: context.tBg(_kGreenBg),
                         borderRadius: BorderRadius.circular(context.w(24)),
                       ),
                       child: Text(
@@ -911,7 +913,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w700,
-                          color: _kGreen,
+                          color: context.tFg(_kGreen),
                         ),
                       ),
                     ),
@@ -921,7 +923,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                       style: TextStyle(
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w600,
-                        color: _kInk,
+                        color: context.tFg(_kInk),
                       ),
                     ),
                     SizedBox(height: context.w(8)),
@@ -930,7 +932,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w400,
-                        color: _kSubtle,
+                        color: context.tFg(_kSubtle),
                       ),
                     ),
                   ],
@@ -947,7 +949,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                   child: ElevatedButton(
                     onPressed: _callSupport,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _kOrange,
+                      backgroundColor: context.tBg(_kOrange),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(context.w(12)),
@@ -959,7 +961,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                         Icon(
                           Icons.phone,
                           size: context.w(17),
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                         SizedBox(width: context.w(10)),
                         Text(
@@ -968,7 +970,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                             fontSize: context.fs(14),
                             fontWeight: FontWeight.w600,
                             // letterSpacing: 0.3,
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                           ),
                         ),
                       ],
@@ -979,26 +981,26 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
               SizedBox(width: context.w(12)),
               GestureDetector(
                 onTap: _copySupportNumber,
-                child: Container(
+                child: GlassCard(borderRadius: BorderRadius.circular(context.w(8)), child: Container(
                   width: context.w(57),
                   height: context.w(44),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.circular(context.w(8)),
-                    border: Border.all(color: _kBlue, width: 0.5),
+                    border: Border.all(color: context.tLine(_kBlue), width: 0.5),
                   ),
                   child: Icon(
                     Icons.content_copy_rounded,
                     size: context.w(22),
-                    color: _kBlue,
+                    color: context.tFg(_kBlue),
                   ),
-                ),
+                )),
               ),
             ],
           ),
         ],
       ),
-    );
+    ));
   }
 
   Future<void> _callSupport() async {
@@ -1046,7 +1048,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
 
   void _showSnack(String message, Color background) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: background),
+      SnackBar(content: Text(message), backgroundColor: context.tBg(background)),
     );
   }
 
@@ -1128,13 +1130,13 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                 children: [
                   Container(
                     padding: EdgeInsets.all(context.w(12)),
-                    decoration: const BoxDecoration(
-                      color: _kGreenBg,
+                    decoration:  BoxDecoration(
+                      color: context.tBg(_kGreenBg),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.check_circle,
-                      color: _kGreen,
+                      color: context.tFg(_kGreen),
                       size: context.w(40),
                     ),
                   ),
@@ -1144,7 +1146,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                     style: TextStyle(
                       fontSize: context.fs(18),
                       fontWeight: FontWeight.w700,
-                      color: _kInk,
+                      color: context.tFg(_kInk),
                     ),
                   ),
                   SizedBox(height: context.w(8)),
@@ -1153,7 +1155,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: context.fs(14),
-                      color: _kSubtle,
+                      color: context.tFg(_kSubtle),
                     ),
                   ),
                   if (queryId != null) ...[
@@ -1163,7 +1165,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w600,
-                        color: _kOrange,
+                        color: context.tFg(_kOrange),
                       ),
                     ),
                   ],
@@ -1174,7 +1176,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                     child: ElevatedButton(
                       onPressed: () => Navigator.of(dialogContext).pop(),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _kOrange,
+                        backgroundColor: context.tBg(_kOrange),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(context.w(10)),
@@ -1185,7 +1187,7 @@ class _CustomerSupportSectionState extends State<CustomerSupportSection> {
                         style: TextStyle(
                           fontSize: context.fs(15),
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
                       ),
                     ),

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../injection_container.dart';
@@ -235,14 +237,16 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                   child: Material(
                     elevation: 8,
                     borderRadius: BorderRadius.circular(context.borderRadius),
-                    child: Container(
+                    child: GlassCard(borderRadius: BorderRadius.circular(
+                          context.borderRadius,
+                        ), child: Container(
                       constraints: BoxConstraints(maxHeight: context.hp(25)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(
                           context.borderRadius,
                         ),
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: context.tLine(Colors.grey.shade300)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.08),
@@ -252,7 +256,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                         ],
                       ),
                       child: _buildDropdownContent(),
-                    ),
+                    )),
                   ),
                 ),
               ),
@@ -300,13 +304,13 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                       Icon(
                         Icons.info_outline,
                         size: context.iconLarge,
-                        color: Colors.grey.shade500,
+                        color: context.tFg(Colors.grey.shade500),
                       ),
                       SizedBox(height: context.hp(1)),
                       Text(
                         'Type at least 2 characters to search',
                         style: TextStyle(
-                          color: Colors.grey.shade600,
+                          color: context.tFg(Colors.grey.shade600),
                           fontSize: context.bodyMedium,
                         ),
                         textAlign: TextAlign.center,
@@ -323,7 +327,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                 child: Text(
                   'No airports found',
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                     fontSize: context.bodyMedium,
                   ),
                 ),
@@ -345,21 +349,21 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                 leading: Icon(
                   Icons.local_airport,
                   size: context.iconMedium,
-                  color: const Color(0xff0D1B3D),
+                  color: context.tFg(const Color(0xff0D1B3D)),
                 ),
                 title: Text(
                   "${airport.cityName}, ${airport.countryCode}",
                   style: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xff0D1B3D),
+                    color: context.tFg(const Color(0xff0D1B3D)),
                   ),
                 ),
                 subtitle: Text(
                   "${airport.airportName} (${airport.airportCode})",
                   style: TextStyle(
                     fontSize: context.bodySmall,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -370,7 +374,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xffF5F6FA),
+                    color: context.tBg(const Color(0xffF5F6FA)),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -378,7 +382,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                     style: TextStyle(
                       fontSize: context.labelSmall,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xff0D1B3D),
+                      color: context.tFg(const Color(0xff0D1B3D)),
                     ),
                   ),
                 ),
@@ -399,13 +403,13 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                   Icon(
                     Icons.error_outline,
                     size: context.iconLarge,
-                    color: Colors.red.shade400,
+                    color: context.tFg(Colors.red.shade400),
                   ),
                   SizedBox(height: context.hp(1)),
                   Text(
                     'Unable to load airports',
                     style: TextStyle(
-                      color: Colors.red.shade700,
+                      color: context.tFg(Colors.red.shade700),
                       fontSize: context.bodySmall,
                     ),
                     textAlign: TextAlign.center,
@@ -426,13 +430,13 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                 Icon(
                   Icons.search,
                   size: context.iconLarge,
-                  color: Colors.grey.shade400,
+                  color: context.tFg(Colors.grey.shade400),
                 ),
                 SizedBox(height: context.hp(1)),
                 Text(
                   'Type airport name or code\n(at least 2 characters)',
                   style: TextStyle(
-                    color: Colors.grey.shade500,
+                    color: context.tFg(Colors.grey.shade500),
                     fontSize: context.bodyMedium,
                   ),
                   textAlign: TextAlign.center,
@@ -465,7 +469,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
             Icon(
               isFrom ? Icons.flight_takeoff : Icons.flight_land,
               size: context.w(18),
-              color: const Color(0xff07163B),
+              color: context.tFg(const Color(0xff07163B)),
             ),
             SizedBox(width: context.w(11)),
             Expanded(
@@ -477,7 +481,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                     widget.title,
                     style: TextStyle(
                       fontSize: context.fs(10),
-                      color: const Color(0xff6B7280),
+                      color: context.tFg(const Color(0xff6B7280)),
                       fontWeight: FontWeight.w700,
                       letterSpacing: context.letterSpacingNormal,
                     ),
@@ -559,7 +563,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                           hintStyle: TextStyle(
                             fontSize: context.fs(14),
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xff7D849B),
+                            color: context.tFg(const Color(0xff7D849B)),
                           ),
                           border: InputBorder.none,
                           isDense: true,
@@ -568,7 +572,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                         style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xff07163B),
+                          color: context.tFg(const Color(0xff07163B)),
                         ),
                         onChanged: _onSearchChanged,
                       ),
@@ -581,7 +585,7 @@ class _AirportSearchDropdownState extends State<AirportSearchDropdown> {
                         widget.initialSubtitle,
                     style: TextStyle(
                       fontSize: context.fs(11),
-                      color: const Color(0xff737780),
+                      color: context.tFg(const Color(0xff737780)),
                       fontWeight: FontWeight.w400,
                     ),
                     maxLines: 1,

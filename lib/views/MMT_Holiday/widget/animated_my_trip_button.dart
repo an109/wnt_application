@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -72,8 +73,8 @@ class _AnimatedMyTripButtonState extends State<AnimatedMyTripButton>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    _colorAnimation.value ?? AppColors.primary,
-                    AppColors.primary.withOpacity(0.9),
+                    context.tBg(_colorAnimation.value ?? AppColors.primary),
+                    context.tBg(AppColors.primary.withOpacity(0.9)),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(context.borderRadiusMedium),
@@ -90,14 +91,14 @@ class _AnimatedMyTripButtonState extends State<AnimatedMyTripButton>
                 children: [
                   Icon(
                     Icons.flight_takeoff,
-                    color: AppColors.white,
+                    color: context.tFg(AppColors.white),
                     size: context.iconSmall,
                   ),
                   SizedBox(width: context.gapSmall),
                   Text(
                     'My Trip',
                     style: TextStyle(
-                      color: AppColors.white,
+                      color: context.tFg(AppColors.white),
                       fontSize: context.titleSmall,
                       fontWeight: FontWeight.w600,
                     ),

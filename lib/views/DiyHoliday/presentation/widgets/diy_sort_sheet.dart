@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'diy_common.dart';
@@ -84,10 +86,10 @@ class _DiySortSheetState extends State<_DiySortSheet> {
     final radius = Radius.circular(context.r(22));
 
     return SafeArea(
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.only(topLeft: radius, topRight: radius), child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.only(topLeft: radius, topRight: radius),
         ),
         padding: EdgeInsets.fromLTRB(
@@ -105,7 +107,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
                 width: context.w(48),
                 height: context.h(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD9DDE4),
+                  color: context.tBg(const Color(0xFFD9DDE4)),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -118,7 +120,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
                   style: TextStyle(
                     fontSize: context.fs(19),
                     fontWeight: FontWeight.w700,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 const Spacer(),
@@ -127,7 +129,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
                   'Package${widget.total == 1 ? '' : 's'}',
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
               ],
@@ -144,8 +146,8 @@ class _DiySortSheetState extends State<_DiySortSheet> {
                       onPressed: () =>
                           setState(() => _selected = DiySortOption.popularity),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: DiyTokens.subGrey,
-                        side: const BorderSide(color: Color(0xFFD9DDE4)),
+                        foregroundColor: context.tFg(DiyTokens.subGrey),
+                        side: BorderSide(color: context.tLine(Color(0xFFD9DDE4))),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(context.r(26)),
                         ),
@@ -168,8 +170,8 @@ class _DiySortSheetState extends State<_DiySortSheet> {
                     child: ElevatedButton(
                       onPressed: () => Navigator.of(context).pop(_selected),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DiyTokens.orange,
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.tBg(DiyTokens.orange),
+                        foregroundColor: context.tFg(Colors.white),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(context.r(26)),
@@ -190,7 +192,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -218,9 +220,9 @@ class _DiySortSheetState extends State<_DiySortSheet> {
         duration: const Duration(milliseconds: 150),
         padding: EdgeInsets.symmetric(vertical: context.h(14)),
         decoration: BoxDecoration(
-          color: selected ? DiyTokens.blue.withOpacity(0.06) : Colors.white,
+          color: context.tBg(selected ? DiyTokens.blue.withOpacity(0.06) : Colors.white),
           border: Border.all(
-            color: selected ? DiyTokens.blue : const Color(0xFFE3E6EC),
+            color: context.tLine(selected ? DiyTokens.blue : const Color(0xFFE3E6EC)),
           ),
           borderRadius: BorderRadius.circular(context.r(12)),
         ),
@@ -230,7 +232,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
             Icon(
               option.icon,
               size: context.w(24),
-              color: selected ? DiyTokens.blue : DiyTokens.navy,
+              color: context.tFg(selected ? DiyTokens.blue : DiyTokens.navy),
             ),
             SizedBox(height: context.h(8)),
             Text(
@@ -238,7 +240,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w600,
-                color: selected ? DiyTokens.blue : DiyTokens.navy,
+                color: context.tFg(selected ? DiyTokens.blue : DiyTokens.navy),
               ),
             ),
             SizedBox(height: context.h(2)),
@@ -246,7 +248,7 @@ class _DiySortSheetState extends State<_DiySortSheet> {
               option.caption,
               style: TextStyle(
                 fontSize: context.fs(11.5),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
           ],

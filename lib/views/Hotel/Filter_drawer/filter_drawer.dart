@@ -1,4 +1,6 @@
 // import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 // import '../../../UI_helper/responsive_layout.dart';
 //
 // class HotelFilterDrawer extends StatefulWidget {
@@ -529,7 +531,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
             child: Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white),
+                  icon: GlassClose(size: context.w(34), child: Icon(Icons.close, color: context.tFg(Colors.white))),
                   onPressed: () => Navigator.pop(context),
                 ),
                 SizedBox(width: context.gapSmall),
@@ -538,7 +540,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
                   style: TextStyle(
                     fontSize: context.titleLarge,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
                 const Spacer(),
@@ -551,7 +553,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
                     child: Text(
                       'Clear All',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(.9),
+                        color: context.tFg(Colors.white.withOpacity(.9)),
                         fontSize: context.bodyMedium,
                       ),
                     ),
@@ -608,7 +610,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
               bottom: context.gapLarge + context.bottomBarHeight,
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(.05),
@@ -633,7 +635,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
                   style: TextStyle(
                     fontSize: context.bodyLarge,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ),
@@ -655,7 +657,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
             style: TextStyle(
               fontSize: context.titleMedium,
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -695,7 +697,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
         return Container(
           padding: EdgeInsets.all(context.w(12)),
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.tLine(Colors.grey.shade200)),
             borderRadius: BorderRadius.circular(context.borderRadius),
           ),
           child: Column(
@@ -771,7 +773,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
               Icon(
                 Icons.star,
                 size: context.iconSmall,
-                color: isSelected ? Colors.white : Colors.amber,
+                color: context.tFg(isSelected ? Colors.white : Colors.amber),
               ),
             ],
           ),
@@ -791,7 +793,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
     return Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
         borderRadius: BorderRadius.circular(context.borderRadius),
       ),
       child: SwitchListTile(
@@ -803,7 +805,7 @@ class _HotelFilterDrawerState extends State<HotelFilterDrawer> {
           'Show only refundable bookings',
           style: TextStyle(
             fontSize: context.bodySmall,
-            color: Colors.grey.shade600,
+            color: context.tFg(Colors.grey.shade600),
           ),
         ),
         value: _refundableOnly,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Result card for a single flight option — matches the Wander Nova Figma
 /// ("Search Flight own way"): navy logo tile + airline name, cyan
 /// "₹ … /adult" price on one line, a hairline divider, then
@@ -82,11 +83,11 @@ class FlightCard extends StatelessWidget {
         vertical: context.h(18),
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(18)),
         // border: Border.all(color: const Color(0xFFEDEEF1), width: 0.5),
         border: Border.all(
-          color: isSelected ? AppColors.AppBlue : const Color(0xFFEDEEF1),
+          color: context.tLine(isSelected ? AppColors.AppBlue : const Color(0xFFEDEEF1)),
           width: isSelected ? 1 : 0.5,
         ),
         boxShadow: [
@@ -102,7 +103,7 @@ class FlightCard extends StatelessWidget {
           _headerRow(context),
           Padding(
             padding: EdgeInsets.symmetric(vertical: context.h(12)),
-            child: Container(height: 0.6, color: const Color(0xFFCCCCCC)),
+            child: Container(height: 0.6, color: context.tBg(Color(0xFFCCCCCC))),
           ),
           _routeRow(context),
           if (footer != null) footer!,
@@ -137,7 +138,7 @@ class FlightCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.black,
+                    color: context.tFg(AppColors.black),
                   ),
                 ),
               ),
@@ -150,7 +151,7 @@ class FlightCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.subhead,
+                    color: context.tFg(AppColors.subhead),
                   ),
                 ),
               ),
@@ -168,7 +169,7 @@ class FlightCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF9CA3AF),
+                  color: context.tFg(Color(0xFF9CA3AF)),
                   decoration: TextDecoration.lineThrough,
                   decorationColor: const Color(0xFF9CA3AF),
                 ),
@@ -179,7 +180,7 @@ class FlightCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w700,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
                 children: [
                   TextSpan(
@@ -187,7 +188,7 @@ class FlightCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(8),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.subhead,
+                      color: context.tFg(AppColors.subhead),
                     ),
                   ),
                 ],
@@ -232,13 +233,13 @@ class FlightCard extends StatelessWidget {
               // SizedBox(height: context.h(1)),
               Text(
                 duration,
-                style: TextStyle(fontSize: context.fs(10), color: AppColors.subhead),
+                style: TextStyle(fontSize: context.fs(10), color: context.tFg(AppColors.subhead)),
               ),
               if (stopsLabel.isNotEmpty) ...[
                 SizedBox(height: context.h(1)),
                 Text(
                   stopsLabel,
-                  style: TextStyle(fontSize: context.fs(10), color: AppColors.subhead),
+                  style: TextStyle(fontSize: context.fs(10), color: context.tFg(AppColors.subhead)),
                 ),
               ],
             ],
@@ -279,7 +280,7 @@ class FlightCard extends StatelessWidget {
           textAlign: textAlign,
           style: TextStyle(
             fontSize: context.fs(12),
-            color: AppColors.subhead,
+            color: context.tFg(AppColors.subhead),
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -291,7 +292,7 @@ class FlightCard extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(20),
             fontWeight: FontWeight.w700,
-            color: AppColors.black,
+            color: context.tFg(AppColors.black),
           ),
         ),
         SizedBox(height: context.h(4)),
@@ -300,7 +301,7 @@ class FlightCard extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: textAlign,
-          style: TextStyle(fontSize: context.fs(12), color: AppColors.subhead),
+          style: TextStyle(fontSize: context.fs(12), color: context.tFg(AppColors.subhead)),
         ),
       ],
     );

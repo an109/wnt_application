@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -195,7 +197,7 @@ class _HotelRecentSearchesSectionState
             style: TextStyle(
               fontSize: context.fs(24),
               fontWeight: FontWeight.w600,
-              color: AppColors.black,
+              color: context.tFg(AppColors.black),
             ),
           ),
         ),
@@ -235,14 +237,14 @@ class _HotelRecentSearchesSectionState
     return GestureDetector(
       onTap: () => _repeatSearch(index),
       behavior: HitTestBehavior.opaque,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
         width: context.w(220),
         padding: EdgeInsets.symmetric(
           horizontal: context.w(14),
           vertical: context.h(12),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(14)),
           boxShadow: [
             BoxShadow(
@@ -268,7 +270,7 @@ class _HotelRecentSearchesSectionState
                     style: TextStyle(
                       fontSize: context.fs(8),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ),
                   SizedBox(height: context.h(4)),
@@ -279,13 +281,13 @@ class _HotelRecentSearchesSectionState
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                   SizedBox(height: context.h(8)),
                   Row(
                     children: [
-                      Icon(Icons.hotel, color: AppColors.subhead, size: 12),
+                      Icon(Icons.hotel, color: context.tFg(AppColors.subhead), size: 12),
                       SizedBox(width: context.w(4)),
                       Flexible(
                         child: Text(
@@ -295,7 +297,7 @@ class _HotelRecentSearchesSectionState
                           style: TextStyle(
                             fontSize: context.fs(9.5),
                             fontWeight: FontWeight.w600,
-                            color: AppColors.subhead,
+                            color: context.tFg(AppColors.subhead),
                           ),
                         ),
                       ),
@@ -304,7 +306,7 @@ class _HotelRecentSearchesSectionState
                         'assets/NewIcons/calender.png',
                         width: context.w(11),
                         height: context.w(7.5),
-                        color: AppColors.subhead,
+                        color: context.tFg(AppColors.subhead),
                       ),
                       SizedBox(width: context.w(4)),
                       Text(
@@ -312,7 +314,7 @@ class _HotelRecentSearchesSectionState
                         style: TextStyle(
                           fontSize: context.fs(9.5),
                           fontWeight: FontWeight.w600,
-                          color: AppColors.subhead,
+                          color: context.tFg(AppColors.subhead),
                         ),
                       ),
                       SizedBox(width: context.w(24)),
@@ -329,14 +331,14 @@ class _HotelRecentSearchesSectionState
                         Container(
                           width: context.w(22),
                           height: context.w(22),
-                          decoration: const BoxDecoration(
-                            color: AppColors.textPrimary,
+                          decoration: BoxDecoration(
+                            color: context.tBg(AppColors.textPrimary),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
                             Icons.arrow_forward,
                             size: context.w(12),
-                            color: AppColors.white,
+                            color: context.tFg(AppColors.white),
                           ),
                         ),
                     ],
@@ -349,7 +351,7 @@ class _HotelRecentSearchesSectionState
 
           ],
         ),
-      ),
+      )),
     );
   }
 }

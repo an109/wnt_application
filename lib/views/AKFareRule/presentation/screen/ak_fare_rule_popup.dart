@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/injection_container.dart';
@@ -61,10 +63,10 @@ class AkFareRulePopup extends StatelessWidget {
           bottom: MediaQuery.of(context).viewInsets.bottom + context.h(14),
           top: context.h(8),
         ),
-        child: Container(
+        child: GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
           constraints: BoxConstraints(maxHeight: context.screenHeight * 0.75),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
           ),
           child: Column(
@@ -76,7 +78,7 @@ class AkFareRulePopup extends StatelessWidget {
                   width: context.w(36),
                   height: context.h(3.5),
                   decoration: BoxDecoration(
-                    color: const Color(0xffCBD5E1),
+                    color: context.tBg(const Color(0xffCBD5E1)),
                     borderRadius: BorderRadius.circular(context.r(4)),
                   ),
                 ),
@@ -85,20 +87,20 @@ class AkFareRulePopup extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: context.w(16)),
                 child: Row(
                   children: [
-                    Icon(Icons.gavel_outlined, size: context.w(18), color: const Color(0xff1663F7)),
+                    Icon(Icons.gavel_outlined, size: context.w(18), color: context.tFg(const Color(0xff1663F7))),
                     SizedBox(width: context.w(8)),
                     Text(
                       'Fare Rules',
                       style: TextStyle(
                         fontSize: context.fs(15),
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xff07163B),
+                        color: context.tFg(const Color(0xff07163B)),
                       ),
                     ),
                     const Spacer(),
                     InkWell(
                       onTap: () => Navigator.pop(context),
-                      child: Icon(Icons.close, size: context.w(18), color: const Color(0xff4B5563)),
+                      child: GlassClose(size: context.w(28), child: Icon(Icons.close, size: context.w(18), color: context.tFg(const Color(0xff4B5563)))),
                     ),
                   ],
                 ),
@@ -117,7 +119,7 @@ class AkFareRulePopup extends StatelessWidget {
                           padding: EdgeInsets.symmetric(vertical: context.h(20)),
                           child: Text(
                             'Could not load fare rules for this fare.',
-                            style: TextStyle(color: const Color(0xff6B7280), fontSize: context.fs(12)),
+                            style: TextStyle(color: context.tFg(const Color(0xff6B7280)), fontSize: context.fs(12)),
                           ),
                         );
                       }
@@ -127,7 +129,7 @@ class AkFareRulePopup extends StatelessWidget {
                           padding: EdgeInsets.symmetric(vertical: context.h(20)),
                           child: Text(
                             'No fare rule details available for this fare.',
-                            style: TextStyle(color: const Color(0xff6B7280), fontSize: context.fs(12)),
+                            style: TextStyle(color: context.tFg(const Color(0xff6B7280)), fontSize: context.fs(12)),
                           ),
                         );
                       }
@@ -145,8 +147,8 @@ class AkFareRulePopup extends StatelessWidget {
                                     child: Container(
                                       width: context.w(5),
                                       height: context.w(5),
-                                      decoration: const BoxDecoration(
-                                        color: Color(0xff1663F7),
+                                      decoration: BoxDecoration(
+                                        color: context.tBg(Color(0xff1663F7)),
                                         shape: BoxShape.circle,
                                       ),
                                     ),
@@ -157,7 +159,7 @@ class AkFareRulePopup extends StatelessWidget {
                                       rule,
                                       style: TextStyle(
                                         fontSize: context.fs(12),
-                                        color: const Color(0xff3D3F4A),
+                                        color: context.tFg(const Color(0xff3D3F4A)),
                                         height: 1.4,
                                       ),
                                     ),
@@ -173,7 +175,7 @@ class AkFareRulePopup extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }

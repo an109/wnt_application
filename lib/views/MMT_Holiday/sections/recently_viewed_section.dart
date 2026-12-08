@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -23,7 +25,7 @@ class RecentlyViewedSection extends StatelessWidget {
             style: TextStyle(
               fontSize: context.titleLarge,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: context.tFg(AppColors.textPrimary),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -50,9 +52,9 @@ class RecentlyViewedSection extends StatelessWidget {
           ),
         );
       },
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.borderRadiusMedium), child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.tBg(AppColors.white),
           borderRadius: BorderRadius.circular(context.borderRadiusMedium),
           boxShadow: [
             BoxShadow(
@@ -91,7 +93,7 @@ class RecentlyViewedSection extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.bodyMedium,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: context.tFg(AppColors.textPrimary),
                           ),
                         ),
                         SizedBox(height: context.gapXXSmall),
@@ -99,7 +101,7 @@ class RecentlyViewedSection extends StatelessWidget {
                           '22 Jun 26 • 2 Travellers',
                           style: TextStyle(
                             fontSize: context.labelSmall,
-                            color: AppColors.textLight,
+                            color: context.tFg(AppColors.textLight),
                           ),
                         ),
                         SizedBox(height: context.gapSmall),
@@ -108,7 +110,7 @@ class RecentlyViewedSection extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.titleMedium,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.textPrimary,
+                            color: context.tFg(AppColors.textPrimary),
                           ),
                         ),
                       ],
@@ -127,10 +129,10 @@ class RecentlyViewedSection extends StatelessWidget {
                           errorBuilder: (context, error, stackTrace) => Container(
                             width: context.wp(20),
                             height: context.hp(10),
-                            color: AppColors.lightBg,
+                            color: context.tBg(AppColors.lightBg),
                             child: Icon(
                               Icons.image,
-                              color: AppColors.textLight,
+                              color: context.tFg(AppColors.textLight),
                               size: context.iconMedium,
                             ),
                           ),
@@ -139,13 +141,13 @@ class RecentlyViewedSection extends StatelessWidget {
                       Positioned(
                         bottom: context.gapXXSmall,
                         right: context.gapXXSmall,
-                        child: Container(
+                        child: GlassCard(borderRadius: BorderRadius.circular(4), child: Container(
                           padding: EdgeInsets.symmetric(
                             horizontal: context.wp(1.5),
                             vertical: context.hp(0.3),
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.white,
+                            color: context.tBg(AppColors.white),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -153,24 +155,24 @@ class RecentlyViewedSection extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.labelSmall,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
+                              color: context.tFg(AppColors.primary),
                             ),
                           ),
-                        ),
+                        )),
                       ),
                     ],
                   ),
                 ],
               ),
             ),
-            Divider(color: AppColors.divider, height: 1),
+            Divider(color: context.tLine(AppColors.divider), height: 1),
             Container(
               padding: EdgeInsets.symmetric(
                 horizontal: context.wp(4),
                 vertical: context.gapSmall,
               ),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.05),
+                color: context.tBg(AppColors.primary.withOpacity(0.05)),
                 borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(context.borderRadiusMedium),
                 ),
@@ -183,14 +185,14 @@ class RecentlyViewedSection extends StatelessWidget {
                       Icon(
                         Icons.visibility_outlined,
                         size: context.iconXSmall,
-                        color: AppColors.textSecondary,
+                        color: context.tFg(AppColors.textSecondary),
                       ),
                       SizedBox(width: context.gapXXSmall),
                       Text(
                         'Viewed by You',
                         style: TextStyle(
                           fontSize: context.labelSmall,
-                          color: AppColors.textSecondary,
+                          color: context.tFg(AppColors.textSecondary),
                         ),
                       ),
                     ],
@@ -200,7 +202,7 @@ class RecentlyViewedSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.labelMedium,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.tFg(AppColors.primary),
                     ),
                   ),
                 ],
@@ -208,7 +210,7 @@ class RecentlyViewedSection extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

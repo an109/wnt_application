@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../core/resources/app_colours.dart';
 
@@ -32,7 +33,7 @@ class HotelSectionHeading extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(20),
                   fontWeight: FontWeight.w700,
-                  color: AppColors.black,
+                  color: context.tFg(AppColors.black),
                 ),
               ),
               if (subtitle != null) ...[
@@ -41,7 +42,7 @@ class HotelSectionHeading extends StatelessWidget {
                   subtitle!,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: AppColors.subhead,
+                    color: context.tFg(AppColors.subhead),
                   ),
                 ),
               ],
@@ -62,12 +63,12 @@ class HotelSectionHeading extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w600,
-                      color: AppColors.AppBlue,
+                      color: context.tFg(AppColors.AppBlue),
                     ),
                   ),
                   SizedBox(width: context.w(4)),
                   Icon(Icons.arrow_forward,
-                      size: context.iconSmall, color: AppColors.AppBlue),
+                      size: context.iconSmall, color: context.tFg(AppColors.AppBlue)),
                 ],
               ),
             ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -167,7 +169,7 @@ class AkTripReviewScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tBg(Colors.white),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.r(16)),
         ),
@@ -176,7 +178,7 @@ class AkTripReviewScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w800,
-            color: _ink,
+            color: context.tFg(_ink),
           ),
         ),
         content: Text(
@@ -185,7 +187,7 @@ class AkTripReviewScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(13),
             height: 1.45,
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ),
         actionsPadding: EdgeInsets.fromLTRB(
@@ -196,7 +198,7 @@ class AkTripReviewScreen extends StatelessWidget {
             child: Text(
               'GO BACK',
               style: TextStyle(
-                color: _ink,
+                color: context.tFg(_ink),
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w700,
               ),
@@ -205,7 +207,7 @@ class AkTripReviewScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _sec,
+              backgroundColor: context.tBg(_sec),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
@@ -214,7 +216,7 @@ class AkTripReviewScreen extends StatelessWidget {
             child: Text(
               'YES, CONTINUE',
               style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w700,
               ),
@@ -252,7 +254,7 @@ class AkTripReviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -286,7 +288,7 @@ class AkTripReviewScreen extends StatelessWidget {
                         TextSpan(
                           text: 'NOTE: ',
                           style: TextStyle(
-                              fontWeight: FontWeight.w700, color: _muted),
+                              fontWeight: FontWeight.w700, color: context.tFg(_muted)),
                         ),
                         const TextSpan(
                           text:
@@ -294,7 +296,7 @@ class AkTripReviewScreen extends StatelessWidget {
                         ),
                       ]),
                       style:
-                          TextStyle(fontSize: context.fs(12), color: _muted, height: 1.45),
+                          TextStyle(fontSize: context.fs(12), color: context.tFg(_muted), height: 1.45),
                     ),
                   ],
                 ),
@@ -320,7 +322,7 @@ class AkTripReviewScreen extends StatelessWidget {
               'assets/NewIcons/arrowBack.png',
               width: context.w(15),
               height: context.h(15),
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(width: context.w(12)),
@@ -330,7 +332,7 @@ class AkTripReviewScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
@@ -364,7 +366,7 @@ class AkTripReviewScreen extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(3)),
           decoration: BoxDecoration(
-            color: _pri.withValues(alpha: 0.10),
+            color: context.tBg(_pri.withValues(alpha: 0.10)),
             borderRadius: BorderRadius.circular(context.r(6)),
           ),
           child: Text(
@@ -372,7 +374,7 @@ class AkTripReviewScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(11),
               fontWeight: FontWeight.w700,
-              color: _pri,
+              color: context.tFg(_pri),
               letterSpacing: 0.5,
             ),
           ),
@@ -408,10 +410,10 @@ class AkTripReviewScreen extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
-          colors: [Color(0xFFB8E8FF), Color(0xFFDDF3FF)],
+          colors: [context.tBg(Color(0xFFB8E8FF)), context.tBg(Color(0xFFDDF3FF))],
         ),
         borderRadius: BorderRadius.circular(context.r(16)),
       ),
@@ -440,7 +442,7 @@ class AkTripReviewScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w800,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                         height: 1.25,
                       ),
                     ),
@@ -481,7 +483,7 @@ class AkTripReviewScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: _pri,
+                    color: context.tFg(_pri),
                   ),
                 ),
               ),
@@ -495,7 +497,7 @@ class AkTripReviewScreen extends StatelessWidget {
                       Text(
                         _fmtDuration(leg.duration),
                         // leg.duration,
-                        style: TextStyle(fontSize: context.fs(10), color: _muted, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted), fontWeight: FontWeight.w600),
                       ),
                       SizedBox(height: context.h(2)),
                       Row(
@@ -505,7 +507,7 @@ class AkTripReviewScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(horizontal: context.w(4)),
                             child: Transform.rotate(
                               angle: 1.5708,
-                              child: Icon(Icons.flight, size: context.w(15), color: _pri),
+                              child: Icon(Icons.flight, size: context.w(15), color: context.tFg(_pri)),
                             ),
                           ),
                           const Expanded(child: _DashedLine()),
@@ -527,7 +529,7 @@ class AkTripReviewScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w600,
-                        color: _pri,
+                        color: context.tFg(_pri),
                       ),
                     ),
                     if (dayOffset > 0)
@@ -536,7 +538,7 @@ class AkTripReviewScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w700,
-                          color: _danger,
+                          color: context.tFg(_danger),
                         ),
                       ),
                   ],
@@ -557,11 +559,11 @@ class AkTripReviewScreen extends StatelessWidget {
           assetPath,
           width: context.w(8),
           height: context.w(8),
-          color: AppColors.subhead,
+          color: context.tFg(AppColors.subhead),
           fit: BoxFit.contain,
         ),
         SizedBox(width: context.w(4)),
-        Text(label, style: TextStyle(fontSize: context.fs(8), fontWeight: FontWeight.w600, color: AppColors.subhead)),
+        Text(label, style: TextStyle(fontSize: context.fs(8), fontWeight: FontWeight.w600, color: context.tFg(AppColors.subhead))),
       ],
     );
   }
@@ -572,27 +574,27 @@ class AkTripReviewScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(16),
           fontWeight: FontWeight.w600,
-          color: Colors.black,
+          color: context.tFg(Colors.black),
         ),
       );
 
-  Widget _card(BuildContext context, {required Widget child}) => Container(
+  Widget _card(BuildContext context, {required Widget child}) => GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
         width: double.infinity,
         padding: EdgeInsets.all(context.w(16)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: _stroke),
+          border: Border.all(color: context.tLine(_stroke)),
         ),
         child: child,
-      );
+      ));
 
   Widget _kvRow(BuildContext context, String label, String value) => Padding(
         padding: EdgeInsets.symmetric(vertical: context.h(7)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: _muted)),
+            Text(label, style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w600, color: context.tFg(_muted))),
             SizedBox(width: context.w(12)),
             Expanded(
               child: Text(
@@ -601,7 +603,7 @@ class AkTripReviewScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: _ink,
+                  color: context.tFg(_ink),
                 ),
               ),
             ),
@@ -622,12 +624,12 @@ class AkTripReviewScreen extends StatelessWidget {
                 width: context.w(44),
                 height: context.w(44),
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFEFF6FF),
+                decoration: BoxDecoration(
+                  color: context.tBg(Color(0xFFEFF6FF)),
                   shape: BoxShape.circle,
                 ),
                 child:
-                    Icon(Icons.person, size: context.w(20), color: const Color(0xFF2F80ED)),
+                    Icon(Icons.person, size: context.w(20), color: context.tFg(const Color(0xFF2F80ED))),
               ),
               SizedBox(width: context.w(14)),
               Expanded(
@@ -636,7 +638,7 @@ class AkTripReviewScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w700,
-                    color: _ink,
+                    color: context.tFg(_ink),
                   ),
                 ),
               ),
@@ -646,7 +648,7 @@ class AkTripReviewScreen extends StatelessWidget {
           for (int i = 0; i < list.length; i++) ...[
             if (i > 0) ...[
               SizedBox(height: context.h(10)),
-              Divider(height: 1, color: _stroke),
+              Divider(height: 1, color: context.tLine(_stroke)),
               SizedBox(height: context.h(6)),
             ],
             _kvRow(context, 'First & Middle Name', _s(list[i], 'firstName')),
@@ -691,7 +693,7 @@ class AkTripReviewScreen extends StatelessWidget {
         padding:
             EdgeInsets.fromLTRB(context.w(16), context.h(10), context.w(16), context.h(10)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.08),
@@ -706,7 +708,7 @@ class AkTripReviewScreen extends StatelessWidget {
           child: ElevatedButton(
             onPressed: () => requireLogin(context, () => _continue(context)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _sec,
+              backgroundColor: context.tBg(_sec),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
@@ -717,7 +719,7 @@ class AkTripReviewScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 letterSpacing: 0.2,
               ),
             ),
@@ -745,10 +747,10 @@ class _DashedLine extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
             count,
-            (_) => const SizedBox(
+            (_) => SizedBox(
               width: dash,
               height: 1,
-              child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFF9FB3C8))),
+              child: DecoratedBox(decoration: BoxDecoration(color: context.tBg(Color(0xFF9FB3C8)))),
             ),
           ),
         );

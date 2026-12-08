@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ProfilePhoneField extends StatelessWidget {
   final TextEditingController controller;
   final String countryCode;
@@ -34,9 +35,9 @@ class ProfilePhoneField extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.borderRadiusMedium),
             border: Border.all(
-              color: errorText != null
+              color: context.tLine(errorText != null
                   ? Colors.red
-                  : Colors.grey.shade300,
+                  : Colors.grey.shade300),
             ),
           ),
           child: Row(
@@ -63,7 +64,7 @@ class ProfilePhoneField extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(width: 1, height: 24, color: Colors.grey.shade300),
+              Container(width: 1, height: 24, color: context.tBg(Colors.grey.shade300)),
               Expanded(
                 child: TextFormField(
                   controller: controller,

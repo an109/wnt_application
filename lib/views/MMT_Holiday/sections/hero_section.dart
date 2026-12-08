@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -56,8 +57,8 @@ class _HeroSectionState extends State<HeroSection> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.6),
+                          context.tBg(Colors.transparent),
+                          context.tBg(Colors.black.withOpacity(0.6)),
                         ],
                       ),
                     ),
@@ -72,7 +73,7 @@ class _HeroSectionState extends State<HeroSection> {
                             Text(
                               'Summer Special',
                               style: TextStyle(
-                                color: AppColors.white,
+                                color: context.tFg(AppColors.white),
                                 fontSize: context.labelMedium,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -81,7 +82,7 @@ class _HeroSectionState extends State<HeroSection> {
                             Text(
                               'Up to 40% Off on Hill Stations',
                               style: TextStyle(
-                                color: AppColors.white,
+                                color: context.tFg(AppColors.white),
                                 fontSize: context.headlineSmall,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -107,9 +108,9 @@ class _HeroSectionState extends State<HeroSection> {
               margin: EdgeInsets.symmetric(horizontal: context.gapXXSmall),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: _currentIndex == entry.key
+                color: context.tBg(_currentIndex == entry.key
                     ? AppColors.primary
-                    : AppColors.divider,
+                    : AppColors.divider),
               ),
             );
           }).toList(),

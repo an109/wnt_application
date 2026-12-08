@@ -7,6 +7,7 @@ import '../../shared/trip_detail_widgets.dart';
 import '../domain/entity/InsuranceBookingEntity.dart';
 import 'insurance_pdf_builder.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class InsuranceBookingDetailsScreen extends StatelessWidget {
   final InsuranceBookingEntity booking;
 
@@ -23,7 +24,7 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         bottomNavigationBar: tripBottomBar(context, [
           TripActionButton(
             label: 'DOWNLOAD TICKET',
@@ -88,12 +89,12 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const DecoratedBox(
+           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFC8E6F2), Color(0xFFE4F2FC), Colors.white],
+                colors: [context.tBg(Color(0xFFC8E6F2)), context.tBg(Color(0xFFE4F2FC)), context.tBg(Colors.white)],
               ),
             ),
           ),
@@ -104,19 +105,19 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
               width: context.fx(56),
               height: context.fx(56),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5F7FA),
+                color: context.tBg(Color(0xFFF5F7FA)),
                 borderRadius: BorderRadius.circular(context.fx(10)),
                 boxShadow: const [
                   BoxShadow(color: Color(0x26000000), blurRadius: 10, offset: Offset(0, 3))
                 ],
               ),
-              child: Icon(Icons.shield_moon_outlined, color: AppColors.primary, size: context.fx(28)),
+              child: Icon(Icons.shield_moon_outlined, color: context.tFg(AppColors.primary), size: context.fx(28)),
             ),
           ),
           Positioned(
             right: context.fx(16),
             top: context.fx(28),
-            child: Icon(Icons.health_and_safety_rounded, size: context.fx(64), color: Colors.white.withValues(alpha: 0.3)),
+            child: Icon(Icons.health_and_safety_rounded, size: context.fx(64), color: context.tFg(Colors.white.withValues(alpha: 0.3))),
           ),
         ],
       ),
@@ -135,10 +136,10 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
                 width: context.fx(32),
                 height: context.fx(32),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF5F7FA),
+                  color: context.tBg(Color(0xFFF5F7FA)),
                   borderRadius: BorderRadius.circular(context.fx(6)),
                 ),
-                child: Icon(Icons.shield_moon_outlined, color: AppColors.primary, size: context.fx(20)),
+                child: Icon(Icons.shield_moon_outlined, color: context.tFg(AppColors.primary), size: context.fx(20)),
               ),
               SizedBox(width: context.fx(10)),
               Expanded(
@@ -149,14 +150,14 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
                       booking.planName.isNotEmpty ? booking.planName : 'Insurance Policy',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: kInk),
+                      style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: context.tFg(kInk)),
                     ),
                     if (booking.providerName.isNotEmpty)
                       Text(
                         booking.providerName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: context.ffs(11), color: kMuted),
+                        style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kMuted)),
                       ),
                   ],
                 ),
@@ -173,13 +174,13 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-            child: const Divider(height: 1, color: Color(0xFFF0F1F4)),
+            child:  Divider(height: 1, color: context.tLine(Color(0xFFF0F1F4))),
           ),
           IntrinsicHeight(
             child: Row(
               children: [
                 Expanded(child: TripStat(icon: Icons.public_rounded, label: 'Destination', value: booking.destination.isEmpty ? '—' : booking.destination)),
-                const VerticalDivider(width: 12, color: kLine),
+                VerticalDivider(width: 12, color: context.tLine(kLine)),
                 Expanded(child: TripStat(icon: Icons.groups_rounded, label: 'Travellers', value: '${booking.travellers}')),
               ],
             ),
@@ -193,9 +194,9 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.fx(10)),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.06),
+        color: context.tBg(color.withValues(alpha: 0.06)),
         borderRadius: BorderRadius.circular(context.fx(10)),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
+        border: Border.all(color: context.tLine(color.withValues(alpha: 0.2))),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -203,7 +204,7 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
           Text(title,
               style: TextStyle(
                   fontSize: context.ffs(8),
-                  color: kMuted,
+                  color: context.tFg(kMuted),
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.8)),
           SizedBox(height: context.fx(4)),
@@ -211,7 +212,7 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
               style: TextStyle(
                   fontSize: context.ffs(14),
                   fontWeight: FontWeight.w700,
-                  color: color)),
+                  color: context.tFg(color))),
         ],
       ),
     );
@@ -221,7 +222,7 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Coverage Details',
       icon: Icons.verified_user_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       child: Column(
         children: [
           tripKv(context, 'Plan', booking.planName.isEmpty ? 'N/A' : booking.planName),
@@ -245,7 +246,7 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Fare Details',
       icon: Icons.description_rounded,
-      iconColor: kOrange,
+      iconColor: context.tFg(kOrange),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -255,16 +256,16 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
                 if (hasBase)
                   tripKv(context, 'Base Premium', formatMoney(double.tryParse(booking.basePremium!) ?? 0, cur), muted: true),
                 tripKv(context, 'Tax', taxIsZero ? 'Included' : formatMoney(taxVal, cur), muted: true),
-                Divider(height: context.fx(20), color: kLine),
+                Divider(height: context.fx(20), color: context.tLine(kLine)),
                 Row(
                   children: [
                     Expanded(
                       child: Text('Total Paid',
-                          style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: kInk)),
+                          style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: context.tFg(kInk))),
                     ),
                     Text(
                       formatMoney(total, cur),
-                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: AppColors.AppBlue),
+                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: context.tFg(AppColors.AppBlue)),
                     ),
                   ],
                 ),
@@ -293,7 +294,7 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Booking Information',
       icon: Icons.receipt_long_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       compact: true,
       child: Column(
         children: [
@@ -314,14 +315,14 @@ class InsuranceBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Important Info',
       icon: Icons.info_rounded,
-      iconColor: const Color(0xFF6B6B6B),
+      iconColor: context.tFg(Color(0xFF6B6B6B)),
       compact: true,
       child: Text(
         'Keep this policy document handy during your travel.\n'
         'Carry a valid government-issued ID proof.\n'
         'In case of emergency, contact the insurance provider directly.\n'
         'Claims must be filed within the policy coverage period.',
-        style: TextStyle(fontSize: context.ffs(11), height: 1.45, color: const Color(0xFF4B5563)),
+        style: TextStyle(fontSize: context.ffs(11), height: 1.45, color: context.tFg(Color(0xFF4B5563))),
       ),
     );
   }

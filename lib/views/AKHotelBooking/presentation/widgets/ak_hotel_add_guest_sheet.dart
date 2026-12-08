@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/core/utils/storage/shared_preference.dart';
@@ -216,11 +218,11 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
+          GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))), child: Container(
             width: double.infinity,
             constraints: BoxConstraints(maxHeight: context.screenHeight * 0.86),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
             ),
             child: SafeArea(
@@ -233,7 +235,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
                     width: context.w(44),
                     height: context.h(4),
                     decoration: BoxDecoration(
-                      color: _border,
+                      color: context.tBg(_border),
                       borderRadius: BorderRadius.circular(context.r(4)),
                     ),
                   ),
@@ -246,12 +248,12 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
                         children: [
                           Text(
                             'Add New Guest',
-                            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: _navy),
+                            style: TextStyle(fontSize: context.fs(22), fontWeight: FontWeight.w800, color: context.tFg(_navy)),
                           ),
                           SizedBox(height: context.h(8)),
                           Text(
                             "Name should be as per official govt. ID & travelers below 18 years of age cannot travel alone.",
-                            style: TextStyle(fontSize: context.fs(12.5), color: _muted, height: 1.4),
+                            style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted), height: 1.4),
                           ),
                           SizedBox(height: context.h(18)),
                           _newGuestForm(context),
@@ -269,13 +271,13 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
                       child: ElevatedButton(
                         onPressed: _done,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _accent,
+                          backgroundColor: context.tBg(_accent),
                           elevation: 0,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
                         ),
                         child: Text(
                           'DONE',
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: context.fs(14), letterSpacing: 0.4),
+                          style: TextStyle(color: context.tFg(Colors.white), fontWeight: FontWeight.w800, fontSize: context.fs(14), letterSpacing: 0.4),
                         ),
                       ),
                     ),
@@ -283,7 +285,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
                 ],
               ),
             ),
-          ),
+          )),
           Positioned(
             top: -context.h(39),
             right: context.w(16),
@@ -293,11 +295,11 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
                 width: context.w(34),
                 height: context.w(34),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                   boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 8, offset: const Offset(0, 2))],
                 ),
-                child: Icon(Icons.close_rounded, size: context.w(18), color: _navy),
+                child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(18), color: context.tFg(_navy))),
               ),
             ),
           ),
@@ -327,13 +329,13 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
             children: [
               _checkbox(_newBelow12, (v) => setState(() => _newBelow12 = v)),
               SizedBox(width: context.w(8)),
-              Text('Below 12 year of age', style: TextStyle(fontSize: context.fs(13), color: _navy)),
+              Text('Below 12 year of age', style: TextStyle(fontSize: context.fs(13), color: context.tFg(_navy))),
             ],
           ),
         ),
         if (_saveError != null) ...[
           SizedBox(height: context.h(8)),
-          Text(_saveError!, style: TextStyle(fontSize: context.fs(11.5), color: Colors.red.shade400)),
+          Text(_saveError!, style: TextStyle(fontSize: context.fs(11.5), color: context.tFg(Colors.red.shade400))),
         ],
         SizedBox(height: context.h(16)),
         SizedBox(
@@ -342,12 +344,12 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
           child: OutlinedButton(
             onPressed: _saving ? null : _saveGuest,
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: _accent, width: 1.4),
+              side: BorderSide(color: context.tLine(_accent), width: 1.4),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
             ),
             child: _saving
-                ? SizedBox(width: context.w(18), height: context.w(18), child: const CircularProgressIndicator(strokeWidth: 2, color: _accent))
-                : Text('SAVE GUEST', style: TextStyle(color: _accent, fontWeight: FontWeight.w800, fontSize: context.fs(13.5), letterSpacing: 0.4)),
+                ? SizedBox(width: context.w(18), height: context.w(18), child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(_accent)))
+                : Text('SAVE GUEST', style: TextStyle(color: context.tFg(_accent), fontWeight: FontWeight.w800, fontSize: context.fs(13.5), letterSpacing: 0.4)),
           ),
         ),
       ],
@@ -355,23 +357,23 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
   }
 
   Widget _savedGuestsCard(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), child: Container(
       width: double.infinity,
       padding: EdgeInsets.all(context.w(14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: _border),
+        border: Border.all(color: context.tLine(_border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Saved Guests', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: _navy)),
+          Text('Saved Guests', style: TextStyle(fontSize: context.fs(16), fontWeight: FontWeight.w800, color: context.tFg(_navy))),
           SizedBox(height: context.h(12)),
           if (_editingIndex != null) ...[
             _editGuestPanel(context),
             SizedBox(height: context.h(14)),
-            Divider(color: _border, height: 1),
+            Divider(color: context.tLine(_border), height: 1),
             SizedBox(height: context.h(10)),
           ],
           if (_loadingSaved)
@@ -379,22 +381,22 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
               padding: EdgeInsets.symmetric(vertical: context.h(12)),
               child: Row(
                 children: [
-                  SizedBox(width: context.w(16), height: context.w(16), child: const CircularProgressIndicator(strokeWidth: 2, color: _accent)),
+                  SizedBox(width: context.w(16), height: context.w(16), child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(_accent))),
                   SizedBox(width: context.w(10)),
-                  Text('Loading saved guests…', style: TextStyle(fontSize: context.fs(12), color: _muted)),
+                  Text('Loading saved guests…', style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted))),
                 ],
               ),
             )
           else if (_saved.isEmpty)
-            Text('No saved guests yet — add one above.', style: TextStyle(fontSize: context.fs(12.5), color: _muted))
+            Text('No saved guests yet — add one above.', style: TextStyle(fontSize: context.fs(12.5), color: context.tFg(_muted)))
           else
             for (var i = 0; i < _saved.length; i++) ...[
               _savedGuestRow(context, i),
-              if (i != _saved.length - 1) Divider(color: _border, height: context.h(20)),
+              if (i != _saved.length - 1) Divider(color: context.tLine(_border), height: context.h(20)),
             ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _savedGuestRow(BuildContext context, int index) {
@@ -418,18 +420,18 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
             children: [
               Text(
                 _fullName(t).isEmpty ? 'Guest' : _fullName(t),
-                style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: _navy),
+                style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(_navy)),
               ),
               if (isChild) ...[
                 SizedBox(height: context.h(2)),
-                Text('Below 12 year of age', style: TextStyle(fontSize: context.fs(10.5), color: _muted)),
+                Text('Below 12 year of age', style: TextStyle(fontSize: context.fs(10.5), color: context.tFg(_muted))),
               ],
             ],
           ),
         ),
         IconButton(
           onPressed: () => _startEdit(index),
-          icon: Icon(Icons.edit_outlined, size: context.w(18), color: AppColors.AppBlue),
+          icon: Icon(Icons.edit_outlined, size: context.w(18), color: context.tFg(AppColors.AppBlue)),
         ),
       ],
     );
@@ -442,11 +444,11 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
         Row(
           children: [
             Expanded(
-              child: Text('Edit Guest Info', style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: _muted)),
+              child: Text('Edit Guest Info', style: TextStyle(fontSize: context.fs(14), fontWeight: FontWeight.w700, color: context.tFg(_muted))),
             ),
             InkWell(
               onTap: () => setState(() => _editingIndex = null),
-              child: Icon(Icons.close_rounded, size: context.w(18), color: _muted),
+              child: Icon(Icons.close_rounded, size: context.w(18), color: context.tFg(_muted)),
             ),
           ],
         ),
@@ -468,7 +470,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
             children: [
               _checkbox(_editBelow12, (v) => setState(() => _editBelow12 = v)),
               SizedBox(width: context.w(8)),
-              Text('Below 12 year of age', style: TextStyle(fontSize: context.fs(13), color: _navy)),
+              Text('Below 12 year of age', style: TextStyle(fontSize: context.fs(13), color: context.tFg(_navy))),
             ],
           ),
         ),
@@ -479,10 +481,10 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
           child: OutlinedButton(
             onPressed: _applyEdit,
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: _accent, width: 1.4),
+              side: BorderSide(color: context.tLine(_accent), width: 1.4),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
             ),
-            child: Text('UPDATE', style: TextStyle(color: _accent, fontWeight: FontWeight.w800, fontSize: context.fs(13.5), letterSpacing: 0.4)),
+            child: Text('UPDATE', style: TextStyle(color: context.tFg(_accent), fontWeight: FontWeight.w800, fontSize: context.fs(13.5), letterSpacing: 0.4)),
           ),
         ),
       ],
@@ -494,7 +496,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
       value: value,
       onChanged: (v) => onChanged(v ?? false),
       activeColor: _accent,
-      side: const BorderSide(color: _border),
+      side: BorderSide(color: context.tLine(_border)),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
   }
@@ -502,15 +504,15 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
   InputDecoration _decoration(BuildContext context, String label) {
     OutlineInputBorder border(Color color) => OutlineInputBorder(
           borderRadius: BorderRadius.circular(context.r(10)),
-          borderSide: BorderSide(color: color),
+          borderSide: BorderSide(color: context.tLine(color)),
         );
     return InputDecoration(
       labelText: label,
       floatingLabelBehavior: FloatingLabelBehavior.auto,
       isDense: true,
       contentPadding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(14)),
-      labelStyle: TextStyle(color: _muted, fontSize: context.fs(12.5)),
-      floatingLabelStyle: const TextStyle(color: _accent),
+      labelStyle: TextStyle(color: context.tFg(_muted), fontSize: context.fs(12.5)),
+      floatingLabelStyle: TextStyle(color: context.tFg(_accent)),
       border: border(_border),
       enabledBorder: border(_border),
       focusedBorder: border(_accent),
@@ -521,7 +523,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
     return TextFormField(
       controller: controller,
       textCapitalization: TextCapitalization.words,
-      style: TextStyle(fontSize: context.fs(13.5), color: _navy, fontWeight: FontWeight.w600),
+      style: TextStyle(fontSize: context.fs(13.5), color: context.tFg(_navy), fontWeight: FontWeight.w600),
       decoration: _decoration(context, label),
     );
   }
@@ -530,7 +532,7 @@ class _AkHotelAddGuestSheetState extends State<AkHotelAddGuestSheet> {
     return DropdownButtonFormField<String>(
       value: value,
       isExpanded: true,
-      style: TextStyle(fontSize: context.fs(13.5), color: _navy, fontWeight: FontWeight.w600),
+      style: TextStyle(fontSize: context.fs(13.5), color: context.tFg(_navy), fontWeight: FontWeight.w600),
       decoration: _decoration(context, 'Title'),
       items: const ['Mr', 'Mrs', 'Ms', 'Mstr', 'Miss']
           .map((t) => DropdownMenuItem(value: t, child: Text(t)))

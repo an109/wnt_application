@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../../../UI_helper/responsive_layout.dart';
@@ -103,6 +104,19 @@ class _TrishaInputBarState extends State<TrishaInputBar> {
     );
   }
 
+  /// Dark: blur what scrolls under the input sheet (it floats at the
+  /// bottom of the chat). Light: unchanged.
+  Widget _frost(BuildContext context, Widget child) {
+    if (!context.isDarkMode) return child;
+    return ClipRRect(
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(24),
+        topRight: Radius.circular(24),
+      ),
+      child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18), child: child),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isListening) {
@@ -129,14 +143,24 @@ class _TrishaInputBarState extends State<TrishaInputBar> {
             ),
           ),
         ),
-        Container(
+        _frost(context, Container(
           padding: EdgeInsets.fromLTRB(
             context.fx(16),
             context.fx(14),
             context.fx(16),
             context.fx(45) + MediaQuery.of(context).padding.bottom,
           ),
-          decoration: BoxDecoration(
+          decoration: context.isDarkMode
+              // Dark: frosted glass sheet with a light top rim.
+              ? const BoxDecoration(
+                  color: Color(0xA61C1C1F),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(24),
+                    topRight: Radius.circular(24),
+                  ),
+                  border: Border(top: BorderSide(color: Color(0x40FFFFFF))),
+                )
+              : BoxDecoration(
             color: Colors.white,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(24),
@@ -178,10 +202,10 @@ class _TrishaInputBarState extends State<TrishaInputBar> {
                         width: context.fx(24),
                         height: context.fx(24),
                         decoration: BoxDecoration(
-                          color: widget.enabled ? TrishaStyle.accent : TrishaStyle.hint,
+                          color: context.tBg(widget.enabled ? TrishaStyle.accent : TrishaStyle.hint),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.arrow_upward_rounded, size: context.fx(16), color: Colors.white),
+                        child: Icon(Icons.arrow_upward_rounded, size: context.fx(16), color: context.tFg(Colors.white)),
                       )
                     : _isListening
                         ? _ListeningMic(size: context.fx(24))
@@ -189,13 +213,13 @@ class _TrishaInputBarState extends State<TrishaInputBar> {
               ),
             ],
           ),
-        ),
+        )),
       ],
     );
   }
 
   Widget _blob(Color color) => DecoratedBox(
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(200)),
+        decoration: BoxDecoration(color: context.tBg(color), borderRadius: BorderRadius.circular(200)),
       );
 }
 
@@ -231,11 +255,11 @@ class _ListeningMicState extends State<_ListeningMic> with SingleTickerProviderS
         height: widget.size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: TrishaStyle.accent.withOpacity(0.15 + _anim.value * 0.2),
+          color: context.tBg(TrishaStyle.accent.withOpacity(0.15 + _anim.value * 0.2)),
         ),
         child: child,
       ),
-      child: Icon(Icons.mic, size: widget.size * 0.65, color: TrishaStyle.accent),
+      child: Icon(Icons.mic, size: widget.size * 0.65, color: context.tFg(TrishaStyle.accent)),
     );
   }
 }

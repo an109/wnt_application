@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -33,7 +34,7 @@ class _DiyAddonsPickerScreenState extends State<DiyAddonsPickerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: DiyTokens.pageBg,
+      backgroundColor: context.tPage(DiyTokens.pageBg),
       appBar: diyAppBar(context, title: 'Add-ons'),
       body: ListView.builder(
         padding: EdgeInsets.fromLTRB(
@@ -70,9 +71,9 @@ class _DiyAddonsPickerScreenState extends State<DiyAddonsPickerScreen> {
           context.w(14),
           context.h(10) + MediaQuery.of(context).padding.bottom,
         ),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: DiyTokens.line)),
+        decoration: BoxDecoration(
+          color: context.tBg(Colors.white),
+          border: Border(top: BorderSide(color: context.tLine(DiyTokens.line))),
         ),
         child: DiyPrimaryButton(
           label: _selected.isEmpty
@@ -187,7 +188,7 @@ class _DiyTripAddonsScreenState extends State<DiyTripAddonsScreen> {
 
     return showModalBottomSheet<int>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(context.r(18)),
@@ -210,7 +211,7 @@ class _DiyTripAddonsScreenState extends State<DiyTripAddonsScreen> {
                 style: TextStyle(
                   fontSize: context.fs(17),
                   fontWeight: FontWeight.w700,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ),
@@ -220,14 +221,14 @@ class _DiyTripAddonsScreenState extends State<DiyTripAddonsScreen> {
                   'Day ${day.day} · ${day.label.isEmpty ? day.destination : day.label}',
                   style: TextStyle(
                     fontSize: context.fs(14),
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 subtitle: Text(
                   diyDayDate(day.date),
                   style: TextStyle(
                     fontSize: context.fs(11),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
                 onTap: () => Navigator.of(sheetContext).pop(day.day),
@@ -250,7 +251,7 @@ class _DiyTripAddonsScreenState extends State<DiyTripAddonsScreen> {
         ).pop(DiyTripAddonsResult(trip: _latestTrip, addedIds: _added));
       },
       child: Scaffold(
-        backgroundColor: DiyTokens.pageBg,
+        backgroundColor: context.tPage(DiyTokens.pageBg),
         appBar: diyAppBar(context, title: 'Add-ons'),
         body: Column(
           children: [
@@ -292,13 +293,13 @@ class _DiyTripAddonsScreenState extends State<DiyTripAddonsScreen> {
         horizontal: context.w(16),
         vertical: context.h(10),
       ),
-      color: const Color(0xFFE8F4FC),
+      color: context.tBg(const Color(0xFFE8F4FC)),
       child: Text(
         'New trip total: ${diyMoney(trip.grandTotal, currency: trip.currency)}',
         style: TextStyle(
           fontSize: context.fs(13),
           fontWeight: FontWeight.w700,
-          color: DiyTokens.navy,
+          color: context.tFg(DiyTokens.navy),
         ),
       ),
     );
@@ -333,7 +334,7 @@ class DiyAddonTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(12)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -342,7 +343,7 @@ class DiyAddonTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.r(12)),
             border: Border.all(
-              color: selected ? DiyTokens.blue : DiyTokens.line,
+              color: context.tLine(selected ? DiyTokens.blue : DiyTokens.line),
               width: selected ? 1.4 : 1,
             ),
           ),
@@ -368,7 +369,7 @@ class DiyAddonTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(13),
                         fontWeight: FontWeight.w700,
-                        color: DiyTokens.navy,
+                        color: context.tFg(DiyTokens.navy),
                       ),
                     ),
                     SizedBox(height: context.h(3)),
@@ -381,7 +382,7 @@ class DiyAddonTile extends StatelessWidget {
                       ].where((s) => s.isNotEmpty).join(' · '),
                       style: TextStyle(
                         fontSize: context.fs(10.5),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                     SizedBox(height: context.h(5)),
@@ -391,7 +392,7 @@ class DiyAddonTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: context.fs(10.5),
-                        color: DiyTokens.subGrey,
+                        color: context.tFg(DiyTokens.subGrey),
                       ),
                     ),
                     SizedBox(height: context.h(7)),
@@ -405,9 +406,9 @@ class DiyAddonTile extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(12.5),
                               fontWeight: FontWeight.w800,
-                              color: addon.isComplimentary
+                              color: context.tFg(addon.isComplimentary
                                   ? Colors.green.shade700
-                                  : DiyTokens.navy,
+                                  : DiyTokens.navy),
                             ),
                           ),
                         ),
@@ -426,20 +427,20 @@ class DiyAddonTile extends StatelessWidget {
                               vertical: context.h(5),
                             ),
                             decoration: BoxDecoration(
-                              color: selected
+                              color: context.tBg(selected
                                   ? DiyTokens.blue
-                                  : Colors.transparent,
+                                  : Colors.transparent),
                               borderRadius: BorderRadius.circular(
                                 context.r(20),
                               ),
-                              border: Border.all(color: DiyTokens.blue),
+                              border: Border.all(color: context.tLine(DiyTokens.blue)),
                             ),
                             child: Text(
                               selected ? 'Added' : 'Add',
                               style: TextStyle(
                                 fontSize: context.fs(11.5),
                                 fontWeight: FontWeight.w700,
-                                color: selected ? Colors.white : DiyTokens.blue,
+                                color: context.tFg(selected ? Colors.white : DiyTokens.blue),
                               ),
                             ),
                           ),

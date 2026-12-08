@@ -376,6 +376,7 @@ import '../../../ExclusiveDeals/presentation/bloc/exclusive_deals_state.dart';
 import '../../../ExclusiveDeals/presentation/screen/dealDetails_Screen.dart';
 
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class DealsSection extends StatefulWidget {
   const DealsSection({super.key});
 
@@ -528,9 +529,9 @@ class _DealsSectionState
                       height: context.h(8),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4),
-                        color: currentIndex == index
+                        color: context.tBg(currentIndex == index
                             ? AppColors.AppBlue
-                            : Color(0xFF0066CB).withOpacity(0.24),
+                            : Color(0xFF0066CB).withOpacity(0.24)),
                       ),
                     ),
                   ),
@@ -555,7 +556,7 @@ class _DealsSectionState
           margin: EdgeInsets.symmetric(horizontal: context.gapSmall),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.borderRadius),
-            color: Colors.grey.shade200,
+            color: context.tBg(Colors.grey.shade200),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.08),
@@ -569,7 +570,7 @@ class _DealsSectionState
               height: context.hp(5),
               width: context.hp(5),
               child: CircularProgressIndicator(
-                color: const Color(0xff005B7F),
+                color: context.tFg(const Color(0xff005B7F)),
                 strokeWidth: context.h(1.5),
               ),
             ),
@@ -595,8 +596,8 @@ class _DealsSectionState
           : (context.isTablet ? context.h(60) : context.h(90)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.borderRadius),
-        color: Colors.red.shade50,
-        border: Border.all(color: Colors.red.shade200),
+        color: context.tBg(Colors.red.shade50),
+        border: Border.all(color: context.tLine(Colors.red.shade200)),
       ),
       child: Center(
         child: Column(
@@ -605,7 +606,7 @@ class _DealsSectionState
             Icon(
               Icons.error_outline,
               size: context.iconLarge,
-              color: Colors.red.shade700,
+              color: context.tFg(Colors.red.shade700),
             ),
             SizedBox(height: context.gapSmall),
             Text(
@@ -613,7 +614,7 @@ class _DealsSectionState
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.red.shade700,
+                color: context.tFg(Colors.red.shade700),
               ),
             ),
             SizedBox(height: context.gapMedium),
@@ -624,8 +625,8 @@ class _DealsSectionState
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff005B7F),
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(Color(0xff005B7F)),
+                foregroundColor: context.tFg(Colors.white),
                 padding: EdgeInsets.symmetric(
                   horizontal: context.gapLarge,
                   vertical: context.gapSmall,
@@ -715,7 +716,7 @@ class _DealsSectionState
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, Colors.black.withOpacity(0.6)],
+                    colors: [context.tBg(Colors.transparent), context.tBg(Colors.black.withOpacity(0.6))],
                     stops: const [0.6, 1.0],
                   ),
                 ),

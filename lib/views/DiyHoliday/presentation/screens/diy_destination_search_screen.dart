@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../../injection_container.dart';
@@ -86,7 +88,7 @@ class _DiyDestinationSearchScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +96,7 @@ class _DiyDestinationSearchScreenState
             _searchField(),
             SizedBox(height: context.h(12)),
             _imageSearchRow(),
-            const Divider(height: 1, color: DiyTokens.line),
+            Divider(height: 1, color: context.tLine(DiyTokens.line)),
             Expanded(
               child: FutureBuilder<List<DiyDestination>>(
                 future: _future,
@@ -136,7 +138,7 @@ class _DiyDestinationSearchScreenState
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: context.fs(13),
-                            color: DiyTokens.subGrey,
+                            color: context.tFg(DiyTokens.subGrey),
                           ),
                         ),
                       ),
@@ -174,13 +176,13 @@ class _DiyDestinationSearchScreenState
         context.w(14),
         0,
       ),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
         height: context.h(46),
         padding: EdgeInsets.symmetric(horizontal: context.w(12)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: DiyTokens.blue, width: 1.4),
+          border: Border.all(color: context.tLine(DiyTokens.blue), width: 1.4),
         ),
         child: Row(
           children: [
@@ -190,7 +192,7 @@ class _DiyDestinationSearchScreenState
               child: Icon(
                 Icons.arrow_back,
                 size: context.w(20),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
             SizedBox(width: context.w(12)),
@@ -204,14 +206,14 @@ class _DiyDestinationSearchScreenState
                   hintText: 'Travelling To...',
                   hintStyle: TextStyle(
                     fontSize: context.fs(14),
-                    color: DiyTokens.labelGrey,
+                    color: context.tFg(DiyTokens.labelGrey),
                   ),
                   border: InputBorder.none,
                   isDense: true,
                 ),
                 style: TextStyle(
                   fontSize: context.fs(14),
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ),
@@ -221,12 +223,12 @@ class _DiyDestinationSearchScreenState
                 child: Icon(
                   Icons.close,
                   size: context.w(18),
-                  color: DiyTokens.labelGrey,
+                  color: context.tFg(DiyTokens.labelGrey),
                 ),
               ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -243,13 +245,13 @@ class _DiyDestinationSearchScreenState
             Container(
               padding: EdgeInsets.all(context.w(4)),
               decoration: BoxDecoration(
-                color: DiyTokens.orange,
+                color: context.tBg(DiyTokens.orange),
                 borderRadius: BorderRadius.circular(context.r(6)),
               ),
               child: Icon(
                 Icons.photo_camera_rounded,
                 size: context.w(13),
-                color: Colors.white,
+                color: context.tFg(Colors.white),
               ),
             ),
             SizedBox(width: context.w(12)),
@@ -258,7 +260,7 @@ class _DiyDestinationSearchScreenState
               style: TextStyle(
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w600,
-                color: DiyTokens.navy,
+                color: context.tFg(DiyTokens.navy),
               ),
             ),
           ],
@@ -281,7 +283,7 @@ class _DiyDestinationSearchScreenState
           fontSize: caps ? context.fs(10) : context.fs(15),
           fontWeight: caps ? FontWeight.w700 : FontWeight.w700,
           letterSpacing: caps ? 0.8 : 0,
-          color: caps ? DiyTokens.labelGrey : DiyTokens.navy,
+          color: context.tFg(caps ? DiyTokens.labelGrey : DiyTokens.navy),
         ),
       ),
     );
@@ -300,14 +302,14 @@ class _DiyDestinationSearchScreenState
             Container(
               width: context.w(30),
               height: context.w(30),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F4FC),
+              decoration: BoxDecoration(
+                color: context.tBg(Color(0xFFE8F4FC)),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.history,
                 size: context.w(16),
-                color: DiyTokens.blue,
+                color: context.tFg(DiyTokens.blue),
               ),
             ),
             SizedBox(width: context.w(14)),
@@ -317,7 +319,7 @@ class _DiyDestinationSearchScreenState
                 style: TextStyle(
                   fontSize: context.fs(15),
                   fontWeight: FontWeight.w600,
-                  color: DiyTokens.navy,
+                  color: context.tFg(DiyTokens.navy),
                 ),
               ),
             ),
@@ -340,7 +342,7 @@ class _DiyDestinationSearchScreenState
             Icon(
               Icons.location_on_outlined,
               size: context.w(17),
-              color: const Color(0xFFC7CCD6),
+              color: context.tFg(const Color(0xFFC7CCD6)),
             ),
             SizedBox(width: context.w(14)),
             Expanded(
@@ -352,7 +354,7 @@ class _DiyDestinationSearchScreenState
                     style: TextStyle(
                       fontSize: context.fs(13),
                       fontWeight: FontWeight.w600,
-                      color: DiyTokens.navy,
+                      color: context.tFg(DiyTokens.navy),
                     ),
                   ),
                   SizedBox(height: context.h(1)),
@@ -360,7 +362,7 @@ class _DiyDestinationSearchScreenState
                     '${d.packageCount} Package${d.packageCount == 1 ? '' : 's'}',
                     style: TextStyle(
                       fontSize: context.fs(9),
-                      color: DiyTokens.labelGrey,
+                      color: context.tFg(DiyTokens.labelGrey),
                     ),
                   ),
                 ],
@@ -370,7 +372,7 @@ class _DiyDestinationSearchScreenState
               d.kindLabel,
               style: TextStyle(
                 fontSize: context.fs(13),
-                color: DiyTokens.subGrey,
+                color: context.tFg(DiyTokens.subGrey),
               ),
             ),
           ],

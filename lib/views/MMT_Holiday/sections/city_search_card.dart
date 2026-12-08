@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import '../../../core/resources/app_colours.dart';
@@ -63,7 +64,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
 
       body: SafeArea(
         child: Column(
@@ -75,10 +76,10 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
               child: Container(
                 height: context.h(65),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F7FD),
+                  color: context.tBg(const Color(0xFFF1F7FD)),
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(
-                    color: const Color(0xFF90CAF9),
+                    color: context.tLine(const Color(0xFF90CAF9)),
                   ),
                 ),
                 child: Row(
@@ -104,7 +105,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
                           hintText: widget.title,
                           border: InputBorder.none,
                           hintStyle: TextStyle(
-                            color: Colors.grey.shade400,
+                            color: context.tFg(Colors.grey.shade400),
                             fontSize: context.titleMedium,
                             fontWeight: FontWeight.w600,
                           ),
@@ -138,7 +139,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
                     Icon(
                       Icons.navigation_outlined,
                       size: 28,
-                      color: AppColors.textPrimary,
+                      color: context.tFg(AppColors.textPrimary),
                     ),
 
                     SizedBox(width: context.wp(4)),
@@ -148,7 +149,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
                       style: TextStyle(
                         fontSize: context.titleMedium,
                         fontWeight: FontWeight.w500,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ],
@@ -159,7 +160,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
             SizedBox(height: context.hp(2)),
 
             Divider(
-              color: Colors.grey.shade300,
+              color: context.tLine(Colors.grey.shade300),
               height: 1,
             ),
 
@@ -185,7 +186,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
                           Icon(
                             Icons.location_on_outlined,
                             size: 32,
-                            color: Colors.black87,
+                            color: context.tFg(Colors.black87),
                           ),
 
                           SizedBox(width: context.wp(5)),
@@ -194,7 +195,7 @@ class _CitySearchScreenState extends State<CitySearchScreen> {
                             city,
                             style: TextStyle(
                               fontSize: context.titleMedium,
-                              color: Colors.black87,
+                              color: context.tFg(Colors.black87),
                               fontWeight: FontWeight.w400,
                             ),
                           ),

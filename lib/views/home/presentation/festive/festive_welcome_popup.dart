@@ -7,6 +7,7 @@ import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'festive_config.dart';
 import 'signup_reward_popup.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 export 'signup_reward_popup.dart' show SignupRewardKind;
 // import 'santa_mascot.dart'; // Santa no longer shown on the popup
 
@@ -112,10 +113,10 @@ class _FestiveWelcomePopup extends StatelessWidget {
                     //   end: Alignment.bottomRight,
                     //   colors: [Color(0xFFB71C1C), Color(0xFF7F0E1E), Color(0xFF0B3D2E)],
                     // ),
-                    gradient: const LinearGradient(
+                    gradient:  LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF0A8DB8), Color(0xFF005B7F), Color(0xFF062F4A)],
+                      colors: [context.tBg(Color(0xFF0A8DB8)), context.tBg(Color(0xFF005B7F)), context.tBg(Color(0xFF062F4A))],
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -137,7 +138,7 @@ class _FestiveWelcomePopup extends StatelessWidget {
                             // 'Congratulations!',
                             _isSignup ? 'Congratulations!' : 'Login successful',
                             style: TextStyle(
-                              color: const Color(0xFFFFD54F),
+                              color: context.tFg(Color(0xFFFFD54F)),
                               fontSize: context.fx(13),
                               letterSpacing: 2.4,
                               fontWeight: FontWeight.w700,
@@ -150,7 +151,7 @@ class _FestiveWelcomePopup extends StatelessWidget {
                             _headline,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                               fontSize: context.fx(22),
                               height: 1.2,
                               fontWeight: FontWeight.w800,
@@ -210,7 +211,7 @@ class _FestiveWelcomePopup extends StatelessWidget {
                         color: Colors.white.withValues(alpha: 0.18),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.close_rounded, color: Colors.white, size: 18),
+                      child:  Icon(Icons.close_rounded, color: context.tFg(Colors.white), size: 18),
                     ),
                   ),
                 ),
@@ -235,21 +236,21 @@ class _GoaTripBanner extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         color: Colors.white.withValues(alpha: 0.1),
-        border: Border.all(color: const Color(0xFFFFD54F), width: 1.6),
+        border: Border.all(color: context.tLine(Color(0xFFFFD54F)), width: 1.6),
       ),
       child: Column(
         children: [
           const Text('🌴 🏖️ ✈️', style: TextStyle(fontSize: 22)),
           const SizedBox(height: 6),
           ShaderMask(
-            shaderCallback: (r) => const LinearGradient(
-              colors: [Color(0xFFFFF59D), Color(0xFFFFC107), Color(0xFFFFE082)],
+            shaderCallback: (r) =>  LinearGradient(
+              colors: [context.tBg(Color(0xFFFFF59D)), context.tBg(Color(0xFFFFC107)), context.tBg(Color(0xFFFFE082))],
             ).createShader(r),
             child: Text(
               'YOU ARE ALSO ELIGIBLE FOR A CHANCE TO WIN A FREE GOA TRIP!',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontSize: context.fx(19),
                 height: 1.25,
                 fontWeight: FontWeight.w900,
@@ -276,10 +277,10 @@ class _GoldCoin extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: const RadialGradient(
+        gradient:  RadialGradient(
           center: Alignment(-0.35, -0.4),
           radius: 0.9,
-          colors: [Color(0xFFFFF8C4), Color(0xFFFFCA28), Color(0xFFE09B00), Color(0xFFA86B00)],
+          colors: [context.tBg(Color(0xFFFFF8C4)), context.tBg(Color(0xFFFFCA28)), context.tBg(Color(0xFFE09B00)), context.tBg(Color(0xFFA86B00))],
           stops: [0.0, 0.45, 0.8, 1.0],
         ),
         boxShadow: [
@@ -296,10 +297,10 @@ class _GoldCoin extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: const Color(0xFFFFF3B0).withValues(alpha: 0.8), width: 2),
-          gradient: const LinearGradient(
+          gradient:  LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFFFD54F), Color(0xFFF9A825)],
+            colors: [context.tBg(Color(0xFFFFD54F)), context.tBg(Color(0xFFF9A825))],
           ),
         ),
         alignment: Alignment.center,
@@ -309,7 +310,7 @@ class _GoldCoin extends StatelessWidget {
           style: TextStyle(
             fontSize: size * 0.46,
             fontWeight: FontWeight.w900,
-            color: const Color(0xFF8D5A00),
+            color: context.tFg(Color(0xFF8D5A00)),
             shadows: const [Shadow(color: Color(0xFFFFF8C4), offset: Offset(-1, -1))],
           ),
         ),
@@ -333,10 +334,10 @@ class _ExploreButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
-          gradient: const LinearGradient(
+          gradient:  LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFE082), Color(0xFFFFB300)],
+            colors: [context.tBg(Color(0xFFFFE082)), context.tBg(Color(0xFFFFB300))],
           ),
           boxShadow: [
             BoxShadow(
@@ -350,7 +351,7 @@ class _ExploreButton extends StatelessWidget {
           "Let's explore  🎁",
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: const Color(0xFF5D1010),
+            color: context.tFg(Color(0xFF5D1010)),
             fontSize: context.fx(15),
             fontWeight: FontWeight.w800,
           ),

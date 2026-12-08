@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -64,12 +65,12 @@ class InsPolicyDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.08),
@@ -104,7 +105,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(20),
                   fontWeight: FontWeight.w400,
-                  color: InsTokens.navy,
+                  color: context.tFg(InsTokens.navy),
                 ),
               ),
               SizedBox(height: context.h(2)),
@@ -113,7 +114,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(11),
                   fontWeight: FontWeight.w400,
-                  color: InsTokens.subGrey,
+                  color: context.tFg(InsTokens.subGrey),
                 ),
               ),
               SizedBox(height: context.h(14)),
@@ -156,8 +157,8 @@ class InsPolicyDetailsScreen extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                InsTokens.blue.withOpacity(0.22),
-                InsTokens.blue.withOpacity(0.06),
+                context.tBg(InsTokens.blue.withOpacity(0.22)),
+                context.tBg(InsTokens.blue.withOpacity(0.06)),
               ],
             ),
           ),
@@ -194,7 +195,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                                 fontSize: context.fs(16),
                                 fontWeight: FontWeight.w500,
                                 height: 1.25,
-                                color: InsTokens.navy,
+                                color: context.tFg(InsTokens.navy),
                               ),
                             ),
                           ),
@@ -242,20 +243,20 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                 Row(
                   children: [
                     Icon(Icons.diamond_rounded,
-                        size: context.w(16), color: InsTokens.blue),
+                        size: context.w(16), color: context.tFg(InsTokens.blue)),
                     SizedBox(width: context.w(4)),
                     Text(
                       'Premium Distributions',
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w500,
-                        color: InsTokens.navy,
+                        color: context.tFg(InsTokens.navy),
                       ),
                     ),
                   ],
                 ),
                 SizedBox(height: context.h(10)),
-                Divider(height: 0.2, color: AppColors.lightsubhead),
+                Divider(height: 0.2, color: context.tLine(AppColors.lightsubhead)),
                 SizedBox(height: context.h(12)),
                 _distribution(context, details),
               ],
@@ -273,15 +274,15 @@ class InsPolicyDetailsScreen extends StatelessWidget {
               vertical: context.h(2),
             ),
             decoration: BoxDecoration(
-              color: InsTokens.blue,
+              color: context.tBg(InsTokens.blue),
               borderRadius: BorderRadius.circular(context.r(24)), // full pill
-              border: Border.all(color: Colors.white, width: 0),
+              border: Border.all(color: context.tLine(Colors.white), width: 0),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.check_rounded,
-                    size: context.w(16), color: Colors.white),
+                    size: context.w(16), color: context.tFg(Colors.white)),
                 SizedBox(width: context.w(5)),
                 Text(
                   'SELECTED',
@@ -289,7 +290,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                   ),
                 ),
               ],
@@ -314,7 +315,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(context.r(6)),
-        border: Border.all(color: valueColour.withOpacity(0.45)),
+        border: Border.all(color: context.tLine(valueColour.withOpacity(0.45))),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -324,7 +325,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: context.fs(8),
               fontWeight: FontWeight.w500,
-              color: InsTokens.subGrey,
+              color: context.tFg(InsTokens.subGrey),
             ),
           ),
           SizedBox(height: context.h(1)),
@@ -338,7 +339,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w600,
-                color: valueColour,
+                color: context.tFg(valueColour),
               ),
             ),
           ),
@@ -371,7 +372,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                       'Relation',
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: InsTokens.subGrey,
+                        color: context.tFg(InsTokens.subGrey),
                         fontWeight: FontWeight.w500
                       ),
                     ),
@@ -380,7 +381,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                       _titleCase(query.relationFor(i)),
                       style: TextStyle(
                         fontSize: context.fs(11),
-                        color: InsTokens.navy,
+                        color: context.tFg(InsTokens.navy),
                         fontWeight: FontWeight.w600
                       ),
                     ),
@@ -395,7 +396,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                         'Total Premium',
                         style: TextStyle(
                           fontSize: context.fs(11),
-                          color: InsTokens.orange,
+                          color: context.tFg(InsTokens.orange),
                           fontWeight: FontWeight.w500
                         ),
                       ),
@@ -405,7 +406,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w600,
-                          color: InsTokens.blue,
+                          color: context.tFg(InsTokens.blue),
                         ),
                       ),
                     ],
@@ -433,7 +434,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: InsTokens.line),
+        border: Border.all(color: context.tLine(InsTokens.line)),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(context.r(12)),
@@ -441,7 +442,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
           children: [
             // ---------------- header row (NO vertical dividers) ----------------
             Container(
-              color: const Color(0xFF80DAFF),
+              color: context.tBg(const Color(0xFF80DAFF)),
               child: IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -460,8 +461,8 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   border: i == 0
                       ? null
-                      : const Border(
-                    top: BorderSide(color: InsTokens.line),
+                      : Border(
+                    top: BorderSide(color: context.tLine(InsTokens.line)),
                   ),
                 ),
                 child: IntrinsicHeight(
@@ -518,9 +519,9 @@ class InsPolicyDetailsScreen extends StatelessWidget {
           border: showRightBorder
               ? Border(
             right: BorderSide(
-              color: header
+              color: context.tLine(header
                   ? Colors.white.withOpacity(0.55)  // lighter line on blue header
-                  : InsTokens.line,
+                  : InsTokens.line),
             ),
           )
               : null,
@@ -530,7 +531,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: context.fs(header ? 14 : 12),
             fontWeight: header ? FontWeight.w600 : FontWeight.w400,
-            color: header ? AppColors.white : InsTokens.navy,
+            color: context.tFg(header ? AppColors.white : InsTokens.navy),
           ),
         ),
       ),
@@ -555,7 +556,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w600,
-                color: InsTokens.blue,
+                color: context.tFg(InsTokens.blue),
               ),
               children: [
                 TextSpan(
@@ -564,7 +565,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w400,
                     height: 1.4,
-                    color: InsTokens.subGrey,
+                    color: context.tFg(InsTokens.subGrey),
                   ),
                 ),
               ],
@@ -581,7 +582,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
             child: Row(
               children: [
                 Icon(Icons.picture_as_pdf_rounded,
-                    size: context.w(17), color: InsTokens.blue),
+                    size: context.w(17), color: context.tFg(InsTokens.blue)),
                 SizedBox(width: context.w(7)),
                 Expanded(
                   child: Text(
@@ -589,7 +590,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w500,
-                      color: InsTokens.blue,
+                      color: context.tFg(InsTokens.blue),
                       decoration: TextDecoration.underline,
                       decorationColor: InsTokens.blue,
                     ),
@@ -617,7 +618,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: context.fs(13.5),
           height: 1.45,
-          color: InsTokens.subGrey,
+          color: context.tFg(InsTokens.subGrey),
         ),
       ),
     );
@@ -629,7 +630,7 @@ class InsPolicyDetailsScreen extends StatelessWidget {
     return Container(
       width: double.infinity, // full-bleed to both edges
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         // Shadow cast UP onto the list above.
         boxShadow: [
           BoxShadow(
@@ -658,18 +659,18 @@ class InsPolicyDetailsScreen extends StatelessWidget {
                     'assets/NewIcons/download.png',
                     width: context.w(18),
                     height: context.w(18),
-                    color: InsTokens.orange,
+                    color: context.tFg(InsTokens.orange),
                   ),
                   label: Text(
                     'DOWNLOAD',
                     style: TextStyle(
                       fontSize: context.fs(14.5),
                       fontWeight: FontWeight.w600,
-                      color: InsTokens.orange,
+                      color: context.tFg(InsTokens.orange),
                     ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: InsTokens.orange),
+                    side: BorderSide(color: context.tLine(InsTokens.orange)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(context.r(12)),
                     ),

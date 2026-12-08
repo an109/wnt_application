@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// One line-item in the fare breakup drawer: a bold `label`/`amount` row and,
 /// optionally, a lighter `subLabel`/`subAmount` detail row beneath it
 /// (e.g. "Adult(s) (1 X ₹ 4,892)" or a promo code). Set [isDiscount] to render
@@ -87,7 +89,7 @@ class FareBreakupSheet extends StatelessWidget {
                 height: context.w(32),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -97,17 +99,17 @@ class FareBreakupSheet extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Icon(Icons.close_rounded, size: context.w(18), color: _title900),
+                child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(18), color: context.tFg(_title900))),
               ),
             ),
           ),
         ),
         // ---- sheet ----
         Flexible(
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))), child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.tBg(Colors.white),
             borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(24))),
           ),
           child: Column(
@@ -126,7 +128,7 @@ class FareBreakupSheet extends StatelessWidget {
                         width: context.w(44),
                         height: context.h(4),
                         decoration: BoxDecoration(
-                          color: _stroke,
+                          color: context.tBg(_stroke),
                           borderRadius: BorderRadius.circular(context.r(999)),
                         ),
                       ),
@@ -139,7 +141,7 @@ class FareBreakupSheet extends StatelessWidget {
                       style: TextStyle(
                         fontSize: context.fs(18),
                         fontWeight: FontWeight.w700,
-                        color: _title900,
+                        color: context.tFg(_title900),
                       ),
                     ),
                     SizedBox(height: context.h(22)),
@@ -161,11 +163,11 @@ class FareBreakupSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              const Divider(height: 1, thickness: 1, color: _stroke),
+               Divider(height: 1, thickness: 1, color: context.tLine(_stroke)),
               // ---- total, as a shadowed bottom bar ----
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.08),
@@ -187,7 +189,7 @@ class FareBreakupSheet extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(18),
                               fontWeight: FontWeight.w700,
-                              color: _title900,
+                              color: context.tFg(_title900),
                             ),
                           ),
                         ),
@@ -197,7 +199,7 @@ class FareBreakupSheet extends StatelessWidget {
                           style: TextStyle(
                             fontSize: context.fs(24),
                             fontWeight: FontWeight.w800,
-                            color: _pri,
+                            color: context.tFg(_pri),
                           ),
                         ),
                       ],
@@ -207,7 +209,7 @@ class FareBreakupSheet extends StatelessWidget {
               ),
             ],
           ),
-          ),
+          )),
         ),
       ],
     );
@@ -228,7 +230,7 @@ class FareBreakupSheet extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.fs(16),
                   fontWeight: FontWeight.w600,
-                  color: mainColor,
+                  color: context.tFg(mainColor),
                 ),
               ),
             ),
@@ -238,7 +240,7 @@ class FareBreakupSheet extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w500,
-                color: mainColor,
+                color: context.tFg(mainColor),
               ),
             ),
           ],
@@ -254,7 +256,7 @@ class FareBreakupSheet extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w400,
-                    color: subColor,
+                    color: context.tFg(subColor),
                   ),
                 ),
               ),
@@ -265,7 +267,7 @@ class FareBreakupSheet extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w400,
-                    color: subColor,
+                    color: context.tFg(subColor),
                   ),
                 ),
               ],

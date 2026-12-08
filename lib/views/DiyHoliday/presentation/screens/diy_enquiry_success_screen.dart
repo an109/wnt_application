@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
@@ -32,7 +33,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
         }
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.all(context.w(24)),
@@ -43,13 +44,13 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                   width: context.w(84),
                   height: context.w(84),
                   decoration: BoxDecoration(
-                    color: Colors.green.shade50,
+                    color: context.tBg(Colors.green.shade50),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.check_rounded,
                     size: context.w(44),
-                    color: Colors.green.shade600,
+                    color: context.tFg(Colors.green.shade600),
                   ),
                 ),
                 SizedBox(height: context.h(20)),
@@ -58,7 +59,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(22),
                     fontWeight: FontWeight.w800,
-                    color: DiyTokens.navy,
+                    color: context.tFg(DiyTokens.navy),
                   ),
                 ),
                 SizedBox(height: context.h(8)),
@@ -70,7 +71,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: context.fs(13),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
                 SizedBox(height: context.h(22)),
@@ -86,9 +87,9 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                         vertical: context.h(12),
                       ),
                       decoration: BoxDecoration(
-                        color: DiyTokens.pageBg,
+                        color: context.tBg(DiyTokens.pageBg),
                         borderRadius: BorderRadius.circular(context.r(10)),
-                        border: Border.all(color: DiyTokens.line),
+                        border: Border.all(color: context.tLine(DiyTokens.line)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -100,7 +101,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                                 'Reference',
                                 style: TextStyle(
                                   fontSize: context.fs(10),
-                                  color: DiyTokens.labelGrey,
+                                  color: context.tFg(DiyTokens.labelGrey),
                                 ),
                               ),
                               Text(
@@ -108,7 +109,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w700,
-                                  color: DiyTokens.navy,
+                                  color: context.tFg(DiyTokens.navy),
                                 ),
                               ),
                             ],
@@ -117,7 +118,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                           Icon(
                             Icons.copy_rounded,
                             size: context.w(16),
-                            color: DiyTokens.blue,
+                            color: context.tFg(DiyTokens.blue),
                           ),
                         ],
                       ),
@@ -128,7 +129,7 @@ class DiyEnquirySuccessScreen extends StatelessWidget {
                   'Quoted total ${diyMoney(quotedTotal, currency: currency)}',
                   style: TextStyle(
                     fontSize: context.fs(12.5),
-                    color: DiyTokens.subGrey,
+                    color: context.tFg(DiyTokens.subGrey),
                   ),
                 ),
                 const Spacer(),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../core/resources/app_colours.dart';
 import '../../../core/resources/theme_packages_screen.dart';
@@ -56,7 +58,7 @@ class HolidaysByThemeSection extends StatelessWidget {
                 style: TextStyle(
                   fontSize: context.titleLarge,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.tFg(AppColors.textPrimary),
                 ),
               ),
               SizedBox(height: context.gapXXSmall),
@@ -64,7 +66,7 @@ class HolidaysByThemeSection extends StatelessWidget {
                 'Pick from our specially curated packages',
                 style: TextStyle(
                   fontSize: context.bodySmall,
-                  color: AppColors.textSecondary,
+                  color: context.tFg(AppColors.textSecondary),
                 ),
               ),
             ],
@@ -96,11 +98,13 @@ class HolidaysByThemeSection extends StatelessWidget {
       onTap: () {
         _navigateToThemePackages(context, theme);
       },
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(
+            context.borderRadiusMedium,
+          ), child: Container(
         width: context.wp(48),
         padding: EdgeInsets.all(context.wp(1.5)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(
             context.borderRadiusMedium,
           ),
@@ -138,10 +142,10 @@ class HolidaysByThemeSection extends StatelessWidget {
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
-                          color: AppColors.lightBg,
+                          color: context.tBg(AppColors.lightBg),
                           child: Icon(
                             Icons.category,
-                            color: AppColors.textLight,
+                            color: context.tFg(AppColors.textLight),
                             size: context.iconXLarge,
                           ),
                         );
@@ -151,7 +155,7 @@ class HolidaysByThemeSection extends StatelessWidget {
                         if (loadingProgress == null) return child;
 
                         return Container(
-                          color: AppColors.lightBg,
+                          color: context.tBg(AppColors.lightBg),
                           child: const AppLoadingView(message: 'Loading holiday themes…'),
                         );
                       },
@@ -164,8 +168,8 @@ class HolidaysByThemeSection extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Colors.transparent,
-                            Colors.black.withOpacity(0.25),
+                            context.tBg(Colors.transparent),
+                            context.tBg(Colors.black.withOpacity(0.25)),
                           ],
                         ),
                       ),
@@ -186,7 +190,7 @@ class HolidaysByThemeSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.titleSmall,
                 fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
+                color: context.tFg(AppColors.textPrimary),
               ),
             ),
 
@@ -198,7 +202,7 @@ class HolidaysByThemeSection extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: AppColors.textSecondary,
+                color: context.tFg(AppColors.textSecondary),
               ),
             ),
 
@@ -226,12 +230,12 @@ class HolidaysByThemeSection extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.labelMedium,
                 fontWeight: FontWeight.w600,
-                color: AppColors.primary,
+                color: context.tFg(AppColors.primary),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -242,14 +246,14 @@ class HolidaysByThemeSection extends StatelessWidget {
         vertical: context.hp(0.6),
       ),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: context.tLine(AppColors.divider)),
         borderRadius: BorderRadius.circular(context.borderRadiusSmall),
       ),
       child: Text(
         subcategory,
         style: TextStyle(
           fontSize: context.labelSmall,
-          color: AppColors.textSecondary,
+          color: context.tFg(AppColors.textSecondary),
         ),
         textAlign: TextAlign.center,
       ),

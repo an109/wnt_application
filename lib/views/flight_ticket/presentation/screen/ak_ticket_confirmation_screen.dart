@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -419,7 +420,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -498,7 +499,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w500,
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ),
       ],
@@ -509,9 +510,9 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
   Widget _paymentCard(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke.withValues(alpha: 0.9), width: 0.5),
+        border: Border.all(color: context.tLine(_stroke.withValues(alpha: 0.9)), width: 0.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -530,7 +531,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                     valueWeight: FontWeight.w700,
                   ),
                 ),
-                Container(width: 0.5, color: _stroke.withValues(alpha: 0.7)),
+                Container(width: 0.5, color: context.tBg(_stroke.withValues(alpha: 0.7))),
                 Expanded(
                   child: _payCell(
                     context,
@@ -548,8 +549,8 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(12)),
             decoration: BoxDecoration(
-              color: const Color(0xFF56B0FF).withValues(alpha: 0.04),
-              border: Border(top: BorderSide(color: _stroke.withValues(alpha: 0.9), width: 0.5)),
+              color: context.tBg(const Color(0xFF56B0FF).withValues(alpha: 0.04)),
+              border: Border(top: BorderSide(color: context.tLine(_stroke.withValues(alpha: 0.9)), width: 0.5)),
             ),
             child: Row(
               children: [
@@ -559,7 +560,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                       const TextSpan(text: 'Booking ID: '),
                       TextSpan(
                         text: _bookingId,
-                        style: const TextStyle(fontWeight: FontWeight.w700, color: _pri),
+                        style: TextStyle(fontWeight: FontWeight.w700, color: context.tFg(_pri)),
                       ),
                     ]),
                     maxLines: 1,
@@ -567,7 +568,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w500,
-                      color: _muted,
+                      color: context.tFg(_muted),
                     ),
                   ),
                 ),
@@ -575,7 +576,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(2)),
                   decoration: BoxDecoration(
-                    color: _pri.withValues(alpha: 0.04),
+                    color: context.tBg(_pri.withValues(alpha: 0.04)),
                     borderRadius: BorderRadius.circular(context.r(6)),
                   ),
                   child: Text(
@@ -583,7 +584,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w700,
-                      color: _pri,
+                      color: context.tFg(_pri),
                     ),
                   ),
                 ),
@@ -608,7 +609,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: context.w(16), color: _pri),
+          Icon(icon, size: context.w(16), color: context.tFg(_pri)),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Column(
@@ -621,7 +622,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                   style: TextStyle(
                     fontSize: context.fs(10),
                     fontWeight: FontWeight.w600,
-                    color: _muted,
+                    color: context.tFg(_muted),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -633,7 +634,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                   style: TextStyle(
                     fontSize: context.fs(value.length > 16 ? 11 : 13),
                     fontWeight: valueWeight,
-                    color: valueColor,
+                    color: context.tFg(valueColor),
                   ),
                 ),
               ],
@@ -684,13 +685,13 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                   child: Icon(
                     Icons.flight_rounded,
                     size: context.w(58),
-                    color: Colors.white.withValues(alpha: 0.12),
+                    color: context.tFg(Colors.white.withValues(alpha: 0.12)),
                   ),
                 ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Icon(Icons.flight_takeoff_rounded, size: context.w(20), color: Colors.white),
+                    Icon(Icons.flight_takeoff_rounded, size: context.w(20), color: context.tFg(Colors.white)),
                     SizedBox(width: context.w(12)),
                     Expanded(
                       child: Column(
@@ -707,14 +708,14 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                                   style: TextStyle(
                                     fontSize: context.fs(18),
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: context.tFg(Colors.white),
                                   ),
                                 ),
                               ),
                               Padding(
                                 padding: EdgeInsets.symmetric(horizontal: context.w(6)),
                                 child: Icon(Icons.arrow_forward_rounded,
-                                    size: context.w(12), color: Colors.white),
+                                    size: context.w(12), color: context.tFg(Colors.white)),
                               ),
                               Flexible(
                                 child: Text(
@@ -724,7 +725,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                                   style: TextStyle(
                                     fontSize: context.fs(18),
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: context.tFg(Colors.white),
                                   ),
                                 ),
                               ),
@@ -758,11 +759,11 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
             width: double.infinity,
             padding: EdgeInsets.all(context.w(16)),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               border: Border(
-                left: BorderSide(color: _stroke.withValues(alpha: 0.6), width: 0.5),
-                right: BorderSide(color: _stroke.withValues(alpha: 0.6), width: 0.5),
-                bottom: BorderSide(color: _stroke.withValues(alpha: 0.6), width: 0.5),
+                left: BorderSide(color: context.tLine(_stroke.withValues(alpha: 0.6)), width: 0.5),
+                right: BorderSide(color: context.tLine(_stroke.withValues(alpha: 0.6)), width: 0.5),
+                bottom: BorderSide(color: context.tLine(_stroke.withValues(alpha: 0.6)), width: 0.5),
               ),
             ),
             child: Row(
@@ -789,7 +790,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                         style: TextStyle(
                           fontSize: context.fs(11),
                           fontWeight: FontWeight.w700,
-                          color: Colors.black,
+                          color: context.tFg(Colors.black),
                         ),
                       ),
                       if (flightNo.isNotEmpty) ...[
@@ -799,7 +800,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: context.fs(10), color: _muted),
+                          style: TextStyle(fontSize: context.fs(10), color: context.tFg(_muted)),
                         ),
                       ],
                     ],
@@ -809,7 +810,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                   width: 0.5,
                   height: context.h(80),
                   margin: EdgeInsets.symmetric(horizontal: context.w(12)),
-                  color: _stroke.withValues(alpha: 0.7),
+                  color: context.tBg(_stroke.withValues(alpha: 0.7)),
                 ),
                 // route
                 Expanded(
@@ -836,7 +837,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                                   padding: EdgeInsets.symmetric(horizontal: context.w(2)),
                                   child: Transform.rotate(
                                     angle: math.pi / 2,
-                                    child: Icon(Icons.flight, size: context.w(12), color: _pri),
+                                    child: Icon(Icons.flight, size: context.w(12), color: context.tFg(_pri)),
                                   ),
                                 ),
                                 const Expanded(child: _DashedRule()),
@@ -850,7 +851,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                               style: TextStyle(
                                 fontSize: context.fs(9),
                                 fontWeight: FontWeight.w700,
-                                color: _muted,
+                                color: context.tFg(_muted),
                               ),
                             ),
                           ],
@@ -881,7 +882,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
       constraints: BoxConstraints(maxWidth: context.w(112)),
       padding: EdgeInsets.symmetric(horizontal: context.w(8), vertical: context.h(6)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(2)),
         boxShadow: [
           BoxShadow(
@@ -899,7 +900,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w700,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(width: context.w(4)),
@@ -911,7 +912,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
               style: TextStyle(
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w700,
-                color: _sec,
+                color: context.tFg(_sec),
               ),
             ),
           ),
@@ -928,7 +929,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
           asset,
           width: context.w(8),
           height: context.w(8),
-          color: Colors.white,
+          color: context.tFg(Colors.white),
           fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => const SizedBox.shrink(),
         ),
@@ -941,7 +942,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
             style: TextStyle(
               fontSize: context.fs(8.5),
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: context.tFg(Colors.white),
             ),
           ),
         ),
@@ -969,7 +970,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
           style: TextStyle(
             fontSize: context.fs(14),
             fontWeight: FontWeight.w700,
-            color: Colors.black,
+            color: context.tFg(Colors.black),
           ),
         ),
         if (time.trim().isNotEmpty) ...[
@@ -981,7 +982,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w500,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
         ],
@@ -995,7 +996,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w500,
-              color: _muted,
+              color: context.tFg(_muted),
               height: 1.35,
             ),
           ),
@@ -1017,7 +1018,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
           style: TextStyle(
             fontSize: context.fs(10),
             fontWeight: FontWeight.w700,
-            color: _muted,
+            color: context.tFg(_muted),
             letterSpacing: 0.4,
           ),
         ),
@@ -1041,13 +1042,13 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                     style: TextStyle(
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w600,
-                      color: _pri,
+                      color: context.tFg(_pri),
                     ),
                   ),
                   Icon(
                     _showAllPax ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
                     size: context.w(14),
-                    color: _pri,
+                    color: context.tFg(_pri),
                   ),
                 ],
               ),
@@ -1076,8 +1077,8 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
           width: context.w(28),
           height: context.w(28),
           alignment: Alignment.center,
-          decoration: const BoxDecoration(color: Color(0xFFDBEAFE), shape: BoxShape.circle),
-          child: Icon(typeIcon, size: context.w(13), color: _pri),
+          decoration: BoxDecoration(color: context.tBg(Color(0xFFDBEAFE)), shape: BoxShape.circle),
+          child: Icon(typeIcon, size: context.w(13), color: context.tFg(_pri)),
         ),
         SizedBox(width: context.w(12)),
         Expanded(
@@ -1095,7 +1096,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ),
@@ -1104,12 +1105,12 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: context.w(6), vertical: context.h(2)),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: context.tBg(const Color(0xFFF1F5F9)),
                         borderRadius: BorderRadius.circular(context.r(12)),
                       ),
                       child: Text(
                         age,
-                        style: TextStyle(fontSize: context.fs(8.5), fontWeight: FontWeight.w500, color: _muted),
+                        style: TextStyle(fontSize: context.fs(8.5), fontWeight: FontWeight.w500, color: context.tFg(_muted)),
                       ),
                     ),
                   ],
@@ -1139,7 +1140,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
               style: TextStyle(
                 fontSize: context.fs(9.5),
                 fontWeight: FontWeight.w600,
-                color: _muted,
+                color: context.tFg(_muted),
               ),
             ),
             SizedBox(height: context.h(2)),
@@ -1153,7 +1154,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                 style: TextStyle(
                   fontSize: context.fs(10),
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  color: context.tFg(Colors.black),
                 ),
               ),
             ),
@@ -1169,7 +1170,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: context.w(11), color: _muted),
+          Icon(icon, size: context.w(11), color: context.tFg(_muted)),
           SizedBox(width: context.w(4)),
           Flexible(
             child: Text(
@@ -1179,7 +1180,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
               style: TextStyle(
                 fontSize: context.fs(8.5),
                 fontWeight: FontWeight.w600,
-                color: _muted,
+                color: context.tFg(_muted),
               ),
             ),
           ),
@@ -1192,7 +1193,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
   Widget _bottomBar(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.r(24))),
         boxShadow: [
           BoxShadow(
@@ -1214,14 +1215,14 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                   child: OutlinedButton(
                     onPressed: _goHome,
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: _sec),
+                      side: BorderSide(color: context.tLine(_sec)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
                     ),
                     child: FittedBox(
                       child: Text(
                         'GO TO HOME',
                         style: TextStyle(
-                          color: _sec,
+                          color: context.tFg(_sec),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w600,
                         ),
@@ -1237,7 +1238,7 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                   child: ElevatedButton(
                     onPressed: _downloading ? null : _downloadTicket,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _sec,
+                      backgroundColor: context.tBg(_sec),
                       disabledBackgroundColor: _sec.withValues(alpha: 0.6),
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.r(12))),
@@ -1249,17 +1250,17 @@ class _AkTicketConfirmationScreenState extends State<AkTicketConfirmationScreen>
                           SizedBox(
                             width: context.w(16),
                             height: context.w(16),
-                            child: const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(Colors.white)),
                           )
                         else
-                          Icon(Icons.download_rounded, size: context.w(18), color: Colors.white),
+                          Icon(Icons.download_rounded, size: context.w(18), color: context.tFg(Colors.white)),
                         SizedBox(width: context.w(8)),
                         Flexible(
                           child: FittedBox(
                             child: Text(
                               _downloading ? 'PREPARING…' : 'DOWNLOAD',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: context.tFg(Colors.white),
                                 fontSize: context.fs(14),
                                 fontWeight: FontWeight.w600,
                               ),
@@ -1295,10 +1296,10 @@ class _DashedRule extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
             count,
-            (_) => const SizedBox(
+            (_) => SizedBox(
               width: dash,
               height: 1,
-              child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFCCCCCC))),
+              child: DecoratedBox(decoration: BoxDecoration(color: context.tBg(Color(0xFFCCCCCC)))),
             ),
           ),
         );

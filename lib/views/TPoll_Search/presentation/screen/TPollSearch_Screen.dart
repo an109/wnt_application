@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -128,7 +130,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
     return BlocProvider.value(
       value: _bloc,
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: context.tPage(AppColors.white),
         body: SafeArea(
           bottom: false,
           child: BlocBuilder<TpollSearchBloc, TpollSearchState>(
@@ -179,13 +181,13 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
     return Padding(
       padding: EdgeInsets.fromLTRB(
           context.w(16), context.h(8), context.w(16), context.h(0)),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
         padding: EdgeInsets.symmetric(
             horizontal: context.w(16), vertical: context.h(10)),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.tBg(AppColors.white),
           borderRadius: BorderRadius.circular(context.r(8)),
-          border: Border.all(color: const Color(0xffCCCCCC)),
+          border: Border.all(color: context.tLine(const Color(0xffCCCCCC))),
         ),
         child: Row(
           children: [
@@ -193,7 +195,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               onTap: () => Navigator.of(context).maybePop(),
               behavior: HitTestBehavior.opaque,
               child: Icon(Icons.arrow_back_rounded,
-                  size: context.w(22), color: AppColors.subhead),
+                  size: context.w(22), color: context.tFg(AppColors.subhead)),
             ),
             SizedBox(width: context.w(16)),
             Expanded(
@@ -208,7 +210,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                   SizedBox(height: context.h(4)),
@@ -219,7 +221,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                     style: TextStyle(
                       fontSize: context.fs(8),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.subhead,
+                      color: context.tFg(AppColors.subhead),
                     ),
                   ),
                 ],
@@ -233,12 +235,12 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                 'assets/NewIcons/edit.png',
                 width: context.w(18),
                 height: context.w(18),
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -369,17 +371,17 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                 alignment: Alignment.center,
                 padding: EdgeInsets.symmetric(horizontal: context.w(9)),
                 decoration: BoxDecoration(
-                  color: selected ? _chipSelectedFill : AppColors.white,
+                  color: context.tBg(selected ? _chipSelectedFill : AppColors.white),
                   borderRadius: BorderRadius.circular(context.r(6)),
                   border: Border.all(
-                    color: selected ? AppColors.AppBlue : _chipBorder,
+                    color: context.tLine(selected ? AppColors.AppBlue : _chipBorder),
                   ),
                 ),
                 child: Text(
                   label,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: selected ? AppColors.AppBlue : _chipText,
+                    color: context.tFg(selected ? AppColors.AppBlue : _chipText),
                   ),
                 ),
               ),
@@ -399,13 +401,13 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
           SizedBox(
             width: context.w(12),
             height: context.w(12),
-            child: const CircularProgressIndicator(
-                strokeWidth: 1.5, color: AppColors.OrangeColor),
+            child: CircularProgressIndicator(
+                strokeWidth: 1.5, color: context.tFg(AppColors.OrangeColor)),
           ),
           SizedBox(width: context.w(8)),
           Text(
             'Looking for more rides…',
-            style: TextStyle(fontSize: context.fs(10), color: AppColors.subhead),
+            style: TextStyle(fontSize: context.fs(10), color: context.tFg(AppColors.subhead)),
           ),
         ],
       ),
@@ -419,11 +421,11 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
       child: Padding(
         padding: EdgeInsets.only(bottom: context.h(24)),
         child: Center(
-          child: Container(
+          child: GlassCard(borderRadius: BorderRadius.circular(context.r(30)), child: Container(
             width: context.w(190),
             height: context.h(42),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.tBg(AppColors.white),
               borderRadius: BorderRadius.circular(context.r(30)),
               boxShadow: [
                 BoxShadow(
@@ -446,7 +448,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                 Container(
                   width: 1,
                   height: context.h(24),
-                  color: const Color(0xffE6E6E6),
+                  color: context.tBg(const Color(0xffE6E6E6)),
                 ),
                 Expanded(
                   child: _pillButton(
@@ -459,7 +461,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                 ),
               ],
             ),
-          ),
+          )),
         ),
       ),
     );
@@ -480,14 +482,14 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(iconPath,
-              width: context.w(16), height: context.w(16), color: color),
+              width: context.w(16), height: context.w(16), color: context.tFg(color)),
           SizedBox(width: context.w(8)),
           Text(
             label,
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w500,
-              color: color,
+              color: context.tFg(color),
             ),
           ),
         ],
@@ -537,7 +539,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                         height: context.w(34),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.tBg(Colors.white),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
@@ -547,15 +549,16 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                             ),
                           ],
                         ),
-                        child: Icon(Icons.close_rounded,
-                            size: context.w(19), color: AppColors.black),
+                        child: GlassClose(child: Icon(Icons.close_rounded,
+                            size: context.w(19), color: context.tFg(AppColors.black))),
                       ),
                     ),
                   ),
                 ),
-                Container(
+                GlassCard(borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(context.r(20))), child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.vertical(
                         top: Radius.circular(context.r(20))),
                   ),
@@ -573,7 +576,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                             width: context.w(100),
                             height: context.h(6),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFD1D1D6),
+                              color: context.tBg(const Color(0xFFD1D1D6)),
                               borderRadius:
                                   BorderRadius.circular(context.r(24)),
                             ),
@@ -587,7 +590,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                             style: TextStyle(
                               fontSize: context.fs(12),
                               fontWeight: FontWeight.w500,
-                              color: AppColors.subhead,
+                              color: context.tFg(AppColors.subhead),
                             ),
                           ),
                         ),
@@ -601,7 +604,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                               style: TextStyle(
                                 fontSize: context.fs(16),
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.black,
+                                color: context.tFg(AppColors.black),
                               ),
                             ),
                             trailing: _sortRadio(pending == opt.value),
@@ -621,7 +624,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                       ],
                     ),
                   ),
-                ),
+                )),
               ],
             );
           },
@@ -638,7 +641,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: selected ? AppColors.AppBlue : const Color(0xffCCCCCC),
+            color: context.tLine(selected ? AppColors.AppBlue : const Color(0xffCCCCCC)),
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -647,9 +650,9 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
                 child: Container(
                   width: context.w(9),
                   height: context.w(9),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.AppBlue,
+                    color: context.tBg(AppColors.AppBlue),
                   ),
                 ),
               )
@@ -669,7 +672,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
             Icon(
               Icons.directions_car_outlined,
               size: context.iconLarge * 2,
-              color: Colors.grey.shade300,
+              color: context.tFg(Colors.grey.shade300),
             ),
             SizedBox(height: context.hp(2)),
             Text(
@@ -677,7 +680,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               style: TextStyle(
                 fontSize: context.titleLarge,
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
               ),
             ),
             SizedBox(height: context.hp(1)),
@@ -688,7 +691,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
               ),
             ),
             if (!noRidesAtAll) SizedBox(height: context.hp(3)),
@@ -702,8 +705,8 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               label: Text('Clear Filters',
                   style: TextStyle(fontSize: context.bodyMedium)),
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.AppBlue,
-                side: const BorderSide(color: AppColors.AppBlue),
+                foregroundColor: context.tFg(AppColors.AppBlue),
+                side: BorderSide(color: context.tLine(AppColors.AppBlue)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -729,7 +732,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
             Icon(
               Icons.error_outline,
               size: context.iconLarge * 2,
-              color: Colors.red.shade300,
+              color: context.tFg(Colors.red.shade300),
             ),
             SizedBox(height: context.hp(2)),
             Text(
@@ -737,7 +740,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               style: TextStyle(
                 fontSize: context.titleLarge,
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
               ),
             ),
             SizedBox(height: context.hp(1)),
@@ -746,7 +749,7 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: context.bodyMedium,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
               ),
             ),
             SizedBox(height: context.hp(3)),
@@ -757,8 +760,8 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
               icon: Icon(Icons.refresh, size: context.iconMedium),
               label: Text('Retry', style: TextStyle(fontSize: context.bodyLarge)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.OrangeColor,
-                foregroundColor: Colors.white,
+                backgroundColor: context.tBg(AppColors.OrangeColor),
+                foregroundColor: context.tFg(Colors.white),
                 padding: EdgeInsets.symmetric(
                   horizontal: context.wp(8),
                   vertical: context.hp(1.8),
@@ -874,9 +877,9 @@ class _TpollSearchResultsPageState extends State<TpollSearchResultsPage> {
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Unable to load booking details. Please try again.'),
-          backgroundColor: Colors.red,
+          backgroundColor: context.tBg(Colors.red),
         ),
       );
     }

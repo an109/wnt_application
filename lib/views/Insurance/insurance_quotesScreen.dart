@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -110,20 +112,20 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
             state.plans.map(InsurancePolicy.fromPlan).toList();
         return Scaffold(
           key: _scaffoldKey,
-          backgroundColor: AppColors.white,
+          backgroundColor: context.tPage(AppColors.white),
           endDrawer: _buildFilterDrawer(context, allPolicies),
           appBar: AppBar(
-            backgroundColor: AppColors.white,
+            backgroundColor: context.tPage(AppColors.white),
             elevation: 0,
-            leading: BackButton(color: _brandBlue),
+            leading: BackButton(color: context.tFg(_brandBlue)),
             title: Text('Insurance Quotes',
                 style: TextStyle(
                     fontSize: context.fs(20),
                     fontWeight: FontWeight.w800,
-                    color: Colors.black87)),
+                    color: context.tFg(Colors.black87))),
             actions: [
               IconButton(
-                icon: Icon(Icons.tune_rounded, color: _brandBlue),
+                icon: Icon(Icons.tune_rounded, color: context.tFg(_brandBlue)),
                 onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
               ),
             ],
@@ -161,7 +163,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.error_outline_rounded,
-                size: context.w(48), color: Colors.grey.shade400),
+                size: context.w(48), color: context.tFg(Colors.grey.shade400)),
             SizedBox(height: context.h(12)),
             Text(
               state.errorMessage.isNotEmpty
@@ -171,7 +173,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
               style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700),
+                  color: context.tFg(Colors.grey.shade700)),
             ),
             SizedBox(height: context.h(12)),
             if (state.quotesRequest != null)
@@ -183,12 +185,12 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                   padding: EdgeInsets.symmetric(
                       horizontal: context.w(20), vertical: context.h(10)),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(colors: [_brandBlue, _brandTeal]),
+                    gradient: LinearGradient(colors: [context.tBg(_brandBlue), context.tBg(_brandTeal)]),
                     borderRadius: BorderRadius.circular(context.r(10)),
                   ),
                   child: Text('Retry',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w700)),
                 ),
@@ -230,7 +232,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(10)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         boxShadow: [
           BoxShadow(
               color: Colors.black.withOpacity(0.06),
@@ -243,7 +245,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
         children: [
           Row(children: [
             Icon(Icons.health_and_safety_rounded,
-                size: context.w(24), color: _brandBlue),
+                size: context.w(24), color: context.tFg(_brandBlue)),
             SizedBox(width: context.w(6)),
             Expanded(
               child: Text(
@@ -253,7 +255,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                 style: TextStyle(
                     fontSize: context.fs(16),
                     fontWeight: FontWeight.w800,
-                    color: Colors.black87),
+                    color: context.tFg(Colors.black87)),
               ),
             ),
             GestureDetector(
@@ -262,13 +264,13 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                 padding: EdgeInsets.symmetric(
                     horizontal: context.w(12), vertical: context.h(8)),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [Color(0xFFF4503A), Color(0xFFE23A1E)]),
+                  gradient: LinearGradient(
+                      colors: [context.tBg(Color(0xFFF4503A)), context.tBg(Color(0xFFE23A1E))]),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: Text('Modify Search',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: context.tFg(Colors.white),
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w700)),
               ),
@@ -305,14 +307,14 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
             style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
                 letterSpacing: context.letterSpacingWider)),
         SizedBox(height: context.h(2)),
         Text(value,
             style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w800,
-                color: Colors.black87)),
+                color: context.tFg(Colors.black87))),
       ],
     );
   }
@@ -321,7 +323,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
     width: 1,
     height: context.h(28),
     margin: EdgeInsets.symmetric(horizontal: context.w(12)),
-    color: Colors.grey.shade200,
+    color: context.tBg(Colors.grey.shade200),
   );
 
   // ── List: title + sort + filter trigger + policy cards ─────────────────
@@ -340,14 +342,14 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                     style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w800,
-                        color: _brandBlue)),
+                        color: context.tFg(_brandBlue))),
                 Container(
                   height: context.h(3),
                   width: context.w(40),
                   margin: EdgeInsets.only(top: context.h(3)),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                        colors: [_brandBlue, _brandTeal]),
+                    gradient: LinearGradient(
+                        colors: [context.tBg(_brandBlue), context.tBg(_brandTeal)]),
                     borderRadius: BorderRadius.circular(context.r(2)),
                   ),
                 ),
@@ -356,7 +358,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
             const Spacer(),
             Text('Showing ${policies.length} of ${allPolicies.length} policies',
                 style: TextStyle(
-                    fontSize: context.fs(12), color: Colors.grey.shade600)),
+                    fontSize: context.fs(12), color: context.tFg(Colors.grey.shade600))),
           ],
         ),
         SizedBox(height: context.h(12)),
@@ -377,12 +379,12 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
   }
 
   Widget _buildSortDropdown(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
       padding: EdgeInsets.symmetric(horizontal: context.w(10)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: context.tLine(Colors.grey.shade300)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -391,7 +393,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
           style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w600,
-              color: AppColors.black),
+              color: context.tFg(AppColors.black)),
           items: [
             for (final s in _sortOptions)
               DropdownMenuItem(value: s, child: Text(s)),
@@ -399,54 +401,53 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
           onChanged: (v) => setState(() => _sort = v!),
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildFilterButton(BuildContext context) {
     return GestureDetector(
       onTap: () => _scaffoldKey.currentState?.openEndDrawer(),
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(10)), child: Container(
         padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(11)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(10)),
-          border: Border.all(color: _brandBlue.withOpacity(0.4)),
+          border: Border.all(color: context.tLine(_brandBlue.withOpacity(0.4))),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.tune_rounded, size: context.w(20), color: _brandBlue),
+          Icon(Icons.tune_rounded, size: context.w(20), color: context.tFg(_brandBlue)),
           SizedBox(width: context.w(6)),
           Text('Filter',
               style: TextStyle(
-                  color: _brandBlue,
+                  color: context.tFg(_brandBlue),
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w700)),
           if (_activeFilters > 0)
             Container(
               margin: EdgeInsets.only(left: context.w(6)),
               padding: EdgeInsets.all(context.w(4)),
-              decoration: const BoxDecoration(
-                  color: _accentOrange, shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                  color: context.tBg(_accentOrange), shape: BoxShape.circle),
               child: Text('$_activeFilters',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: context.tFg(Colors.white),
                       fontSize: context.fs(10),
                       fontWeight: FontWeight.w800)),
             ),
         ]),
-      ),
+      )),
     );
   }
 
   // ── Policy card (same design language as the search card) ──────────────
   Widget _policyCard(BuildContext context, InsurancePolicy p) {
     final fmt = NumberFormat('#,##0');
-    return Container(
-      margin: EdgeInsets.only(bottom: context.h(12)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(14)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(14)),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
         boxShadow: [
           BoxShadow(
               color: Colors.black.withOpacity(0.05),
@@ -471,7 +472,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                         style: TextStyle(
                             fontSize: context.fs(16),
                             fontWeight: FontWeight.w800,
-                            color: Colors.black87)),
+                            color: context.tFg(Colors.black87))),
                     SizedBox(height: context.h(2)),
                     Text(p.supplier,
                         maxLines: 1,
@@ -479,7 +480,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                         style: TextStyle(
                             fontSize: context.fs(12),
                             fontWeight: FontWeight.w600,
-                            color: Colors.grey.shade600)),
+                            color: context.tFg(Colors.grey.shade600))),
                   ],
                 ),
               ),
@@ -489,18 +490,18 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                   Text('Premium',
                       style: TextStyle(
                           fontSize: context.fs(10),
-                          color: Colors.grey.shade500)),
+                          color: context.tFg(Colors.grey.shade500))),
                   Text('₹${fmt.format(p.premiumInr)}',
                       style: TextStyle(
                           fontSize: context.fs(20),
                           fontWeight: FontWeight.w800,
-                          color: _accentOrange)),
+                          color: context.tFg(_accentOrange))),
                 ],
               ),
             ],
           ),
           SizedBox(height: context.h(10)),
-          Divider(height: 1, color: Colors.grey.shade200),
+          Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
           SizedBox(height: context.h(8)),
           Row(children: [
             Column(
@@ -510,7 +511,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                 Text('Coverage',
                     style: TextStyle(
                         fontSize: context.fs(10),
-                        color: Colors.grey.shade500)),
+                        color: context.tFg(Colors.grey.shade500))),
                 Text(
                     p.coverageUsd > 0
                         ? 'USD ${fmt.format(p.coverageUsd)}'
@@ -518,7 +519,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                     style: TextStyle(
                         fontSize: context.fs(14),
                         fontWeight: FontWeight.w800,
-                        color: Colors.black87)),
+                        color: context.tFg(Colors.black87))),
               ],
             ),
             const Spacer(),
@@ -528,7 +529,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                   style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
-                      color: _brandBlue,
+                      color: context.tFg(_brandBlue),
                       decoration: TextDecoration.underline)),
             ),
             SizedBox(width: context.w(10)),
@@ -537,17 +538,17 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(9)),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [_brandTeal, Color(0xFF044A56)]),
+                  gradient: LinearGradient(
+                      colors: [context.tBg(_brandTeal), context.tBg(Color(0xFF044A56))]),
                   borderRadius: BorderRadius.circular(context.r(10)),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.check_rounded,
-                      size: context.w(18), color: Colors.white),
+                      size: context.w(18), color: context.tFg(Colors.white)),
                   SizedBox(width: context.w(4)),
                   Text('Select',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w700)),
                 ]),
@@ -556,7 +557,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
           ]),
         ],
       ),
-    );
+    ));
   }
 
   Widget _logoBox(BuildContext context, String supplier) {
@@ -570,16 +571,16 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
       width: context.w(44),
       height: context.w(44),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1A4FA0), Color(0xFF003B95)]),
+            colors: [context.tBg(Color(0xFF1A4FA0)), context.tBg(Color(0xFF003B95))]),
         borderRadius: BorderRadius.circular(context.r(10)),
       ),
       child: Center(
         child: Text(initials,
             style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontWeight: FontWeight.w800,
                 fontSize: context.fs(16))),
       ),
@@ -591,14 +592,14 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
       padding: EdgeInsets.symmetric(vertical: context.h(60)),
       child: Column(children: [
         Icon(Icons.search_off_rounded,
-            size: context.w(48), color: Colors.grey.shade400),
+            size: context.w(48), color: context.tFg(Colors.grey.shade400)),
         SizedBox(height: context.h(12)),
         Text('No cover is available for this trip right now',
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade700)),
+                color: context.tFg(Colors.grey.shade700))),
       ]),
     );
   }
@@ -608,13 +609,13 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
       padding: EdgeInsets.symmetric(vertical: context.h(60)),
       child: Column(children: [
         Icon(Icons.search_off_rounded,
-            size: context.w(48), color: Colors.grey.shade400),
+            size: context.w(48), color: context.tFg(Colors.grey.shade400)),
         SizedBox(height: context.h(12)),
         Text('No policies match your filters',
             style: TextStyle(
                 fontSize: context.fs(16),
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade700)),
+                color: context.tFg(Colors.grey.shade700))),
         SizedBox(height: context.h(8)),
         GestureDetector(
           onTap: () => setState(() {
@@ -625,7 +626,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
               style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w700,
-                  color: _brandBlue,
+                  color: context.tFg(_brandBlue),
                   decoration: TextDecoration.underline)),
         ),
       ]),
@@ -651,12 +652,12 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                         fontWeight: FontWeight.w800)),
                 const Spacer(),
                 IconButton(
-                  icon: Icon(Icons.close_rounded, size: context.w(24)),
+                  icon: GlassClose(size: context.w(34), child: Icon(Icons.close_rounded, size: context.w(24))),
                   onPressed: () => Navigator.pop(context),
                 ),
               ]),
             ),
-            Divider(height: 1, color: Colors.grey.shade200),
+            Divider(height: 1, color: context.tLine(Colors.grey.shade200)),
             Expanded(
               child: ListView(
                 padding: EdgeInsets.all(context.w(16)),
@@ -665,7 +666,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                       style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: Colors.grey.shade500,
+                          color: context.tFg(Colors.grey.shade500),
                           letterSpacing: context.letterSpacingWider)),
                   SizedBox(height: context.h(6)),
                   for (final entry in supplierCounts.entries)
@@ -683,7 +684,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                       style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: Colors.grey.shade500,
+                          color: context.tFg(Colors.grey.shade500),
                           letterSpacing: context.letterSpacingWider)),
                   SizedBox(height: context.h(6)),
                   for (final b in _buckets)
@@ -711,7 +712,7 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                       style: TextStyle(
                           fontSize: context.fs(14),
                           fontWeight: FontWeight.w700,
-                          color: Colors.grey.shade600)),
+                          color: context.tFg(Colors.grey.shade600))),
                 ),
                 const Spacer(),
                 GestureDetector(
@@ -719,13 +720,13 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: context.w(24), vertical: context.h(10)),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                          colors: [_brandBlue, _brandTeal]),
+                      gradient: LinearGradient(
+                          colors: [context.tBg(_brandBlue), context.tBg(_brandTeal)]),
                       borderRadius: BorderRadius.circular(context.r(12)),
                     ),
                     child: Text('APPLY',
                         style: TextStyle(
-                            color: Colors.white,
+                            color: context.tFg(Colors.white),
                             fontSize: context.fs(14),
                             fontWeight: FontWeight.w800)),
                   ),
@@ -758,11 +759,11 @@ class _InsuranceQuotesScreenState extends State<InsuranceQuotesScreen> {
                 style: TextStyle(
                     fontSize: context.fs(14),
                     fontWeight: FontWeight.w600,
-                    color: Colors.black87)),
+                    color: context.tFg(Colors.black87))),
           ),
           Text('($count)',
               style: TextStyle(
-                  fontSize: context.fs(12), color: Colors.grey.shade500)),
+                  fontSize: context.fs(12), color: context.tFg(Colors.grey.shade500))),
         ]),
       ),
     );

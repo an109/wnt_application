@@ -23,6 +23,7 @@ import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
 import '../sdk/apple_sign_in_service.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// OTP verification screen for the Apple sign-in flow.
 /// After the user enters and verifies the OTP, it fires [AppleLoginRequested]
 /// to complete Apple authentication with the verified contact.
@@ -179,10 +180,10 @@ class _AppleOtpScreenState extends State<AppleOtpScreen> {
       textStyle: TextStyle(
         fontSize: context.fs(20),
         fontWeight: FontWeight.w600,
-        color: AppColors.authInk,
+        color: context.tFg(AppColors.authInk),
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.tBg(AppColors.white),
         borderRadius: BorderRadius.circular(context.w(8)),
         border: Border.all(
           color: border ?? AppColors.authFieldBorder,
@@ -242,7 +243,7 @@ class _AppleOtpScreenState extends State<AppleOtpScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w400,
-                color: AppColors.authSubtle,
+                color: context.tFg(AppColors.authSubtle),
               ),
             ),
           ),
@@ -253,7 +254,7 @@ class _AppleOtpScreenState extends State<AppleOtpScreen> {
               style: TextStyle(
                 fontSize: context.fs(12),
                 fontWeight: FontWeight.w400,
-                color: AppColors.AppBlue,
+                color: context.tFg(AppColors.AppBlue),
               ),
             ),
           ),
@@ -283,7 +284,7 @@ class _AppleOtpScreenState extends State<AppleOtpScreen> {
                 style: TextStyle(
                   fontSize: context.fs(12),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.AppBlue,
+                  color: context.tFg(AppColors.AppBlue),
                 ),
               ),
               GestureDetector(

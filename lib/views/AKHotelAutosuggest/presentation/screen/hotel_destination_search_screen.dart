@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -106,7 +108,7 @@ class _HotelDestinationSearchScreenState
   Widget build(BuildContext context) {
     final query = _controller.text.trim();
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +125,7 @@ class _HotelDestinationSearchScreenState
                       'assets/NewIcons/arrowBack.png',
                       width: context.w(17),
                       height: context.w(17),
-                      color: AppColors.black,
+                      color: context.tFg(AppColors.black),
                     ),
                   ),
                   Expanded(
@@ -134,7 +136,7 @@ class _HotelDestinationSearchScreenState
                       style: TextStyle(
                         fontSize: context.fs(20),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.black,
+                        color: context.tFg(AppColors.black),
                       ),
                     ),
                   ),
@@ -146,11 +148,11 @@ class _HotelDestinationSearchScreenState
             // ---- search field ----
             Padding(
               padding: EdgeInsets.symmetric(horizontal: context.w(16)),
-              child: Container(
+              child: GlassCard(borderRadius: BorderRadius.circular(context.r(8)), child: Container(
                 height: context.h(46),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: AppColors.AppBlue, width: 1.5),
+                  color: context.tBg(Colors.white),
+                  border: Border.all(color: context.tLine(AppColors.AppBlue), width: 1.5),
                   borderRadius: BorderRadius.circular(context.r(8)),
                 ),
                 child: Row(
@@ -158,7 +160,7 @@ class _HotelDestinationSearchScreenState
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: context.w(12)),
                       child: Icon(Icons.search,
-                          size: context.w(20), color: AppColors.subhead),
+                          size: context.w(20), color: context.tFg(AppColors.subhead)),
                     ),
                     Expanded(
                       child: TextField(
@@ -170,7 +172,7 @@ class _HotelDestinationSearchScreenState
                           hintStyle: TextStyle(
                             fontSize: context.fs(13),
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xFF9CA3AF),
+                            color: context.tFg(const Color(0xFF9CA3AF)),
                           ),
                           border: InputBorder.none,
                           isDense: true,
@@ -179,7 +181,7 @@ class _HotelDestinationSearchScreenState
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w600,
-                          color: AppColors.black,
+                          color: context.tFg(AppColors.black),
                         ),
                         onChanged: _onQueryChanged,
                       ),
@@ -195,12 +197,12 @@ class _HotelDestinationSearchScreenState
                         child: Padding(
                           padding: EdgeInsets.only(right: context.w(12)),
                           child: Icon(Icons.close,
-                              size: context.w(18), color: const Color(0xffBCC1CA)),
+                              size: context.w(18), color: context.tFg(const Color(0xffBCC1CA))),
                         ),
                       ),
                   ],
                 ),
-              ),
+              )),
             ),
             SizedBox(height: context.h(16)),
 
@@ -227,7 +229,7 @@ class _HotelDestinationSearchScreenState
           style: TextStyle(
             fontSize: context.fs(12),
             fontWeight: FontWeight.w600,
-            color: _navy,
+            color: context.tFg(_navy),
           ),
         ),
         SizedBox(height: context.h(12)),
@@ -242,7 +244,7 @@ class _HotelDestinationSearchScreenState
                       padding: EdgeInsets.symmetric(
                           horizontal: context.w(14), vertical: context.h(8)),
                       decoration: BoxDecoration(
-                        border: Border.all(color: _stroke),
+                        border: Border.all(color: context.tLine(_stroke)),
                         borderRadius: BorderRadius.circular(context.r(8)),
                       ),
                       child: Text(
@@ -250,7 +252,7 @@ class _HotelDestinationSearchScreenState
                         style: TextStyle(
                           fontSize: context.fs(13),
                           fontWeight: FontWeight.w600,
-                          color: _navy,
+                          color: context.tFg(_navy),
                         ),
                       ),
                     ),
@@ -285,7 +287,7 @@ class _HotelDestinationSearchScreenState
                   ? Icons.hotel_outlined
                   : Icons.location_on_outlined,
               size: context.w(22),
-              color: _navy,
+              color: context.tFg(_navy),
             ),
             title: Text(
               l.name,
@@ -294,7 +296,7 @@ class _HotelDestinationSearchScreenState
               style: TextStyle(
                 fontSize: context.fs(14),
                 fontWeight: FontWeight.w700,
-                color: _navy,
+                color: context.tFg(_navy),
               ),
             ),
             subtitle: Text(
@@ -303,7 +305,7 @@ class _HotelDestinationSearchScreenState
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: context.fs(11),
-                color: const Color(0xFF6B7280),
+                color: context.tFg(const Color(0xFF6B7280)),
               ),
             ),
             onTap: () => _select(l),
@@ -320,13 +322,13 @@ class _HotelDestinationSearchScreenState
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: context.w(30), color: Colors.grey.shade400),
+          Icon(icon, size: context.w(30), color: context.tFg(Colors.grey.shade400)),
           SizedBox(height: context.h(8)),
           Text(
             message,
             textAlign: TextAlign.center,
             style: TextStyle(
-                fontSize: context.fs(13), color: Colors.grey.shade600),
+                fontSize: context.fs(13), color: context.tFg(Colors.grey.shade600)),
           ),
         ],
       ),

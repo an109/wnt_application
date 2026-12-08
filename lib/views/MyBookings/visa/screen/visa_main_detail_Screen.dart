@@ -8,6 +8,7 @@ import '../../shared/trip_detail_widgets.dart';
 import 'visa_booking_summary_card.dart' show VisaBookingSummaryScreen;
 import 'visa_pdf_builder.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class VisaBookingDetailsScreen extends StatelessWidget {
   final TripItem trip;
 
@@ -21,7 +22,7 @@ class VisaBookingDetailsScreen extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         bottomNavigationBar: trip.status.toLowerCase().contains('cancelled')
             ? tripBottomBar(context, [
                 TripActionButton(
@@ -102,12 +103,12 @@ class VisaBookingDetailsScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const DecoratedBox(
+           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFD6D0E8), Color(0xFFEDE8F5), Colors.white],
+                colors: [context.tBg(Color(0xFFD6D0E8)), context.tBg(Color(0xFFEDE8F5)), context.tBg(Colors.white)],
               ),
             ),
           ),
@@ -118,19 +119,19 @@ class VisaBookingDetailsScreen extends StatelessWidget {
               width: context.fx(56),
               height: context.fx(56),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5F7FA),
+                color: context.tBg(Color(0xFFF5F7FA)),
                 borderRadius: BorderRadius.circular(context.fx(10)),
                 boxShadow: const [
                   BoxShadow(color: Color(0x26000000), blurRadius: 10, offset: Offset(0, 3))
                 ],
               ),
-              child: Icon(Icons.card_travel_rounded, color: AppColors.primary, size: context.fx(28)),
+              child: Icon(Icons.card_travel_rounded, color: context.tFg(AppColors.primary), size: context.fx(28)),
             ),
           ),
           Positioned(
             right: context.fx(16),
             top: context.fx(28),
-            child: Icon(Icons.card_travel_rounded, size: context.fx(64), color: Colors.white.withValues(alpha: 0.3)),
+            child: Icon(Icons.card_travel_rounded, size: context.fx(64), color: context.tFg(Colors.white.withValues(alpha: 0.3))),
           ),
         ],
       ),
@@ -149,10 +150,10 @@ class VisaBookingDetailsScreen extends StatelessWidget {
                 width: context.fx(32),
                 height: context.fx(32),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF5F7FA),
+                  color: context.tBg(Color(0xFFF5F7FA)),
                   borderRadius: BorderRadius.circular(context.fx(6)),
                 ),
-                child: Icon(Icons.card_travel_rounded, color: AppColors.primary, size: context.fx(20)),
+                child: Icon(Icons.card_travel_rounded, color: context.tFg(AppColors.primary), size: context.fx(20)),
               ),
               SizedBox(width: context.fx(10)),
               Expanded(
@@ -163,13 +164,13 @@ class VisaBookingDetailsScreen extends StatelessWidget {
                       '${trip.destination} Visa',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: kInk),
+                      style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: context.tFg(kInk)),
                     ),
                     Text(
                       trip.type.isNotEmpty ? trip.type : 'Visa Application',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.ffs(11), color: kMuted),
+                      style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kMuted)),
                     ),
                   ],
                 ),
@@ -186,13 +187,13 @@ class VisaBookingDetailsScreen extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-            child: const Divider(height: 1, color: Color(0xFFF0F1F4)),
+            child:  Divider(height: 1, color: context.tLine(Color(0xFFF0F1F4))),
           ),
           IntrinsicHeight(
             child: Row(
               children: [
                 Expanded(child: TripStat(icon: Icons.public_rounded, label: 'Destination', value: trip.destination.isEmpty ? '—' : trip.destination)),
-                const VerticalDivider(width: 12, color: kLine),
+                VerticalDivider(width: 12, color: context.tLine(kLine)),
                 Expanded(child: TripStat(icon: Icons.groups_rounded, label: 'Applicants', value: trip.applicantCount)),
               ],
             ),
@@ -206,9 +207,9 @@ class VisaBookingDetailsScreen extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.fx(10)),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.06),
+        color: context.tBg(color.withValues(alpha: 0.06)),
         borderRadius: BorderRadius.circular(context.fx(10)),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
+        border: Border.all(color: context.tLine(color.withValues(alpha: 0.2))),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,7 +217,7 @@ class VisaBookingDetailsScreen extends StatelessWidget {
           Text(title,
               style: TextStyle(
                   fontSize: context.ffs(8),
-                  color: kMuted,
+                  color: context.tFg(kMuted),
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.8)),
           SizedBox(height: context.fx(4)),
@@ -224,7 +225,7 @@ class VisaBookingDetailsScreen extends StatelessWidget {
               style: TextStyle(
                   fontSize: context.ffs(14),
                   fontWeight: FontWeight.w700,
-                  color: color)),
+                  color: context.tFg(color))),
         ],
       ),
     );
@@ -234,7 +235,7 @@ class VisaBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Traveller Details',
       icon: Icons.groups_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       child: Column(
         children: [
           tripKv(context, 'Applicants', trip.applicantCount),
@@ -253,7 +254,7 @@ class VisaBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Fare Details',
       icon: Icons.description_rounded,
-      iconColor: kOrange,
+      iconColor: context.tFg(kOrange),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -262,16 +263,16 @@ class VisaBookingDetailsScreen extends StatelessWidget {
               children: [
                 tripKv(context, 'Visa Fee', formatMoney(total, cur), muted: true),
                 tripKv(context, 'Tax', 'Included', muted: true),
-                Divider(height: context.fx(20), color: kLine),
+                Divider(height: context.fx(20), color: context.tLine(kLine)),
                 Row(
                   children: [
                     Expanded(
                       child: Text('Total Paid',
-                          style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: kInk)),
+                          style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: context.tFg(kInk))),
                     ),
                     Text(
                       formatMoney(total, cur),
-                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: AppColors.AppBlue),
+                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: context.tFg(AppColors.AppBlue)),
                     ),
                   ],
                 ),
@@ -299,7 +300,7 @@ class VisaBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Booking Information',
       icon: Icons.receipt_long_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       compact: true,
       child: Column(
         children: [
@@ -319,14 +320,14 @@ class VisaBookingDetailsScreen extends StatelessWidget {
     return TripSection(
       title: 'Important Info',
       icon: Icons.info_rounded,
-      iconColor: const Color(0xFF6B6B6B),
+      iconColor: context.tFg(Color(0xFF6B6B6B)),
       compact: true,
       child: Text(
         'Processing times may vary based on destination country.\n'
         'Ensure all documents submitted are valid and up to date.\n'
         'Carry printed copies of your visa approval for travel.\n'
         'Check destination entry requirements before departure.',
-        style: TextStyle(fontSize: context.ffs(11), height: 1.45, color: const Color(0xFF4B5563)),
+        style: TextStyle(fontSize: context.ffs(11), height: 1.45, color: context.tFg(Color(0xFF4B5563))),
       ),
     );
   }

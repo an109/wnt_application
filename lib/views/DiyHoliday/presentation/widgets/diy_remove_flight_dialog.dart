@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'diy_common.dart';
@@ -71,7 +73,7 @@ class _RemoveDialog extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
+          GlassCard(borderRadius: BorderRadius.circular(context.r(28)), child: Container(
             padding: EdgeInsets.fromLTRB(
               context.w(18),
               context.h(28),
@@ -79,7 +81,7 @@ class _RemoveDialog extends StatelessWidget {
               context.h(28),
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               borderRadius: BorderRadius.circular(context.r(28)),
             ),
             child: Column(
@@ -90,10 +92,10 @@ class _RemoveDialog extends StatelessWidget {
                   height: context.w(50),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF8FD3F4), Color(0xFF00A1E4)],
+                      colors: [context.tBg(Color(0xFF8FD3F4)), context.tBg(Color(0xFF00A1E4))],
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -106,7 +108,7 @@ class _RemoveDialog extends StatelessWidget {
                   alignment: Alignment.center,
                   child: Transform.rotate(
                     angle: icon == Icons.flight_rounded ? 0.785 : 0,
-                    child: Icon(icon, size: context.w(26), color: Colors.white),
+                    child: Icon(icon, size: context.w(26), color: context.tFg(Colors.white)),
                   ),
                 ),
                 SizedBox(height: context.h(16)),
@@ -116,7 +118,7 @@ class _RemoveDialog extends StatelessWidget {
                   style: TextStyle(
                     fontSize: context.fs(18),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                     height: 1.25,
                   ),
                 ),
@@ -126,7 +128,7 @@ class _RemoveDialog extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: context.fs(12),
-                    color: DiyTripStyle.grey,
+                    color: context.tFg(DiyTripStyle.grey),
                     height: 1.4,
                   ),
                 ),
@@ -139,7 +141,7 @@ class _RemoveDialog extends StatelessWidget {
                         child: OutlinedButton(
                           onPressed: () => Navigator.of(context).pop(false),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: DiyTripStyle.border),
+                            side: BorderSide(color: context.tLine(DiyTripStyle.border)),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
                                 context.r(10),
@@ -151,7 +153,7 @@ class _RemoveDialog extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(14),
                               fontWeight: FontWeight.w600,
-                              color: DiyTripStyle.grey,
+                              color: context.tFg(DiyTripStyle.grey),
                             ),
                           ),
                         ),
@@ -164,7 +166,7 @@ class _RemoveDialog extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: () => Navigator.of(context).pop(true),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: DiyTripStyle.orange,
+                            backgroundColor: context.tBg(DiyTripStyle.orange),
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
@@ -177,7 +179,7 @@ class _RemoveDialog extends StatelessWidget {
                             style: TextStyle(
                               fontSize: context.fs(14),
                               fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                             ),
                           ),
                         ),
@@ -187,7 +189,7 @@ class _RemoveDialog extends StatelessWidget {
                 ),
               ],
             ),
-          ),
+          )),
           Positioned(
             right: context.w(14),
             top: -context.w(46),
@@ -196,15 +198,15 @@ class _RemoveDialog extends StatelessWidget {
               child: Container(
                 width: context.w(36),
                 height: context.w(36),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.tBg(Colors.white),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
+                child: GlassClose(child: Icon(
                   Icons.close_rounded,
                   size: context.w(20),
-                  color: Colors.black,
-                ),
+                  color: context.tFg(Colors.black),
+                )),
               ),
             ),
           ),

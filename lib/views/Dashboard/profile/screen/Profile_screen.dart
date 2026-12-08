@@ -20,6 +20,7 @@ import '../../../../UI_helper/responsive_layout.dart';
 import '../section/edit_profile_screen.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -286,7 +287,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         body: SafeArea(
           child: Column(
             children: [
@@ -300,7 +301,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     : RefreshIndicator(
                         onRefresh: _refreshProfile,
                         color: AppColors.AppBlue,
-                        backgroundColor: Colors.white,
+                        backgroundColor: context.tBg(Colors.white),
                         child: ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
                           padding: gutter.copyWith(
@@ -345,11 +346,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             AccountSectionCard(
                               title: 'Delete Account',
                               icon: Icons.delete_rounded,
-                              iconColor: const Color(0xFFE5484D),
+                              iconColor: context.tFg(Color(0xFFE5484D)),
                               trailing: Icon(
                                 Icons.chevron_right_rounded,
                                 size: context.fx(22),
-                                color: kAccountMuted,
+                                color: context.tFg(kAccountMuted),
                               ),
                               onTap: () => Navigator.push(
                                 context,
@@ -392,14 +393,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return AccountSectionCard(
       title: 'Personal Information',
       icon: Icons.person_rounded,
-      iconColor: kAccountOrange,
+      iconColor: context.tFg(kAccountOrange),
       trailing: Semantics(
         button: true,
         label: 'Edit profile',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _openEditProfile,
-          child: Icon(Icons.edit_square, size: context.fx(20), color: AppColors.AppBlue),
+          child: Icon(Icons.edit_square, size: context.fx(20), color: context.tFg(AppColors.AppBlue)),
         ),
       ),
       child: Column(
@@ -447,7 +448,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           AccountDisplayField(
             label: 'PASSWORD',
             value: '••••••••••',
-            suffix: Icon(Icons.visibility_off_outlined, size: context.fx(18), color: kAccountMuted),
+            suffix: Icon(Icons.visibility_off_outlined, size: context.fx(18), color: context.tFg(kAccountMuted)),
           ),
         ],
       ),
@@ -483,7 +484,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return AccountSectionCard(
       title: 'Add Travellers',
       icon: Icons.groups_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -493,7 +494,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               padding: EdgeInsets.only(bottom: context.fx(12)),
               child: Text(
                 'No travellers saved yet. Add the people you travel with to book faster.',
-                style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted),
+                style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kAccountMuted)),
               ),
             ),
           SizedBox(height: context.fx(8)),
@@ -509,8 +510,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final summary = _travellerSummary(t);
     return Container(
       padding: EdgeInsets.symmetric(vertical: context.fx(10)),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: kAccountLine)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.tLine(kAccountLine))),
       ),
       child: Row(
         children: [
@@ -525,7 +526,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   style: TextStyle(
                     fontSize: context.ffs(13),
                     fontWeight: FontWeight.w500,
-                    color: kAccountInk,
+                    color: context.tFg(kAccountInk),
                   ),
                 ),
                 if (summary.isNotEmpty)
@@ -533,14 +534,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     summary,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: context.ffs(11), color: kAccountMuted),
+                    style: TextStyle(fontSize: context.ffs(11), color: context.tFg(kAccountMuted)),
                   ),
               ],
             ),
           ),
           PopupMenuButton<String>(
             tooltip: 'Traveller options',
-            icon: Icon(Icons.edit_square, size: context.fx(20), color: AppColors.AppBlue),
+            icon: Icon(Icons.edit_square, size: context.fx(20), color: context.tFg(AppColors.AppBlue)),
             onSelected: (value) {
               if (value == 'remove') {
                 setState(() => _travellers.removeAt(index));
@@ -564,27 +565,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
         onTap: _openAddTraveller,
         child: CustomPaint(
           painter: _DashedBorderPainter(
-            color: const Color(0xFFBFE3F7),
+            color: context.tLine(const Color(0xFFBFE3F7)),
             radius: context.fx(12),
           ),
           child: Container(
             height: context.fx(52),
             decoration: BoxDecoration(
-              color: const Color(0xFFF6FBFF),
+              color: context.tBg(Color(0xFFF6FBFF)),
               borderRadius: BorderRadius.circular(context.fx(12)),
             ),
             alignment: Alignment.center,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.add_circle_rounded, size: context.fx(20), color: AppColors.AppBlue),
+                Icon(Icons.add_circle_rounded, size: context.fx(20), color: context.tFg(AppColors.AppBlue)),
                 SizedBox(width: context.fx(8)),
                 Text(
                   'Add New Adult',
                   style: TextStyle(
                     fontSize: context.ffs(14),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.AppBlue,
+                    color: context.tFg(AppColors.AppBlue),
                   ),
                 ),
               ],

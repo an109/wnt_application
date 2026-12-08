@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 
 class BalanceCard extends StatelessWidget {
@@ -25,7 +26,7 @@ class BalanceCard extends StatelessWidget {
       padding: EdgeInsets.all(context.gapLarge),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.blue.shade700, Colors.blue.shade900],
+          colors: [context.tBg(Colors.blue.shade700), context.tBg(Colors.blue.shade900)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -44,17 +45,17 @@ class BalanceCard extends StatelessWidget {
           Text(
             'Available Balance',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.9),
+              color: context.tFg(Colors.white.withOpacity(0.9)),
               fontSize: context.bodyLarge,
             ),
           ),
           SizedBox(height: context.gapSmall),
 
           if (isLoading)
-            const SizedBox(
+            SizedBox(
               height: 40,
               child: CircularProgressIndicator(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 strokeWidth: 3,
               ),
             )
@@ -65,7 +66,7 @@ class BalanceCard extends StatelessWidget {
                 Text(
                   'Error Loading Balance',
                   style: TextStyle(
-                    color: Colors.red.shade300,
+                    color: context.tFg(Colors.red.shade300),
                     fontSize: context.headlineMedium,
                     fontWeight: FontWeight.bold,
                   ),
@@ -74,7 +75,7 @@ class BalanceCard extends StatelessWidget {
                 Text(
                   errorMessage!,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
+                    color: context.tFg(Colors.white.withOpacity(0.9)),
                     fontSize: context.bodySmall,
                   ),
                 ),
@@ -85,7 +86,7 @@ class BalanceCard extends StatelessWidget {
               '${balance.toStringAsFixed(2)}',
               // '$currency ${balance.toStringAsFixed(2)}',
               style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontSize: context.headlineLarge,
                 fontWeight: FontWeight.bold,
               ),
@@ -101,14 +102,14 @@ class BalanceCard extends StatelessWidget {
                   vertical: context.gapSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: context.tBg(Colors.white.withOpacity(0.2)),
                   borderRadius: BorderRadius.circular(context.borderRadiusSmall),
                 ),
                 child: Text(
                   'Total Earnings: ${totalEarnings.toStringAsFixed(2)}',
                   // 'Total Earnings: $currency ${totalEarnings.toStringAsFixed(2)}',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.tFg(Colors.white),
                     fontSize: context.bodySmall,
                   ),
                 ),
@@ -124,8 +125,8 @@ class BalanceCard extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: onRecharge,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.blue.shade900,
+                  backgroundColor: context.tBg(Colors.white),
+                  foregroundColor: context.tFg(Colors.blue.shade900),
                   padding: EdgeInsets.symmetric(vertical: context.gapMedium),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(context.borderRadiusMedium),

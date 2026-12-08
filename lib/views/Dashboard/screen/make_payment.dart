@@ -5,6 +5,7 @@ import 'package:wander_nova/common_widgets/country_flag_image.dart';
 import '../../../common_widgets/logo.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class MakePaymentScreen extends StatefulWidget {
   const MakePaymentScreen({super.key});
 
@@ -34,7 +35,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         elevation: 0,
         title: const WanderNovaLogo(scaleFactor: 0.6),
         actions: [
@@ -66,20 +67,20 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                     child: Text(
                       'Home',
                       style: TextStyle(
-                        color: Colors.grey,
+                        color: context.tFg(Colors.grey),
                         fontSize: context.bodyMedium,
                       ),
                     ),
                   ),
-                  const Icon(
+                   Icon(
                     Icons.chevron_right,
                     size: 16,
-                    color: Colors.grey,
+                    color: context.tFg(Colors.grey),
                   ),
                   Text(
                     'Make Payment',
                     style: TextStyle(
-                      color: Colors.blue,
+                      color: context.tFg(Colors.blue),
                       fontSize: context.bodyMedium,
                       fontWeight: FontWeight.w500,
                     ),
@@ -131,7 +132,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -170,7 +171,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -214,15 +215,15 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                     fillColor: Colors.grey[50],
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.grey[300]!),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.grey[300]!),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Colors.blue, width: 2),
+                      borderSide:  BorderSide(color: context.tLine(Colors.blue), width: 2),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -266,15 +267,15 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                           fillColor: Colors.grey[50],
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Colors.blue, width: 2),
+                            borderSide:  BorderSide(color: context.tLine(Colors.blue), width: 2),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -299,15 +300,15 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                           fillColor: Colors.grey[50],
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
+                            borderSide: BorderSide(color: context.tLine(Colors.grey[300]!)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(color: Colors.blue, width: 2),
+                            borderSide:  BorderSide(color: context.tLine(Colors.blue), width: 2),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -330,7 +331,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -386,7 +387,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                     topLeft: Radius.circular(8),
                     bottomLeft: Radius.circular(8),
                   ),
-                  border: Border.all(color: Colors.grey[300]!),
+                  border: Border.all(color: context.tLine(Colors.grey[300]!)),
                 ),
                 child: Row(
                   children: [
@@ -418,15 +419,15 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                     fillColor: Colors.grey[50],
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: Colors.grey),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey)),
                     ),
                     enabledBorder:  OutlineInputBorder(
                       borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: Colors.grey),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey)),
                     ),
-                    focusedBorder: const OutlineInputBorder(
+                    focusedBorder:  OutlineInputBorder(
                       borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: Colors.blue, width: 2),
+                      borderSide: BorderSide(color: context.tLine(Colors.blue), width: 2),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -447,21 +448,21 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                         topRight: Radius.circular(8),
                         bottomRight: Radius.circular(8),
                       ),
-                      borderSide: BorderSide(color: Colors.grey),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey)),
                     ),
                     enabledBorder:  OutlineInputBorder(
                       borderRadius: BorderRadius.only(
                         topRight: Radius.circular(8),
                         bottomRight: Radius.circular(8),
                       ),
-                      borderSide: BorderSide(color: Colors.grey),
+                      borderSide: BorderSide(color: context.tLine(Colors.grey)),
                     ),
-                    focusedBorder: const OutlineInputBorder(
+                    focusedBorder:  OutlineInputBorder(
                       borderRadius: BorderRadius.only(
                         topRight: Radius.circular(8),
                         bottomRight: Radius.circular(8),
                       ),
-                      borderSide: BorderSide(color: Colors.blue, width: 2),
+                      borderSide: BorderSide(color: context.tLine(Colors.blue), width: 2),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -481,7 +482,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -542,11 +543,11 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                         'https://www.ccavenue.com/images/ccavenue-logo.png',
                         height: 30,
                         errorBuilder: (context, error, stackTrace) {
-                          return const Text(
+                          return  Text(
                             'CCAvenue',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.blue,
+                              color: context.tFg(Colors.blue),
                             ),
                           );
                         },
@@ -580,7 +581,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                     'Accepted payment methods',
                     style: TextStyle(
                       fontSize: context.bodySmall,
-                      color: Colors.grey,
+                      color: context.tFg(Colors.grey),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -600,7 +601,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                     decoration: BoxDecoration(
                       color: Colors.green[50],
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: Colors.green[200]!),
+                      border: Border.all(color: context.tLine(Colors.green[200]!)),
                     ),
                     child: Row(
                       children: [
@@ -742,9 +743,9 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.grey[300]!),
+        border: Border.all(color: context.tLine(Colors.grey[300]!)),
       ),
       child: Text(
         label,
@@ -760,7 +761,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -809,7 +810,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
                 style: TextStyle(
                   fontSize: context.bodyLarge,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: context.tFg(Colors.white),
                   letterSpacing: 1.2,
                 ),
               ),
@@ -824,7 +825,7 @@ class _MakePaymentScreenState extends State<MakePaymentScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(

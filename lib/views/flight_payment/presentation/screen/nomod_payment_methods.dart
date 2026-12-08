@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/core/services/payment_gateway_service.dart';
@@ -168,15 +170,15 @@ class _NomodMethodTile extends StatelessWidget {
 
     return GestureDetector(
       onTap: processing ? null : onTap,
-      child: Container(
+      child: GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: context.w(14),
           vertical: context.h(14),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(context.r(12)),
-          border: Border.all(color: const Color(0xFFE6E8EC)),
+          border: Border.all(color: context.tLine(const Color(0xFFE6E8EC))),
         ),
         child: Row(
           children: [
@@ -191,7 +193,7 @@ class _NomodMethodTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF0F172A),
+                      color: context.tFg(const Color(0xFF0F172A)),
                     ),
                   ),
                   SizedBox(height: context.h(2)),
@@ -199,7 +201,7 @@ class _NomodMethodTile extends StatelessWidget {
                     PaymentGatewayService.nomodMethodSubtitle(method),
                     style: TextStyle(
                       fontSize: context.fs(12),
-                      color: AppColors.subhead,
+                      color: context.tFg(AppColors.subhead),
                     ),
                   ),
                 ],
@@ -208,11 +210,11 @@ class _NomodMethodTile extends StatelessWidget {
             Icon(
               Icons.chevron_right_rounded,
               size: context.w(20),
-              color: AppColors.subhead,
+              color: context.tFg(AppColors.subhead),
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

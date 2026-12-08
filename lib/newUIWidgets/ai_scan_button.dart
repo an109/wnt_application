@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 /// Circular white "AI scan" button for the home bottom nav (Figma "scan").
 ///
 /// 61.5 x 70 frame, a 53 x 53 white circle at the top (4px white border,
@@ -30,9 +31,9 @@ class AiScanButton extends StatelessWidget {
         // padding: EdgeInsets.all(context.fx(8)),
         padding: EdgeInsets.all(context.fx(AiScanIcon.useRoboGif ? 2 : 8)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.tBg(Colors.white),
           borderRadius: BorderRadius.circular(100),
-          border: Border.all(color: Colors.white, width: context.fx(4)),
+          border: Border.all(color: context.tLine(Colors.white), width: context.fx(4)),
         ),
         child: OverflowBox(
           // 53 - 2*4 border - 2*8 padding leaves 29; the 37px icon box

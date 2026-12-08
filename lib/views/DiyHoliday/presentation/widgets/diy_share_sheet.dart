@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -16,7 +17,7 @@ import 'diy_trip_day_card.dart';
 Future<void> showDiyShareSheet(BuildContext context, {required String text}) {
   return showModalBottomSheet<void>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: context.tBg(Colors.white),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
     ),
@@ -80,7 +81,7 @@ class _ShareSheet extends StatelessWidget {
       ),
       (
         'More',
-        Icon(Icons.more_horiz_rounded, size: iconSize, color: Colors.white),
+        Icon(Icons.more_horiz_rounded, size: iconSize, color: context.tFg(Colors.white)),
         DiyTripStyle.grey,
         () => _system(context),
       ),
@@ -103,7 +104,7 @@ class _ShareSheet extends StatelessWidget {
                 width: context.w(48),
                 height: context.h(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD9DDE4),
+                  color: context.tBg(const Color(0xFFD9DDE4)),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -114,7 +115,7 @@ class _ShareSheet extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(17),
                 fontWeight: FontWeight.w700,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
             SizedBox(height: context.h(18)),
@@ -123,7 +124,7 @@ class _ShareSheet extends StatelessWidget {
               style: TextStyle(
                 fontSize: context.fs(10),
                 fontWeight: FontWeight.w600,
-                color: DiyTripStyle.grey,
+                color: context.tFg(DiyTripStyle.grey),
               ),
             ),
             SizedBox(height: context.h(12)),
@@ -141,7 +142,7 @@ class _ShareSheet extends StatelessWidget {
                           width: context.w(44),
                           height: context.w(44),
                           decoration: BoxDecoration(
-                            color: color,
+                            color: context.tBg(color),
                             shape: BoxShape.circle,
                           ),
                           alignment: Alignment.center,
@@ -152,7 +153,7 @@ class _ShareSheet extends StatelessWidget {
                           label,
                           style: TextStyle(
                             fontSize: context.fs(10),
-                            color: DiyTokens.navy,
+                            color: context.tFg(DiyTokens.navy),
                           ),
                         ),
                       ],

@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
 import '../../../../core/services/pdf_generator.dart';
@@ -13,6 +14,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class FlightBookingDetailsScreen extends StatefulWidget {
   final FlightBookEntity booking;
 
@@ -31,7 +33,7 @@ class _FlightBookingDetailsScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightBg,
+      backgroundColor: context.tPage(AppColors.lightBg),
       appBar: _buildAppBar(context),
       body: Column(
         children: [
@@ -55,10 +57,10 @@ class _FlightBookingDetailsScreenState
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.primary,
+      backgroundColor: context.tPage(AppColors.primary),
       elevation: 0,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+        icon:  Icon(Icons.arrow_back_ios_new_rounded, color: context.tFg(Colors.white)),
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(
@@ -66,7 +68,7 @@ class _FlightBookingDetailsScreenState
         style: TextStyle(
           fontSize: context.fs(18),
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: context.tFg(Colors.white),
           letterSpacing: 0.5,
         ),
       ),
@@ -75,7 +77,7 @@ class _FlightBookingDetailsScreenState
         Container(
           margin: EdgeInsets.only(right: context.w(8)),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
+            color: context.tBg(Colors.white.withOpacity(0.2)),
             borderRadius: BorderRadius.circular(context.r(8)),
           ),
           child: IconButton(
@@ -83,12 +85,12 @@ class _FlightBookingDetailsScreenState
                 ? SizedBox(
               width: context.w(20),
               height: context.w(20),
-              child: const CircularProgressIndicator(
-                color: Colors.white,
+              child: CircularProgressIndicator(
+                color: context.tFg(Colors.white),
                 strokeWidth: 2,
               ),
             )
-                : const Icon(Icons.download_rounded, color: Colors.white),
+                :  Icon(Icons.download_rounded, color: context.tFg(Colors.white)),
             onPressed: _isDownloading ? null : _handleDownload,
           ),
         ),
@@ -156,11 +158,11 @@ class _FlightBookingDetailsScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(children: [
-            SizedBox(width: context.w(20), height: context.w(20), child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2)),
+            SizedBox(width: context.w(20), height: context.w(20), child: CircularProgressIndicator(color: context.tFg(Colors.white), strokeWidth: 2)),
             SizedBox(width: context.w(12)),
             const Text('Generating PDF...'),
           ]),
-          backgroundColor: AppColors.primary,
+          backgroundColor: context.tBg(AppColors.primary),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 5),
         ),
@@ -186,7 +188,7 @@ class _FlightBookingDetailsScreenState
     } catch (e) {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Download failed: $e'), backgroundColor: Colors.red, behavior: SnackBarBehavior.floating),
+        SnackBar(content: Text('Download failed: $e'), backgroundColor: context.tBg(Colors.red), behavior: SnackBarBehavior.floating),
       );
     } finally {
       setState(() => _isDownloading = false);
@@ -211,12 +213,12 @@ class _FlightBookingDetailsScreenState
                   height: context.w(70),
                   width: context.w(70),
                   decoration: BoxDecoration(
-                    color: Colors.green.withOpacity(0.1),
+                    color: context.tBg(Colors.green.withOpacity(0.1)),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.check_circle_rounded,
-                    color: Colors.green,
+                    color: context.tFg(Colors.green),
                     size: context.w(42),
                   ),
                 ),
@@ -234,7 +236,7 @@ class _FlightBookingDetailsScreenState
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: context.fs(14),
-                    color: AppColors.textSecondary,
+                    color: context.tFg(AppColors.textSecondary),
                   ),
                 ),
                 SizedBox(height: context.h(24)),
@@ -266,14 +268,14 @@ class _FlightBookingDetailsScreenState
                         icon: Icon(
                           Icons.share,
                           size: context.w(18),
-                          color: Colors.white,
+                          color: context.tFg(Colors.white),
                         ),
-                        label: const Text(
+                        label:  Text(
                           'Share',
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: context.tFg(Colors.white)),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
+                          backgroundColor: context.tBg(AppColors.primary),
                           padding: EdgeInsets.symmetric(vertical: context.h(12)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(context.r(10)),
@@ -297,11 +299,10 @@ class _FlightBookingDetailsScreenState
   }
 
   Widget _buildToggleBar(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(6)),
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(10)), margin: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(6)), child: Container(
       padding: EdgeInsets.all(context.w(3)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(10)),
         boxShadow: [
           BoxShadow(
@@ -319,7 +320,7 @@ class _FlightBookingDetailsScreenState
               'invoice', 'Invoice', Icons.receipt_long_rounded, context),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildToggleOption(
@@ -332,8 +333,8 @@ class _FlightBookingDetailsScreenState
           padding: EdgeInsets.symmetric(vertical: context.h(8)),
           decoration: BoxDecoration(
             gradient: isSelected
-                ? const LinearGradient(
-              colors: [AppColors.primary, Color(0xFF0077CC)],
+                ?  LinearGradient(
+              colors: [context.tBg(AppColors.primary), context.tBg(Color(0xFF0077CC))],
             )
                 : null,
             borderRadius: BorderRadius.circular(context.r(8)),
@@ -345,7 +346,7 @@ class _FlightBookingDetailsScreenState
               Icon(
                 icon,
                 size: context.w(16),
-                color: isSelected ? Colors.white : AppColors.textSecondary,
+                color: context.tFg(isSelected ? Colors.white : AppColors.textSecondary),
               ),
               SizedBox(width: context.w(6)),
               Text(
@@ -353,7 +354,7 @@ class _FlightBookingDetailsScreenState
                 style: TextStyle(
                   fontSize: context.fs(13),
                   fontWeight: FontWeight.w600,
-                  color: isSelected ? Colors.white : AppColors.textSecondary,
+                  color: context.tFg(isSelected ? Colors.white : AppColors.textSecondary),
                 ),
               ),
             ],

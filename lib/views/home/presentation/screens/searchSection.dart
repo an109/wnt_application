@@ -7,6 +7,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../../../common_widgets/voice_listening_overlay.dart';
 import '../../../TrishaAI/presentation/screen/trisha_chat_screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class SlidingSearchSection extends StatefulWidget {
   final bool isVisible;
   final VoidCallback? onHide;
@@ -218,8 +219,8 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFFE3EFFF),
-                    Colors.white,
+                    context.tBg(Color(0xFFE3EFFF)),
+                    context.tBg(Colors.white),
                   ],
                 ),
                 // borderRadius: BorderRadius.zero,
@@ -238,7 +239,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                       height: context.h(44),
                       padding: EdgeInsets.symmetric(horizontal: context.w(16)),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.tBg(Colors.white),
                         borderRadius: BorderRadius.circular(context.r(50)),
                       ),
                       child: Row(
@@ -260,7 +261,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                               decoration: InputDecoration(
                                 hintText: 'Search places',
                                 hintStyle: TextStyle(
-                                  color: Colors.grey,
+                                  color: context.tFg(Colors.grey),
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -334,9 +335,9 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(24)),
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         border: Border.all(
-          color: Colors.grey.shade200,
+          color: context.tLine(Colors.grey.shade200),
           width: 0.1,
         ),
         boxShadow: [
@@ -355,7 +356,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
             style: TextStyle(
               fontSize: context.fs(10),
               fontWeight: FontWeight.w600,
-              color: AppColors.grey,
+              color: context.tFg(AppColors.grey),
               letterSpacing: 1.0,
             ),
           ),
@@ -403,9 +404,9 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(24)),
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         border: Border.all(
-          color: Colors.grey.shade200,
+          color: context.tLine(Colors.grey.shade200),
           width: 0.1,
         ),
       ),
@@ -488,7 +489,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                       Icon(
                         categoryIcon,
                         size: context.w(14),
-                        color: AppColors.AppBlue,
+                        color: context.tFg(AppColors.AppBlue),
                       ),
                       SizedBox(width: context.w(5)),
                       Text(
@@ -496,7 +497,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: AppColors.AppBlue,
+                          color: context.tFg(AppColors.AppBlue),
                           letterSpacing: 0.5,
                         ),
                       ),

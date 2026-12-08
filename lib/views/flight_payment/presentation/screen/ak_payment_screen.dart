@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:wander_nova/views/ReferCode/presentation/widget/reward_tick.dart';
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 // Standard Checkout (razorpay_flutter) is retired for this screen in favour
 // of Razorpay Custom Checkout below — kept commented, not deleted, per the
 // migration notes.
@@ -568,7 +570,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
 
     final result = await showModalBottomSheet<bool>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(context.r(20))),
@@ -590,7 +592,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   width: context.w(40),
                   height: context.h(4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE2E7F0),
+                    color: context.tBg(const Color(0xFFE2E7F0)),
                     borderRadius: BorderRadius.circular(context.r(99)),
                   ),
                 ),
@@ -599,7 +601,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               Text(
                 'Confirm wallet payment',
                 style: TextStyle(
-                  color: _ink,
+                  color: context.tFg(_ink),
                   fontSize: context.fs(18),
                   fontWeight: FontWeight.w800,
                 ),
@@ -608,7 +610,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               Text(
                 _routeLabel,
                 style: TextStyle(
-                  color: AppColors.subhead,
+                  color: context.tFg(AppColors.subhead),
                   fontSize: context.fs(12),
                 ),
               ),
@@ -624,7 +626,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   context, 'Wallet balance', _displayAmount(balance)),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: context.h(10)),
-                child: const Divider(height: 1, color: Color(0xFFE6E8EC)),
+                child: Divider(height: 1, color: context.tLine(Color(0xFFE6E8EC))),
               ),
               ValueListenableBuilder<bool>(
                 valueListenable: _useReward,
@@ -642,7 +644,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                       child: OutlinedButton(
                         onPressed: () => Navigator.of(sheetContext).pop(false),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Color(0xFFE2E7F0)),
+                          side: BorderSide(color: context.tLine(Color(0xFFE2E7F0))),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(context.r(12)),
                           ),
@@ -650,7 +652,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                         child: Text(
                           'CANCEL',
                           style: TextStyle(
-                            color: _ink,
+                            color: context.tFg(_ink),
                             fontSize: context.fs(13),
                             fontWeight: FontWeight.w700,
                           ),
@@ -665,7 +667,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                       child: ElevatedButton(
                         onPressed: () => Navigator.of(sheetContext).pop(true),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.OrangeColor,
+                          backgroundColor: context.tBg(AppColors.OrangeColor),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(context.r(12)),
@@ -676,7 +678,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                           child: Text(
                             'PAY ${_displayAmount(_chargeableInInr)}',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: context.tFg(Colors.white),
                               fontSize: context.fs(13),
                               fontWeight: FontWeight.w700,
                             ),
@@ -703,7 +705,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
           child: Text(
             label,
             style: TextStyle(
-              color: emphasise ? _ink : AppColors.subhead,
+              color: context.tFg(emphasise ? _ink : AppColors.subhead),
               fontSize: context.fs(13),
               fontWeight: emphasise ? FontWeight.w600 : FontWeight.w500,
             ),
@@ -712,7 +714,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
         Text(
           amount,
           style: TextStyle(
-            color: _ink,
+            color: context.tFg(_ink),
             fontSize: context.fs(emphasise ? 17 : 13),
             fontWeight: emphasise ? FontWeight.w800 : FontWeight.w600,
           ),
@@ -1243,7 +1245,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(apiMsg),
-                  backgroundColor: Colors.red,
+                  backgroundColor: context.tBg(Colors.red),
                 ),
               );
             }
@@ -1491,7 +1493,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tBg(Colors.white),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.r(16)),
         ),
@@ -1500,7 +1502,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
           style: TextStyle(
             fontSize: context.fs(18),
             fontWeight: FontWeight.w800,
-            color: _ink,
+            color: context.tFg(_ink),
           ),
         ),
         content: Text(
@@ -1511,7 +1513,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
           style: TextStyle(
             fontSize: context.fs(13),
             height: 1.45,
-            color: _muted,
+            color: context.tFg(_muted),
           ),
         ),
         actionsPadding: EdgeInsets.fromLTRB(
@@ -1522,7 +1524,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             child: Text(
               'STAY & PAY',
               style: TextStyle(
-                color: _ink,
+                color: context.tFg(_ink),
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w700,
               ),
@@ -1531,7 +1533,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
           ElevatedButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xffB42318),
+              backgroundColor: context.tBg(const Color(0xffB42318)),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(context.r(10)),
@@ -1540,7 +1542,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             child: Text(
               'LEAVE',
               style: TextStyle(
-                color: Colors.white,
+                color: context.tFg(Colors.white),
                 fontSize: context.fs(13),
                 fontWeight: FontWeight.w700,
               ),
@@ -1572,12 +1574,12 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
         if (!didPop) _handleBack();
       },
       child: Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: SafeArea(
         child: Column(
           children: [
             _header(context),
-            Divider(height: 1, color: _stroke),
+            Divider(height: 1, color: context.tLine(_stroke)),
             Expanded(
               // While the booking is being confirmed the loader owns the
               // page, so it sits centred in the space under Total Due
@@ -1624,7 +1626,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                           tileId: 'wallet',
                           method: 'wallet',
                           icon: Icons.account_balance_wallet_rounded,
-                          iconColor: const Color(0xFF16A34A),
+                          iconColor: context.tFg(const Color(0xFF16A34A)),
                           iconBg: const Color(0xFFECFDF5),
                           title: 'My Wallet',
                           subtitle: 'Pay using your wallet balance',
@@ -1755,7 +1757,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               'assets/NewIcons/arrowBack.png',
               width: context.w(15),
               height: context.h(15),
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(width: context.w(15)),
@@ -1765,14 +1767,14 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(20),
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: context.tFg(Colors.black),
               ),
             ),
           ),
           Icon(
             Icons.timer,
             size: context.w(16),
-            color: _expired ? const Color(0xffB42318) : _pri,
+            color: context.tFg(_expired ? const Color(0xffB42318) : _pri),
           ),
           SizedBox(width: context.w(4)),
           Text(
@@ -1781,7 +1783,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             style: TextStyle(
               fontSize: context.fs(14),
               fontWeight: FontWeight.w600,
-              color: _expired ? const Color(0xffB42318) : _pri,
+              color: context.tFg(_expired ? const Color(0xffB42318) : _pri),
             ),
           ),
         ],
@@ -1817,7 +1819,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   style: TextStyle(
                     fontSize: context.fs(22),
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: context.tFg(Colors.black),
                   ),
                 ),
                 SizedBox(height: context.h(2)),
@@ -1825,14 +1827,14 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   _routeLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(13), color: _muted),
+                  style: TextStyle(fontSize: context.fs(13), color: context.tFg(_muted)),
                 ),
                 // UAE already shows AED above, so no "≈ … · charged in INR" line.
                 if (!PaymentGatewayService.isNomod &&
                     context.moneyHint(_chargeableInInr).isNotEmpty)
                   Text(
                     '${context.moneyHint(_chargeableInInr)} · charged in INR',
-                    style: TextStyle(fontSize: context.fs(12), color: _muted),
+                    style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
                   ),
                 if (_activeBankOffer != null)
                   Padding(
@@ -1842,7 +1844,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                       style: TextStyle(
                         fontSize: context.fs(12),
                         fontWeight: FontWeight.w600,
-                        color: _offer,
+                        color: context.tFg(_offer),
                       ),
                     ),
                   ),
@@ -1855,11 +1857,11 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             style: TextStyle(
               fontSize: context.fs(22),
               fontWeight: FontWeight.w800,
-              color: Colors.black,
+              color: context.tFg(Colors.black),
             ),
           ),
           SizedBox(width: context.w(4)),
-          Icon(Icons.keyboard_arrow_down_rounded, size: context.w(22), color: _pri),
+          Icon(Icons.keyboard_arrow_down_rounded, size: context.w(22), color: context.tFg(_pri)),
         ],
       ),
     );
@@ -1951,7 +1953,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                                   'assets/NewIcons/arrowBack.png',
                                   width: context.w(15),
                                   height: context.h(15),
-                                  color: Colors.black,
+                                  color: context.tFg(Colors.black),
                                 ),
                               ),
                               SizedBox(width: context.w(15)),
@@ -1961,14 +1963,14 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(20),
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.black,
+                                    color: context.tFg(Colors.black),
                                   ),
                                 ),
                               ),
                               Icon(
                                 Icons.timer,
                                 size: context.w(16),
-                                color: _expired ? const Color(0xffB42318) : _pri,
+                                color: context.tFg(_expired ? const Color(0xffB42318) : _pri),
                               ),
                               SizedBox(width: context.w(4)),
                               Text(
@@ -1976,7 +1978,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w600,
-                                  color: _expired ? const Color(0xffB42318) : _pri,
+                                  color: context.tFg(_expired ? const Color(0xffB42318) : _pri),
                                 ),
                               ),
                             ],
@@ -1990,7 +1992,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                                   style: TextStyle(
                                     fontSize: context.fs(22),
                                     fontWeight: FontWeight.w800,
-                                    color: _ink,
+                                    color: context.tFg(_ink),
                                   ),
                                 ),
                               ),
@@ -2000,12 +2002,12 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                                 style: TextStyle(
                                   fontSize: context.fs(22),
                                   fontWeight: FontWeight.w800,
-                                  color: _ink,
+                                  color: context.tFg(_ink),
                                 ),
                               ),
                               SizedBox(width: context.w(4)),
                               Icon(Icons.keyboard_arrow_up_rounded,
-                                  size: context.w(22), color: _pri),
+                                  size: context.w(22), color: context.tFg(_pri)),
                             ],
                           ),
                         ],
@@ -2069,24 +2071,24 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                     SizedBox(height: context.h(14)),
                     Align(
                       alignment: Alignment.center,
-                      child: Container(
+                      child: GlassCard(borderRadius: BorderRadius.circular(context.r(999)), child: Container(
                         padding: EdgeInsets.symmetric(
                             horizontal: context.w(10), vertical: context.h(3)),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.tBg(Colors.white),
                           borderRadius: BorderRadius.circular(context.r(999)),
-                          border: Border.all(color: _pri),
+                          border: Border.all(color: context.tLine(_pri)),
                         ),
                         child: Text(
                           _tripType,
                           style: TextStyle(
                             fontSize: context.fs(9),
                             fontWeight: FontWeight.w700,
-                            color: _pri,
+                            color: context.tFg(_pri),
                             letterSpacing: 0.5,
                           ),
                         ),
-                      ),
+                      )),
                     ),
                     for (final leg in [widget.route, ...widget.additionalLegs]) ...[
                       SizedBox(height: context.h(14)),
@@ -2112,7 +2114,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             height: context.w(38),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.tBg(Colors.white),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -2122,7 +2124,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                 ),
               ],
             ),
-            child: Icon(Icons.close_rounded, size: context.w(20), color: _ink),
+            child: GlassClose(child: Icon(Icons.close_rounded, size: context.w(20), color: context.tFg(_ink))),
           ),
         ),
       ],
@@ -2135,7 +2137,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
         Text(
           label,
           style: TextStyle(
-            color: _ink,
+            color: context.tFg(_ink),
             fontSize: context.fs(13),
             fontWeight: FontWeight.w500,
           ),
@@ -2145,14 +2147,14 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
             child: Container(
               height: 0.6,
-              color: AppColors.lightsubhead,
+              color: context.tBg(AppColors.lightsubhead),
             ),
           ),
         ),
         Text(
           amount,
           style: TextStyle(
-            color: _ink,
+            color: context.tFg(_ink),
             fontSize: context.fs(13),
             fontWeight: FontWeight.w700,
           ),
@@ -2177,12 +2179,12 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
       '${leg.departureTime} - ${leg.arrivalTime}',
     ].join('  |  ');
 
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), child: Container(
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       child: Row(
         children: [
@@ -2191,10 +2193,10 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             height: context.w(38),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: _pri,
+              color: context.tBg(_pri),
               borderRadius: BorderRadius.circular(context.r(10)),
             ),
-            child: Icon(Icons.flight_rounded, size: context.w(20), color: Colors.white),
+            child: Icon(Icons.flight_rounded, size: context.w(20), color: context.tFg(Colors.white)),
           ),
           SizedBox(width: context.w(12)),
           Expanded(
@@ -2209,7 +2211,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   style: TextStyle(
                     fontSize: context.fs(13),
                     fontWeight: FontWeight.w700,
-                    color: _ink,
+                    color: context.tFg(_ink),
                   ),
                 ),
                 SizedBox(height: context.h(3)),
@@ -2217,14 +2219,14 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   when,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(11), color: _muted),
+                  style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
                 ),
               ],
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   /// Passenger card inside the fare drawer — "ANJLI SINGH (F)" + phone.
@@ -2241,7 +2243,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: AppColors.white, width: 0.8),
+        border: Border.all(color: context.tLine(AppColors.white), width: 0.8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2254,7 +2256,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             style: TextStyle(
               fontSize: context.fs(13),
               fontWeight: FontWeight.w800,
-              color: _ink,
+              color: context.tFg(_ink),
               letterSpacing: 0.3,
             ),
           ),
@@ -2262,7 +2264,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
             SizedBox(height: context.h(3)),
             Text(
               '+91-$phone',
-              style: TextStyle(fontSize: context.fs(11), color: _muted),
+              style: TextStyle(fontSize: context.fs(11), color: context.tFg(_muted)),
             ),
           ],
         ],
@@ -2276,24 +2278,23 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
     style: TextStyle(
       fontSize: context.fs(16),
       fontWeight: FontWeight.w600,
-      color: Colors.black,
+      color: context.tFg(Colors.black),
     ),
   );
 
   /// A white bordered card that groups one or more [_optionRow]s. Rows inside
   /// stack with NO divider between them (per the Figma).
   Widget _optionCard(BuildContext context, {required List<Widget> children}) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.r(12)), margin: EdgeInsets.only(bottom: context.h(12)), child: Container(
       width: double.infinity,
-      margin: EdgeInsets.only(bottom: context.h(12)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _stroke),
+        border: Border.all(color: context.tLine(_stroke)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(children: children),
-    );
+    ));
   }
 
   /// Green promo strip shown above a payment card (e.g. "Get extra discount
@@ -2305,13 +2306,13 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
       padding: EdgeInsets.symmetric(
           horizontal: context.w(14), vertical: context.h(12)),
       decoration: BoxDecoration(
-        color: _offer.withValues(alpha: 0.06),
+        color: context.tBg(_offer.withValues(alpha: 0.06)),
         borderRadius: BorderRadius.circular(context.r(12)),
-        border: Border.all(color: _offer.withValues(alpha: 0.18)),
+        border: Border.all(color: context.tLine(_offer.withValues(alpha: 0.18))),
       ),
       child: Row(
         children: [
-          Icon(Icons.discount_rounded, size: context.w(18), color: _offer),
+          Icon(Icons.discount_rounded, size: context.w(18), color: context.tFg(_offer)),
           // Image.asset(
           //   'assets/NewIcons/discount.png',
           //   width: context.w(18),
@@ -2324,7 +2325,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               style: TextStyle(
                 fontSize: context.fs(12.5),
                 fontWeight: FontWeight.w600,
-                color: _ink,
+                color: context.tFg(_ink),
                 height: 1.35,
               ),
             ),
@@ -2361,7 +2362,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
       duration: const Duration(milliseconds: 150),
       padding:
       EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
-      color: isSelected ? _pri.withValues(alpha: 0.05) : Colors.white,
+      color: context.tBg(isSelected ? _pri.withValues(alpha: 0.05) : Colors.white),
       child: Row(
         children: [
           iconAsset != null
@@ -2369,7 +2370,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
               width: context.w(34), height: context.w(34))
               : Icon(icon,
                   size: context.w(22),
-                  color: iconColor == Colors.transparent ? _ink : iconColor),
+                  color: context.tFg(iconColor == Colors.transparent ? _ink : iconColor)),
           SizedBox(width: context.w(14)),
           Expanded(
             child: Column(
@@ -2386,7 +2387,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                         style: TextStyle(
                           fontSize: context.fs(15),
                           fontWeight: FontWeight.w700,
-                          color: _ink,
+                          color: context.tFg(_ink),
                         ),
                       ),
                     ),
@@ -2397,7 +2398,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                           padding: EdgeInsets.symmetric(
                               horizontal: context.w(6), vertical: context.h(2)),
                           decoration: BoxDecoration(
-                            color: tagColor.withValues(alpha: 0.12),
+                            color: context.tBg(tagColor.withValues(alpha: 0.12)),
                             borderRadius: BorderRadius.circular(context.r(4)),
                           ),
                           child: Text(
@@ -2407,7 +2408,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                             style: TextStyle(
                               fontSize: context.fs(9),
                               fontWeight: FontWeight.w800,
-                              color: tagColor,
+                              color: context.tFg(tagColor),
                               letterSpacing: 0.3,
                             ),
                           ),
@@ -2421,7 +2422,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
                   subtitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.fs(12), color: _muted),
+                  style: TextStyle(fontSize: context.fs(12), color: context.tFg(_muted)),
                 ),
               ],
             ),
@@ -2430,7 +2431,7 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
           Icon(
             isSelected ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
             size: context.w(22),
-            color: isSelected ? _pri : AppColors.AppBlue,
+            color: context.tFg(isSelected ? _pri : AppColors.AppBlue),
           ),
         ],
       ),
@@ -2461,28 +2462,28 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
 
   Widget _emiIcon(BuildContext context) => Container(
     width: context.w(34), height: context.w(34),
-    decoration: BoxDecoration(color: const Color(0xFFFFF4E5), borderRadius: BorderRadius.circular(context.r(8))),
-    child: Icon(Icons.calendar_month_rounded, size: context.w(20), color: const Color(0xFFF59E0B)),
+    decoration: BoxDecoration(color: context.tBg(const Color(0xFFFFF4E5)), borderRadius: BorderRadius.circular(context.r(8))),
+    child: Icon(Icons.calendar_month_rounded, size: context.w(20), color: context.tFg(const Color(0xFFF59E0B))),
   );
 
   Widget _googlePayTile(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.tBg(Colors.white),
       borderRadius: BorderRadius.circular(context.r(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.r(14)),
         onTap: (_expired || _processing) ? null : _payWithGooglePay,
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(14)),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(context.r(14)), border: Border.all(color: const Color(0xFFE2E8F0))),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(context.r(14)), border: Border.all(color: context.tLine(const Color(0xFFE2E8F0)))),
           child: Row(children: [
             const CheckoutIcon('assets/NewIcons/gpay.png'),
             SizedBox(width: context.w(12)),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text('Google Pay', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: const Color(0xFF0F172A))),
+              Text('Google Pay', style: TextStyle(fontSize: context.fs(15), fontWeight: FontWeight.w700, color: context.tFg(const Color(0xFF0F172A)))),
               SizedBox(height: context.h(2)),
               Text('Pay instantly from the Google Pay app', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.fs(12), color: AppColors.subhead)),
+                style: TextStyle(fontSize: context.fs(12), color: context.tFg(AppColors.subhead))),
             ])),
             SizedBox(width: context.w(8)),
             // Container(
@@ -2509,21 +2510,21 @@ class _AkFlightPaymentScreenState extends State<AkFlightPaymentScreen> {
       width: double.infinity,
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: const Color(0xffFEF2F2),
+        color: context.tBg(const Color(0xffFEF2F2)),
         borderRadius: BorderRadius.circular(context.r(10)),
-        border: Border.all(color: const Color(0xffFCA5A5)),
+        border: Border.all(color: context.tLine(const Color(0xffFCA5A5))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.error_outline_rounded,
-              size: context.w(16), color: const Color(0xffB42318)),
+              size: context.w(16), color: context.tFg(const Color(0xffB42318))),
           SizedBox(width: context.w(8)),
           Expanded(
             child: Text(
               message,
               style:
-              TextStyle(color: const Color(0xffB42318), fontSize: context.fs(12)),
+              TextStyle(color: context.tFg(const Color(0xffB42318)), fontSize: context.fs(12)),
             ),
           ),
         ],

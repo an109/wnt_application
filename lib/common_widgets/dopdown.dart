@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 class CustomAutocompleteGeneric<T extends Object> extends StatefulWidget {
   final List<T> options;
   final String label;
@@ -161,18 +162,18 @@ class _CustomAutocompleteGenericState<T extends Object>
                   alignment: Alignment.topLeft,
                   child: Material(
                     elevation: 8.0,
-                    color: Colors.white,
+                    color: context.tBg(Colors.white),
                     borderRadius: BorderRadius.circular(12),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
                         maxWidth: constraints.maxWidth,
                         maxHeight: 250,
                       ),
-                      child: const Padding(
+                      child:  Padding(
                         padding: EdgeInsets.all(16),
                         child: Text(
                           'No results found',
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: context.tFg(Colors.grey)),
                         ),
                       ),
                     ),
@@ -184,7 +185,7 @@ class _CustomAutocompleteGenericState<T extends Object>
                 alignment: Alignment.topLeft,
                 child: Material(
                   elevation: 8.0,
-                  color: Colors.white,
+                  color: context.tBg(Colors.white),
                   borderRadius: BorderRadius.circular(12),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
@@ -231,25 +232,25 @@ class _CustomAutocompleteGenericState<T extends Object>
                 controller: controller,
                 focusNode: node,
                 decoration: InputDecoration(
-                  fillColor: Colors.white,
+                  fillColor: context.tBg(Colors.white),
                   isDense: true,
                   hintText: widget.label,
                   hintStyle: TextStyle(
                     fontSize: context.bodyMedium,
                     fontWeight: FontWeight.w500,
-                    color: const Color(0xffBCC1CA),
+                    color: context.tFg(Color(0xffBCC1CA)),
                   ),
                   contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide:
-                    const BorderSide(width: 1, color: Color(0xffBCC1CA)),
+                     BorderSide(width: 1, color: context.tLine(Color(0xffBCC1CA))),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide:
-                    const BorderSide(width: 1, color: Color(0xffBCC1CA)),
+                     BorderSide(width: 1, color: context.tLine(Color(0xffBCC1CA))),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -258,9 +259,9 @@ class _CustomAutocompleteGenericState<T extends Object>
                       color: Theme.of(context).primaryColor,
                     ),
                   ),
-                  suffixIcon: const Icon(
+                  suffixIcon:  Icon(
                     Icons.keyboard_arrow_down,
-                    color: Color(0xffBCC1CA),
+                    color: context.tFg(Color(0xffBCC1CA)),
                   ),
                 ),
                 onChanged: (value) {

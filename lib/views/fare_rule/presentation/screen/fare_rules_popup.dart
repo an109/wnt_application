@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
@@ -173,7 +175,7 @@ class _FareRulePopupState extends State<FareRulePopup>
           child: Text(
             "No fare rules available for this selection.",
             style: TextStyle(
-              color: Colors.grey.shade600,
+              color: context.tFg(Colors.grey.shade600),
               fontSize: context.bodySmall,
             ),
             textAlign: TextAlign.center,
@@ -204,7 +206,7 @@ class _FareRulePopupState extends State<FareRulePopup>
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: context.titleSmall,
-              color: Colors.grey.shade800,
+              color: context.tFg(Colors.grey.shade800),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -222,9 +224,9 @@ class _FareRulePopupState extends State<FareRulePopup>
       margin: EdgeInsets.only(bottom: context.gapMedium),
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
+        color: context.tBg(Colors.grey.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius - 4),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,7 +239,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: context.bodySmall,
-                  color: Colors.indigo.shade800,
+                  color: context.tFg(Colors.indigo.shade800),
                 ),
               ),
               if (rule.airline != null) ...[
@@ -248,14 +250,14 @@ class _FareRulePopupState extends State<FareRulePopup>
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.blue.shade100,
+                    color: context.tBg(Colors.blue.shade100),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
                     AirlineMapper.getName(rule.airline),
                     style: TextStyle(
                       fontSize: context.labelSmall,
-                      color: Colors.blue.shade800,
+                      color: context.tFg(Colors.blue.shade800),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -278,7 +280,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                       "• ",
                       style: TextStyle(
                         fontSize: context.bodySmall,
-                        color: Colors.grey.shade700,
+                        color: context.tFg(Colors.grey.shade700),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -287,7 +289,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                         point,
                         style: TextStyle(
                           fontSize: context.labelSmall,
-                          color: Colors.grey.shade700,
+                          color: context.tFg(Colors.grey.shade700),
                           height: 1.4,
                         ),
                       ),
@@ -301,7 +303,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               "No cancellation rules available",
               style: TextStyle(
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -322,7 +324,7 @@ class _FareRulePopupState extends State<FareRulePopup>
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: context.titleSmall,
-              color: Colors.grey.shade800,
+              color: context.tFg(Colors.grey.shade800),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -342,7 +344,7 @@ class _FareRulePopupState extends State<FareRulePopup>
       padding: EdgeInsets.symmetric(vertical: context.h(8)),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: Colors.grey.shade300, width: 1),
+          bottom: BorderSide(color: context.tLine(Colors.grey.shade300), width: 1),
         ),
       ),
       child: Row(
@@ -354,7 +356,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
             ),
           ),
@@ -364,7 +366,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),
@@ -375,7 +377,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),
@@ -386,7 +388,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade600,
+                color: context.tFg(Colors.grey.shade600),
               ),
               textAlign: TextAlign.center,
             ),
@@ -407,7 +409,7 @@ class _FareRulePopupState extends State<FareRulePopup>
       padding: EdgeInsets.symmetric(vertical: context.h(8)),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: Colors.grey.shade100, width: 1),
+          bottom: BorderSide(color: context.tLine(Colors.grey.shade100), width: 1),
         ),
       ),
       child: Row(
@@ -423,7 +425,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                   style: TextStyle(
                     fontWeight: FontWeight.w500,
                     fontSize: context.bodySmall,
-                    color: Colors.grey.shade800,
+                    color: context.tFg(Colors.grey.shade800),
                   ),
                 ),
                 if (rule.departureTime != null && rule.departureTime != '0001-01-01T00:00:00')
@@ -433,7 +435,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                     ),
                     style: TextStyle(
                       fontSize: context.labelSmall,
-                      color: Colors.grey.shade500,
+                      color: context.tFg(Colors.grey.shade500),
                     ),
                   ),
               ],
@@ -446,7 +448,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               AirlineMapper.getName(rule.airline),
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
               ),
               textAlign: TextAlign.center,
             ),
@@ -459,7 +461,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               style: TextStyle(
                 fontSize: context.bodySmall,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFFE71D36),
+                color: context.tFg(const Color(0xFFE71D36)),
               ),
               textAlign: TextAlign.center,
             ),
@@ -473,18 +475,18 @@ class _FareRulePopupState extends State<FareRulePopup>
                 vertical: 4,
               ),
               decoration: BoxDecoration(
-                color: rule.fareRestriction == 'Y'
+                color: context.tBg(rule.fareRestriction == 'Y'
                     ? Colors.orange.shade50
-                    : Colors.green.shade50,
+                    : Colors.green.shade50),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 rule.fareRestriction == 'Y' ? 'Yes' : 'No',
                 style: TextStyle(
                   fontSize: context.labelSmall,
-                  color: rule.fareRestriction == 'Y'
+                  color: context.tFg(rule.fareRestriction == 'Y'
                       ? Colors.orange.shade700
-                      : Colors.green.shade700,
+                      : Colors.green.shade700),
                   fontWeight: FontWeight.w500,
                 ),
                 textAlign: TextAlign.center,
@@ -508,7 +510,7 @@ class _FareRulePopupState extends State<FareRulePopup>
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: context.titleSmall,
-              color: Colors.grey.shade800,
+              color: context.tFg(Colors.grey.shade800),
             ),
           ),
           SizedBox(height: context.gapMedium),
@@ -525,9 +527,9 @@ class _FareRulePopupState extends State<FareRulePopup>
       margin: EdgeInsets.only(bottom: context.gapMedium),
       padding: EdgeInsets.all(context.w(12)),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
+        color: context.tBg(Colors.grey.shade50),
         borderRadius: BorderRadius.circular(context.borderRadius - 4),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.tLine(Colors.grey.shade200)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -541,7 +543,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.indigo.shade100,
+                  color: context.tBg(Colors.indigo.shade100),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -549,7 +551,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: context.bodySmall,
-                    color: Colors.indigo.shade800,
+                    color: context.tFg(Colors.indigo.shade800),
                   ),
                 ),
               ),
@@ -559,7 +561,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                   AirlineMapper.getName(rule.airline),
                   style: TextStyle(
                     fontSize: context.labelSmall,
-                    color: Colors.grey.shade600,
+                    color: context.tFg(Colors.grey.shade600),
                   ),
                 ),
               ],
@@ -580,7 +582,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                       "• ",
                       style: TextStyle(
                         fontSize: context.bodySmall,
-                        color: Colors.grey.shade700,
+                        color: context.tFg(Colors.grey.shade700),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -589,7 +591,7 @@ class _FareRulePopupState extends State<FareRulePopup>
                         point,
                         style: TextStyle(
                           fontSize: context.bodySmall,
-                          color: Colors.grey.shade700,
+                          color: context.tFg(Colors.grey.shade700),
                           height: 1.5,
                         ),
                       ),
@@ -603,7 +605,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               rule.fareRuleDetail!.trim(),
               style: TextStyle(
                 fontSize: context.bodySmall,
-                color: Colors.grey.shade700,
+                color: context.tFg(Colors.grey.shade700),
                 height: 1.5,
               ),
               textAlign: TextAlign.justify,
@@ -613,7 +615,7 @@ class _FareRulePopupState extends State<FareRulePopup>
               "No fare details available",
               style: TextStyle(
                 fontSize: context.labelSmall,
-                color: Colors.grey.shade500,
+                color: context.tFg(Colors.grey.shade500),
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -624,10 +626,10 @@ class _FareRulePopupState extends State<FareRulePopup>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassCard(borderRadius: BorderRadius.circular(context.borderRadius), child: Container(
       width: context.isDesktop ? 700 : context.isTablet ? 600 : double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.borderRadius),
       ),
       child: Column(
@@ -653,26 +655,26 @@ class _FareRulePopupState extends State<FareRulePopup>
                   onTap: () => Navigator.pop(context),
                   child: CircleAvatar(
                     radius: 14,
-                    backgroundColor: Colors.grey.shade100,
-                    child: Icon(
+                    backgroundColor: context.tBg(Colors.grey.shade100),
+                    child: GlassClose(child: Icon(
                       Icons.close,
                       size: 18,
-                      color: Colors.grey.shade700,
-                    ),
+                      color: context.tFg(Colors.grey.shade700),
+                    )),
                   ),
                 ),
               ],
             ),
           ),
 
-          Divider(color: Colors.grey.shade200, height: 1),
+          Divider(color: context.tLine(Colors.grey.shade200), height: 1),
 
           /// Tab Bar
           TabBar(
             controller: _tabController,
             indicatorColor: const Color(0xFFE71D36),
-            labelColor: const Color(0xFFE71D36),
-            unselectedLabelColor: Colors.grey.shade600,
+            labelColor: context.tFg(const Color(0xFFE71D36)),
+            unselectedLabelColor: context.tFg(Colors.grey.shade600),
             labelStyle: TextStyle(
               fontWeight: FontWeight.w500,
               fontSize: context.labelMedium,
@@ -703,6 +705,6 @@ class _FareRulePopupState extends State<FareRulePopup>
           ),
         ],
       ),
-    );
+    ));
   }
 }

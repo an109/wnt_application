@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
@@ -18,6 +19,7 @@ import '../domain/flight_trip_info.dart';
 import 'flight_pdf_builder.dart';
 import 'flight_ticket_screen.dart';
 
+import 'package:wander_nova/core/resources/app_palette.dart';
 // Figma "trip upcoming / Past trip / Cancelled details" (412px wide).
 
 const Color _kInk = Color(0xFF111527);
@@ -80,7 +82,7 @@ Future<void> saveAndOfferPdf(
     if (!context.mounted) return;
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.tBg(Colors.white),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (sheet) => SafeArea(
         child: Padding(
@@ -91,22 +93,22 @@ Future<void> saveAndOfferPdf(
             children: [
               Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded, color: _kGreen),
+                   Icon(Icons.check_circle_rounded, color: context.tFg(_kGreen)),
                   SizedBox(width: sheet.fx(8)),
                   Expanded(
                     child: Text(
                       'PDF ready',
-                      style: TextStyle(fontSize: sheet.ffs(16), fontWeight: FontWeight.w600, color: _kInk),
+                      style: TextStyle(fontSize: sheet.ffs(16), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                     ),
                   ),
                 ],
               ),
               SizedBox(height: sheet.fx(4)),
-              Text(filename, style: TextStyle(fontSize: sheet.ffs(12), color: _kMuted)),
+              Text(filename, style: TextStyle(fontSize: sheet.ffs(12), color: context.tFg(_kMuted))),
               SizedBox(height: sheet.fx(12)),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.share_rounded, color: AppColors.AppBlue),
+                leading:  Icon(Icons.share_rounded, color: context.tFg(AppColors.AppBlue)),
                 title: const Text('Share / Save to Files'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -115,7 +117,7 @@ Future<void> saveAndOfferPdf(
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.print_rounded, color: AppColors.AppBlue),
+                leading:  Icon(Icons.print_rounded, color: context.tFg(AppColors.AppBlue)),
                 title: const Text('Open / Print'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -131,7 +133,7 @@ Future<void> saveAndOfferPdf(
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text("Couldn't create the PDF: $e"), backgroundColor: _kRed, behavior: SnackBarBehavior.floating),
+        SnackBar(content: Text("Couldn't create the PDF: $e"), backgroundColor: context.tBg(_kRed), behavior: SnackBarBehavior.floating),
       );
   }
 }
@@ -246,7 +248,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.tPage(Colors.white),
         bottomNavigationBar: _bottomBar(),
         body: SafeArea(
           bottom: false,
@@ -312,7 +314,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
           IconButton(
             tooltip: 'Back',
             onPressed: () => Navigator.of(context).maybePop(),
-            icon: Icon(Icons.arrow_back, size: context.fx(24), color: _kInk),
+            icon: Icon(Icons.arrow_back, size: context.fx(24), color: context.tFg(_kInk)),
           ),
           Expanded(
             child: Column(
@@ -322,15 +324,15 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                   children: [
                     Text(
                       'Trip Details',
-                      style: TextStyle(fontSize: context.ffs(18), fontWeight: FontWeight.w600, color: _kInk),
+                      style: TextStyle(fontSize: context.ffs(18), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                     ),
                     SizedBox(width: context.fx(8)),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(2)),
-                      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(context.fx(20))),
+                      decoration: BoxDecoration(color: context.tBg(color), borderRadius: BorderRadius.circular(context.fx(20))),
                       child: Text(
                         label,
-                        style: TextStyle(fontSize: context.ffs(10.5), fontWeight: FontWeight.w600, color: Colors.white),
+                        style: TextStyle(fontSize: context.ffs(10.5), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
                       ),
                     ),
                   ],
@@ -339,7 +341,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                   'Booking ID: $_bookingId',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(11), color: _kMuted),
+                  style: TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted)),
                 ),
               ],
             ),
@@ -347,7 +349,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
           IconButton(
             tooltip: 'Share',
             onPressed: _share,
-            icon: Icon(Icons.share_rounded, size: context.fx(20), color: _kInk),
+            icon: Icon(Icons.share_rounded, size: context.fx(20), color: context.tFg(_kInk)),
           ),
         ],
       ),
@@ -368,12 +370,12 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
             padding: EdgeInsets.symmetric(vertical: context.fx(10)),
             child: Row(
               children: [
-                const Expanded(child: Divider(height: 1, color: Color(0xFFE0E3EA))),
+                 Expanded(child: Divider(height: 1, color: context.tLine(Color(0xFFE0E3EA)))),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: context.fx(10)),
-                  child: Text('FLIGHT ${widgets.where((w) => w is TripRouteRow).length + 1}', style: TextStyle(fontSize: context.ffs(10), fontWeight: FontWeight.w600, color: _kMuted, letterSpacing: 0.8)),
+                  child: Text('FLIGHT ${widgets.where((w) => w is TripRouteRow).length + 1}', style: TextStyle(fontSize: context.ffs(10), fontWeight: FontWeight.w600, color: context.tFg(_kMuted), letterSpacing: 0.8)),
                 ),
-                const Expanded(child: Divider(height: 1, color: Color(0xFFE0E3EA))),
+                 Expanded(child: Divider(height: 1, color: context.tLine(Color(0xFFE0E3EA)))),
               ],
             ),
           ));
@@ -433,13 +435,13 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                           if (_info.flightNumber.isNotEmpty)
                             TextSpan(
                               text: '  ${_info.flightNumber}',
-                              style: const TextStyle(fontWeight: FontWeight.w400, color: _kMuted),
+                              style:  TextStyle(fontWeight: FontWeight.w400, color: context.tFg(_kMuted)),
                             ),
                         ],
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: _kInk),
+                      style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                     ),
                     Text(
                       [
@@ -449,7 +451,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                       ].join(' • '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: context.ffs(11), color: _kMuted),
+                      style: TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted)),
                     ),
                   ],
                 ),
@@ -480,12 +482,12 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                 padding: EdgeInsets.symmetric(vertical: context.fx(10)),
                 child: Row(
                   children: [
-                    const Expanded(child: Divider(height: 1, color: Color(0xFFE0E3EA))),
+                     Expanded(child: Divider(height: 1, color: context.tLine(Color(0xFFE0E3EA)))),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: context.fx(10)),
-                      child: Text('RETURN', style: TextStyle(fontSize: context.ffs(10), fontWeight: FontWeight.w600, color: _kMuted, letterSpacing: 0.8)),
+                      child: Text('RETURN', style: TextStyle(fontSize: context.ffs(10), fontWeight: FontWeight.w600, color: context.tFg(_kMuted), letterSpacing: 0.8)),
                     ),
-                    const Expanded(child: Divider(height: 1, color: Color(0xFFE0E3EA))),
+                     Expanded(child: Divider(height: 1, color: context.tLine(Color(0xFFE0E3EA)))),
                   ],
                 ),
               ),
@@ -512,13 +514,13 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
           ],
           Padding(
             padding: EdgeInsets.symmetric(vertical: context.fx(12)),
-            child: const Divider(height: 1, color: Color(0xFFF0F1F4)),
+            child:  Divider(height: 1, color: context.tLine(Color(0xFFF0F1F4))),
           ),
           IntrinsicHeight(
             child: Row(
               children: [
                 Expanded(child: _Stat(icon: Icons.person_rounded, label: 'Passengers', value: _info.paxLabel)),
-                const VerticalDivider(width: 12, color: _kLine),
+                 VerticalDivider(width: 12, color: context.tLine(_kLine)),
                 Expanded(
                   child: _Stat(
                     icon: Icons.airline_seat_recline_normal_rounded,
@@ -526,7 +528,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                     value: _info.cabinClass.isEmpty ? '—' : _info.cabinClass,
                   ),
                 ),
-                const VerticalDivider(width: 12, color: _kLine),
+                 VerticalDivider(width: 12, color: context.tLine(_kLine)),
                 Expanded(
                   child: _Stat(
                     icon: Icons.work_rounded,
@@ -550,7 +552,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.cancel, size: context.fx(18), color: _kRed),
+          Icon(Icons.cancel, size: context.fx(18), color: context.tFg(_kRed)),
           SizedBox(width: context.fx(8)),
           Expanded(
             child: Column(
@@ -562,20 +564,20 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                     children: [
                       TextSpan(
                         text: '(Scheduled $kind)',
-                        style: TextStyle(fontWeight: FontWeight.w400, color: AppColors.AppBlue, fontSize: context.ffs(11.5)),
+                        style: TextStyle(fontWeight: FontWeight.w400, color: context.tFg(AppColors.AppBlue), fontSize: context.ffs(11.5)),
                       ),
                     ],
                   ),
-                  style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w600, color: _kInk),
+                  style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                 ),
                 Text(
                   [if (when != null) tripDate(when), where].join(', '),
-                  style: TextStyle(fontSize: context.ffs(11), color: _kMuted),
+                  style: TextStyle(fontSize: context.ffs(11), color: context.tFg(_kMuted)),
                 ),
               ],
             ),
           ),
-          Text('Cancelled', style: TextStyle(fontSize: context.ffs(12), fontWeight: FontWeight.w500, color: _kRed)),
+          Text('Cancelled', style: TextStyle(fontSize: context.ffs(12), fontWeight: FontWeight.w500, color: context.tFg(_kRed))),
         ],
       ),
     );
@@ -583,7 +585,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     return _Section(
       title: 'Flight Status',
       icon: Icons.flight_rounded,
-      iconColor: _kRed,
+      iconColor: context.tFg(_kRed),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -591,15 +593,15 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
             padding: EdgeInsets.all(context.fx(12)),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(context.fx(12)),
-              gradient: const LinearGradient(colors: [Color(0xFFF7C9C9), Color(0xFFFDEDED)]),
+              gradient:  LinearGradient(colors: [context.tBg(Color(0xFFF7C9C9)), context.tBg(Color(0xFFFDEDED))]),
             ),
             child: Row(
               children: [
                 Container(
                   width: context.fx(36),
                   height: context.fx(36),
-                  decoration: const BoxDecoration(color: _kRed, shape: BoxShape.circle),
-                  child: Icon(Icons.close_rounded, color: Colors.white, size: context.fx(22)),
+                  decoration:  BoxDecoration(color: context.tBg(_kRed), shape: BoxShape.circle),
+                  child: Icon(Icons.close_rounded, color: context.tFg(Colors.white), size: context.fx(22)),
                 ),
                 SizedBox(width: context.fx(10)),
                 Expanded(
@@ -608,11 +610,11 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                     children: [
                       Text(
                         'Cancelled',
-                        style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: _kRed),
+                        style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w600, color: context.tFg(_kRed)),
                       ),
                       Text(
                         'This booking has been cancelled.',
-                        style: TextStyle(fontSize: context.ffs(11.5), color: const Color(0xFF7A3B3B)),
+                        style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(Color(0xFF7A3B3B))),
                       ),
                     ],
                   ),
@@ -620,15 +622,15 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                 if (cancelledAt != null)
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: context.fx(8), vertical: context.fx(6)),
-                    decoration: BoxDecoration(color: _kRed, borderRadius: BorderRadius.circular(context.fx(8))),
+                    decoration: BoxDecoration(color: context.tBg(_kRed), borderRadius: BorderRadius.circular(context.fx(8))),
                     child: Column(
                       children: [
-                        Text('Cancelled on', style: TextStyle(fontSize: context.ffs(9.5), color: Colors.white)),
+                        Text('Cancelled on', style: TextStyle(fontSize: context.ffs(9.5), color: context.tFg(Colors.white))),
                         Text(
                           tripDate(cancelledAt),
-                          style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w600, color: Colors.white),
+                          style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
                         ),
-                        Text(tripTime(cancelledAt), style: TextStyle(fontSize: context.ffs(10), color: Colors.white)),
+                        Text(tripTime(cancelledAt), style: TextStyle(fontSize: context.ffs(10), color: context.tFg(Colors.white))),
                       ],
                     ),
                   ),
@@ -655,14 +657,14 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     return _Section(
       title: 'Passenger Details',
       icon: Icons.groups_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       trailing: IconButton(
         tooltip: _passengersOpen ? 'Collapse' : 'Expand',
         visualDensity: VisualDensity.compact,
         onPressed: () => setState(() => _passengersOpen = !_passengersOpen),
         icon: Icon(
           _passengersOpen ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
-          color: AppColors.AppBlue,
+          color: context.tFg(AppColors.AppBlue),
         ),
       ),
       child: !_passengersOpen
@@ -670,7 +672,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
           : pax.isEmpty
           ? Text(
               _info.paxCount.isEmpty ? 'Passenger details unavailable.' : _info.paxCount,
-              style: TextStyle(fontSize: context.ffs(12.5), color: _kMuted),
+              style: TextStyle(fontSize: context.ffs(12.5), color: context.tFg(_kMuted)),
             )
           : Column(
               children: [
@@ -735,7 +737,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     return _Section(
       title: 'Fare Details',
       icon: Icons.description_rounded,
-      iconColor: _kOrange,
+      iconColor: context.tFg(_kOrange),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -743,15 +745,15 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
             child: Column(
               children: [
                 for (final (label, amount) in rows) _kv(label, _money(amount, cur), muted: true),
-                if (rows.isNotEmpty) Divider(height: context.fx(20), color: _kLine),
+                if (rows.isNotEmpty) Divider(height: context.fx(20), color: context.tLine(_kLine)),
                 Row(
                   children: [
                     Expanded(
-                      child: Text('Total Paid', style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: _kInk)),
+                      child: Text('Total Paid', style: TextStyle(fontSize: context.ffs(15), fontWeight: FontWeight.w500, color: context.tFg(_kInk))),
                     ),
                     Text(
                       _money(total, cur),
-                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: AppColors.AppBlue),
+                      style: TextStyle(fontSize: context.ffs(17), fontWeight: FontWeight.w600, color: context.tFg(AppColors.AppBlue)),
                     ),
                   ],
                 ),
@@ -795,7 +797,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     } else if (r == null) {
       body = Text(
         "No refund request found for this booking yet. If you expected one, please contact support.",
-        style: TextStyle(fontSize: context.ffs(12), height: 1.4, color: _kMuted),
+        style: TextStyle(fontSize: context.ffs(12), height: 1.4, color: context.tFg(_kMuted)),
       );
     } else {
       final (label, color) = switch (r.status) {
@@ -833,7 +835,7 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
             flex: 5,
             child: Text(
               label,
-              style: TextStyle(fontSize: context.ffs(12.5), color: muted ? _kMuted : const Color(0xFF4B5563)),
+              style: TextStyle(fontSize: context.ffs(12.5), color: context.tFg(muted ? _kMuted : const Color(0xFF4B5563))),
             ),
           ),
           SizedBox(width: context.fx(8)),
@@ -845,15 +847,15 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                   ? Container(
                       padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(3)),
                       decoration: BoxDecoration(
-                        color: chip.$2.withValues(alpha: 0.12),
+                        color: context.tBg(chip.$2.withValues(alpha: 0.12)),
                         borderRadius: BorderRadius.circular(context.fx(20)),
                       ),
-                      child: Text(chip.$1, style: TextStyle(fontSize: context.ffs(11.5), color: chip.$2)),
+                      child: Text(chip.$1, style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(chip.$2))),
                     )
                   : Text(
                       value,
                       textAlign: TextAlign.right,
-                      style: TextStyle(fontSize: context.ffs(12.5), fontWeight: FontWeight.w500, color: _kInk),
+                      style: TextStyle(fontSize: context.ffs(12.5), fontWeight: FontWeight.w500, color: context.tFg(_kInk)),
                     ),
             ),
           ),
@@ -870,10 +872,10 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     return _Section(
       title: 'Baggage Allowance',
       icon: Icons.luggage_rounded,
-      iconColor: AppColors.AppBlue,
+      iconColor: context.tFg(AppColors.AppBlue),
       compact: true,
       child: rows.isEmpty
-          ? Text('As per airline policy.', style: TextStyle(fontSize: context.ffs(11.5), color: _kMuted))
+          ? Text('As per airline policy.', style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(_kMuted)))
           : Column(
               children: [
                 for (final (label, value) in rows)
@@ -882,11 +884,11 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(child: Text(label, style: TextStyle(fontSize: context.ffs(11.5), color: const Color(0xFF4B5563)))),
+                        Expanded(child: Text(label, style: TextStyle(fontSize: context.ffs(11.5), color: context.tFg(Color(0xFF4B5563))))),
                         Text(
                           '$value\n(Each)',
                           textAlign: TextAlign.right,
-                          style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w600, color: _kInk),
+                          style: TextStyle(fontSize: context.ffs(11.5), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                         ),
                       ],
                     ),
@@ -900,13 +902,13 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
     return _Section(
       title: 'Important Info',
       icon: Icons.info_rounded,
-      iconColor: const Color(0xFF6B6B6B),
+      iconColor: context.tFg(Color(0xFF6B6B6B)),
       compact: true,
       child: Text(
         'Carry a valid photo ID (passport and visa for international travel).\n'
         'Reach the airport 2–3 hours before departure.\n'
         'Check airline guidelines for latest updates.',
-        style: TextStyle(fontSize: context.ffs(11), height: 1.45, color: const Color(0xFF4B5563)),
+        style: TextStyle(fontSize: context.ffs(11), height: 1.45, color: context.tFg(Color(0xFF4B5563))),
       ),
     );
   }
@@ -983,8 +985,8 @@ class _FlightTripDetailsScreenState extends State<FlightTripDetailsScreen> {
       ],
     };
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration:  BoxDecoration(
+        color: context.tBg(Colors.white),
         boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 12, offset: Offset(0, -3))],
       ),
       child: SafeArea(
@@ -1044,12 +1046,12 @@ class _Hero extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const DecoratedBox(
+           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFF8CC8F2), Color(0xFFD8EEFC), Colors.white],
+                colors: [context.tBg(Color(0xFF8CC8F2)), context.tBg(Color(0xFFD8EEFC)), context.tBg(Colors.white)],
               ),
             ),
           ),
@@ -1109,12 +1111,12 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final card = Container(
+    final card = GlassCard(borderRadius: BorderRadius.circular(context.fx(14)), child: Container(
       padding: padding ?? EdgeInsets.all(context.fx(compact ? 12 : 14)),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.tBg(Colors.white),
         borderRadius: BorderRadius.circular(context.fx(14)),
-        border: Border.all(color: _kLine),
+        border: Border.all(color: context.tLine(_kLine)),
         boxShadow: const [BoxShadow(color: Color(0x0D000000), blurRadius: 10, offset: Offset(0, 3))],
       ),
       child: Column(
@@ -1131,7 +1133,7 @@ class _Section extends StatelessWidget {
                     style: TextStyle(
                       fontSize: context.ffs(compact ? 13 : 14.5),
                       fontWeight: FontWeight.w600,
-                      color: _kInk,
+                      color: context.tFg(_kInk),
                     ),
                   ),
                 ),
@@ -1143,7 +1145,7 @@ class _Section extends StatelessWidget {
           child,
         ],
       ),
-    );
+    ));
     if (cornerTag == null) return card;
     return Stack(
       clipBehavior: Clip.none,
@@ -1155,12 +1157,12 @@ class _Section extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: context.fx(10), vertical: context.fx(3)),
             decoration: BoxDecoration(
-              color: cornerTag!.$2,
+              color: context.tBg(cornerTag!.$2),
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(context.fx(8))),
             ),
             child: Text(
               cornerTag!.$1,
-              style: TextStyle(fontSize: context.ffs(10.5), fontWeight: FontWeight.w600, color: Colors.white),
+              style: TextStyle(fontSize: context.ffs(10.5), fontWeight: FontWeight.w600, color: context.tFg(Colors.white)),
             ),
           ),
         ),
@@ -1183,9 +1185,9 @@ class _Inset extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
-        color: tinted ? const Color(0xFFF3FAFE) : Colors.white,
+        color: context.tBg(tinted ? const Color(0xFFF3FAFE) : Colors.white),
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: tinted ? const Color(0xFFD6ECF8) : _kLine),
+        border: Border.all(color: context.tLine(tinted ? const Color(0xFFD6ECF8) : _kLine)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1193,9 +1195,9 @@ class _Inset extends StatelessWidget {
           if (title != null) ...[
             Row(
               children: [
-                Icon(titleIcon, size: context.fx(16), color: _kGreen),
+                Icon(titleIcon, size: context.fx(16), color: context.tFg(_kGreen)),
                 SizedBox(width: context.fx(8)),
-                Text(title!, style: TextStyle(fontSize: context.ffs(12.5), fontWeight: FontWeight.w600, color: _kInk)),
+                Text(title!, style: TextStyle(fontSize: context.ffs(12.5), fontWeight: FontWeight.w600, color: context.tFg(_kInk))),
               ],
             ),
             SizedBox(height: context.fx(6)),
@@ -1222,22 +1224,22 @@ class _Stat extends StatelessWidget {
           width: context.fx(30),
           height: context.fx(30),
           decoration: BoxDecoration(
-            color: const Color(0xFFE3F2FD),
+            color: context.tBg(Color(0xFFE3F2FD)),
             borderRadius: BorderRadius.circular(context.fx(6)),
           ),
-          child: Icon(icon, size: context.fx(17), color: const Color(0xFF3B9BE0)),
+          child: Icon(icon, size: context.fx(17), color: context.tFg(Color(0xFF3B9BE0))),
         ),
         SizedBox(width: context.fx(6)),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: context.ffs(10.5), color: _kMuted)),
+              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: context.ffs(10.5), color: context.tFg(_kMuted))),
               Text(
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w600, color: _kInk),
+                style: TextStyle(fontSize: context.ffs(13), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
               ),
             ],
           ),
@@ -1284,14 +1286,14 @@ class _PassengerTile extends StatelessWidget {
     Widget fact(IconData icon, String text) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.fx(12), color: _kMuted),
+        Icon(icon, size: context.fx(12), color: context.tFg(_kMuted)),
         SizedBox(width: context.fx(3)),
         Flexible(
           child: Text(
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: context.ffs(10.5), color: const Color(0xFF4B5563)),
+            style: TextStyle(fontSize: context.ffs(10.5), color: context.tFg(Color(0xFF4B5563))),
           ),
         ),
       ],
@@ -1300,7 +1302,7 @@ class _PassengerTile extends StatelessWidget {
       padding: EdgeInsets.all(context.fx(12)),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: _kLine),
+        border: Border.all(color: context.tLine(_kLine)),
       ),
       child: Row(
         children: [
@@ -1314,13 +1316,13 @@ class _PassengerTile extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: _details,
-                        style: TextStyle(fontSize: context.ffs(10), fontWeight: FontWeight.w400, color: _kMuted),
+                        style: TextStyle(fontSize: context.ffs(10), fontWeight: FontWeight.w400, color: context.tFg(_kMuted)),
                       ),
                     ],
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: context.ffs(13.5), fontWeight: FontWeight.w600, color: _kInk),
+                  style: TextStyle(fontSize: context.ffs(13.5), fontWeight: FontWeight.w600, color: context.tFg(_kInk)),
                 ),
                 SizedBox(height: context.fx(5)),
                 Wrap(
@@ -1340,14 +1342,14 @@ class _PassengerTile extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text('Ticket No.', style: TextStyle(fontSize: context.ffs(11), color: AppColors.AppBlue)),
+              Text('Ticket No.', style: TextStyle(fontSize: context.ffs(11), color: context.tFg(AppColors.AppBlue))),
               SizedBox(height: context.fx(2)),
               Text(
                 pax.ticketNumber.isEmpty ? 'Pending' : pax.ticketNumber,
                 style: TextStyle(
                   fontSize: context.ffs(pax.ticketNumber.isEmpty ? 12 : 13.5),
                   fontWeight: FontWeight.w600,
-                  color: pax.ticketNumber.isEmpty ? _kMuted : _kOrange,
+                  color: context.tFg(pax.ticketNumber.isEmpty ? _kMuted : _kOrange),
                 ),
               ),
             ],
@@ -1389,8 +1391,8 @@ class _ActionButton extends StatelessWidget {
         ? OutlinedButton(
             onPressed: onPressed,
             style: OutlinedButton.styleFrom(
-              foregroundColor: _kOrange,
-              side: const BorderSide(color: _kOrange),
+              foregroundColor: context.tFg(_kOrange),
+              side:  BorderSide(color: context.tLine(_kOrange)),
               shape: shape,
               minimumSize: size,
               padding: EdgeInsets.symmetric(horizontal: context.fx(8)),
@@ -1400,7 +1402,7 @@ class _ActionButton extends StatelessWidget {
         : FilledButton(
             onPressed: onPressed,
             style: FilledButton.styleFrom(
-              backgroundColor: _kOrange,
+              backgroundColor: context.tBg(_kOrange),
               disabledBackgroundColor: const Color(0xFFF5C3A6),
               disabledForegroundColor: Colors.white,
               shape: shape,

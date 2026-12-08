@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:intl/intl.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -98,16 +99,16 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
     }
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.tPage(Colors.white),
       body: Column(
         children: [
           // --- HEADER SECTION (Left Aligned with Bottom Divider) ---
           Container(
             width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: context.tBg(Colors.white),
               border: Border(
-                bottom: BorderSide(color: Color(0xFFE5E7EB), width: 1),
+                bottom: BorderSide(color: context.tLine(Color(0xFFE5E7EB)), width: 1),
               ),
             ),
             child: SafeArea(
@@ -126,7 +127,7 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
                       "Select date",
                       style: TextStyle(
                         fontSize: context.fs(12),
-                        color: _textLight,
+                        color: context.tFg(_textLight),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -136,7 +137,7 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
                       style: TextStyle(
                         fontSize: context.fs(28),
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.tFg(Colors.black),
                       ),
                     ),
                   ],
@@ -207,11 +208,11 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
                 style: TextStyle(
                   fontSize: context.fs(14),
                   fontWeight: FontWeight.w600,
-                  color: _textLight,
+                  color: context.tFg(_textLight),
                 ),
               ),
               SizedBox(width: context.w(4)),
-              Icon(Icons.arrow_drop_down, color: _textLight, size: context.w(20)),
+              Icon(Icons.arrow_drop_down, color: context.tFg(_textLight), size: context.w(20)),
             ],
           ),
         ),
@@ -231,7 +232,7 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
                     style: TextStyle(
                       fontSize: context.fs(12),
                       fontWeight: FontWeight.w500,
-                      color: _textLight,
+                      color: context.tFg(_textLight),
                     ),
                   ),
                 ),
@@ -276,7 +277,7 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isSelected ? _selectedBlue : Colors.transparent,
+                    color: context.tBg(isSelected ? _selectedBlue : Colors.transparent),
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -284,11 +285,11 @@ class _TransferCalendarScreenState extends State<TransferCalendarScreen> {
                     style: TextStyle(
                       fontSize: context.fs(14),
                       fontWeight: FontWeight.w500,
-                      color: disabled
+                      color: context.tFg(disabled
                           ? _textLight.withOpacity(0.5)
                           : isSelected
                           ? Colors.white
-                          : _textDark,
+                          : _textDark),
                     ),
                   ),
                 ),
