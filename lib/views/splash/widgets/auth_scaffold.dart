@@ -287,7 +287,8 @@ class AuthSocialRow extends StatelessWidget {
           onTap: onGoogle,
           isLoading: isGoogleLoading,
           child: Image.asset(
-            'assets/images/google_icon.png',
+            // 'assets/images/google2.png',
+            'assets/images/google3.png',
             height: context.w(28),
             fit: BoxFit.contain,
           ),

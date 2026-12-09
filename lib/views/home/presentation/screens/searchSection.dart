@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
@@ -215,14 +216,14 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
               ),
 
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    context.tBg(Color(0xFFE3EFFF)),
-                    context.tBg(Colors.white),
-                  ],
-                ),
+                color: context.isDarkMode ? Colors.black : null,
+                gradient: context.isDarkMode
+                    ? null
+                    : const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFFE3EFFF), Colors.white],
+                      ),
                 // borderRadius: BorderRadius.zero,
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(context.r(24)),
@@ -235,11 +236,13 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // Expanded Search Bar - matches hero style exactly
-                    Container(
-                      height: context.h(44),
+                    _darkGlass(
+                      radius: context.r(50),
+                      child: Container(
+                      height: context.isDarkMode ? context.h(52) : context.h(44),
                       padding: EdgeInsets.symmetric(horizontal: context.w(16)),
                       decoration: BoxDecoration(
-                        color: context.tBg(Colors.white),
+                        color: context.isDarkMode ? null : Colors.white,
                         borderRadius: BorderRadius.circular(context.r(50)),
                       ),
                       child: Row(
@@ -261,7 +264,9 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                               decoration: InputDecoration(
                                 hintText: 'Search places',
                                 hintStyle: TextStyle(
-                                  color: context.tFg(Colors.grey),
+                                  color: context.isDarkMode
+                                      ? const Color(0xFF8E8E93)
+                                      : Colors.grey,
                                   fontSize: context.fs(14),
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -271,6 +276,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                               style: TextStyle(
                                 fontSize: context.fs(14),
                                 fontWeight: FontWeight.w400,
+                                color: context.isDarkMode ? Colors.white : null,
                               ),
                               // onSubmitted: (value) {
                               //   // Handle search submission
@@ -289,19 +295,22 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                             onTap: _toggleListening,
                             child: Padding(
                               padding: EdgeInsets.all(context.w(6)),
-                              child: Image.asset(
-                                'assets/NewIcons/aimic.png',
-                                width: context.w(14),
-                                height: context.w(14),
-                                // color: _isListening
-                                //     ? Colors.red
-                                //     : AppColors.AppBlue,
-                              ),
+                              child: context.isDarkMode
+                                  ? Icon(
+                                      Icons.mic_rounded,
+                                      size: context.w(22),
+                                      color: const Color(0xFF3A9BE0),
+                                    )
+                                  : Image.asset(
+                                      'assets/NewIcons/aimic.png',
+                                      width: context.w(14),
+                                      height: context.w(14),
+                                    ),
                             ),
                           ),
                         ],
                       ),
-                    ),
+                    )),
 
                     SizedBox(height: context.h(30)),
 
@@ -326,14 +335,34 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
     );
   }
 
+  /// Dark mode: a dark pane with the lit glass rim (light mode: [child]).
+  Widget _darkGlass({required double radius, required Widget child, Key? key}) {
+    if (!context.isDarkMode) return child;
+    return LiquidGlass(
+      key: key,
+      borderRadius: BorderRadius.circular(radius),
+      color: const Color(0xFF1A1A1C),
+      tint: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0x0FFFFFFF), Color(0x00FFFFFF)],
+      ),
+      intensity: 0.8,
+      child: child,
+    );
+  }
+
   Widget _buildTrendingPromptsSection(BuildContext context) {
-    return Container(
+    final dark = context.isDarkMode;
+    return _darkGlass(
       key: const ValueKey('trending'),
+      radius: context.r(24),
+      child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(16),
-        vertical: context.h(12),
+        vertical: dark ? context.h(18) : context.h(12),
       ),
-      decoration: BoxDecoration(
+      decoration: dark ? null : BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(24)),
         color: context.tBg(Colors.white),
         border: Border.all(
@@ -355,8 +384,8 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
             'TRENDING PROMPTS',
             style: TextStyle(
               fontSize: context.fs(10),
-              fontWeight: FontWeight.w600,
-              color: context.tFg(AppColors.grey),
+              fontWeight: dark ? FontWeight.w500 : FontWeight.w600,
+              color: dark ? const Color(0xFF8E8E93) : AppColors.grey,
               letterSpacing: 1.0,
             ),
           ),
@@ -373,9 +402,10 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
           SizedBox(height: context.h(20)),
           _buildTrendingItem(
             icon: 'assets/NewIcons/prompt2.png',
-            categoryIcon: Icons.account_balance_sharp,
+            categoryIcon: dark ? Icons.event_note_outlined : Icons.account_balance_sharp,
             fallbackIcon: Icons.travel_explore,
             category: 'TRIP PLANNING',
+            outlined: true,
             categoryColor: AppColors.AppBlue,
             title: 'Plan an itinerary covering Goa in 5 days',
             onTap: () => _goToTrisha('Plan an itinerary covering Goa in 5 days'),
@@ -383,30 +413,33 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
           SizedBox(height: context.h(20)),
           _buildTrendingItem(
             icon: 'assets/NewIcons/prompt3.png',
-            categoryIcon: Icons.hotel_outlined,
+            categoryIcon: dark ? Icons.bed_outlined : Icons.hotel_outlined,
             fallbackIcon: Icons.hotel,
             category: 'HOTELS',
             categoryColor: AppColors.AppBlue,
             title: 'Recommend some iconic palace hotels to stay in Udaipur',
             onTap: () => _goToTrisha('Recommend some iconic palace hotels to stay in Udaipur'),
           ),
+          if (dark) SizedBox(height: context.h(8)),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildListeningSection(BuildContext context) {
-    return Container(
+    return _darkGlass(
       key: const ValueKey('listening'),
+      radius: context.r(24),
+      child: Container(
       padding: EdgeInsets.symmetric(
         horizontal: context.w(16),
         vertical: context.h(24),
       ),
-      decoration: BoxDecoration(
+      decoration: context.isDarkMode ? null : BoxDecoration(
         borderRadius: BorderRadius.circular(context.r(24)),
-        color: context.tBg(Colors.white),
+        color: Colors.white,
         border: Border.all(
-          color: context.tLine(Colors.grey.shade200),
+          color: Colors.grey.shade200,
           width: 0.1,
         ),
       ),
@@ -415,7 +448,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
         onCancel: _toggleListening,
         embedded: true,
       ),
-    );
+    ));
   }
 
   Widget _buildTrendingItem({
@@ -426,7 +459,10 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
     required Color categoryColor,
     required String title,
     required VoidCallback? onTap,
+    bool outlined = false,
   }) {
+    final dark = context.isDarkMode;
+    const darkBlue = Color(0xFF3A9BE0);
     return GestureDetector(
       onTap: onTap,
       child: Row(
@@ -474,10 +510,15 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: context.w(8),
-                    vertical: context.h(2),
+                    vertical: dark ? context.h(4) : context.h(2),
                   ),
                   decoration: BoxDecoration(
-                    color: Color(0xFF00A1E4).withOpacity(0.04),
+                    color: dark
+                        ? const Color(0xFF2A2A2D)
+                        : const Color(0xFF00A1E4).withOpacity(0.04),
+                    border: dark && outlined
+                        ? Border.all(color: const Color(0xD9FFFFFF), width: 1)
+                        : null,
                     borderRadius: BorderRadius.circular(context.r(12)),
                     // border: Border.all(
                     //   color: AppColors.AppBlue.withOpacity(0.15),
@@ -489,7 +530,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                       Icon(
                         categoryIcon,
                         size: context.w(14),
-                        color: context.tFg(AppColors.AppBlue),
+                        color: dark ? darkBlue : AppColors.AppBlue,
                       ),
                       SizedBox(width: context.w(5)),
                       Text(
@@ -497,7 +538,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                         style: TextStyle(
                           fontSize: context.fs(10),
                           fontWeight: FontWeight.w700,
-                          color: context.tFg(AppColors.AppBlue),
+                          color: dark ? darkBlue : AppColors.AppBlue,
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -510,7 +551,7 @@ class _SlidingSearchSectionState extends State<SlidingSearchSection>
                   style: TextStyle(
                     fontSize: context.fs(12),
                     fontWeight: FontWeight.w400,
-                    color: Colors.black87,
+                    color: dark ? Colors.white : Colors.black87,
                     height: 1.3,
                   ),
                 ),

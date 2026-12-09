@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
@@ -95,19 +96,31 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final dark = context.isDarkMode;
+    final radius = BorderRadius.circular(context.borderRadius);
+    // Dark: glass card (lit rim, see-through tint) instead of a white card.
+    return GlassCard(borderRadius: radius, child: Container(
       padding: EdgeInsets.all(context.w(16)), // 16px on design
-      decoration: BoxDecoration(
-        color: context.tBg(Colors.white),
-        borderRadius: BorderRadius.circular(context.borderRadius),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.06),
-            blurRadius: context.h(12),
-            offset: Offset(0, context.h(4)),
-          )
-        ],
-      ),
+      decoration: dark
+          ? BoxDecoration(
+              borderRadius: radius,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0x1FFFFFFF), Color(0x0AFFFFFF)],
+              ),
+            )
+          : BoxDecoration(
+              color: Colors.white,
+              borderRadius: radius,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.06),
+                  blurRadius: context.h(12),
+                  offset: Offset(0, context.h(4)),
+                )
+              ],
+            ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -135,6 +148,7 @@ class _Item extends StatelessWidget {
               fontSize: context.labelLarge,
               fontWeight: FontWeight.bold,
               letterSpacing: context.letterSpacingNormal,
+              color: dark ? Colors.white : null,
             ),
           ),
 
@@ -155,6 +169,6 @@ class _Item extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

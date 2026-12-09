@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/newUIWidgets/shine.dart';
 import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -513,10 +514,16 @@ class InsSearchCard extends StatelessWidget {
   // ------------------------------------------------------------- button
 
   Widget _exploreButton(BuildContext context) {
+    // Same moving light as the Search Flight button; the inner button
+    // shrinks by the ring so the whole pill stays 210×42.
+    const double shineWidth = 2;
     return Center(
-      child: SizedBox(
-        width: context.fx(210),
-        height: context.fx(42),
+      child: ShineBorderButton(
+        borderRadius: context.fx(21),
+        borderWidth: shineWidth,
+        child: SizedBox(
+        width: context.fx(210) - shineWidth * 2,
+        height: context.fx(42) - shineWidth * 2,
         child: ElevatedButton(
           onPressed: onExplore,
           style: ElevatedButton.styleFrom(
@@ -548,7 +555,7 @@ class InsSearchCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }

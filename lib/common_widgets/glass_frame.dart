@@ -14,8 +14,9 @@ import 'package:wander_nova/core/resources/app_palette.dart';
 //    only for a few floating surfaces outside scroll views (bottom nav, AI
 //    button) — inside a scroll view Android's stretch overscroll turns a
 //    backdrop-reading lens black.
-//  * false (default) → `LiquidGlassLite`: the same lit rim and glow with no
-//    shader and no backdrop read; fine for any number of cards in lists.
+//  * false (default) → a hand-painted lit rim (see [_FastGlassRim]): no
+//    shader, no clip, no backdrop or framebuffer read; cheap enough for any
+//    number of cards in scrolling lists.
 // ===========================================================================
 
 /// Figma light: −12° off vertical, i.e. the package's 90° (top/bottom)
@@ -98,15 +99,91 @@ class LiquidGlass extends StatelessWidget {
         child: content,
       );
     }
-    return LiquidGlassLite(
-      shape: shape,
-      specular: specular,
-      glow: glow,
-      blur: 0, // no backdrop read: safe inside scroll views
-      color: color ?? const Color(0x00000000),
-      child: content,
+    // Cards, chips and frames (often dozens on screen, inside scroll views):
+    // a hand-painted rim instead of LiquidGlassLite. Lite clips to an exact
+    // path and blends its rim mesh with overlay/screen, which on Impeller
+    // reads the framebuffer back for every card on every frame — that is
+    // what made dark mode scroll worse than light. Same look, plain
+    // source-over painting, no clip.
+    final fill = color ?? const Color(0x00000000);
+    return CustomPaint(
+      foregroundPainter: _FastGlassRim(
+        radius: radius,
+        intensity: intensity,
+      ),
+      child: fill.a > 0
+          ? DecoratedBox(
+              decoration: BoxDecoration(color: fill, borderRadius: borderRadius),
+              child: content,
+            )
+          : content,
     );
   }
+}
+
+/// The lit rim of the glass, painted with ordinary blending: a bright
+/// specular arc on the light's side (top-left), a softer one opposite, and
+/// a faint inner glow line.
+class _FastGlassRim extends CustomPainter {
+  final double radius;
+  final double intensity;
+
+  const _FastGlassRim({required this.radius, required this.intensity});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final k = intensity.clamp(0.0, 1.5);
+    final r = radius.clamp(0.0, size.shortestSide / 2);
+    final rect = Offset.zero & size;
+
+    // Specular edge: brightest top-left, quiet along the sides, a second
+    // weaker highlight bottom-right (the "opposite" light).
+    final edge = RRect.fromRectAndRadius(rect.deflate(0.6), Radius.circular(r));
+    canvas.drawRRect(
+      edge,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withValues(alpha: 0.62 * k),
+            Colors.white.withValues(alpha: 0.14 * k),
+            Colors.white.withValues(alpha: 0.08 * k),
+            Colors.white.withValues(alpha: 0.34 * k),
+          ],
+          stops: const [0.0, 0.35, 0.68, 1.0],
+        ).createShader(rect),
+    );
+
+    // Inner glow: a soft, wider band just inside the rim.
+    final inner = RRect.fromRectAndRadius(
+      rect.deflate(2.2),
+      Radius.circular((r - 1.6).clamp(0.0, r)),
+    );
+    canvas.drawRRect(
+      inner,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 0.10 * k),
+            Colors.white.withValues(alpha: 0.0),
+            Colors.white.withValues(alpha: 0.05 * k),
+          ],
+          stops: const [0.0, 0.5, 1.0],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FastGlassRim old) =>
+      old.radius != radius || old.intensity != intensity;
 }
 
 /// Rounded card corners. In dark mode it also adds a thick liquid-glass rim

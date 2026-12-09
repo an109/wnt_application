@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/injection_container.dart' as di;
@@ -100,12 +101,16 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
 
     final picked = await showMenu<SplashCountry>(
       context: context,
-      color: Colors.white,
-      elevation: 8,
+      color: context.isDarkMode ? const Color(0xF21C1C1F) : Colors.white,
+      elevation: context.isDarkMode ? 0 : 8,
       constraints: BoxConstraints(minWidth: anchor.size.width),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(context.w(14)),
-        side:  BorderSide(color: context.tLine(Color(0xFFEDEDF0))),
+        side: BorderSide(
+          color: context.isDarkMode
+              ? const Color(0x3380DAFF)
+              : const Color(0xFFEDEDF0),
+        ),
       ),
       // Hangs off the bottom edge of the row, like a dropdown should.
       position: RelativeRect.fromLTRB(
@@ -171,10 +176,12 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               letterSpacing: 0.3,
               color: isComingSoon
-                  ? AppColors.authInk.withValues(alpha: 0.45)
+                  ? context.tFg(AppColors.authInk).withValues(alpha: 0.45)
                   : isSelected
-                  ? AppColors.AppBlue
-                  : AppColors.authInk,
+                  ? (context.isDarkMode
+                      ? const Color(0xFF6CC4FF)
+                      : AppColors.AppBlue)
+                  : context.tFg(AppColors.authInk),
             ),
           ),
         ),
@@ -286,10 +293,12 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
             bottom: 0,
             child: _descendFromLogo(
               _step(0.18, 1.0),
-              Image.asset(
-                WanderLogoLayers.countryBottomArt,
-                fit: BoxFit.fitWidth,
-                filterQuality: FilterQuality.medium,
+              _darkArt(
+                Image.asset(
+                  WanderLogoLayers.countryBottomArt,
+                  fit: BoxFit.fitWidth,
+                  filterQuality: FilterQuality.medium,
+                ),
               ),
             ),
           ),
@@ -317,12 +326,13 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
   }
 
   Widget _buildCountryRow() {
-    return Container(
+    final dark = context.isDarkMode;
+    final row = Container(
       key: _rowKey,
       height: context.w(58),
       padding: EdgeInsets.only(left: context.w(12), right: context.w(4)),
       decoration: BoxDecoration(
-        color: context.tBg(Color(0xFFE1F6FF)),
+        color: dark ? null : const Color(0xFFE1F6FF),
         borderRadius: BorderRadius.circular(context.w(14)),
       ),
       child: Row(
@@ -346,7 +356,7 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
                 fontSize: context.fs(15),
                 fontWeight: FontWeight.w500,
                 letterSpacing: 0.5,
-                color: context.tFg(AppColors.authInk),
+                color: dark ? Colors.white : AppColors.authInk,
               ),
             ),
           ),
@@ -360,7 +370,17 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
                 padding: EdgeInsets.symmetric(horizontal: context.w(10)),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: context.tBg(AppColors.AppBlue),
+                  color: dark ? null : AppColors.AppBlue,
+                  gradient: dark
+                      ? const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xE62A8FE0), Color(0xCC1462B8)],
+                        )
+                      : null,
+                  border: dark
+                      ? Border.all(color: const Color(0x5980DAFF), width: 0.8)
+                      : null,
                   borderRadius: BorderRadius.horizontal(
                     left: Radius.circular(context.w(10)),
                   ),
@@ -396,7 +416,10 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
               height: context.w(46),
               width: context.w(40),
               decoration: BoxDecoration(
-                color: context.tBg(Colors.white),
+                color: dark ? const Color(0x1FFFFFFF) : Colors.white,
+                border: dark
+                    ? Border.all(color: const Color(0x33FFFFFF), width: 0.8)
+                    : null,
                 borderRadius: BorderRadius.horizontal(
                   right: Radius.circular(context.w(10)),
                 ),
@@ -410,6 +433,37 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
           ),
         ],
       ),
+    );
+    if (!dark) return row;
+    // Dark: the row is a pane of glass, lit at the rim, faintly blue.
+    return LiquidGlass(
+      borderRadius: BorderRadius.circular(context.w(14)),
+      color: const Color(0x1A80DAFF),
+      tint: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0x2EFFFFFF), Color(0x08FFFFFF)],
+      ),
+      child: row,
+    );
+  }
+
+  /// Dark mode: the bottom art is a white-background JPG. Invert its
+  /// lightness and turn the hue back, so white becomes the page colour, the
+  /// pale-blue dome a deep navy, while blue / orange brand text keeps its
+  /// colour and dark ink turns light.
+  Widget _darkArt(Widget art) {
+    if (!context.isDarkMode) return art;
+    final page = context.palette.background;
+    final r = (page.r * 255), g = (page.g * 255), b = (page.b * 255);
+    return ColorFiltered(
+      colorFilter: ColorFilter.matrix(<double>[
+        0.574, -1.430, -0.144, 0, 255 + r,
+        -0.426, -0.430, -0.144, 0, 255 + g,
+        -0.426, -1.430, 0.856, 0, 255 + b,
+        0, 0, 0, 1, 0,
+      ]),
+      child: art,
     );
   }
 }

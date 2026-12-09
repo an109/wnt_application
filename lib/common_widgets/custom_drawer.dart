@@ -265,6 +265,21 @@ class _CustomDrawerState extends State<CustomDrawer>
   Color get _line => _p.pick(const Color(0xFFE6E9EF), _p.border);
   Color get _card => _p.isDark ? _p.glass : Colors.white;
 
+  // Dark drawer design: charcoal glass cards with a lit hairline rim, white
+  // icons/labels and blue chevrons.
+  static const _dRim = Color(0x33FFFFFF);
+  static const _dChevron = Color(0xFF3A9BE0);
+  BoxDecoration _darkCard(BuildContext context, {double radius = 14}) => BoxDecoration(
+        borderRadius: BorderRadius.circular(context.fx(radius)),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xF2242426), Color(0xF21A1A1C)],
+        ),
+        border: Border.all(color: _dRim),
+        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 12, offset: Offset(0, 4))],
+      );
+
   @override
   Widget build(BuildContext context) {
     final panelWidth = context.fx(316).clamp(0.0, context.screenWidth * 0.82);
@@ -571,10 +586,11 @@ class _CustomDrawerState extends State<CustomDrawer>
         Expanded(
           child: _quickTile(
             context,
-            icon: Icons.luggage_rounded,
-            iconColor: context.tFg(AppColors.AppBlue),
+            icon: _p.isDark ? Icons.work_rounded : Icons.luggage_rounded,
+            iconColor: _p.isDark ? const Color(0xFF3A9BE0) : AppColors.AppBlue,
             tint: const Color(0xFFEAF4FF),
-            label: 'My Trip',
+            label: _p.isDark ? 'My Booking' : 'My Trip',
+            darkAsset: 'assets/NewIcons/booking_dark.png',
             // My Bookings links on to the Dashboard and Upcoming Trips, so
             // every account screen stays one or two taps away.
             onTap: () => _isLoggedIn
@@ -600,9 +616,11 @@ class _CustomDrawerState extends State<CustomDrawer>
           child: _quickTile(
             context,
             icon: Icons.favorite_border_rounded,
-            iconColor: context.tFg(Color(0xFFE5484D)),
+            iconColor: const Color(0xFFE5484D),
             tint: const Color(0xFFFDECEF),
             label: 'Wishlists',
+            // The dark icon has its red dot built in.
+            darkAsset: 'assets/NewIcons/wishlist_dark.png',
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -623,7 +641,18 @@ class _CustomDrawerState extends State<CustomDrawer>
     required Color tint,
     required String label,
     required VoidCallback onTap,
+    bool dot = false,
+    String? darkAsset,
   }) {
+    if (_p.isDark) {
+      return _darkQuickTile(context,
+          icon: icon,
+          iconColor: iconColor,
+          label: label,
+          onTap: onTap,
+          dot: dot,
+          asset: darkAsset);
+    }
     return Material(
       color: _card,
       elevation: _p.isDark ? 0 : 1,
@@ -672,6 +701,82 @@ class _CustomDrawerState extends State<CustomDrawer>
     );
   }
 
+  /// Dark quick tile: tall charcoal glass card, a tinted glass icon
+  /// square, and a bold white label.
+  Widget _darkQuickTile(
+    BuildContext context, {
+    required IconData icon,
+    required Color iconColor,
+    required String label,
+    required VoidCallback onTap,
+    bool dot = false,
+    String? asset,
+  }) {
+    final box = context.fx(48);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: context.fx(14)),
+        decoration: _darkCard(context, radius: 18),
+        child: Column(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: box,
+                  height: box,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(context.fx(12)),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color.lerp(iconColor, Colors.white, 0.15)!.withValues(alpha: 0.38),
+                        iconColor.withValues(alpha: 0.14),
+                      ],
+                    ),
+                    border: Border.all(color: const Color(0x40FFFFFF)),
+                  ),
+                  alignment: Alignment.center,
+                  child: asset != null
+                      ? Image.asset(asset, width: context.fx(28), height: context.fx(28), fit: BoxFit.contain)
+                      : Icon(icon, size: context.fx(26), color: iconColor),
+                ),
+                if (dot)
+                  Positioned(
+                    right: context.fx(8),
+                    top: context.fx(8),
+                    child: Container(
+                      width: context.fx(9),
+                      height: context.fx(9),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE5484D),
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.white, width: 1.2),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            SizedBox(height: context.fx(10)),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: context.ffs(13),
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // -------------------------------------------------------- menu groups
 
   List<Widget> _buildLoggedInMenu(BuildContext context) {
@@ -681,7 +786,7 @@ class _CustomDrawerState extends State<CustomDrawer>
         children: [
           _buildMenuItem(
             context,
-            icon: Icons.notifications_active_outlined,
+            icon: _p.isDark ? Icons.notification_add_rounded : Icons.notifications_active_outlined,
             title: 'Notifications',
             onTap: () => _navigateTo(context, '/notifications'),
             trailing: _unreadNotifications > 0
@@ -690,10 +795,17 @@ class _CustomDrawerState extends State<CustomDrawer>
                       horizontal: context.fx(8),
                       vertical: context.fx(2),
                     ),
-                    decoration: BoxDecoration(
-                      color: context.tBg(Color(0xFFEE7330)),
-                      borderRadius: BorderRadius.circular(context.fx(10)),
-                    ),
+                    decoration: _p.isDark
+                        // Dark: brown glass pill with an orange rim.
+                        ? BoxDecoration(
+                            color: const Color(0xFF4A2A1A),
+                            borderRadius: BorderRadius.circular(context.fx(12)),
+                            border: Border.all(color: const Color(0x80EE7330)),
+                          )
+                        : BoxDecoration(
+                            color: const Color(0xFFEE7330),
+                            borderRadius: BorderRadius.circular(context.fx(10)),
+                          ),
                     child: Text(
                       _unreadNotifications > 99 ? '99+' : '$_unreadNotifications',
                       style: TextStyle(
@@ -707,7 +819,7 @@ class _CustomDrawerState extends State<CustomDrawer>
           ),
           _buildMenuItem(
             context,
-            icon: Icons.account_balance_wallet_outlined,
+            icon: _p.isDark ? Icons.account_balance_wallet_rounded : Icons.account_balance_wallet_outlined,
             title: 'Wallet',
             onTap: () => _navigateTo(context, '/wallet_balance'),
             trailing: ValueListenableBuilder<String>(
@@ -796,7 +908,7 @@ class _CustomDrawerState extends State<CustomDrawer>
       children: [
         _buildMenuItem(
           context,
-          icon: Icons.payments_outlined,
+          icon: _p.isDark ? Icons.local_atm_rounded : Icons.payments_outlined,
           title: 'Currency',
           subtitle: CurrencyConverter.isAutoDetectEnabled()
               ? '$_currentCurrency (Auto)'
@@ -835,12 +947,14 @@ class _CustomDrawerState extends State<CustomDrawer>
     String? title,
   }) {
     return Container(
-      decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(context.fx(12)),
-        border: Border.all(color: _line),
-      ),
-      padding: EdgeInsets.symmetric(vertical: context.fx(4)),
+      decoration: _p.isDark
+          ? _darkCard(context)
+          : BoxDecoration(
+              color: _card,
+              borderRadius: BorderRadius.circular(context.fx(12)),
+              border: Border.all(color: _line),
+            ),
+      padding: EdgeInsets.symmetric(vertical: context.fx(_p.isDark ? 6 : 4)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -858,7 +972,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                 style: TextStyle(
                   fontSize: context.ffs(11),
                   fontWeight: FontWeight.w500,
-                  color: _muted,
+                  color: _p.isDark ? Colors.white : _muted,
                 ),
               ),
             ),
@@ -884,10 +998,10 @@ class _CustomDrawerState extends State<CustomDrawer>
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: context.fx(12)),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: context.fx(12)),
+          padding: EdgeInsets.symmetric(vertical: context.fx(_p.isDark ? 14 : 12)),
           decoration: BoxDecoration(
             border: showDivider
-                ? Border(bottom: BorderSide(color: _line))
+                ? Border(bottom: BorderSide(color: _p.isDark ? _dRim : _line))
                 : null,
           ),
           child: Row(
@@ -897,9 +1011,9 @@ class _CustomDrawerState extends State<CustomDrawer>
                 size: context.fx(18),
                 color: isDestructive
                     ? color
-                    : _p.pick(const Color(0xFF4B5563), _p.textSecondary),
+                    : (_p.isDark ? Colors.white : const Color(0xFF4B5563)),
               ),
-              SizedBox(width: context.fx(10)),
+              SizedBox(width: context.fx(_p.isDark ? 12 : 10)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -910,9 +1024,9 @@ class _CustomDrawerState extends State<CustomDrawer>
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: context.ffs(14),
-                        fontWeight: FontWeight.w500,
-                        color: color,
+                        fontSize: context.ffs(_p.isDark ? 15 : 14),
+                        fontWeight: _p.isDark ? FontWeight.w400 : FontWeight.w500,
+                        color: _p.isDark && !isDestructive ? Colors.white : color,
                       ),
                     ),
                     if (subtitle != null)
@@ -920,7 +1034,10 @@ class _CustomDrawerState extends State<CustomDrawer>
                         subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: context.ffs(10), color: _muted),
+                        style: TextStyle(
+                          fontSize: context.ffs(10),
+                          color: _p.isDark ? const Color(0xE6FFFFFF) : _muted,
+                        ),
                       ),
                   ],
                 ),
@@ -932,7 +1049,7 @@ class _CustomDrawerState extends State<CustomDrawer>
               Icon(
                 Icons.chevron_right_rounded,
                 size: context.fx(22),
-                color: isDestructive ? color : context.tFg(AppColors.AppBlue),
+                color: isDestructive ? color : (_p.isDark ? _dChevron : AppColors.AppBlue),
               ),
             ],
           ),
@@ -959,7 +1076,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                 Icon(
                   dark ? Icons.dark_mode_rounded : Icons.dark_mode_outlined,
                   size: context.fx(18),
-                  color: _p.pick(const Color(0xFF4B5563), _p.textSecondary),
+                  color: _p.isDark ? Colors.white : const Color(0xFF4B5563),
                 ),
                 SizedBox(width: context.fx(10)),
                 Expanded(
@@ -1002,8 +1119,9 @@ class _CustomDrawerState extends State<CustomDrawer>
   Widget _buildLogoutButton(BuildContext context) {
     return _actionCard(
       context,
-      icon: Icons.logout_rounded,
-      iconColor: context.tFg(Color(0xFFE5484D)),
+      // Dark design: round "exit" glyph in red.
+      icon: _p.isDark ? Icons.exit_to_app_rounded : Icons.logout_rounded,
+      iconColor: const Color(0xFFE5484D),
       label: 'Log out',
       onTap: () => _showLogoutDialog(context),
     );
@@ -1027,7 +1145,7 @@ class _CustomDrawerState extends State<CustomDrawer>
     required VoidCallback onTap,
   }) {
     return Material(
-      color: _card,
+      color: _p.isDark ? Colors.transparent : _card,
       borderRadius: BorderRadius.circular(context.fx(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.fx(12)),
@@ -1035,22 +1153,24 @@ class _CustomDrawerState extends State<CustomDrawer>
         child: Container(
           padding: EdgeInsets.symmetric(
             horizontal: context.fx(12),
-            vertical: context.fx(12),
+            vertical: context.fx(_p.isDark ? 14 : 12),
           ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(context.fx(12)),
-            border: Border.all(color: _line),
-          ),
+          decoration: _p.isDark
+              ? _darkCard(context)
+              : BoxDecoration(
+                  borderRadius: BorderRadius.circular(context.fx(12)),
+                  border: Border.all(color: _line),
+                ),
           child: Row(
             children: [
-              Icon(icon, size: context.fx(18), color: iconColor),
-              SizedBox(width: context.fx(10)),
+              Icon(icon, size: context.fx(_p.isDark ? 22 : 18), color: iconColor),
+              SizedBox(width: context.fx(_p.isDark ? 12 : 10)),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: context.ffs(14),
-                  fontWeight: FontWeight.w500,
-                  color: _ink,
+                  fontSize: context.ffs(_p.isDark ? 15 : 14),
+                  fontWeight: _p.isDark ? FontWeight.w400 : FontWeight.w500,
+                  color: _p.isDark ? Colors.white : _ink,
                 ),
               ),
             ],
@@ -1455,6 +1575,42 @@ class _CustomDrawerState extends State<CustomDrawer>
 
                           final logoutBloc = sl<LogoutBloc>();
 
+                          // Clears this device's session and restarts at the
+                          // splash. Uses only references captured before the
+                          // drawer closed (no `context` lookups after the
+                          // await — the drawer is gone by then).
+                          Future<void> finishLogout() async {
+                            final prefs = await SharedPreferences.getInstance();
+                            final prefManager = await PreferencesManager.create(prefs);
+                            await prefManager.clearUserData();
+                            await prefManager.clearAuth();
+                            await prefs.remove(_tierCacheKey);
+
+                            if (mounted) {
+                              setState(() {
+                                _isLoggedIn = false;
+                                _userName = '';
+                                _userEmail = '';
+                                _userPhone = '';
+                                _userAvatar = null;
+                                _tierLabel = null;
+                                _tierKey = null;
+                              });
+                            }
+                            rootNavigator.pushAndRemoveUntil(
+                              MaterialPageRoute(
+                                builder: (_) => const SplashScreen(),
+                              ),
+                              (route) => false,
+                            );
+                            scaffoldMessenger.showSnackBar(
+                              const SnackBar(
+                                content: Text('Logged Out Successfully'),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                          }
+
                           logoutBloc.stream
                               .firstWhere(
                                 (state) =>
@@ -1466,50 +1622,27 @@ class _CustomDrawerState extends State<CustomDrawer>
                                   print(
                                     'Logout API successful: ${state.logoutEntity.message}',
                                   );
-
-                                  SharedPreferences.getInstance().then((
-                                    prefs,
-                                  ) async {
-                                    final prefManager =
-                                        await PreferencesManager.create(prefs);
-                                    await prefManager.clearUserData();
-                                    await prefManager.clearAuth();
-                                    await prefs.remove(_tierCacheKey);
-
-                                    if (mounted) {
-                                      setState(() {
-                                        _isLoggedIn = false;
-                                        _userName = '';
-                                        _userEmail = '';
-                                        _userPhone = '';
-                                        _userAvatar = null;
-                                        _tierLabel = null;
-                                        _tierKey = null;
-                                      });
-                                    }
-                                    rootNavigator.pushAndRemoveUntil(
-                                      MaterialPageRoute(
-                                        builder: (_) => const SplashScreen(),
-                                      ),
-                                      (route) => false,
-                                    );
-                                  });
-                                  scaffoldMessenger.showSnackBar(
-                                    SnackBar(
-                                      content: Text('Logged Out Successfully'),
-                                      backgroundColor: context.tBg(Colors.red),
-                                    ),
-                                  );
+                                  finishLogout();
                                 } else if (state is LogoutFailed) {
+                                  final status = state.error.response?.statusCode;
+                                  // 401/403: the server already treats this
+                                  // session as ended (expired / invalid
+                                  // token), so finish logging out here
+                                  // instead of trapping the user.
+                                  if (status == 401 || status == 403) {
+                                    print('Logout API: token already invalid ($status), clearing session locally');
+                                    finishLogout();
+                                    return;
+                                  }
                                   print(
                                     'Logout API failed: ${state.error.message}',
                                   );
                                   scaffoldMessenger.showSnackBar(
-                                    SnackBar(
+                                    const SnackBar(
                                       content: Text(
                                         'Logout failed Please try again',
                                       ),
-                                      backgroundColor: context.tBg(Colors.red),
+                                      backgroundColor: Colors.red,
                                     ),
                                   );
                                 }
