@@ -8,6 +8,7 @@ import '../widgets/ak_hotel_client_filters.dart';
 import '../widgets/ak_hotel_section_card.dart';
 import '../widgets/ak_hotel_sort_sheet.dart';
 import '../widgets/ak_hotel_top_bar.dart';
+import '../../../TrishaAI/presentation/screen/trisha_chat_screen.dart';
 import 'ak_hotel_filter_screen.dart';
 
 /// "View All" destination for a single [AkHotelResultsScreen] section
@@ -137,7 +138,9 @@ class _AkHotelViewAllScreenState extends State<AkHotelViewAllScreen> {
                       onSelected: (option) => setState(() => _sortOption = option),
                     ),
                     onFilterTap: _openFilterScreen,
-                    onAiTap: () {},
+                    onAiTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+            ),
                   ),
                 ),
               ],

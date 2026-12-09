@@ -1731,11 +1731,12 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
       return SizedBox(
         width: size,
         height: size,
+        // Same clear liquid glass as the home nav bar's AI button.
         child: LiquidGlass(
           refract: true,
-          frost: 8,
+          frost: 4,
           borderRadius: BorderRadius.circular(size / 2),
-          color: const Color(0xA61C1C1F),
+          color: const Color(0x33FFFFFF),
           child: Padding(padding: EdgeInsets.all(context.fx(8)), child: icon),
         ),
       );

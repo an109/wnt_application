@@ -26,6 +26,7 @@ import '../widgets/ak_hotel_recommended_card.dart';
 import '../widgets/ak_hotel_section_card.dart';
 import '../widgets/ak_hotel_sort_sheet.dart';
 import '../widgets/ak_hotel_top_bar.dart';
+import '../../../TrishaAI/presentation/screen/trisha_chat_screen.dart';
 import '../../../Hotel/section/exclusive_deals/hotel_search_card.dart';
 import 'ak_hotel_detail_screen.dart';
 import 'ak_hotel_filter_screen.dart';
@@ -1023,7 +1024,9 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
               onSelected: (option) => setState(() => _sortOption = option),
             ),
             onFilterTap: _openFilterScreen,
-            onAiTap: () => debugPrint('AI button tapped in AkHotelResultsScreen'),
+            onAiTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const TrishaChatScreen()),
+            ),
           ),
         ),
       ],

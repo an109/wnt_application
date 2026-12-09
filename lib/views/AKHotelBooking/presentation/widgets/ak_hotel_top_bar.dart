@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
@@ -135,6 +136,33 @@ class _CurrencyChip extends StatelessWidget {
     return ValueListenableBuilder<String>(
       valueListenable: CurrencyConverter.currencyListenable,
       builder: (context, currency, _) {
+        // Dark: same frosted liquid-glass chip as the home screen's
+        // CurrencyChip (blue symbol + chevron on dark glass).
+        if (context.isDarkMode) {
+          const blue = Color(0xFF4BA8F5);
+          return GestureDetector(
+            onTap: () => _showCurrencyPicker(context, currency),
+            child: FrostedPanel(
+              borderRadius: BorderRadius.circular(context.r(10)),
+              colors: const [Color(0x8C2C2C2E), Color(0xA61A1A1C)],
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.w(10), vertical: context.h(10)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _FlagGlyph(currency: currency),
+                    SizedBox(width: context.w(6)),
+                    Text(
+                      CurrencyConverter.getSymbol(currency),
+                      style: TextStyle(color: blue, fontWeight: FontWeight.w700, fontSize: context.fs(14)),
+                    ),
+                    Icon(Icons.keyboard_arrow_down_rounded, color: blue, size: context.w(16)),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
         return GestureDetector(
           onTap: () => _showCurrencyPicker(context, currency),
           child: Container(
@@ -222,29 +250,28 @@ class _CurrencyChip extends StatelessWidget {
   }
 }
 
-/// Small drawn tricolor for INR (the app has no flag asset/package); every
-/// other currency falls back to a generic globe glyph rather than guessing
-/// a country.
+/// Real country flag for the selected currency — same flagcdn source the
+/// shared [CurrencyChip] uses, so the hotel bar matches the rest of the app
+/// (e.g. INR shows the actual Indian flag). Falls back to the emoji flag.
 class _FlagGlyph extends StatelessWidget {
   final String currency;
   const _FlagGlyph({required this.currency});
 
   @override
   Widget build(BuildContext context) {
-    if (currency != 'INR') {
-      return Icon(Icons.public, color: context.tFg(Colors.white), size: context.w(14));
-    }
+    final w = context.w(18);
+    final h = context.w(13);
     return ClipRRect(
       borderRadius: BorderRadius.circular(context.r(2)),
-      child: SizedBox(
-        width: context.w(16),
-        height: context.w(11),
-        child: Column(
-          children: [
-            Expanded(child: Container(color: context.tBg(const Color(0xFFFF9933)))),
-            Expanded(child: Container(color: context.tBg(Colors.white))),
-            Expanded(child: Container(color: context.tBg(const Color(0xFF138808)))),
-          ],
+      child: CachedNetworkImage(
+        imageUrl: CurrencyConverter.getFlagUrl(currency),
+        width: w,
+        height: h,
+        fit: BoxFit.cover,
+        placeholder: (_, __) => SizedBox(width: w, height: h),
+        errorWidget: (_, __, ___) => Text(
+          CurrencyConverter.getFlag(currency),
+          style: TextStyle(fontSize: context.fs(12)),
         ),
       ),
     );

@@ -32,6 +32,7 @@ import '../../../AKHotelSearchInit/domain/entity/AKHotelSearchInit_entity.dart';
 import '../../../AKHotelSearchInit/domain/usecase/AKHotelSearchInit_usecase.dart';
 import '../../../AKHotelBooking/presentation/screen/ak_hotel_results_screen.dart';
 import '../../screen/hotel_calendar_screen.dart';
+import '../../../notifications/notifications_screen.dart';
 
 
 class HotelSearchSummary {
@@ -949,17 +950,24 @@ class HotelSearchCardState extends State<HotelSearchCard> {
           const Spacer(),
           const CurrencyChip(),
           SizedBox(width: context.fx(16)),
-          context.isDarkMode
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+            ),
+            child: context.isDarkMode
                 // Dark: dedicated dark-mode bell (orange dot built in).
                 ? Image.asset('assets/NewIcons/notification_dark.png', width: context.fx(24), height: context.fx(24))
                 : SvgPicture.asset(
-            'assets/home/notification.svg',
-            width: context.fx(24),
-            height: context.fx(24),
-            // Dark mode: black bell → white, orange dot kept.
-            colorMapper: context.isDarkMode
-                ? const _InkColorMapper(Colors.white)
-                : null,
+                    'assets/home/notification.svg',
+                    width: context.fx(24),
+                    height: context.fx(24),
+                    // Dark mode: black bell → white, orange dot kept.
+                    colorMapper: context.isDarkMode
+                        ? const _InkColorMapper(Colors.white)
+                        : null,
+                  ),
           ),
         ],
       ),

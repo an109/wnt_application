@@ -337,8 +337,8 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/images/wishlist.png', width: context.w(240)),
-            SizedBox(height: context.h(12)),
+            Image.asset('assets/images/wishlist2.png', width: context.w(140)),
+            SizedBox(height: context.h(14)),
             Text(
               'No more places in wishlist',
               textAlign: TextAlign.center,

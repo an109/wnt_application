@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
@@ -50,10 +51,7 @@ class _AIFloatingButtonState extends State<AIFloatingButton>
       vsync: this,
     );
     _pulseAnimation = Tween<double>(begin: 1.0, end: 1.1).animate(
-      CurvedAnimation(
-        parent: _pulseController,
-        curve: Curves.easeInOut,
-      ),
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
     if (widget.showPulseAnimation) {
       _pulseController.repeat(reverse: true);
@@ -84,49 +82,77 @@ class _AIFloatingButtonState extends State<AIFloatingButton>
     final bottomPosition = widget.bottom ?? context.h(56);
     final rightPosition = widget.right ?? context.w(20);
 
-    Widget button = GestureDetector(
-      onTap: widget.onTap ?? () {
-        debugPrint("AI button tapped");
-      },
-      child: Container(
-        width: buttonSize,
-        height: buttonSize,
-        decoration: BoxDecoration(
-          color: widget.backgroundColor,
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: widget.shadowColor!,
-              blurRadius: widget.blurRadius ?? context.h(10),
-              offset: Offset(0, context.h(4)),
+    final onTap =
+        widget.onTap ??
+        () {
+          debugPrint("AI button tapped");
+        };
+
+    Widget button;
+    if (context.isDarkMode) {
+      // Dark: same clear liquid-glass circle + AI icon as the home nav
+      // bar's AI button (no white disc behind the icon).
+      final iconBox = buttonSize * 0.8;
+      button = GestureDetector(
+        onTap: onTap,
+        child: SizedBox(
+          width: buttonSize,
+          height: buttonSize,
+          child: LiquidGlass(
+            refract: true,
+            frost: 4,
+            borderRadius: BorderRadius.circular(buttonSize / 2),
+            color: const Color(0x33FFFFFF),
+            child: Center(
+              child: OverflowBox(
+                maxWidth: iconBox,
+                maxHeight: iconBox,
+                child: AiScanIcon(size: iconBox),
+              ),
             ),
-          ],
+          ),
         ),
-        // Old Trisha orb (thrisha.png) replaced by the AI scan icon below.
-        // child: ClipOval(
-        //   child: Image.asset(
-        //     'assets/trisha/thrisha.png',
-        //     width: buttonSize,
-        //     height: buttonSize,
-        //     fit: BoxFit.cover,
-        //     gaplessPlayback: true,
-        //     filterQuality: FilterQuality.medium,
-        //   ),
-        // ),
-        alignment: Alignment.center,
-        child: AiScanIcon(size: buttonSize * 0.9),
-      ),
-    );
+      );
+    } else {
+      button = GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: buttonSize,
+          height: buttonSize,
+          decoration: BoxDecoration(
+            color: widget.backgroundColor,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: widget.shadowColor!,
+                blurRadius: widget.blurRadius ?? context.h(10),
+                offset: Offset(0, context.h(4)),
+              ),
+            ],
+          ),
+          // Old Trisha orb (thrisha.png) replaced by the AI scan icon below.
+          // child: ClipOval(
+          //   child: Image.asset(
+          //     'assets/trisha/thrisha.png',
+          //     width: buttonSize,
+          //     height: buttonSize,
+          //     fit: BoxFit.cover,
+          //     gaplessPlayback: true,
+          //     filterQuality: FilterQuality.medium,
+          //   ),
+          // ),
+          alignment: Alignment.center,
+          child: AiScanIcon(size: buttonSize * 0.9),
+        ),
+      );
+    }
 
     // Add pulse animation if enabled
     if (widget.showPulseAnimation) {
       button = AnimatedBuilder(
         animation: _pulseAnimation,
         builder: (context, child) {
-          return Transform.scale(
-            scale: _pulseAnimation.value,
-            child: child,
-          );
+          return Transform.scale(scale: _pulseAnimation.value, child: child);
         },
         child: button,
       );

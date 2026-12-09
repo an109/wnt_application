@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wander_nova/common_widgets/glass_frame.dart';
+import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/resources/app_colours.dart';
@@ -144,18 +145,27 @@ class AkHotelBottomBar extends StatelessWidget {
     );
   }
 
-  /// AI orb: gets a liquid-glass ring in dark mode.
+  /// AI orb. Dark: the same clear liquid-glass circle + AI icon as the
+  /// home nav bar's AI button (no white/blue disc behind it).
   Widget _aiShell(BuildContext context, {required Widget child}) {
     if (!context.isDarkMode) return child;
     final size = context.w(48);
+    final iconBox = size * 0.8;
     return SizedBox(
       width: size,
       height: size,
       child: LiquidGlass(
         refract: true,
-        frost: 8,
+        frost: 4,
         borderRadius: BorderRadius.circular(size / 2),
-        child: child,
+        color: const Color(0x33FFFFFF),
+        child: Center(
+          child: OverflowBox(
+            maxWidth: iconBox,
+            maxHeight: iconBox,
+            child: AiScanIcon(size: iconBox),
+          ),
+        ),
       ),
     );
   }

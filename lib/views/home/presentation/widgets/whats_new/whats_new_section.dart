@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
+import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
 
@@ -157,6 +158,27 @@ class _StoryRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ring = context.fx(3);
+    // Dark: the thumbnail sits in the same liquid-glass frame as the other
+    // home cards (GlassFrame), with a thin brand ring outside it while the
+    // story is unseen.
+    if (context.isDarkMode) {
+      return Container(
+        width: size,
+        height: size,
+        padding: EdgeInsets.all(seen ? 0 : context.fx(2)),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: seen
+              ? null
+              : const SweepGradient(colors: [_blue, _orange, Color(0xFFFFB36B), _blue]),
+        ),
+        child: GlassFrame(
+          radius: 100,
+          rim: 4,
+          child: _StoryAvatar(story: story),
+        ),
+      );
+    }
     return Container(
       width: size,
       height: size,
@@ -713,7 +735,8 @@ class _SlideBody extends StatelessWidget {
                                         style: TextStyle(
                                           fontSize: context.ffs(12.5),
                                           color: soft,
-                                          height: 1.3,
+                                          // height: 1.3,
+                                          height: context.h(1.3),
                                         ),
                                       ),
                                     ],
