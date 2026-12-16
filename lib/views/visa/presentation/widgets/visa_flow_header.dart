@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:wander_nova/common_widgets/glass_frame.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
-import 'package:intl/intl.dart';
 
 import '../utils/visa_theme.dart';
 
 /// Steps of the cost-visa application (Figma "Start now …").
 enum VisaFlowStep { dates, photo, passport, detail, documents, checkout }
 
-/// Back arrow, "Visa on …" pill and the six-step progress bar.
+/// Back arrow, processing-time pill and the six-step progress bar.
 class VisaFlowHeader extends StatelessWidget {
-  final DateTime visaOn;
+  /// Estimated processing time ("5 working days"), from
+  /// [visaProcessingEstimate]. Shown instead of a "Visa on <date>" promise,
+  /// since that date isn't confirmed. Empty shows a neutral label.
+  final String processing;
   final VisaFlowStep step;
   final VoidCallback onBack;
   /// "Traveller 2 of 3" when several travellers apply together.
@@ -18,7 +20,7 @@ class VisaFlowHeader extends StatelessWidget {
 
   const VisaFlowHeader({
     super.key,
-    required this.visaOn,
+    required this.processing,
     required this.step,
     required this.onBack,
     this.subtitle,
@@ -33,6 +35,8 @@ class VisaFlowHeader extends StatelessWidget {
     Icons.folder_open_outlined,
     Icons.verified_outlined,
   ];
+
+  String get _badge => processing.isEmpty ? 'Processing time on review' : 'Est. processing: $processing';
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +55,9 @@ class VisaFlowHeader extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.verified, size: 12, color: context.tFg(VisaColors.primary)),
+                    Icon(Icons.schedule, size: 12, color: context.tFg(VisaColors.primary)),
                     const SizedBox(width: 4),
-                    Text('Visa on ${DateFormat('d MMM, hh:mm a').format(visaOn)}',
+                    Text(_badge,
                         style: visaText(9, weight: FontWeight.w500, color: VisaColors.primary)),
                   ],
                 ),
@@ -172,9 +176,9 @@ class VisaFlowHeader extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.verified, size: 13, color: _darkBlue),
+                      const Icon(Icons.schedule, size: 13, color: _darkBlue),
                       const SizedBox(width: 6),
-                      Text('Visa on ${DateFormat('d MMM, hh:mm a').format(visaOn)}',
+                      Text(_badge,
                           style: visaText(10, weight: FontWeight.w500, color: _darkBlue)),
                     ],
                   ),

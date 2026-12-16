@@ -313,7 +313,21 @@ class _Photo extends StatelessWidget {
       child: link == null || link.isEmpty
           ? placeholder
           : link.startsWith('assets/')
-              ? Image.asset(link, width: width, height: height, fit: BoxFit.cover)
+              ? Image.asset(
+                  link,
+                  width: width,
+                  height: height,
+                  fit: BoxFit.cover,
+                  // Items saved by older app versions may point at a .png/.jpg
+                  // asset that has since been converted to .webp.
+                  errorBuilder: (_, __, ___) => Image.asset(
+                    link.replaceFirst(RegExp(r'\.(png|jpe?g)$'), '.webp'),
+                    width: width,
+                    height: height,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => placeholder,
+                  ),
+                )
               : CachedNetworkImage(
                   imageUrl: link,
                   width: width,
@@ -337,7 +351,7 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/images/wishlist2.png', width: context.w(140)),
+            Image.asset('assets/images/wishlist2.webp', width: context.w(140)),
             SizedBox(height: context.h(14)),
             Text(
               'No more places in wishlist',

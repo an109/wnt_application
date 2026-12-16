@@ -48,8 +48,8 @@ class SignupRewardPopup extends StatelessWidget {
   static const _navy = Color(0xFF13307E);
   static const _orange = Color(0xFFED742E);
   static const _gif = 'assets/animation/congrats.gif';
-  // static const _beach = 'assets/images/beach_hut.png';
-  static const _beach = 'assets/NewIcons/goa.png';
+  // static const _beach = 'assets/images/beach_hut.webp';
+  static const _beach = 'assets/NewIcons/goa.webp';
   static const _walletIcon = 'assets/NewIcons/walletIcon.png';
 
   String get _amountText =>

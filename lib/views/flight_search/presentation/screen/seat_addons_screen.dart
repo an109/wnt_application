@@ -885,7 +885,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
                 child: Padding(
                   // Figma: image inset 20px each side, slight vertical bleed.
                   padding: EdgeInsets.symmetric(horizontal: context.w(10)),
-                  child: Image.asset('assets/NewIcons/flightSeat.png', fit: BoxFit.cover),
+                  child: Image.asset('assets/NewIcons/flightSeat.webp', fit: BoxFit.cover),
                 ),
               ),
               ValueListenableBuilder<double>(
@@ -2012,7 +2012,7 @@ class _SeatAddonsScreenState extends State<SeatAddonsScreen> {
           ClipRRect(
             borderRadius: BorderRadius.circular(context.r(12)),
             child: Image.asset(
-              'assets/Newimage/mealPlaceholder.png',
+              'assets/Newimage/mealPlaceholder.webp',
               width: context.w(102),
               height: imgSize,
               fit: BoxFit.cover,

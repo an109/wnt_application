@@ -23,7 +23,7 @@ class WhyWanderNovaSection extends StatelessWidget {
               height: context.h(207),
               width: context.w(380),
               child: Image.asset(
-                'assets/NewIcons/nova.png',
+                'assets/NewIcons/nova.webp',
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(

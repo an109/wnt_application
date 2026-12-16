@@ -61,7 +61,7 @@ class BookingInvoiceWidget extends StatelessWidget {
             left: -context.fx(40),
             right: -context.fx(40),
             bottom: -context.fx(36),
-            child: Image.asset('assets/home/footer_clouds.png',
+            child: Image.asset('assets/home/footer_clouds.webp',
                 height: context.fx(90), fit: BoxFit.cover),
           ),
           Positioned(

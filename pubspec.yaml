@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 #version: 1.0.9+41
 #version: 1.0.10+42
-version: 1.0.10+43
+version: 1.0.10+45
 
 environment:
   sdk: ^3.8.1
@@ -126,12 +126,11 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/wander_nova_logo.jpg
+    - assets/images/wander_nova_logo.webp
     - assets/images/
     - assets/images/splash/
     - assets/icons/hotel.png
     - assets/icons/
-    - assets/animation/successful.json
     - assets/animation/
     - assets/NewIcons/
     - assets/diy_holiday/

@@ -182,7 +182,7 @@ class FlightTicketScreen extends StatelessWidget {
                     bottom: -context.fx(10),
                     child: Opacity(
                       opacity: 0.85,
-                      child: Image.asset('assets/home/footer_clouds.png', height: context.fx(170), fit: BoxFit.cover),
+                      child: Image.asset('assets/home/footer_clouds.webp', height: context.fx(170), fit: BoxFit.cover),
                     ),
                   ),
                 ],

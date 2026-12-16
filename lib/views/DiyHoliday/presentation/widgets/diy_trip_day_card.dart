@@ -41,7 +41,7 @@ class DiyTripStyle {
   static const String photo = '$_dir/photo.svg';
   static const String share = '$_dir/share.svg';
   static const String back = '$_dir/back.svg';
-  static const String carPhoto = '$_dir/car_photo.png';
+  static const String carPhoto = '$_dir/car_photo.webp';
 }
 
 /// Which rows the itinerary shows — the "Day Plan / 2 Transfers / 1 Hotels /

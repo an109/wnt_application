@@ -115,6 +115,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   int _ratePollCount = 0;
   bool _rateTimedOut = false;
   bool _ratePollingActive = false;
+  int _rateTotal = 0;
 
   bool _isFilterApplied = false;
   Map<String, dynamic> _activeFilters = {};
@@ -132,8 +133,10 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   void initState() {
     super.initState();
     _locationName = widget.locationName;
-    _autoLoadContentUntilMerged().then((_) {
-      if (widget.searchedByHotelName) _autoLoadContentForMatch();
+    _scrollController.addListener(_onScroll);
+    _autoLoadContentUntilMerged().then((_) async {
+      if (widget.searchedByHotelName) await _autoLoadContentForMatch();
+      _scheduleLoadMoreCheck();
     });
     _pollRate();
     CurrencyConverter.currencyListenable.addListener(_onCurrencyChanged);
@@ -142,6 +145,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   @override
   void dispose() {
     _disposed = true;
+    _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     CurrencyConverter.currencyListenable.removeListener(_onCurrencyChanged);
     super.dispose();
@@ -161,12 +165,16 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
       _ratePollCount = 0;
     });
     if (_contentById.isEmpty) {
-      _autoLoadContentUntilMerged().then((_) {
-        if (widget.searchedByHotelName) _autoLoadContentForMatch();
+      _autoLoadContentUntilMerged().then((_) async {
+        if (widget.searchedByHotelName) await _autoLoadContentForMatch();
+        _scheduleLoadMoreCheck();
       });
     // } else if (widget.searchedByHotelName && _matchedHotels.isEmpty) {
     } else if (widget.searchedByHotelName && !_searchedHotelLoaded) {
-      _autoLoadContentForMatch();
+      _autoLoadContentForMatch().then((_) => _scheduleLoadMoreCheck());
+    } else {
+      _contentExhausted = false;
+      _scheduleLoadMoreCheck();
     }
     if (!_rateCompleted) _pollRate();
   }
@@ -247,6 +255,70 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
     }
   }
 
+  // ---- Load more on scroll ------------------------------------------------
+  // A hotel is only listed once it has BOTH Content (name/photos) and a Rate
+  // (price). Rate prices the whole destination (Goa: ~1000 hotels) but
+  // Content is paged, so more Content pages are pulled as the user nears the
+  // bottom of the list (via the ScrollPosition), instead of all at once.
+
+  /// Start loading the next page once fewer than this many pixels of
+  /// content remain below the viewport.
+  static const double _loadMoreThreshold = 1200;
+  static const int _scrollPageSize = 200;
+
+  bool _loadingMore = false;
+  bool _contentExhausted = false;
+
+  bool get _hasMoreContent =>
+      !_contentExhausted &&
+      !(_contentTotal > 0 && _contentById.length >= _contentTotal);
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final ScrollPosition pos = _scrollController.position;
+    if (pos.extentAfter < _loadMoreThreshold) _loadMoreOnScroll();
+  }
+
+  /// After a load (or the first paint), the list may still be too short to
+  /// scroll at all, so no scroll event would ever fire — check once the
+  /// frame is laid out and keep loading if the bottom is already in reach.
+  void _scheduleLoadMoreCheck() {
+    if (_disposed || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_disposed || !mounted || !_scrollController.hasClients) return;
+      _onScroll();
+    });
+  }
+
+  Future<void> _loadMoreOnScroll() async {
+    if (_loadingMore || _disposed || !mounted) return;
+    if (!_hasMoreContent || _error != null) return;
+    if (_contentLoading) return; // initial/match loader still running
+    setState(() => _loadingMore = true);
+    try {
+      // A Content page often contains few hotels Rate has priced, so keep
+      // pulling (bounded) until the visible list actually grows a bit.
+      final before = _restHotels.length;
+      int pages = 0;
+      while (!_disposed && mounted && pages < 5 && _hasMoreContent) {
+        // Another loader grabbed the slot — let it finish; its own
+        // completion schedules the next check.
+        if (_contentLoading) break;
+        await _loadNextContentPage(limit: _scrollPageSize);
+        pages++;
+        if (_disposed || !mounted || _lastContentPageFailed) return;
+        if (_contentById.length == _lastContentSizeBefore) {
+          _contentExhausted = true;
+          break;
+        }
+        if (_restHotels.length - before >= 20) break;
+      }
+    } finally {
+      if (mounted) setState(() => _loadingMore = false);
+    }
+    _scheduleLoadMoreCheck();
+  }
+
   bool _lastContentPageFailed = false;
   int _lastContentSizeBefore = 0;
 
@@ -322,6 +394,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
         setState(() {
           _markDataChanged();
           _currency = data.currency.isNotEmpty ? data.currency : _currency;
+          if (data.total > _rateTotal) _rateTotal = data.total;
           _rateCompleted = data.isCompleted;
           _initialLoading = false;
         });
@@ -956,6 +1029,7 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
           physics: context.scrollPhysics,
           padding: EdgeInsets.only(top: context.gapMedium, bottom: context.h(110)),
           children: [
+            _buildResultCountHeader(shown: hotels.length),
             // Match Result only ever means something for a property-style
             // search ("Zostel Kochi") — a plain city/location search has no
             // "hotel you searched for" to match against, so neither the
@@ -1008,6 +1082,17 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
             // cards on screen are built — the Column built every near-by
             // hotel, and queued a photo fetch for each, on every rebuild.
             if (sortedNearby.isNotEmpty) ..._buildNearbyExpandedItems(sortedNearby),
+            if (_loadingMore || (_hasMoreContent && _contentLoading))
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: context.gapLarge),
+                child: Center(
+                  child: SizedBox(
+                    width: context.iconMedium,
+                    height: context.iconMedium,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: context.tFg(_blue)),
+                  ),
+                ),
+              ),
           ],
         ),
         Positioned(
@@ -1159,6 +1244,71 @@ class _AkHotelResultsScreenState extends State<AkHotelResultsScreen> {
   /// [_buildNearbyExpandedList], split into separate rows for the page's
   /// outer [ListView] so it builds them lazily. Same header, card, height
   /// and spacing as before.
+  /// Total properties for this search: Rate's own `total` (what the web
+  /// shows, e.g. "999 properties"), falling back to how many it has priced
+  /// so far, then to Content's total.
+  int get _totalProperties {
+    if (_rateTotal > 0) return _rateTotal;
+    if (_rateById.isNotEmpty) return _rateById.length;
+    return _contentTotal;
+  }
+
+  Widget _buildResultCountHeader({required int shown}) {
+    final total = _totalProperties;
+    if (total <= 0) return const SizedBox.shrink();
+    String plural(int n) => n == 1 ? 'property' : 'properties';
+    String label;
+    String? sub;
+    if (widget.searchedByHotelName) {
+      // Property-style search ("Zostel Kochi"): the total is the hotels
+      // *around* it, so name the searched hotel and count the rest in its
+      // city (2nd part of "Zostel Kochi (Fort Kochi), Kochi, Kerala, IN").
+      final hotelName = widget.location.name.isNotEmpty
+          ? widget.location.name
+          : _locationName.split(',').first.trim();
+      final parts = widget.location.fullName.split(',');
+      final city = parts.length > 1 ? parts[1].trim() : '';
+      final inCity = city.isNotEmpty ? ' in $city' : '';
+      final found = _matchedHotels.any((h) => h.numericPrice > 0);
+      final stillSearching = _matchSearchInProgress || _ratePollingActive;
+      final others = (total - (found ? 1 : 0)).clamp(0, total);
+
+      label = (found || stillSearching)
+          ? 'Results for $hotelName'
+          : '$hotelName isn\'t available for these dates';
+      sub = _isFilterApplied
+          ? '$shown match your filters'
+          : found
+              ? '+ $others more ${plural(others)}$inCity'
+              : '$total ${stillSearching ? '' : 'other '}${plural(total)}$inCity';
+    } else {
+      final place = _locationName.split(',').first.trim();
+      label = '$total ${plural(total)}${place.isNotEmpty ? ' in $place' : ''}';
+      sub = _isFilterApplied
+          ? '$shown match your filters'
+          : (shown < total ? 'Showing $shown · scroll for more' : null);
+    }
+    return Padding(
+      padding: EdgeInsets.fromLTRB(context.gapLarge, 0, context.gapLarge, context.gapMedium),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: context.fs(12), fontWeight: FontWeight.w600, color: context.tFg(AppColors.navy)),
+          ),
+          if (sub != null)
+            Text(
+              sub,
+              style: TextStyle(fontSize: context.fs(10), color: context.tFg(Colors.grey.shade600)),
+            ),
+        ],
+      ),
+    );
+  }
+
   List<Widget> _buildNearbyExpandedItems(List<HotelUiModel> hotels) {
     return [
       Padding(
@@ -1327,24 +1477,30 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
     if (_markersBuilding) return;
     _markersBuilding = true;
     final markers = <Marker>{};
-    for (int i = 0; i < widget.hotels.length; i++) {
-      final h = widget.hotels[i];
-      if (h.lat == null || h.long == null) continue;
-      final selected = i == selectedIndex;
-      final bitmap = await _makePriceMarker(h.price, selected: selected);
-      markers.add(Marker(
-        markerId: MarkerId(h.hotelCode),
-        position: LatLng(h.lat!, h.long!),
-        icon: bitmap,
-        zIndexInt: selected ? 1 : 0,
-        onTap: () {
-          final idx = widget.hotels.indexOf(h);
-          if (idx >= 0) _selectHotel(idx);
-        },
-      ));
+    try {
+      for (int i = 0; i < widget.hotels.length; i++) {
+        final h = widget.hotels[i];
+        if (h.lat == null || h.long == null) continue;
+        final selected = i == selectedIndex;
+        final bitmap = await _makePriceMarker(h.price, selected: selected);
+        markers.add(Marker(
+          markerId: MarkerId(h.hotelCode),
+          position: LatLng(h.lat!, h.long!),
+          icon: bitmap,
+          zIndexInt: selected ? 1 : 0,
+          onTap: () {
+            final idx = widget.hotels.indexOf(h);
+            if (idx >= 0) _selectHotel(idx);
+          },
+        ));
+      }
+    } catch (e, st) {
+      debugPrint('Hotel map markers failed: $e\n$st');
+    } finally {
+      // Always clear the flag, or the loading spinner never goes away.
+      _markersBuilding = false;
+      if (mounted) setState(() => _markers = markers);
     }
-    _markersBuilding = false;
-    if (mounted) setState(() => _markers = markers);
   }
 
   void _selectHotel(int index) {
@@ -1379,7 +1535,9 @@ class _HotelMapViewScreenState extends State<_HotelMapViewScreen> {
         style: TextStyle(
           fontSize: fontSize,
           fontWeight: FontWeight.w700,
-          color: context.tFg(selected ? Colors.white : const Color(0xFF1E293B)),
+          // Bubble is always white/blue, so the text colour is fixed. No theme
+          // lookup here: this first runs from initState, before Theme is usable.
+          color: selected ? Colors.white : const Color(0xFF1E293B),
           height: 1.0,
         ),
       ),

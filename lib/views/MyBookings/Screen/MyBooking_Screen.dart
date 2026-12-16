@@ -591,8 +591,8 @@ class _ServiceChips extends StatelessWidget {
 
   const _ServiceChips({required this.selected, required this.onSelect});
 
-  static const _r1 = 'assets/home/services_row1.png';
-  static const _r2 = 'assets/home/services_row2.png';
+  static const _r1 = 'assets/home/services_row1.webp';
+  static const _r2 = 'assets/home/services_row2.webp';
 
   static const _items = <_Service, String>{
     _Service.all: 'All',

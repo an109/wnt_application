@@ -467,7 +467,7 @@ class _HotelPaymentScreenState extends State<HotelPaymentScreen> {
           Padding(
             padding: EdgeInsets.all(context.w(8)),
             child: Image.asset(
-              'assets/images/wander_nova_logo.jpg',
+              'assets/images/wander_nova_logo.webp',
               height: 35,
               errorBuilder: (_, __, ___) => const Icon(Icons.hotel, size: 35),
             ),

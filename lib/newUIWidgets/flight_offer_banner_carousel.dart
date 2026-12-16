@@ -29,12 +29,12 @@ const List<_OfferItem> _offerItems = [
     statement: 'Log in and Unlock all the exclusive offers and use wallet etc',
   ),
   _OfferItem(
-    imagePath: 'assets/images/hotel.png',
+    imagePath: 'assets/images/hotel.webp',
     title: 'Save big on every flight',
     statement: 'Extra ₹300 cashback credited instantly on every booking',
   ),
   _OfferItem(
-    imagePath: 'assets/images/TransHeroImage.png',
+    imagePath: 'assets/images/TransHeroImage.webp',
     title: 'Zero convenience fee',
     statement: '₹500 off on 3-month easy EMI plan — log in to unlock',
   ),

@@ -1059,12 +1059,12 @@ class _Hero extends StatelessWidget {
             left: -context.fx(40),
             right: -context.fx(40),
             bottom: -context.fx(36),
-            child: Image.asset('assets/home/footer_clouds.png', height: context.fx(110), fit: BoxFit.cover),
+            child: Image.asset('assets/home/footer_clouds.webp', height: context.fx(110), fit: BoxFit.cover),
           ),
           Positioned(
             right: context.fx(8),
             top: context.fx(2),
-            child: Image.asset('assets/home/plane.png', height: context.fx(108)),
+            child: Image.asset('assets/home/plane.webp', height: context.fx(108)),
           ),
           Positioned(
             left: context.fx(16),

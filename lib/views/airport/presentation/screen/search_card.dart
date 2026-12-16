@@ -38,7 +38,7 @@ const String _icReturnCalendar = 'assets/Newimage/CA.png';
 const String _icTravellerAdult = 'assets/NewIcons/TravellerAdult.png';
 const String _icTravellerChild = 'assets/NewIcons/TravellerChild.png';
 const String _icTravellerBaby = 'assets/NewIcons/TravellerBaby.png';
-const String _icSeat = 'assets/NewIcons/seat.png';
+const String _icSeat = 'assets/NewIcons/seat.webp';
 
 const int _maxMultiCityLegs = 6;
 
@@ -1976,7 +1976,7 @@ class _SearchCardState extends State<SearchCard> {
                             // Added iconAsset for each
                             _cabinOption(
                               title: "Economy/Premium\nEconomy",
-                              iconAsset: 'assets/NewIcons/seat.png',
+                              iconAsset: 'assets/NewIcons/seat.webp',
                               // Features is now a list of maps with 'text' and 'icon'
                               features: const [],
                               selected: localClass == "Economy",
@@ -1988,7 +1988,7 @@ class _SearchCardState extends State<SearchCard> {
                             ),
                             _cabinOption(
                               title: "Premium Economy",
-                              iconAsset: 'assets/NewIcons/seat1.png',
+                              iconAsset: 'assets/NewIcons/seat1.webp',
                               features: const [
                                 {
                                   'text': "Extra Legroom",
@@ -2014,7 +2014,7 @@ class _SearchCardState extends State<SearchCard> {
                             ),
                             _cabinOption(
                               title: "Business Class",
-                              iconAsset: 'assets/NewIcons/seat2.png',
+                              iconAsset: 'assets/NewIcons/seat2.webp',
                               features: const [
                                 {
                                   'text': "Luxury Lounges",
@@ -2038,7 +2038,7 @@ class _SearchCardState extends State<SearchCard> {
                             ),
                             _cabinOption(
                               title: "First Class",
-                              iconAsset: 'assets/NewIcons/seat3.png',
+                              iconAsset: 'assets/NewIcons/seat3.webp',
                               features: const [
                                 {
                                   'text': "Luxury Lounges",

@@ -193,13 +193,13 @@ class _InfoBanner extends StatelessWidget {
 
   /// Static promotional banners matching the Figma "MAIN HOME" design.
   static const List<String> promoBanners = [
-    // '$_assets/banner_first_flight.png',
-    // '$_assets/banner_klm.png',
-    // '$_assets/banner_lowest_price.png',
-    // '$_assets/banner_indigo.png',
-    // '$_assets/banner_holidays.png',
-    // '$_assets/banner_visa.png',
-    '$_assets/banner20.png',
+    // '$_assets/banner_first_flight.webp',
+    // '$_assets/banner_klm.webp',
+    // '$_assets/banner_lowest_price.webp',
+    // '$_assets/banner_indigo.webp',
+    // '$_assets/banner_holidays.webp',
+    // '$_assets/banner_visa.webp',
+    '$_assets/banner20.webp',
   ];
 
   @override
@@ -256,7 +256,7 @@ class HomeAdBanner extends StatelessWidget {
         children: [
           Positioned.fill(
             child: GlassFrame(
-              child: Image.asset('$_assets/ad_banner4.png', fit: BoxFit.fill),
+              child: Image.asset('$_assets/ad_banner4.webp', fit: BoxFit.fill),
             ),
           ),
           // Positioned(
@@ -345,32 +345,32 @@ class _HomeOffersCarouselState extends State<HomeOffersCarousel> {
     // HomeInfoSlide(
     //   title: 'New User Deal On First Flight',
     //   body: 'Use code EMTFIRST for your first booking',
-    //   bannerAsset: '$_assets/banner_first_flight.png',
+    //   bannerAsset: '$_assets/banner_first_flight.webp',
     // ),
     // HomeInfoSlide(
     //   title: 'KLM Royal Dutch Airlines',
     //   body: 'Exclusive discounts awaits!',
-    //   bannerAsset: '$_assets/banner_klm.png',
+    //   bannerAsset: '$_assets/banner_klm.webp',
     // ),
     // HomeInfoSlide(
     //   title: 'Lowest Price Guaranteed',
     //   body: 'Book flights at the lowest price guaranteed',
-    //   bannerAsset: '$_assets/banner_lowest_price.png',
+    //   bannerAsset: '$_assets/banner_lowest_price.webp',
     // ),
     // HomeInfoSlide(
     //   title: 'Fly with IndiGo',
     //   body: 'Great fares, greater journeys',
-    //   bannerAsset: '$_assets/banner_indigo.png',
+    //   bannerAsset: '$_assets/banner_indigo.webp',
     // ),
     // HomeInfoSlide(
     //   title: 'Explore Dream Holidays',
     //   body: 'Amazing packages. Unforgettable experiences.',
-    //   bannerAsset: '$_assets/banner_holidays.png',
+    //   bannerAsset: '$_assets/banner_holidays.webp',
     // ),
     // HomeInfoSlide(
     //   title: 'Get Your Visa Easier & Faster',
     //   body: 'One step closer to your next destination',
-    //   bannerAsset: '$_assets/banner_visa.png',
+    //   bannerAsset: '$_assets/banner_visa.webp',
     // ),
 
   ];
@@ -420,32 +420,32 @@ class _HomeOffersCarouselState extends State<HomeOffersCarousel> {
     HomeInfoSlide(
       title: 'Get Your Holiday Easier & Faster',
       body: 'next destination',
-      bannerAsset: '$_assets/banner20.png',
+      bannerAsset: '$_assets/banner20.webp',
     ),
     // HomeInfoSlide(
     //   title: 'Get Your Visa Easier & Faster',
     //   body: 'Visa',
-    //   bannerAsset: '$_assets/banner23.png',
+    //   bannerAsset: '$_assets/banner23.webp',
     // ),
     HomeInfoSlide(
       title: 'Get Your Visa Easier & Faster',
       body: 'Visa',
-      bannerAsset: '$_assets/banner24.png',
+      bannerAsset: '$_assets/banner24.webp',
     ),
     HomeInfoSlide(
       title: 'Get Your Transfer Easier & Faster',
       body: 'Transfer',
-      bannerAsset: '$_assets/banner25.png',
+      bannerAsset: '$_assets/banner25.webp',
     ),
     HomeInfoSlide(
       title: 'Flat 12% Off on Flights',
       body: 'Book now and save big on flights',
-      bannerAsset: '$_assets/banner21.png',
+      bannerAsset: '$_assets/banner21.webp',
     ),
     HomeInfoSlide(
       title: 'Flat 12% Off Holiday Packages',
       body: 'Unbeatable deals on holiday packages',
-      bannerAsset: '$_assets/banner22.png',
+      bannerAsset: '$_assets/banner22.webp',
     ),
   ];
 

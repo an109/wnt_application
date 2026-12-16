@@ -13,9 +13,9 @@ class WanderLogoLayers {
 
   static const dir = 'assets/images/splash';
 
-  static const markBlue = '$dir/logo_mark_blue.png';
-  static const markOrange = '$dir/logo_mark_orange.png';
-  static const markTeal = '$dir/logo_mark_teal.png';
+  static const markBlue = '$dir/logo_mark_blue.webp';
+  static const markOrange = '$dir/logo_mark_orange.webp';
+  static const markTeal = '$dir/logo_mark_teal.webp';
   static const wordWander = '$dir/logo_word_wander.png';
   static const wordNova = '$dir/logo_word_nova.png';
   static const wordTagline = '$dir/logo_word_tagline.png';
@@ -24,7 +24,7 @@ class WanderLogoLayers {
   static const footerBadge = '$dir/logo_footer_badge.png';
 
   /// Plane, arc and badge along the bottom of the country screen.
-  static const countryBottomArt = '$dir/country_bottom_art.jpg';
+  static const countryBottomArt = '$dir/country_bottom_art.webp';
 
   /// Width / height of the shared slice canvas.
   static const aspectRatio = 876 / 750;

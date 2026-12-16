@@ -65,7 +65,7 @@ enum OfferCategory {
     switch (this) {
       case OfferCategory.flight:
         return const HomeCroppedImage(
-          asset: 'assets/home/services_row1.png',
+          asset: 'assets/home/services_row1.webp',
           width: 20,
           height: 20,
           imageWidthFactor: 5.0895,
@@ -75,7 +75,7 @@ enum OfferCategory {
         );
       case OfferCategory.hotel:
         return const HomeCroppedImage(
-          asset: 'assets/home/services_row1.png',
+          asset: 'assets/home/services_row1.webp',
           width: 20,
           height: 20,
           imageWidthFactor: 5.0895,
@@ -85,7 +85,7 @@ enum OfferCategory {
         );
       case OfferCategory.holidays:
         return const HomeCroppedImage(
-          asset: 'assets/home/services_row1.png',
+          asset: 'assets/home/services_row1.webp',
           width: 20,
           height: 20,
           imageWidthFactor: 5.0895,
@@ -95,7 +95,7 @@ enum OfferCategory {
         );
       case OfferCategory.visa:
         return const HomeCroppedImage(
-          asset: 'assets/home/services_row2.png',
+          asset: 'assets/home/services_row2.webp',
           width: 20,
           height: 20.6,
           imageWidthFactor: 3.9512,

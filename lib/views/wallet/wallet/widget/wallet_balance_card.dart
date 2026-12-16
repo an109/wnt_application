@@ -7,7 +7,7 @@ import '../../../../core/resources/app_colours.dart';
 
 /// The card at the top of the wallet — Figma `Wallet 1`.
 ///
-/// Drawn as a payment card: `assets/NewIcons/walletBack.png` fills it, the
+/// Drawn as a payment card: `assets/NewIcons/walletBack.webp` fills it, the
 /// chip and contactless marks sit top-left, the scheme marks top-right, and a
 /// dashed rule separates the balance from the holder's name and **Top Up**.
 ///
@@ -78,7 +78,7 @@ class WalletBalanceCard extends StatelessWidget {
             Transform.scale(
               scale: 1.15,
               child: Image.asset(
-                'assets/NewIcons/walletBack.png',
+                'assets/NewIcons/walletBack.webp',
                 fit: BoxFit.cover,
                 excludeFromSemantics: true,
                 errorBuilder: (_, __, ___) => const SizedBox.shrink(),

@@ -21,25 +21,25 @@ class _BannerOffer {
 
 const List<_BannerOffer> _bankOffers = [
   _BannerOffer(
-    imagePath: 'assets/home/ad_banner.png',
+    imagePath: 'assets/home/ad_banner.webp',
     headline: 'Unlock up to 20% OFF',
     subline: 'Hotels and homestays when you book flights on WanderNova',
     couponCode: 'STAY20',
   ),
   _BannerOffer(
-    imagePath: 'assets/home/ad_banner.png',
+    imagePath: 'assets/home/ad_banner.webp',
     headline: 'Flat ₹500 instant cashback',
     subline: 'Book any flight on WanderNova and save on your next stay',
     couponCode: 'FLY500',
   ),
   _BannerOffer(
-    imagePath: 'assets/home/ad_banner.png',
+    imagePath: 'assets/home/ad_banner.webp',
     headline: 'Extra 15% OFF on hotels',
     subline: 'Exclusive saving for WanderNova flight travellers',
     couponCode: 'HOTEL15',
   ),
   _BannerOffer(
-    imagePath: 'assets/home/ad_banner.png',
+    imagePath: 'assets/home/ad_banner.webp',
     headline: 'Zero convenience fee',
     subline: 'On all domestic flights booked via WanderNova',
     couponCode: 'ZEROFEE',

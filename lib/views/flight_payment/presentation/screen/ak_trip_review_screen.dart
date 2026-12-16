@@ -464,7 +464,7 @@ class AkTripReviewScreen extends StatelessWidget {
               ),
               SizedBox(width: context.w(6)),
               Image.asset(
-                'assets/Newimage/traveller.png',
+                'assets/Newimage/traveller.webp',
                 width: context.w(64),
                 height: context.w(68),
                 fit: BoxFit.contain,

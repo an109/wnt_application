@@ -76,6 +76,11 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
   VisaTravellerForm get _t => _travellers[_current];
   int get _validityDays => visaValidityDays(_type.validity, fallback: 90);
 
+  String get _processingEstimate => visaProcessingEstimate(
+        _type.parsedProcessing ?? _d.fastestProcessing,
+        _type.processing.trim().isNotEmpty ? _type.processing : _d.processingTime,
+      );
+
   @override
   void initState() {
     super.initState();
@@ -390,7 +395,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
             insuranceDays: days,
             validFrom: _travelDate,
             header: VisaFlowHeader(
-              visaOn: _visaOn,
+              processing: _processingEstimate,
               step: VisaFlowStep.documents,
               onBack: () => Navigator.pop(context),
             ),
@@ -412,7 +417,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
           insuranceDays: days,
           created: created,
           header: VisaFlowHeader(
-            visaOn: _visaOn,
+            processing: _processingEstimate,
             step: VisaFlowStep.checkout,
             onBack: () => Navigator.pop(context),
           ),
@@ -497,7 +502,7 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
           child: Column(
             children: [
               VisaFlowHeader(
-                visaOn: _visaOn,
+                processing: _processingEstimate,
                 step: _step,
                 onBack: _back,
                 subtitle: _current > 0 && _stage.index >= _Stage.selfie.index && _stage.index <= _Stage.detail.index
@@ -1278,11 +1283,11 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
     final money = '₹${NumberFormat.decimalPattern('en_IN').format(price.round())}';
     final required = [..._d.requirementsItems, ..._d.requiredDocumentLabels]
         .any((r) => r.toLowerCase().contains('insurance'));
-    const benefits = [
-      (Icons.medical_services_outlined, 'Emergency Medical Cover', 'Hospitalization & treatment', '\$50,000'),
-      (Icons.badge_outlined, 'Loss of Passport', 'Assistance & emergency duplicate', '\$300'),
-      (Icons.luggage_outlined, 'Loss of Checked in Baggage', 'Per-bag compensation', '\$300'),
-    ];
+    // const benefits = [
+    //   (Icons.medical_services_outlined, 'Emergency Medical Cover', 'Hospitalization & treatment', '\$50,000'),
+    //   (Icons.badge_outlined, 'Loss of Passport', 'Assistance & emergency duplicate', '\$300'),
+    //   (Icons.luggage_outlined, 'Loss of Checked in Baggage', 'Per-bag compensation', '\$300'),
+    // ];
     final f = DateFormat('d MMM, yyyy');
 
     return Column(
@@ -1351,37 +1356,37 @@ class _VisaApplyFlowScreenState extends State<VisaApplyFlowScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
-              for (final (icon, title, sub, amount) in benefits)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(color: context.tBg(VisaColors.primarySoft), borderRadius: BorderRadius.circular(6)),
-                        child: Icon(icon, size: 17, color: context.tFg(VisaColors.primary)),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(title, style: visaText(10.5, weight: FontWeight.w600, color: VisaColors.title)),
-                            Text(sub, style: visaText(8.5, color: VisaColors.text)),
-                          ],
-                        ),
-                      ),
-                      Text(amount, style: visaText(11, weight: FontWeight.w700, color: VisaColors.primary)),
-                    ],
-                  ),
-                ),
+              // const SizedBox(height: 10),
+              // for (final (icon, title, sub, amount) in benefits)
+              //   Container(
+              //     margin: const EdgeInsets.only(bottom: 8),
+              //     padding: const EdgeInsets.all(10),
+              //     decoration: BoxDecoration(
+              //       borderRadius: BorderRadius.circular(8),
+              //       border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
+              //     ),
+              //     child: Row(
+              //       children: [
+              //         Container(
+              //           width: 32,
+              //           height: 32,
+              //           decoration: BoxDecoration(color: context.tBg(VisaColors.primarySoft), borderRadius: BorderRadius.circular(6)),
+              //           child: Icon(icon, size: 17, color: context.tFg(VisaColors.primary)),
+              //         ),
+              //         const SizedBox(width: 10),
+              //         Expanded(
+              //           child: Column(
+              //             crossAxisAlignment: CrossAxisAlignment.start,
+              //             children: [
+              //               Text(title, style: visaText(10.5, weight: FontWeight.w600, color: VisaColors.title)),
+              //               Text(sub, style: visaText(8.5, color: VisaColors.text)),
+              //             ],
+              //           ),
+              //         ),
+              //         Text(amount, style: visaText(11, weight: FontWeight.w700, color: VisaColors.primary)),
+              //       ],
+              //     ),
+              //   ),
             ],
           ),
         ),

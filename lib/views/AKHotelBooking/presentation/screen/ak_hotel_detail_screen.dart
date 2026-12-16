@@ -1212,7 +1212,7 @@ class _AkHotelDetailScreenState extends State<AkHotelDetailScreen> {
           child: Stack(
             children: [
               Image.asset(
-                'assets/images/googleMap.png',
+                'assets/images/googleMap.webp',
                 fit: BoxFit.cover,
                 width: double.infinity,
                 height: double.infinity,

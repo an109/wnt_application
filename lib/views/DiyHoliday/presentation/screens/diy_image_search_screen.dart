@@ -148,12 +148,12 @@ class _DiyImageSearchScreenState extends State<DiyImageSearchScreen> {
         children: [
           Align(
             alignment: Alignment.topCenter,
-            child: tile('assets/images/beach_hut.png', 0, context.w(110)),
+            child: tile('assets/images/beach_hut.webp', 0, context.w(110)),
           ),
           Align(
             alignment: Alignment.bottomLeft,
             child: tile(
-              'assets/images/TransHeroImage.png',
+              'assets/images/TransHeroImage.webp',
               -0.7,
               context.w(96),
             ),

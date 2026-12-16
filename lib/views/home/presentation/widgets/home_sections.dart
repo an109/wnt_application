@@ -1465,7 +1465,7 @@ class _PairStoryCard extends StatelessWidget {
 //                   child: Opacity(
 //                     opacity: 0.24,
 //                     child: HomeCroppedImage(
-//                       asset: '$_icons/footer_clouds.png',
+//                       asset: '$_icons/footer_clouds.webp',
 //                       width: 481,
 //                       height: 251,
 //                       imageWidthFactor: 1.0011,

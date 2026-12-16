@@ -55,7 +55,7 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(
-                'assets/images/no_internet.png',
+                'assets/images/no_internet.webp',
                 width: context.w(229),
                 height: context.w(162),
                 fit: BoxFit.contain,

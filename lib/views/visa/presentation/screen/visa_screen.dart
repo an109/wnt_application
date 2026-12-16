@@ -258,7 +258,7 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
             child: Opacity(
               opacity: 0.88,
               child: Image.asset(
-                'assets/visa/visa_home_hero.jpg',
+                'assets/visa/visa_home_hero.webp',
                 fit: BoxFit.cover,
                 alignment: const Alignment(0, 0.15),
               ),
@@ -397,42 +397,42 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
           onTap: (chip) async {
             final picked = await showVisaFilterMenu<VisaKind>(chip, [
               VisaFilterOption(null, 'All Visa Types', forKind.length),
-              for (final k in VisaKind.values)
+              for (final k in VisaKind.values.where((k) => k != VisaKind.visaFree))
                 VisaFilterOption(k, k.label, forKind.where((d) => d.kinds.contains(k)).length),
             ], _kind);
             if (picked != null) setState(() => _kind = picked.value);
           },
         ),
         const SizedBox(width: 8),
-        VisaFilterChip(
-          iconAsset: 'assets/visa/ic_document.svg',
-          label: 'Document',
-          value: _docs == null ? 'Any' : _docs!.label,
-          active: _docs != null,
-          onTap: (chip) async {
-            final picked = await showVisaFilterMenu<VisaDocs>(chip, [
-              VisaFilterOption(null, 'Any Documents', forDocs.length),
-              for (final v in VisaDocs.values)
-                VisaFilterOption(v, v.label, forDocs.where((d) => d.docs == v).length),
-            ], _docs);
-            if (picked != null) setState(() => _docs = picked.value);
-          },
-        ),
-        const SizedBox(width: 8),
-        VisaFilterChip(
-          iconAsset: 'assets/visa/ic_beach.svg',
-          iconHeight: 16,
-          label: 'Holiday date',
-          value: _holiday == null ? 'Any' : visaDateFormat.format(_holiday!.start),
-          active: _holiday != null,
-          onTap: (_) async {
-            final range = await showVisaSheet<DateTimeRange>(
-              context,
-              VisaHolidaySheet(initial: _holiday),
-            );
-            if (range != null) setState(() => _holiday = range);
-          },
-        ),
+        // VisaFilterChip(
+        //   iconAsset: 'assets/visa/ic_document.svg',
+        //   label: 'Document',
+        //   value: _docs == null ? 'Any' : _docs!.label,
+        //   active: _docs != null,
+        //   onTap: (chip) async {
+        //     final picked = await showVisaFilterMenu<VisaDocs>(chip, [
+        //       VisaFilterOption(null, 'Any Documents', forDocs.length),
+        //       for (final v in VisaDocs.values)
+        //         VisaFilterOption(v, v.label, forDocs.where((d) => d.docs == v).length),
+        //     ], _docs);
+        //     if (picked != null) setState(() => _docs = picked.value);
+        //   },
+        // ),
+        // const SizedBox(width: 8),
+        // VisaFilterChip(
+        //   iconAsset: 'assets/visa/ic_beach.svg',
+        //   iconHeight: 16,
+        //   label: 'Holiday date',
+        //   value: _holiday == null ? 'Any' : visaDateFormat.format(_holiday!.start),
+        //   active: _holiday != null,
+        //   onTap: (_) async {
+        //     final range = await showVisaSheet<DateTimeRange>(
+        //       context,
+        //       VisaHolidaySheet(initial: _holiday),
+        //     );
+        //     if (range != null) setState(() => _holiday = range);
+        //   },
+        // ),
         if (_hasFilters) ...[
           const SizedBox(width: 8),
           Center(

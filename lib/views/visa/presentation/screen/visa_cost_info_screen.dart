@@ -8,9 +8,10 @@ import '../../../../UI_helper/currency_converter.dart';
 import '../../../../core/utils/storage/shared_preference.dart';
 import '../../../../injection_container.dart' as di;
 import '../../../Visa_popularDestinaton/domain/entities/visa_destination_entity.dart';
+import '../../data/visa_form_data.dart' show visaOccupationFor;
 import '../utils/visa_rules.dart';
 import '../utils/visa_theme.dart';
-import '../widgets/visa_checkout_sheets.dart' show visaValidityDays;
+import '../widgets/visa_checkout_sheets.dart' show visaValidityDays, VisaInsurancePlan;
 import '../widgets/visa_flag.dart';
 import '../widgets/visa_sheets.dart';
 import '../widgets/visa_tracker_sheet.dart';
@@ -28,6 +29,7 @@ class VisaCostInfoScreen extends StatefulWidget {
   State<VisaCostInfoScreen> createState() => _VisaCostInfoScreenState();
 }
 
+// enum _Tab { price, document, timeline }
 enum _Tab { price, document, timeline, faqs }
 
 class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
@@ -71,20 +73,36 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
   }
 
   /// Highlights the tab of the section at the top of the viewport.
+  // void _syncTab() {
+  //   if (_tabScrolling) return;
+  //   _Tab current = _Tab.price;
+  //   for (final t in _Tab.values) {
+  //     final ctx = _keys[t]?.currentContext;
+  //     if (ctx == null) continue;
+  //     final box = ctx.findRenderObject() as RenderBox;
+  //     if (box.localToGlobal(Offset.zero).dy < 200) current = t;
+  //   }
+  //   if (current != _tab) setState(() => _tab = current);
+  // }
   void _syncTab() {
     if (_tabScrolling) return;
     _Tab current = _Tab.price;
     for (final t in _Tab.values) {
-      final ctx = _keys[t]!.currentContext;
+      final ctx = _keys[t]?.currentContext;
       if (ctx == null) continue;
       final box = ctx.findRenderObject() as RenderBox;
       if (box.localToGlobal(Offset.zero).dy < 200) current = t;
+    }
+    // If scrolled to the bottom, highlight the last tab (timeline)
+    if (_scroll.hasClients &&
+        _scroll.position.pixels >= _scroll.position.maxScrollExtent - 1) {
+      current = _Tab.values.last;
     }
     if (current != _tab) setState(() => _tab = current);
   }
 
   Future<void> _jump(_Tab t) async {
-    final ctx = _keys[t]!.currentContext;
+    final ctx = _keys[t]?.currentContext;
     if (ctx == null) return;
     setState(() {
       _tab = t;
@@ -105,15 +123,6 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
   int get _validityDays => visaValidityDays(_type?.validity ?? '', fallback: 90);
 
   int get _stayDays => visaValidityDays(_type?.stay ?? '', fallback: _validityDays).clamp(1, _validityDays);
-
-  String _money(double amount, String currency) {
-    final preferred = CurrencyConverter.getPreferredCurrency();
-    if (currency.toUpperCase() == preferred.toUpperCase()) return visaMoney(amount);
-    final converted = CurrencyConverter.convert(amount: amount, fromCurrency: currency, toCurrency: preferred);
-    // No cached rate: show the fee in its own currency, never a wrong symbol.
-    if (converted == amount) return CurrencyConverter.format(amount, currency);
-    return visaMoney(converted);
-  }
 
   Future<void> _pickType() async {
     if (_d.visaTypes.length < 2) return;
@@ -163,7 +172,7 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
   @override
   Widget build(BuildContext context) {
     final portal = VisaPortalStatus.from(_d.appInsights, _country);
-    final faqs = _d.faqs
+    final faqs = _allFaqs
         .where((f) =>
             _faqQuery.isEmpty ||
             f['q']!.toLowerCase().contains(_faqQuery) ||
@@ -195,6 +204,7 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
                           const SizedBox(height: 20),
                           _title('Price Details'),
                           _priceDetails(),
+                          _priceIncludes(),
                         ],
                       ),
                     ),
@@ -227,10 +237,7 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
                           _title('Frequently asked questions'),
                           _faqSearch(),
                           const SizedBox(height: 10),
-                          if (_d.faqs.isEmpty)
-                            Text('Questions? Our visa experts answer on chat and WhatsApp.',
-                                style: visaText(10, color: VisaColors.text))
-                          else if (faqs.isEmpty)
+                          if (faqs.isEmpty)
                             Text('No matching questions', style: visaText(10, color: VisaColors.text))
                           else
                             for (final f in faqs) _faq(f['q']!, f['a']!),
@@ -298,6 +305,7 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
   }
 
   Widget _tabs() {
+    // const labels = {_Tab.price: 'Price', _Tab.document: 'Document', _Tab.timeline: 'Timeline'};
     const labels = {_Tab.price: 'Price', _Tab.document: 'Document', _Tab.timeline: 'Timeline', _Tab.faqs: 'FAQs'};
     return Container(
       decoration: BoxDecoration(
@@ -464,10 +472,135 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
         ),
       );
 
-  Widget _priceDetails() {
+  /// Every amount in the breakdown, worked out once so each row and the
+  /// total come from the same numbers. Mirrors what checkout charges
+  /// (VisaPricing.totalInr / VisaCheckoutScreen): visa services charge per
+  /// traveller × travellers, plus the API's per-traveller tax (`taxInr`, in
+  /// `taxCurrency`) × travellers. Insurance is optional and only chosen at
+  /// checkout, so it is shown as an estimate and NOT added to the total.
+  ///
+  /// The per-traveller amount is converted and rounded first and the total
+  /// is that rounded figure × travellers, so the rows always add up exactly
+  /// to the total shown (no ±1 rounding drift).
+  _VisaPriceBreakdown? get _breakdown {
     final type = _type;
-    final fee = type == null ? 0.0 : type.feesInr.toDouble() * _travellers;
-    final feeText = type == null ? '—' : (type.isFree ? 'Free' : _money(fee, type.feesCurrency));
+    if (type == null) return null;
+    final feeCurrency = type.feesCurrency.toUpperCase();
+    final preferred = CurrencyConverter.getPreferredCurrency().toUpperCase();
+
+    // 1 unit of the fee currency in the preferred currency. Both converters
+    // return 1.0 when they have no rate — then stay in the fee's currency
+    // rather than show a wrong symbol.
+    double fx = 1;
+    var displayCurrency = feeCurrency;
+    if (feeCurrency != preferred) {
+      final rate = CurrencyConverter.convert(amount: 1, fromCurrency: feeCurrency, toCurrency: preferred);
+      if (rate != 1) {
+        fx = rate;
+        displayCurrency = preferred;
+      }
+    }
+
+    final perTraveller = (type.feesInr.toDouble() * fx).roundToDouble();
+    final serviceTotal = perTraveller * _travellers;
+
+    // Tax per traveller, converted into the same currency as the charge so
+    // it can be added to the total. With no rate between the two, it is
+    // shown in its own currency and kept out of the total (never summed
+    // across currencies).
+    final taxCurrency = type.taxCurrency.trim().isEmpty ? 'INR' : type.taxCurrency.toUpperCase();
+    final taxOriginal = type.taxInr.toDouble();
+    var taxFx = 1.0;
+    var taxCombined = true;
+    if (taxOriginal > 0 && taxCurrency != displayCurrency) {
+      final rate = CurrencyConverter.convert(amount: 1, fromCurrency: taxCurrency, toCurrency: displayCurrency);
+      if (rate != 1) {
+        taxFx = rate;
+      } else {
+        taxCombined = false;
+      }
+    }
+    final taxRowCurrency = taxCombined ? displayCurrency : taxCurrency;
+    final taxPerTraveller = (taxOriginal * taxFx).roundToDouble();
+    final taxTotal = taxPerTraveller * _travellers;
+    final total = serviceTotal + (taxCombined ? taxTotal : 0);
+
+    // Insurance is priced in INR.
+    final insFx = preferred == 'INR'
+        ? 1.0
+        : CurrencyConverter.convert(amount: 1, fromCurrency: 'INR', toCurrency: preferred);
+    final insCurrency = (preferred == 'INR' || insFx != 1) ? preferred : 'INR';
+    final insPerDay = (VisaInsurancePlan.perDayInr * (insCurrency == 'INR' ? 1 : insFx)).roundToDouble();
+    final insEstimate = insPerDay * _stayDays * _travellers;
+
+    return _VisaPriceBreakdown(
+      isFree: type.isFree,
+      feeCurrency: feeCurrency,
+      feeOriginal: type.feesInr.toDouble(),
+      fx: fx,
+      currency: displayCurrency,
+      perTraveller: perTraveller,
+      travellers: _travellers,
+      serviceTotal: serviceTotal,
+      taxCurrency: taxRowCurrency,
+      taxOriginalCurrency: taxCurrency,
+      taxOriginal: taxOriginal,
+      taxFx: taxFx,
+      taxPerTraveller: taxPerTraveller,
+      taxTotal: taxTotal,
+      taxCombined: taxCombined,
+      total: total,
+      insuranceCurrency: insCurrency,
+      insurancePerDay: insPerDay,
+      insuranceDays: _stayDays,
+      insuranceEstimate: insEstimate,
+    );
+  }
+
+  String _fmt(double amount, String currency) => currency.toUpperCase() ==
+          CurrencyConverter.getPreferredCurrency().toUpperCase()
+      ? visaMoney(amount)
+      : CurrencyConverter.format(amount, currency);
+
+  Widget _priceRow(String label, String value,
+      {String? sub, IconData? icon, bool muted = false, bool bold = false}) {
+    final color = muted ? VisaColors.text : VisaColors.title;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (icon != null) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(icon, size: 12, color: context.tFg(muted ? VisaColors.text : VisaColors.primary)),
+            ),
+            const SizedBox(width: 6),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label,
+                    style: visaText(bold ? 11 : 9.5,
+                        weight: bold ? FontWeight.w600 : FontWeight.w400, color: color)),
+                if (sub != null) Text(sub, style: visaText(8, color: VisaColors.text)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(value,
+              style: visaText(bold ? 12 : 10,
+                  weight: bold ? FontWeight.w700 : FontWeight.w600,
+                  color: bold ? VisaColors.green : color)),
+        ],
+      ),
+    );
+  }
+
+  Widget _priceDetails() {
+    final b = _breakdown;
+    final travellerWord = _travellers == 1 ? 'traveller' : 'travellers';
     return _grey(
       child: Column(
         children: [
@@ -490,29 +623,110 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
             ),
           ),
           _whiteBox(
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.account_balance, size: 12, color: context.tFg(VisaColors.primary)),
-                    const SizedBox(width: 6),
-                    Text('Government Fees', style: visaText(9.5, color: VisaColors.title)),
-                    const Spacer(),
-                    Text(feeText, style: visaText(10, weight: FontWeight.w600, color: VisaColors.title)),
-                  ],
-                ),
-                const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: _DashedLine()),
-                Row(
-                  children: [
-                    Text('Total Amount', style: visaText(11, weight: FontWeight.w600, color: VisaColors.title)),
-                    const Spacer(),
-                    Text(feeText, style: visaText(12, weight: FontWeight.w700, color: VisaColors.green)),
-                  ],
-                ),
-              ],
-            ),
+            child: b == null
+                ? _priceRow('Total Amount', '—', bold: true)
+                : Column(
+                    children: [
+                      // 1. Per-traveller charge, with its source currency when converted.
+                      _priceRow(
+                        'Visa services charge',
+                        b.isFree ? 'Free' : _fmt(b.perTraveller, b.currency),
+                        icon: Icons.account_balance,
+                        sub: b.isFree
+                            ? 'per traveller'
+                            : (b.currency != b.feeCurrency
+                                ? 'per traveller · ${CurrencyConverter.format(b.feeOriginal, b.feeCurrency)}'
+                                    ' @ 1 ${b.feeCurrency} = ${CurrencyConverter.format(b.fx, b.currency)}'
+                                : 'per traveller'),
+                      ),
+                      // 2. × travellers.
+                      if (!b.isFree)
+                        _priceRow(
+                          '× $_travellers $travellerWord',
+                          _fmt(b.serviceTotal, b.currency),
+                          sub: '${_fmt(b.perTraveller, b.currency)} × $_travellers',
+                          icon: Icons.groups_outlined,
+                        ),
+                      // 3. Tax per traveller × travellers.
+                      if (b.taxOriginal > 0)
+                        _priceRow(
+                          'Taxes',
+                          _fmt(b.taxTotal, b.taxCurrency),
+                          icon: Icons.receipt_long_outlined,
+                          sub: [
+                            '${_fmt(b.taxPerTraveller, b.taxCurrency)} × $_travellers',
+                            if (b.taxCombined && b.taxOriginalCurrency != b.taxCurrency)
+                              '${CurrencyConverter.format(b.taxOriginal, b.taxOriginalCurrency)}'
+                                  ' @ 1 ${b.taxOriginalCurrency} = ${CurrencyConverter.format(b.taxFx, b.taxCurrency)}',
+                            if (!b.taxCombined) 'not added to total: no exchange rate',
+                          ].join(' · '),
+                        ),
+                      // 4. Optional insurance — estimate only, not in the total.
+                      _priceRow(
+                        'Travel insurance (optional)',
+                        'Not included',
+                        icon: Icons.health_and_safety_outlined,
+                        muted: true,
+                        sub: '${_fmt(b.insurancePerDay, b.insuranceCurrency)}/day per traveller'
+                            ' · ≈ ${_fmt(b.insuranceEstimate, b.insuranceCurrency)}'
+                            ' for $_stayDays days × $_travellers · add at checkout',
+                      ),
+                      const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: _DashedLine()),
+                      _priceRow(
+                        'Total Amount',
+                        b.total <= 0 ? 'Free' : _fmt(b.total, b.currency),
+                        sub: b.total <= 0
+                            ? null
+                            : (b.taxOriginal > 0 && b.taxCombined
+                                ? 'Visa services charge + taxes for $_travellers $travellerWord'
+                                : 'Visa services charge for $_travellers $travellerWord'),
+                        bold: true,
+                      ),
+                    ],
+                  ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// "<Country> visa price includes:" — the admin's own list
+  /// (`price_includes_items`) when set, otherwise the parts the Price
+  /// Details card actually adds up, so it never lists a fee we don't charge.
+  Widget _priceIncludes() {
+    final b = _breakdown;
+    final items = _d.priceIncludesItems.where((i) => i.trim().isNotEmpty).toList();
+    if (items.isEmpty && b != null) {
+      if (!b.isFree) items.add('Visa services charge');
+      if (b.taxOriginal > 0 && b.taxCombined) items.add('Taxes');
+    }
+    if (items.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: _whiteBox(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('$_country visa price includes:',
+                style: visaText(10.5, weight: FontWeight.w600, color: VisaColors.title)),
+            const SizedBox(height: 6),
+            for (final item in items)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(Icons.check_circle, size: 11, color: context.tFg(VisaColors.green)),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(item.trim(), style: visaText(9.5, color: VisaColors.title))),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -534,8 +748,19 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
   Widget _documents() {
     final user = di.sl<PreferencesManager>().getUserData() ?? {};
     final name = (user['name'] ?? '').toString().trim();
-    final items = _d.requiredDocuments.isNotEmpty ? _d.requiredDocumentLabels : _d.requirementsItems;
-    final docs = items.isEmpty ? const ['Passport'] : items;
+    // The chips pick the occupation; dashboard documents are tagged with one
+    // (or "All"), so only that occupation's documents + the common ones show.
+    // Destinations without tagged documents fall back to the plain list.
+    final List<(String, String)> docs;
+    if (_d.requiredDocuments.isNotEmpty) {
+      docs = [
+        for (final doc in _d.documentsFor(visaOccupationFor(_employmentStatus)))
+          (doc.label, doc.description),
+      ];
+    } else {
+      final items = _d.requirementsItems.isEmpty ? const ['Passport'] : _d.requirementsItems;
+      docs = [for (final i in items) (i, '')];
+    }
 
     return _grey(
       child: Column(
@@ -597,7 +822,14 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
                   ),
                 ),
                 if (_docsOpen)
-                  for (final doc in docs) _docRow(doc),
+                  if (docs.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+                      child: Text('No documents listed for $_employmentStatus',
+                          style: visaText(9, color: VisaColors.text)),
+                    )
+                  else
+                    for (final (label, description) in docs) _docRow(label, description: description),
               ],
             ),
           ),
@@ -606,7 +838,7 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
     );
   }
 
-  Widget _docRow(String doc) {
+  Widget _docRow(String doc, {String description = ''}) {
     final ticked = _ticked.contains(doc);
     final isPassport = doc.toLowerCase().trim() == 'passport';
     return InkWell(
@@ -633,7 +865,9 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(doc, style: visaText(9.5, weight: FontWeight.w500, color: VisaColors.title)),
-                  if (isPassport)
+                  if (description.trim().isNotEmpty)
+                    Text(description.trim(), style: visaText(8, color: VisaColors.text))
+                  else if (isPassport)
                     Text('The page with your photo & personal details',
                         style: visaText(8, color: VisaColors.text)),
                 ],
@@ -649,7 +883,7 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
     final visaOn = DateFormat('d MMM, h:mm a').format(_visaOn);
     return Column(
       children: [
-        _step(1, 'Apply now', 'Only pay the government fee when you submit.'),
+        _step(1, 'Apply now', 'Only pay the visa services charge when you submit.'),
         _step(2, 'Your document are verified', 'Wander Nova performs extensive checks before submitting.'),
         _step(
           3,
@@ -705,7 +939,8 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
           //   ],
           // ),
         ),
-        _step(4, 'Visa on $visaOn', 'Delivered straight to you', last: true),
+        _step(4, 'Visa Delivered', 'Once the authorities approve, your visa is sent to your inbox and app.\nHelpline support throughout.', last: true),
+        // _step(4, 'Visa on $visaOn', 'Delivered straight to you', last: true),
         // _step(4, 'Visa on $visaOn', 'Delivered straight to your inbox and WhatsApp', last: true),
       ],
     );
@@ -858,18 +1093,91 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
     ];
   }
 
+  /// The admin's FAQs (`_d.faqs`) first, then the app's own general ones
+  /// for any question the admin hasn't already covered. The app's answers
+  /// are built only from this destination's data and deliberately never
+  /// mention a price or a date — those live in Price Details and the
+  /// bottom bar, so an FAQ can never contradict them.
+  List<Map<String, String>> get _allFaqs {
+    final type = _type;
+    final kind = type == null ? VisaKind.eVisa : _d.kindOf(type);
+    final isEvisa = kind != VisaKind.sticker;
+
+    final commonDocs = _d.requiredDocuments.isNotEmpty
+        ? [for (final d in _d.documentsFor('')) d.label]
+        : _d.requirementsItems;
+    final hasOccupationDocs = _d.requiredDocuments.any((d) => !d.forEveryone);
+    final typeTitles = [
+      for (final t in _d.visaTypes)
+        if (t.title.trim().isNotEmpty) t.title.trim()
+    ];
+
+    final defaults = <Map<String, String>>[
+      {
+        'q': 'Do Indians need a visa for $_country?',
+        'a': 'Yes. Indian passport holders can apply a visa to visit $_country. '
+            '${isEvisa ? 'It is an e-visa, so you can apply online without visiting an embassy.' : 'It is a sticker visa, processed through the embassy, and we guide you through every step.'}',
+      },
+      if (typeTitles.length > 1)
+        {
+          'q': 'Which $_country visa types can I apply for?',
+          'a': 'You can apply for: ${typeTitles.join(', ')}. '
+              'Pick the one that matches your trip from the tag next to the country name at the top of this page.',
+        },
+      {
+        'q': 'How long does the $_country visa take?',
+        'a': 'Processing time is set by the $_country authorities and depends on the visa type. '
+            'The estimated processing time for the visa you selected is shown at the bottom of this page before you apply.',
+      },
+      {
+        'q': 'Which documents do I need for a $_country visa?',
+        'a': [
+          // commonDocs.isEmpty ? 'You need a valid passport.' : 'You need: ${commonDocs.join(', ')}.',
+          // commonDocs.isEmpty ? 'You need a valid passport.' : 'You need: ${commonDocs.join(', ')}.',
+          if (hasOccupationDocs)
+            'Some documents depend on your employment. Select Employed, Self Employed, Not Working or Student in the Required Document section to see the full list for you.',
+        ].join(' '),
+      },
+      {
+        'q': 'How do I apply for a $_country visa?',
+        'a': 'Tap Start Now, fill in your travel and traveller details, and upload your documents. '
+            'Our team checks everything before it is submitted, then keeps you updated until your visa is delivered to your inbox and the app.',
+      },
+      {
+        'q': 'Can I apply for my family or group together?',
+        'a': 'Yes. Use the Travellers selector in Price Details to add up to 9 travellers to one application. '
+            'Each traveller needs their own documents.',
+      },
+      {
+        'q': 'Can I track my $_country visa application?',
+        'a': 'Yes. After payment you can follow every step of your application from its status page and from My Bookings. ',
+      },
+    ];
+
+    String norm(String v) => v.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+    final adminFaqs = _d.faqs
+        .where((f) => (f['q'] ?? '').trim().isNotEmpty && (f['a'] ?? '').trim().isNotEmpty)
+        .toList();
+    final seen = {for (final f in adminFaqs) norm(f['q']!)};
+    return [
+      ...adminFaqs,
+      for (final f in defaults)
+        if (seen.add(norm(f['q']!))) f,
+    ];
+  }
+
   Widget _faqSearch() {
     return Container(
-      padding: const EdgeInsets.only(left: 10, right: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: context.tBg(VisaColors.primarySoft.withOpacity(0.6)),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.tLine(const Color(0xFFD6ECF7))),
+        color: context.tBg(Colors.white),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: context.tLine(const Color(0xFFD1D5DB))),
       ),
       child: Row(
         children: [
-          Icon(Icons.search, size: 15, color: context.tFg(VisaColors.text)),
-          const SizedBox(width: 6),
+          Icon(Icons.search, size: 16, color: context.tFg(VisaColors.text)),
+          const SizedBox(width: 8),
           Expanded(
             child: TextField(
               onChanged: (v) => setState(() => _faqQuery = v.trim().toLowerCase()),
@@ -877,17 +1185,11 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                hintText: 'Ask us anything about $_country Visa...',
-                hintStyle: visaText(9, color: VisaColors.text),
+                contentPadding: const EdgeInsets.symmetric(vertical: 11),
+                hintText: 'Search question',
+                hintStyle: visaText(9.5, color: VisaColors.text),
               ),
             ),
-          ),
-          Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(color: context.tBg(VisaColors.primary), shape: BoxShape.circle),
-            child: Icon(Icons.arrow_upward, size: 13, color: context.tFg(Colors.white)),
           ),
         ],
       ),
@@ -896,23 +1198,25 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
 
   Widget _faq(String q, String a) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: context.tLine(const Color(0xFFE5E7EB))),
+        border: Border(bottom: BorderSide(color: context.tLine(const Color(0xFFE5E7EB)))),
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          dense: true,
-          tilePadding: const EdgeInsets.symmetric(horizontal: 10),
-          childrenPadding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-          expandedAlignment: Alignment.centerLeft,
-          title: Text(q, style: visaText(10, weight: FontWeight.w500, color: VisaColors.title)),
-          children: [Text(a, style: visaText(9.5, color: VisaColors.text, height: 1.5))],
-        ),
+        child: _FaqTile(question: q, answer: a),
       ),
     );
+  }
+
+  /// "Visa in 5 working days" from the visa type's processing time, or the
+  /// destination's own processing text when it can't be parsed.
+  String get _processingHeadline {
+    final p = _processing;
+    final raw = (_type?.processing ?? '').trim().isNotEmpty ? _type!.processing.trim() : _d.processingTime.trim();
+    final est = visaProcessingEstimate(p, raw);
+    if (est.isEmpty) return 'Processing time shared on apply';
+    if (est == 'Instant') return 'Instant visa';
+    return p != null ? 'Visa in $est' : 'Processing: $est';
   }
 
   Widget _bottomBar() {
@@ -932,9 +1236,12 @@ class _VisaCostInfoScreenState extends State<VisaCostInfoScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Visa on ${DateFormat('d MMM, h:mm a').format(_visaOn)}',
+                  Text(_processingHeadline,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: visaText(11, weight: FontWeight.w700, color: VisaColors.title)),
-                  Text('On time', style: visaText(9.5, weight: FontWeight.w600, color: VisaColors.primary)),
+                  Text('Estimated processing time',
+                      style: visaText(9.5, weight: FontWeight.w600, color: VisaColors.primary)),
                 ],
               ),
             ),
@@ -1116,5 +1423,96 @@ class _DashedLine extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+/// One computed set of numbers behind the Price Details card.
+class _VisaPriceBreakdown {
+  final bool isFree;
+  /// Currency the API quotes the fee in, and that raw amount.
+  final String feeCurrency;
+  final double feeOriginal;
+  /// 1 [feeCurrency] in [currency] (1 when not converted).
+  final double fx;
+  /// Currency every amount below is shown in.
+  final String currency;
+  final double perTraveller;
+  final int travellers;
+  final double serviceTotal;
+  /// Currency the tax row is shown in ([currency] when converted, else the
+  /// tax's own currency), and the API's raw tax per traveller.
+  final String taxCurrency;
+  final String taxOriginalCurrency;
+  final double taxOriginal;
+  final double taxFx;
+  final double taxPerTraveller;
+  final double taxTotal;
+  /// Whether [taxTotal] is part of [total] (false only with no exchange rate).
+  final bool taxCombined;
+  final double total;
+  final String insuranceCurrency;
+  final double insurancePerDay;
+  final int insuranceDays;
+  final double insuranceEstimate;
+
+  const _VisaPriceBreakdown({
+    required this.isFree,
+    required this.feeCurrency,
+    required this.feeOriginal,
+    required this.fx,
+    required this.currency,
+    required this.perTraveller,
+    required this.travellers,
+    required this.serviceTotal,
+    required this.taxCurrency,
+    required this.taxOriginalCurrency,
+    required this.taxOriginal,
+    required this.taxFx,
+    required this.taxPerTraveller,
+    required this.taxTotal,
+    required this.taxCombined,
+    required this.total,
+    required this.insuranceCurrency,
+    required this.insurancePerDay,
+    required this.insuranceDays,
+    required this.insuranceEstimate,
+  });
+}
+
+/// One FAQ row: question with a round "+" that turns into "×" while open.
+class _FaqTile extends StatefulWidget {
+  final String question;
+  final String answer;
+  const _FaqTile({required this.question, required this.answer});
+
+  @override
+  State<_FaqTile> createState() => _FaqTileState();
+}
+
+class _FaqTileState extends State<_FaqTile> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExpansionTile(
+      key: PageStorageKey('faq_${widget.question}'),
+      dense: true,
+      tilePadding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+      childrenPadding: const EdgeInsets.fromLTRB(2, 0, 40, 12),
+      expandedAlignment: Alignment.centerLeft,
+      onExpansionChanged: (v) => setState(() => _open = v),
+      title: Text(widget.question, style: visaText(10.5, weight: FontWeight.w600, color: VisaColors.title)),
+      trailing: Container(
+        width: 26,
+        height: 26,
+        decoration: BoxDecoration(color: context.tBg(const Color(0xFFE5F0FA)), shape: BoxShape.circle),
+        child: AnimatedRotation(
+          turns: _open ? 0.125 : 0,
+          duration: const Duration(milliseconds: 200),
+          child: Icon(Icons.add, size: 16, color: context.tFg(VisaColors.title)),
+        ),
+      ),
+      children: [Text(widget.answer, style: visaText(9.5, color: VisaColors.text, height: 1.5))],
+    );
   }
 }

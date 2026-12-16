@@ -296,6 +296,18 @@ String visaMoney(double amount) {
   return '$symbol${f.format(amount.round())}';
 }
 
+/// Processing time as an estimate, never a calendar date (the date isn't
+/// confirmed until the authorities decide): "5 working days", "3 days",
+/// "Instant", the admin's own text when it can't be parsed, or '' when
+/// there's nothing to show.
+String visaProcessingEstimate(VisaProcessing? p, [String raw = '']) {
+  if (p != null) {
+    if (p.duration == Duration.zero) return 'Instant';
+    return p.workingDays ? p.humanized.replaceFirst('day', 'working day') : p.humanized;
+  }
+  return raw.trim();
+}
+
 /// "16th Oct 2026".
 String visaOrdinalDate(DateTime d) {
   final day = d.day;

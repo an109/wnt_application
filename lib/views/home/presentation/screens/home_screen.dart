@@ -1276,8 +1276,8 @@ class _HomeService {
     this.topFactor,
   );
 
-  static const _row1 = 'assets/home/services_row1.png';
-  static const _row2 = 'assets/home/services_row2.png';
+  static const _row1 = 'assets/home/services_row1.webp';
+  static const _row2 = 'assets/home/services_row2.webp';
 
   static const all = [
     _HomeService('Flight', _row1, 34, 34, 5.0895, 1.6941, -0.1469, -0.3765),

@@ -446,7 +446,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                   top: -context.h(4),
                   child: Opacity(
                     opacity: 0.5,
-                    child: Image.asset('assets/HbookImage/book.png', width: context.w(90), height: context.h(70), fit: BoxFit.contain),
+                    child: Image.asset('assets/HbookImage/book.webp', width: context.w(90), height: context.h(70), fit: BoxFit.contain),
                   ),
                 ),
                 Column(
@@ -508,7 +508,7 @@ class _AkHotelBookingConfirmedScreenState extends State<AkHotelBookingConfirmedS
                     ],
                   ),
                 ),
-                Image.asset('assets/HbookImage/guest.png', width: context.w(52), height: context.w(52)),
+                Image.asset('assets/HbookImage/guest.webp', width: context.w(52), height: context.w(52)),
               ],
             ),
           ),

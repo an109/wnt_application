@@ -504,7 +504,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                   children: [
                     //  Add map placeholder image as background
                     Image.asset(
-                      'assets/images/map1.png', // Path to your map image
+                      'assets/images/map1.webp', // Path to your map image
                       fit: BoxFit.cover,
                       width: double.infinity,
                       height: double.infinity,

@@ -91,7 +91,7 @@ final List<WhatsNewStory> whatsNewStories = [
   const WhatsNewStory(
     id: 'dark_mode_v1',
     label: 'Introducing Dark Mode',
-    thumbnail: 'assets/visa/visa_home_hero.jpg',
+    thumbnail: 'assets/visa/visa_home_hero.webp',
     icon: Icons.dark_mode_rounded,
     iconGradient: [Color(0xFF2B2D42), Color(0xFF0B0B10)],
     slides: [
@@ -125,7 +125,7 @@ final List<WhatsNewStory> whatsNewStories = [
   WhatsNewStory(
     id: 'refer_earn_v1',
     label: 'Refer & Earn Rewards',
-    thumbnail: 'assets/Newimage/reward.png',
+    thumbnail: 'assets/Newimage/reward.webp',
     // thumbnailPadded: true,
     icon: Icons.card_giftcard_rounded,
     iconGradient: const [Color(0xFFFFB36B), Color(0xFFFF6600)],
@@ -154,7 +154,7 @@ final List<WhatsNewStory> whatsNewStories = [
   WhatsNewStory(
     id: 'wallet_v1',
     label: 'WanderNova Wallet',
-    thumbnail: 'assets/Newimage/ww.png',
+    thumbnail: 'assets/Newimage/ww.webp',
     // thumbnail: 'assets/NewIcons/wallet.png',
     // thumbnailPadded: true,
     icon: Icons.account_balance_wallet_rounded,
@@ -183,8 +183,8 @@ final List<WhatsNewStory> whatsNewStories = [
   WhatsNewStory(
     id: 'loyalty_v1',
     label: 'Loyalty Tiers & Perks',
-    // thumbnail: 'assets/Newimage/loyalty.png',
-    thumbnail: 'assets/Newimage/loyalty_02.jpg',
+    // thumbnail: 'assets/Newimage/loyalty.webp',
+    thumbnail: 'assets/Newimage/loyalty_02.webp',
     // thumbnail: 'assets/NewIcons/credit.png',
     // thumbnailPadded: true,
     icon: Icons.workspace_premium_rounded,
@@ -214,7 +214,7 @@ final List<WhatsNewStory> whatsNewStories = [
   WhatsNewStory(
     id: 'visa_v1',
     label: 'Apply Visa Online',
-    thumbnail: 'assets/Newimage/loyalty.png',
+    thumbnail: 'assets/Newimage/loyalty.webp',
     // thumbnail: 'assets/visa/visa_tough_1.jpg',
     icon: Icons.assignment_ind_rounded,
     iconGradient: const [Color(0xFF8E7BFF), Color(0xFF4B3BCF)],
@@ -224,7 +224,7 @@ final List<WhatsNewStory> whatsNewStories = [
       WhatsNewSlide(
         title: 'Visa with WanderNova',
         subtitle: 'Apply for your visa without leaving the app',
-        heroImage: 'assets/visa/visa_home_hero.jpg',
+        heroImage: 'assets/visa/visa_home_hero.webp',
         heroIcon: Icons.public_rounded,
         background: [Color(0xFFEDEBFF), Color(0xFFC9C2FF)],
         points: [
@@ -243,7 +243,7 @@ final List<WhatsNewStory> whatsNewStories = [
   WhatsNewStory(
     id: 'insurance_v1',
     label: 'Travel Insurance',
-    thumbnail: 'assets/Newimage/insurance.png',
+    thumbnail: 'assets/Newimage/insurance.webp',
     // thumbnailPadded: true,
     icon: Icons.health_and_safety_rounded,
     iconGradient: const [Color(0xFF5EE0A0), Color(0xFF1E9E5A)],
@@ -253,7 +253,7 @@ final List<WhatsNewStory> whatsNewStories = [
       WhatsNewSlide(
         title: 'Travel Insurance',
         subtitle: 'Travel worry-free with cover for the unexpected',
-        heroImage: 'assets/Newimage/traveller.png',
+        heroImage: 'assets/Newimage/traveller.webp',
         heroIcon: Icons.health_and_safety_rounded,
         background: [Color(0xFFE6F8EE), Color(0xFFB7E8CC)],
         points: [

@@ -275,7 +275,7 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
               left: 0,
               right: 0,
               height: 244,
-              child: BackdropGroup(child: PageView.builder(
+              child: PageView.builder(
                 controller: _controller,
                 itemCount: widget.destinations.length,
                 onPageChanged: (p) => setState(() => _page = p),
@@ -283,7 +283,7 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: _card(widget.destinations[i], _fallbacks[i % _fallbacks.length]),
                 ),
-              )),
+              ),
             ),
             // Curved edges that make the strip look like a lens.
             Positioned(
@@ -406,16 +406,17 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
             if (context.isDarkMode)
               // Dark design: full photo, with the lower part frosted so the
               // flag/name read like the reference's blurred reflection.
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 110,
+              //
+              // Blurs a copy of the photo itself rather than using a
+              // BackdropFilter: a backdrop blur also samples what lies
+              // outside the card (the black page and the gaps between
+              // cards), which smeared black streaks into the card edges.
+              Positioned.fill(
                 child: ClipRect(
-                  // Grouped: all carousel cards share one backdrop read.
-                  child: BackdropFilter.grouped(
-                    filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-                    child: const SizedBox.expand(),
+                  clipper: const _BottomStripClipper(110),
+                  child: ImageFiltered(
+                    imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6, tileMode: TileMode.clamp),
+                    child: _photo(d.cardImage, fallbackAsset: fallback),
                   ),
                 ),
               ),
@@ -455,4 +456,16 @@ class _VisaToughCarouselState extends State<VisaToughCarousel> {
       ),
     );
   }
+}
+
+/// Clips to the bottom [height] pixels of the child.
+class _BottomStripClipper extends CustomClipper<Rect> {
+  final double height;
+  const _BottomStripClipper(this.height);
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, size.height - height, size.width, size.height);
+
+  @override
+  bool shouldReclip(_BottomStripClipper old) => old.height != height;
 }
