@@ -164,6 +164,7 @@ class DioClient {
           return handler.next(e);
         },
         onResponse: (response, handler) {
+          response.data = _repairMediaUrls(response.data);
           return handler.next(response);
         },
       ),
@@ -191,6 +192,46 @@ class DioClient {
       return handler.next(retryError);
     } catch (_) {
       return handler.next(e);
+    }
+  }
+
+  /// The UAE server's proxy drops the port when Django builds absolute media
+  /// URLs (`http://167.71.233.208/media/…` → 404 instead of `:8002`). Puts
+  /// the API's port back on every such `/media/` link in a response, so
+  /// stories, deals, hotels… all load their images.
+  ///
+  /// Does nothing when the API address has no explicit port (India), so
+  /// those responses are passed through untouched.
+  static dynamic _repairMediaUrls(dynamic data) {
+    final api = Uri.parse(Urls.baseUrl);
+    if (!api.hasPort) return data;
+    final broken = '${api.scheme}://${api.host}/media/';
+    final fixed = '${api.scheme}://${api.host}:${api.port}/media/';
+
+    dynamic walk(dynamic v) {
+      if (v is String) {
+        return v.contains(broken) ? v.replaceAll(broken, fixed) : v;
+      }
+      if (v is Map) {
+        for (final key in v.keys.toList()) {
+          v[key] = walk(v[key]);
+        }
+        return v;
+      }
+      if (v is List) {
+        for (var i = 0; i < v.length; i++) {
+          v[i] = walk(v[i]);
+        }
+        return v;
+      }
+      return v;
+    }
+
+    try {
+      return walk(data);
+    } catch (_) {
+      // Unmodifiable collections or odd types: leave the response as it is.
+      return data;
     }
   }
 

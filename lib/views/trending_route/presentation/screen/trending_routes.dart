@@ -91,6 +91,8 @@ String formatTrendingRoutePrice(
   String currency, {
   String? targetCurrency,
 }) {
+  // No live fare yet (the server sent no price): show nothing, not "0".
+  if (price <= 0) return '';
   if (targetCurrency == null) return CurrencyConverter.format(price.toDouble(), currency);
   return CurrencyConverter.display(price.toDouble(), fromCurrency: currency, toCurrency: targetCurrency);
 }

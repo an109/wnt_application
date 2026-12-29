@@ -209,15 +209,15 @@ class DiyHolidaySearchCardState extends State<DiyHolidaySearchCard> {
             ),
           ),
           const Spacer(),
-          Semantics(
-            button: true,
-            label: 'Filters',
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _openFilters,
-              child: Icon(Icons.tune_rounded, size: context.fx(24), color: context.tFg(Colors.black)),
-            ),
-          ),
+          // Semantics(
+          //   button: true,
+          //   label: 'Filters',
+          //   child: GestureDetector(
+          //     behavior: HitTestBehavior.opaque,
+          //     onTap: _openFilters,
+          //     child: Icon(Icons.tune_rounded, size: context.fx(24), color: context.tFg(Colors.black)),
+          //   ),
+          // ),
           SizedBox(width: context.fx(16)),
           const CurrencyChip(),
           SizedBox(width: context.fx(16)),

@@ -130,6 +130,7 @@ class _DiyThemeSectionState extends State<DiyThemeSection> {
           // today, 2 adults.
           query: DiySearchQuery.quickStart(),
           filters: DiyFilters(theme: theme.slug),
+          themeImage: theme.hasImage ? theme.image : null,
         ),
       ),
     );

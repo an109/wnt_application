@@ -38,10 +38,16 @@ class DiyResultsScreen extends StatefulWidget {
   final DiySearchQuery query;
   final DiyFilters filters;
 
+  /// Photo of the theme tile that opened this screen, if any. Last-resort
+  /// header picture when the site has no Holidays hero (e.g. none uploaded
+  /// yet for UAE) and the search returns no destination picture.
+  final String? themeImage;
+
   const DiyResultsScreen({
     super.key,
     required this.query,
     this.filters = const DiyFilters(),
+    this.themeImage,
   });
 
   @override
@@ -60,6 +66,10 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
   /// The holidays hero from site settings — the same artwork the Holidays
   /// screen's search card uses, so the two headers match.
   String? _heroImage;
+
+  /// Photo of the current theme: starts as [DiyResultsScreen.themeImage] and
+  /// follows a theme picked from the in-screen "Collection" row.
+  String? _themeImage;
 
   /// The searched destination's own picture, from the search. Wins over the
   /// generic Holidays artwork once it is known.
@@ -83,6 +93,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
     super.initState();
     _filters = widget.filters;
     _query = widget.query;
+    _themeImage = widget.themeImage;
     _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -436,8 +447,9 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
   }
 
   /// The searched destination's picture (Kerala for a Kerala search), else
-  /// the Holidays section hero, with the brand gradient standing in until one
-  /// loads (or if it fails).
+  /// the Holidays section hero, else the tapped theme's photo, with the brand
+  /// gradient standing in until one loads. A picture that fails to load
+  /// hands over to the next one in that order.
   Widget _heroBackdrop() {
     const fallback = DecoratedBox(
       decoration: BoxDecoration(
@@ -449,17 +461,26 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
       ),
     );
 
-    final hero = _destinationHero.isNotEmpty ? _destinationHero : _heroImage;
-    if (hero == null || hero.isEmpty) return fallback;
+    final candidates = <String>[
+      _destinationHero,
+      _heroImage ?? '',
+      _themeImage ?? '',
+    ].where((url) => url.isNotEmpty).toSet().toList();
 
-    return Image.network(
-      hero,
-      fit: BoxFit.cover,
-      alignment: Alignment.topCenter,
-      errorBuilder: (_, __, ___) => fallback,
-      loadingBuilder: (_, child, progress) =>
-          progress == null ? child : fallback,
-    );
+    Widget imageAt(int i) {
+      if (i >= candidates.length) return fallback;
+      return Image.network(
+        candidates[i],
+        key: ValueKey(candidates[i]),
+        fit: BoxFit.cover,
+        alignment: Alignment.topCenter,
+        errorBuilder: (_, __, ___) => imageAt(i + 1),
+        loadingBuilder: (_, child, progress) =>
+            progress == null ? child : fallback,
+      );
+    }
+
+    return imageAt(0);
   }
 
   Widget _weatherChip() {
@@ -1059,9 +1080,10 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
                     title: 'Collection',
                     onlySlugs: {for (final t in _facets.themes) t.value},
                     onPick: (theme) {
-                      setState(
-                        () => _filters = _filters.copyWith(theme: theme.slug),
-                      );
+                      setState(() {
+                        _filters = _filters.copyWith(theme: theme.slug);
+                        if (theme.hasImage) _themeImage = theme.image;
+                      });
                       _load();
                     },
                   ),

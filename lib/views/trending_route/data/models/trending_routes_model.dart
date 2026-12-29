@@ -1,3 +1,4 @@
+import '../../../../core/constants/urls.dart';
 import '../../domain/entities/trending_routes_entity.dart';
 
 class TrendingRouteModel extends TrendingRouteEntity {
@@ -23,15 +24,24 @@ class TrendingRouteModel extends TrendingRouteEntity {
 
   factory TrendingRouteModel.fromJson(Map<String, dynamic> json) {
     return TrendingRouteModel(
-      to: json['to'] ?? '',
-      date: json['date'] ?? '',
-      from: json['from'] ?? '',
-      price: json['price'] ?? 0,
-      toCode: json['to_code'] ?? '',
-      currency: json['currency'] ?? '',
-      fromCode: json['from_code'] ?? '',
-      imageUrl: json['image_url'] ?? '',
+      to: json['to']?.toString() ?? '',
+      date: json['date']?.toString() ?? '',
+      from: json['from']?.toString() ?? '',
+      price: _parsePrice(json['price']),
+      toCode: json['to_code']?.toString() ?? '',
+      currency: json['currency']?.toString() ?? '',
+      fromCode: json['from_code']?.toString() ?? '',
+      imageUrl: Urls.mediaUrl(json['image_url']?.toString()) ?? '',
     );
+  }
+
+  /// The server sends a number (India), a numeric string, or "" when no live
+  /// fare is available yet (UAE). A non-number becomes 0, i.e. "no price",
+  /// instead of failing the whole list with a type error.
+  static num _parsePrice(dynamic value) {
+    if (value is num) return value;
+    if (value is String) return num.tryParse(value.trim()) ?? 0;
+    return 0;
   }
 
   Map<String, dynamic> toJson() {
