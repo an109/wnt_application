@@ -21,8 +21,9 @@ import '../widgets/visa_home_widgets.dart';
 import '../widgets/visa_sheets.dart';
 import 'visa_landing_screen.dart';
 import 'visa_search_screen.dart';
+import '../../../../core/constants/urls.dart';
 
-const _domain = 'thewandernova.com';
+String get _domain => Urls.domain;
 
 /// Visa home (Figma 1801:7266).
 class VisaScreen extends StatelessWidget {
@@ -31,7 +32,7 @@ class VisaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<VisaPopularDestinationBloc>(
-      create: (_) => di.sl<VisaPopularDestinationBloc>()..add(const LoadVisaDestinations(domain: _domain)),
+      create: (_) => di.sl<VisaPopularDestinationBloc>()..add(LoadVisaDestinations(domain: _domain)),
       child: const _VisaHomeView(),
     );
   }
@@ -121,7 +122,7 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
               color: VisaColors.primary,
               onRefresh: () async => context
                   .read<VisaPopularDestinationBloc>()
-                  .add(const RefreshVisaDestinations(domain: _domain)),
+                  .add(RefreshVisaDestinations(domain: _domain)),
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(child: _hero(all)),
@@ -146,7 +147,7 @@ class _VisaHomeViewState extends State<_VisaHomeView> {
             action: 'RETRY',
             onAction: () => context
                 .read<VisaPopularDestinationBloc>()
-                .add(const LoadVisaDestinations(domain: _domain)),
+                .add(LoadVisaDestinations(domain: _domain)),
           ),
         ),
       ];

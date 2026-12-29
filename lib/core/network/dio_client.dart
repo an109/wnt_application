@@ -44,7 +44,8 @@ class DioClient {
         onRequest: (options, handler) async {
           final prefs = sl<PreferencesManager>();
           final token = prefs.getToken();
-          if (token != null && token.isNotEmpty) {
+          final skipAuth = options.extra['_noAuthRetried'] == true;
+          if (!skipAuth && token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
           }
           return handler.next(options);
@@ -80,7 +81,7 @@ class DioClient {
             if (refreshToken == null || refreshToken.isEmpty) {
               _isRefreshing = false;
               _rejectPending();
-              return handler.next(e);
+              return _retryWithoutAuth(e, handler);
             }
 
             // 1) Refresh the access token.
@@ -111,6 +112,7 @@ class DioClient {
                 await prefs.clearToken();
                 await prefs.clearUserData();
                 await prefs.clearAuth();
+                return _retryWithoutAuth(e, handler);
               }
               return handler.next(e);
             } catch (_) {
@@ -166,6 +168,30 @@ class DioClient {
         },
       ),
     );
+  }
+
+  /// A GET the server refused only because of a stale token (e.g. one from
+  /// the other country's server) is retried once without it, so public
+  /// content such as travel stories and routes still loads. Anything else,
+  /// and a retry that fails again, keeps the original error.
+  Future<void> _retryWithoutAuth(
+      DioException e, ErrorInterceptorHandler handler) async {
+    final opts = e.requestOptions;
+    if (opts.method.toUpperCase() != 'GET' ||
+        opts.extra['_noAuthRetried'] == true ||
+        !opts.headers.containsKey('Authorization')) {
+      return handler.next(e);
+    }
+    opts.headers.remove('Authorization');
+    opts.extra['_noAuthRetried'] = true;
+    opts.extra['_authRetried'] = true;
+    try {
+      return handler.resolve(await _dio.fetch(opts));
+    } on DioException catch (retryError) {
+      return handler.next(retryError);
+    } catch (_) {
+      return handler.next(e);
+    }
   }
 
   /// Extracts `user_id` from a JWT access token without a crypto library.

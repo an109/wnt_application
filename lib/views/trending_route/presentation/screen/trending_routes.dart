@@ -18,6 +18,7 @@ import '../bloc/trending_routes_bloc.dart';
 import '../bloc/trending_routes_event.dart';
 import '../bloc/trending_routes_state.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
+import '../../../../core/constants/urls.dart';
 
 /// Runs a one-way flight search for a trending [route] (today, 1 adult,
 /// economy) and opens the results. Shared by every screen that shows
@@ -109,7 +110,7 @@ class TrendingPackages extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<TrendingRoutesBloc>()
-        ..add(const LoadTrendingRoutes(domain: 'thewandernova.com')),
+        ..add(LoadTrendingRoutes(domain: Urls.domain)),
       child: const TrendingPackagesView(),
     );
   }
@@ -132,14 +133,14 @@ class _TrendingPackagesViewState extends State<TrendingPackagesView> {
   void _onRefresh() {
     print('Pull-to-refresh triggered');
     context.read<TrendingRoutesBloc>().add(
-      const RefreshTrendingRoutes(domain: 'thewandernova.com'),
+      RefreshTrendingRoutes(domain: Urls.domain),
     );
   }
 
   void _onRetry() {
     print('Retry button pressed');
     context.read<TrendingRoutesBloc>().add(
-      const LoadTrendingRoutes(domain: 'thewandernova.com'),
+      LoadTrendingRoutes(domain: Urls.domain),
     );
   }
 

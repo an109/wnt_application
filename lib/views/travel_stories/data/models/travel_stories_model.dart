@@ -1,3 +1,5 @@
+import '../../../../core/constants/urls.dart';
+
 class TravelStoryModel {
   final int id;
   final String? featuredImageUrl;
@@ -52,13 +54,13 @@ class TravelStoryModel {
   factory TravelStoryModel.fromJson(Map<String, dynamic> json) {
     return TravelStoryModel(
       id: json['id'] ?? 0,
-      featuredImageUrl: json['featured_image_url'],
-      headerImageUrl: json['header_image_url'],
-      image2Url: json['image_2_url'],
-      image3Url: json['image_3_url'],
-      ogImageUrl: json['og_image_url'],
-      twitterImageUrl: json['twitter_image_url'],
-      authorImageUrl: json['author_image_url'],
+      featuredImageUrl: Urls.mediaUrl(json['featured_image_url']),
+      headerImageUrl: Urls.mediaUrl(json['header_image_url']),
+      image2Url: Urls.mediaUrl(json['image_2_url']),
+      image3Url: Urls.mediaUrl(json['image_3_url']),
+      ogImageUrl: Urls.mediaUrl(json['og_image_url']),
+      twitterImageUrl: Urls.mediaUrl(json['twitter_image_url']),
+      authorImageUrl: Urls.mediaUrl(json['author_image_url']),
       title: json['title'] ?? '',
       slug: json['slug'] ?? '',
       content: json['content'] ?? '',

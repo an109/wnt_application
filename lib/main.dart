@@ -55,6 +55,7 @@ import 'package:wander_nova/views/trending_route/presentation/bloc/trending_rout
 import 'package:wander_nova/views/wallet/presentation/bloc/wallet_bloc.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wander_nova/core/utils/storage/shared_preference.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
@@ -95,6 +96,9 @@ void main() async {
   await ThemeController.load();
 
   await di.initializeDependencies();
+  // A session from the other country's server would make every request
+  // fail with 401 there, so sign out locally if the country changed.
+  await di.sl<PreferencesManager>().dropSessionFromOtherBackend();
 
   // Last known rates are kept so prices still convert offline; they are
   // refreshed in the background.

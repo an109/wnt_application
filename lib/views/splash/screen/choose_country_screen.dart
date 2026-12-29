@@ -43,7 +43,8 @@ class SplashCountry {
       name: 'UAE',
       flag: '\u{1F1E6}\u{1F1EA}',
       currency: 'AED',
-      comingSoon: true,
+      comingSoon: false,
+      // comingSoon: true,
     ),
   ];
 }
@@ -222,6 +223,8 @@ class _ChooseCountryScreenState extends State<ChooseCountryScreen>
     final prefs = di.sl<PreferencesManager>();
     await prefs.saveSelectedCountry(_country.isoCode);
     Urls.setCountry(_country.isoCode);
+    // India and UAE use separate servers: drop a session from the other one.
+    await prefs.dropSessionFromOtherBackend();
     // The user chose explicitly, so stop re-detecting from their IP.
     await prefs.savePreferredCurrency(_country.currency);
     await prefs.setCurrencyAutoDetect(false);

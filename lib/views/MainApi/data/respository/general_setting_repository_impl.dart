@@ -14,7 +14,7 @@ class GeneralSettingsRepositoryImpl implements GeneralSettingsRepository {
   @override
   Future<DataState<GeneralSettingsEntity>> getGeneralSettings({String? domain}) async {
     try {
-      final response = await apiService.getPopularDestinationsData(domain: domain ?? 'thewandernova.com');
+      final response = await apiService.getPopularDestinationsData(domain: domain);
 
       if (response.statusCode == 200) {
         final responseData = PopularDestinationsResponseModel.fromJson(response.data);
@@ -44,7 +44,7 @@ class GeneralSettingsRepositoryImpl implements GeneralSettingsRepository {
   @override
   Future<DataState<List<PromoCodeEntity>>> getPromoCodes({String? domain}) async {
     try {
-      final response = await apiService.getPopularDestinationsData(domain: domain ?? 'thewandernova.com');
+      final response = await apiService.getPopularDestinationsData(domain: domain);
 
       if (response.statusCode == 200) {
         final responseData = PopularDestinationsResponseModel.fromJson(response.data);
@@ -75,7 +75,7 @@ class GeneralSettingsRepositoryImpl implements GeneralSettingsRepository {
   @override
   Future<DataState<SectionHeroesEntity>> getSectionHeroes({String? domain}) async {
     try {
-      final response = await apiService.getPopularDestinationsData(domain: domain ?? 'thewandernova.com');
+      final response = await apiService.getPopularDestinationsData(domain: domain);
 
       if (response.statusCode == 200) {
         final responseData = PopularDestinationsResponseModel.fromJson(response.data);
@@ -105,7 +105,7 @@ class GeneralSettingsRepositoryImpl implements GeneralSettingsRepository {
   @override
   Future<DataState<List<FaqEntity>>> getFaqList({String? domain}) async {
     try {
-      final response = await apiService.getPopularDestinationsData(domain: domain ?? 'thewandernova.com');
+      final response = await apiService.getPopularDestinationsData(domain: domain);
 
       if (response.statusCode == 200) {
         final responseData = PopularDestinationsResponseModel.fromJson(response.data);

@@ -4,23 +4,23 @@ abstract class VisaDestinationEvent extends Equatable {
   const VisaDestinationEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class LoadVisaDestinations extends VisaDestinationEvent {
-  final String domain;
+  final String? domain;
 
-  const LoadVisaDestinations({this.domain = 'thewandernova.com'});
+  const LoadVisaDestinations({this.domain});
 
   @override
-  List<Object> get props => [domain];
+  List<Object?> get props => [domain];
 }
 
 class RefreshVisaDestinations extends VisaDestinationEvent {
-  final String domain;
+  final String? domain;
 
-  const RefreshVisaDestinations({this.domain = 'thewandernova.com'});
+  const RefreshVisaDestinations({this.domain});
 
   @override
-  List<Object> get props => [domain];
+  List<Object?> get props => [domain];
 }

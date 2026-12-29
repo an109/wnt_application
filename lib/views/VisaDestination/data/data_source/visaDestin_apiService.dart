@@ -3,7 +3,7 @@ import '../../../../core/constants/urls.dart';
 import '../models/VisaDestin_model.dart';
 
 abstract class VisaDestinationApiService {
-  Future<VisaDestinationResponseModel> getVisaDestinations({String domain = 'thewandernova.com'});
+  Future<VisaDestinationResponseModel> getVisaDestinations({String? domain});
 }
 
 class VisaDestinationApiServiceImpl implements VisaDestinationApiService {
@@ -12,13 +12,13 @@ class VisaDestinationApiServiceImpl implements VisaDestinationApiService {
   VisaDestinationApiServiceImpl(this.dio);
 
   @override
-  Future<VisaDestinationResponseModel> getVisaDestinations({String domain = 'thewandernova.com'}) async {
+  Future<VisaDestinationResponseModel> getVisaDestinations({String? domain}) async {
     try {
-      print('CALLING VISA DESTINATIONS API: ${Urls.visaDestinations}?domain=$domain');
+      print('CALLING VISA DESTINATIONS API: ${Urls.visaDestinations}?domain=${domain ?? Urls.domain}');
 
       final response = await dio.get(
         Urls.visaDestinations,
-        queryParameters: {'domain': domain},
+        queryParameters: {'domain': domain ?? Urls.domain},
       );
 
       if (response.statusCode == 200 && response.data != null) {

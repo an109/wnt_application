@@ -9,6 +9,7 @@ import '../bloc/travel_stories_event.dart';
 import '../bloc/travel_stories_state.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 import 'package:wander_nova/views/home/presentation/widgets/home_sections.dart';
+import '../../../../core/constants/urls.dart';
 
 class AllTravelStoriesScreen extends StatefulWidget {
   const AllTravelStoriesScreen({super.key});
@@ -29,9 +30,9 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<TravelStoriesBloc>().add(
-          const GetTravelStoriesEvent(
+          GetTravelStoriesEvent(
             status: 'published',
-            domain: 'thewandernova.com',
+            domain: Urls.domain,
             limit: 50, // Increase limit to get more stories
           ),
         );
@@ -155,9 +156,9 @@ class _AllTravelStoriesScreenState extends State<AllTravelStoriesScreen> {
           ElevatedButton(
             onPressed: () {
               context.read<TravelStoriesBloc>().add(
-                const GetTravelStoriesEvent(
+                GetTravelStoriesEvent(
                   status: 'published',
-                  domain: 'thewandernova.com',
+                  domain: Urls.domain,
                   limit: 50,
                 ),
               );

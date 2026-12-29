@@ -7,6 +7,7 @@ import '../../../MainApi/presentation/bloc/general_setting_bloc.dart';
 import '../../../MainApi/presentation/bloc/general_settings_event.dart';
 import '../../../MainApi/presentation/bloc/general_settings_state.dart';
 import '../../../VisaDestination/presentation/section/visa_search_card.dart';
+import '../../../../core/constants/urls.dart';
 
 
 class VisaBannerSection extends StatefulWidget {
@@ -27,7 +28,7 @@ class _VisaBannerSectionState extends State<VisaBannerSection> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<GeneralSettingsBloc>()
-            .add(const LoadSectionHeroes(domain: 'thewandernova.com'));
+            .add(LoadSectionHeroes(domain: Urls.domain));
       }
     });
   }

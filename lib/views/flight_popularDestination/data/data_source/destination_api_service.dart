@@ -18,7 +18,7 @@ class PopularDestinationApiServiceImpl implements PopularDestinationApiService {
       final response = await dio.get(
         Urls.popularsDestinations,
         queryParameters: {
-          'domain': 'thewandernova.com',
+          'domain': Urls.domain,
         },
       );
 

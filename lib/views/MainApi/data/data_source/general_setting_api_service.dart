@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import '../../../../core/constants/urls.dart';
 
 abstract class GeneralSettingsApiService {
-  Future<Response> getPopularDestinationsData({String domain = 'thewandernova.com'});
+  Future<Response> getPopularDestinationsData({String? domain});
 }
 
 class GeneralSettingsApiServiceImpl implements GeneralSettingsApiService {
@@ -11,10 +11,10 @@ class GeneralSettingsApiServiceImpl implements GeneralSettingsApiService {
   GeneralSettingsApiServiceImpl(this.dio);
 
   @override
-  Future<Response> getPopularDestinationsData({String domain = 'thewandernova.com'}) async {
+  Future<Response> getPopularDestinationsData({String? domain}) async {
     try {
       final url = Urls.popularDestinations;
-      final queryParams = {'domain': domain};
+      final queryParams = {'domain': domain ?? Urls.domain};
 
       // print('CALLING POPULAR DESTINATIONS API: $url');
       print('Query params: $queryParams');

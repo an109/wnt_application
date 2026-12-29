@@ -4,6 +4,7 @@ import '../../domain/usecase/get_travel_stories_by_slug_usecase.dart';
 import '../../domain/usecase/get_travel_stories_usecase.dart';
 import 'travel_stories_event.dart';
 import 'travel_stories_state.dart';
+import '../../../../core/constants/urls.dart';
 
 class TravelStoriesBloc extends Bloc<TravelStoriesEvent, TravelStoriesState> {
   final GetTravelStoriesUseCase getTravelStoriesUseCase;
@@ -66,9 +67,9 @@ class TravelStoriesBloc extends Bloc<TravelStoriesEvent, TravelStoriesState> {
       Emitter<TravelStoriesState> emit,
       ) async {
     // You can add refresh logic here if needed
-    add(const GetTravelStoriesEvent(
+    add(GetTravelStoriesEvent(
       status: 'published',
-      domain: 'thewandernova.com',
+      domain: Urls.domain,
       limit: 8,
     ));
   }

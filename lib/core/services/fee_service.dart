@@ -58,7 +58,7 @@ class FeeService {
 
   /// The website sends its own hostname; the backend serves the admin master
   /// settings for any domain that is not a reseller's.
-  static const _domain = 'thewandernova.com';
+  static String get _domain => Urls.domain;
 
   // Same table as DEFAULT_FEE_SLABS in the website; band picked on the INR fare.
   static const _defaultSlabs = <(double, double, double, double)>[

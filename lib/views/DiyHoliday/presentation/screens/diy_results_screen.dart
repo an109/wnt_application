@@ -25,6 +25,7 @@ import '../widgets/diy_share_sheet.dart';
 import '../widgets/diy_theme_section.dart';
 import 'diy_package_detail_screen.dart';
 import 'diy_trip_screen.dart';
+import '../../../../core/constants/urls.dart';
 
 /// Search results — **POST /packages/search/**.
 ///
@@ -86,7 +87,7 @@ class _DiyResultsScreenState extends State<DiyResultsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<GeneralSettingsBloc>().add(
-        const LoadSectionHeroes(domain: 'thewandernova.com'),
+        LoadSectionHeroes(domain: Urls.domain),
       );
     });
     _load();

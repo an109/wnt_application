@@ -7,6 +7,7 @@ import '../../../MainApi/presentation/bloc/general_settings_event.dart';
 import '../../../MainApi/presentation/bloc/general_settings_state.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
+import '../../../../core/constants/urls.dart';
 class AboutCompanySection extends StatefulWidget {
   const AboutCompanySection({super.key});
 
@@ -23,7 +24,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<GeneralSettingsBloc>()
-            .add(const LoadGeneralSettings(domain: 'thewandernova.com'));
+            .add(LoadGeneralSettings(domain: Urls.domain));
       }
     });
   }
@@ -443,7 +444,7 @@ class _AboutCompanySectionState extends State<AboutCompanySection> {
             ElevatedButton(
               onPressed: () {
                 context.read<GeneralSettingsBloc>()
-                    .add(const LoadGeneralSettings(domain: 'thewandernova.com'));
+                    .add(LoadGeneralSettings(domain: Urls.domain));
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: context.tBg(Color(0xff004b6b)),

@@ -20,6 +20,7 @@ import '../countries/domain/entities/country_entity.dart';
 import '../countries/presentation/bloc/country_bloc.dart';
 import '../countries/presentation/bloc/country_event.dart';
 import '../countries/presentation/bloc/country_state.dart';
+import '../../core/constants/urls.dart';
 
 const Color _kLabelGrey = Color(0xFF9AA3B2);
 const Color _kSubGrey = Color(0xFF7A8494);
@@ -112,7 +113,7 @@ class _InsuranceSearchCardState extends State<InsuranceSearchCard> {
 
     // Same source the flight SearchCard reads its hero photo from.
     context.read<GeneralSettingsBloc>().add(
-      const LoadSectionHeroes(domain: 'thewandernova.com'),
+      LoadSectionHeroes(domain: Urls.domain),
     );
   }
 

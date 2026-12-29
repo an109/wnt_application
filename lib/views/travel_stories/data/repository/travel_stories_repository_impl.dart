@@ -5,6 +5,7 @@ import '../../domain/entities/travel_stories_entity.dart';
 import '../data_source/travel_stories_api_service.dart';
 import '../../domain/repository/travel_stories_repository.dart';
 import '../models/travel_stories_model.dart';
+import '../../../../core/constants/urls.dart';
 
 class TravelStoriesRepositoryImpl implements TravelStoriesRepository {
   final TravelStoriesApiService apiService;
@@ -74,7 +75,7 @@ class TravelStoriesRepositoryImpl implements TravelStoriesRepository {
       // Fetch all stories from the list endpoint
       final response = await apiService.getTravelStories(
         status: 'published',
-        domain: 'thewandernova.com',
+        domain: Urls.domain,
         limit: 50, // Fetch enough to include the target story
       );
 

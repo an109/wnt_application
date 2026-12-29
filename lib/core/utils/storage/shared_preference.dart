@@ -2,8 +2,13 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../constants/urls.dart';
+
 class PreferencesManager {
   static const String _tokenKey = 'auth_token';
+  /// Backend ("IN" or "AE") that issued the saved session. India and UAE
+  /// run separate servers, so a token from one is rejected by the other.
+  static const String _authBackendKey = 'auth_backend';
   static const String _userTypeKey = 'user_type';
   static const String _userDataKey = 'user_data';
   static const String _isLoggedInKey = 'is_logged_in';
@@ -64,6 +69,7 @@ class PreferencesManager {
   /// announcement is suppressed.
   Future<bool> saveToken(String token, {bool isNewSession = true}) async {
     final saved = await _prefs.setString(_tokenKey, token);
+    await _prefs.setString(_authBackendKey, _currentBackend);
     onAuthChanged?.call(true);
     if (isNewSession) onSignedIn?.call();
     return saved;
@@ -291,9 +297,31 @@ class PreferencesManager {
   String? getRefreshToken() => _prefs?.getString('refresh_token');
   int? getUserId() => _prefs?.getInt('user_id');
 
+  static String get _currentBackend => Urls.isUae ? 'AE' : 'IN';
+
+  /// Signs the user out locally when the saved session was issued by the
+  /// other country's backend (e.g. logged in on India, then picked UAE).
+  /// Otherwise every request would carry a token the current server
+  /// rejects with 401, even public ones like travel stories.
+  ///
+  /// Sessions saved before the backend was recorded came from India: UAE
+  /// was not selectable then. Returns true when a session was dropped.
+  Future<bool> dropSessionFromOtherBackend() async {
+    final hasSession = getToken() != null ||
+        (getRefreshToken()?.isNotEmpty ?? false);
+    if (!hasSession) return false;
+    final owner = _prefs.getString(_authBackendKey) ?? 'IN';
+    if (owner == _currentBackend) return false;
+    await clearToken();
+    await clearUserData();
+    await clearAuth();
+    return true;
+  }
+
   Future<void> clearAuth() async {
     onAuthChanged?.call(false);
     await _prefs.remove(_tokenKey); // 'auth_token'
+    await _prefs.remove(_authBackendKey);
     await _prefs.remove('refresh_token');
     await _prefs.remove('user_id');
     await _prefs.remove('user_email');

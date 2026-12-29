@@ -9,6 +9,7 @@ import '../../../../MainApi/presentation/bloc/general_settings_state.dart';
 import 'package:wander_nova/common_widgets/app_loader.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
+import '../../../../../core/constants/urls.dart';
 class FAQSection extends StatefulWidget {
   const FAQSection({super.key});
 
@@ -26,7 +27,7 @@ class _FAQSectionState extends State<FAQSection> with TickerProviderStateMixin {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<GeneralSettingsBloc>()
-            .add(const LoadFaqList(domain: 'thewandernova.com'));
+            .add(LoadFaqList(domain: Urls.domain));
       }
     });
   }

@@ -54,6 +54,7 @@ import '../festive/santa_feature_tour.dart';
 import '../festive/welcome_reward.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
+import '../../../../core/constants/urls.dart';
 /// Remembers the hero banner URL the General Settings API last returned and
 /// keeps it warm in the image caches.
 ///
@@ -601,7 +602,7 @@ class _HomeScreenState extends State<HomeScreen> {
             RefreshIndicator(
               onRefresh: () async {
                 context.read<GeneralSettingsBloc>().add(
-                  const LoadGeneralSettings(domain: 'thewandernova.com'),
+                  LoadGeneralSettings(domain: Urls.domain),
                 );
                 context.read<ExclusiveDealsBloc>().add(
                   const LoadExclusiveDeals(),
@@ -610,7 +611,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const FetchPopularDestinations(),
                 );
                 context.read<TrendingRoutesBloc>().add(
-                  const RefreshTrendingRoutes(domain: 'thewandernova.com'),
+                  RefreshTrendingRoutes(domain: Urls.domain),
                 );
                 context.read<TravelStoriesBloc>().add(
                   HomeTravelStories.loadEvent,

@@ -10,6 +10,7 @@ import '../bloc/travel_stories_bloc.dart';
 import '../bloc/travel_stories_event.dart';
 import '../bloc/travel_stories_state.dart';
 import 'all_travel_stories.dart';
+import '../../../../core/constants/urls.dart';
 
 class TravelStoriesSection extends StatefulWidget {
   const TravelStoriesSection({super.key});
@@ -27,9 +28,9 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<TravelStoriesBloc>().add(
-          const GetTravelStoriesEvent(
+          GetTravelStoriesEvent(
             status: 'published',
-            domain: 'thewandernova.com',
+            domain: Urls.domain,
             limit: 8,
           ),
         );
@@ -393,9 +394,9 @@ class _TravelStoriesSectionState extends State<TravelStoriesSection> {
             ElevatedButton(
               onPressed: () {
                 context.read<TravelStoriesBloc>().add(
-                  const GetTravelStoriesEvent(
+                  GetTravelStoriesEvent(
                     status: 'published',
-                    domain: 'thewandernova.com',
+                    domain: Urls.domain,
                     limit: 8,
                   ),
                 );

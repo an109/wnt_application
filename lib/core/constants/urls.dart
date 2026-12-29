@@ -25,6 +25,29 @@ class Urls {
   /// True when the user picked UAE, i.e. the app is talking to [_uaeBaseUrl].
   static bool get isUae => _selectedCountry == 'AE';
 
+  /// Website whose content (stories, routes, settings, heroes…) the app shows.
+  /// Sent as the `domain` query parameter; the backend picks the matching
+  /// site's content by it. UAE content lives under `ae.thewandernova.com`.
+  static const String _indiaDomain = 'thewandernova.com';
+  static const String _uaeDomain = 'ae.thewandernova.com';
+  static String get domain => isUae ? _uaeDomain : _indiaDomain;
+
+  /// Repairs a media URL the server built without its port.
+  ///
+  /// The UAE server sits behind a proxy that forwards the host without the
+  /// port, so Django returns `http://167.71.233.208/media/…` (404) instead of
+  /// `http://167.71.233.208:8002/media/…`. When a URL points at the API host
+  /// with no port but the API itself uses one, the API's port is added.
+  /// Anything else — India (no explicit port), other hosts — is unchanged.
+  static String? mediaUrl(String? url) {
+    if (url == null || url.isEmpty) return url;
+    final api = Uri.parse(baseUrl);
+    final uri = Uri.tryParse(url);
+    if (uri == null || !api.hasPort || uri.hasPort) return url;
+    if (uri.host != api.host || uri.scheme != api.scheme) return url;
+    return uri.replace(port: api.port).toString();
+  }
+
   // static String get baseUrl => _indiaBaseUrl;
   // static String get basesUrl => _indiaBasesUrl;
 

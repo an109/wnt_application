@@ -15,6 +15,7 @@ import '../MainApi/presentation/bloc/general_settings_state.dart';
 import '../MyBookings/Screen/MyBooking_Screen.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
+import '../../core/constants/urls.dart';
 class DashboardScreen extends StatefulWidget {
   final String userEmail;
   final String userName;
@@ -141,7 +142,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       backgroundColor: context.tPage(Color(0xFFF5F5F5)),
       body: BlocProvider<GeneralSettingsBloc>(
         create: (_) => sl<GeneralSettingsBloc>()
-          ..add(const LoadGeneralSettings(domain: 'thewandernova.com')),
+          ..add(LoadGeneralSettings(domain: Urls.domain)),
         child: BlocBuilder<GeneralSettingsBloc, GeneralSettingsState>(
           buildWhen: (previous, current) =>
               current is GeneralSettingsLoaded ||

@@ -7,7 +7,7 @@ class GetVisaDestinationsUseCase {
 
   GetVisaDestinationsUseCase(this.repository);
 
-  Future<DataState<List<VisaDestinationEntity>>> call({String domain = 'thewandernova.com'}) {
+  Future<DataState<List<VisaDestinationEntity>>> call({String? domain}) {
     return repository.getVisaDestinations(domain: domain);
   }
 }

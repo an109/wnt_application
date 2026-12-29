@@ -49,7 +49,7 @@ class PromoValidationResult {
 class PromoValidationService {
   PromoValidationService._();
 
-  static const _domain = 'thewandernova.com';
+  static String get _domain => Urls.domain;
 
   static Future<PromoValidationResult> validate({
     required String code,

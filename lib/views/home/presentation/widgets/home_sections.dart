@@ -34,6 +34,7 @@ import '../../../trending_route/presentation/bloc/trending_routes_event.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_state.dart';
 import 'package:wander_nova/common_widgets/currency_scope.dart';
 import 'package:wander_nova/core/resources/app_palette.dart';
+import '../../../../core/constants/urls.dart';
 import '../../../trending_route/presentation/screen/trending_routes.dart'
     show
         formatTrendingRoutePrice,
@@ -611,7 +612,7 @@ class HomeTravelRoutes extends StatefulWidget {
 }
 
 class _HomeTravelRoutesState extends State<HomeTravelRoutes> {
-  static const _load = LoadTrendingRoutes(domain: 'thewandernova.com');
+  static LoadTrendingRoutes get _load => LoadTrendingRoutes(domain: Urls.domain);
 
   @override
   void initState() {
@@ -1027,9 +1028,9 @@ class HomeTravelStories extends StatefulWidget {
 
   /// Asks for one story more than we show, so we know whether to offer
   /// "View More".
-  static const loadEvent = GetTravelStoriesEvent(
+  static GetTravelStoriesEvent get loadEvent => GetTravelStoriesEvent(
     status: 'published',
-    domain: 'thewandernova.com',
+    domain: Urls.domain,
     limit: maxCards + 1,
   );
 
@@ -1038,7 +1039,7 @@ class HomeTravelStories extends StatefulWidget {
 }
 
 class _HomeTravelStoriesState extends State<HomeTravelStories> {
-  static const _event = HomeTravelStories.loadEvent;
+  static GetTravelStoriesEvent get _event => HomeTravelStories.loadEvent;
 
   @override
   void initState() {

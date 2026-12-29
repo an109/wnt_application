@@ -113,6 +113,7 @@ import '../../domain/entities/visa_destination_entity.dart' hide VisaTypeEntity;
 import '../bloc/visa_destination_bloc.dart';
 import '../bloc/visa_destination_event.dart';
 import '../bloc/visa_destination_state.dart';
+import '../../../../core/constants/urls.dart';
 
 class PopularVisaDestinations extends StatelessWidget {
   const PopularVisaDestinations({super.key});
@@ -127,7 +128,7 @@ class PopularVisaDestinations extends StatelessWidget {
     return BlocProvider<VisaPopularDestinationBloc>(
       create: (context) =>
           di.sl<VisaPopularDestinationBloc>()
-            ..add(const LoadVisaDestinations(domain: 'thewandernova.com')),
+            ..add(LoadVisaDestinations(domain: Urls.domain)),
       child:
           BlocBuilder<VisaPopularDestinationBloc, VisaPopularDestinationState>(
             builder: (context, state) {

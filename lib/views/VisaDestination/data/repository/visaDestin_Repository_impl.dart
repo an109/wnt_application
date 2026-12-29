@@ -11,7 +11,7 @@ class VisaDestinationRepositoryImpl implements VisaDestinationRepository {
   VisaDestinationRepositoryImpl(this.apiService);
 
   @override
-  Future<DataState<List<VisaDestinationEntity>>> getVisaDestinations({String domain = 'thewandernova.com'}) async {
+  Future<DataState<List<VisaDestinationEntity>>> getVisaDestinations({String? domain}) async {
     try {
       final response = await apiService.getVisaDestinations(domain: domain);
 

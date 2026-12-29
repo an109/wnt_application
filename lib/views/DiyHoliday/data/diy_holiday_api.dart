@@ -678,7 +678,7 @@ class DiyHolidayApi {
     // refuses it with "Unable to identify site" otherwise — same domain the
     // promo validation call uses.
     final data = await _postMainBackend(
-        '${Urls.baseUrl}payments/nomod/diy-holiday/order/?domain=thewandernova.com', {
+        '${Urls.baseUrl}payments/nomod/diy-holiday/order/?domain=${Urls.domain}', {
       'booking_id': bookingId,
       'percent': percent,
       if (promoCode != null && promoCode.isNotEmpty) 'promo_code': promoCode,
