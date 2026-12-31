@@ -12,6 +12,8 @@ import 'package:wander_nova/common_widgets/currency_chip.dart';
 import 'package:wander_nova/core/resources/app_colours.dart';
 import '../../../../core/constants/urls.dart';
 import '../../../../core/error/data_state.dart';
+import '../../../../core/error/api_error.dart';
+import '../../../../common_widgets/app_snackbar.dart';
 import '../../../../core/utils/storage/shared_preference.dart';
 import '../../../../injection_container.dart';
 import '../../../../newUIWidgets/shine.dart';
@@ -67,6 +69,20 @@ const AirportEntity _kDefaultToAirport = AirportEntity(
   cityName: 'Mumbai',
   countryCode: 'IN',
 );
+
+/// UAE build: the route opens from Dubai instead of New Delhi.
+const AirportEntity _kUaeDefaultFromAirport = AirportEntity(
+  airportCode: 'DXB',
+  airportName: 'Dubai International',
+  cityCode: 'DXB',
+  cityName: 'Dubai',
+  countryCode: 'AE',
+);
+
+/// The default route for the market the user picked (India or UAE).
+AirportEntity get _defaultFromAirport =>
+    Urls.isUae ? _kUaeDefaultFromAirport : _kDefaultFromAirport;
+AirportEntity get _defaultToAirport => _kDefaultToAirport;
 
 const Color _kSubGrey = Color(0xFF7A8494);
 const Color _kPageBg = Color(0xFFF8F9FA);
@@ -247,12 +263,14 @@ class _SearchCardState extends State<SearchCard> {
   /// airport, which the search validator rejects. Whatever was already set is
   /// never overwritten.
   void _applyDefaultRoute() {
-    fromAirport ??= toAirport?.airportCode == _kDefaultFromAirport.airportCode
-        ? _kDefaultToAirport
-        : _kDefaultFromAirport;
-    toAirport ??= fromAirport!.airportCode == _kDefaultToAirport.airportCode
-        ? _kDefaultFromAirport
-        : _kDefaultToAirport;
+    final defaultFrom = _defaultFromAirport;
+    final defaultTo = _defaultToAirport;
+    fromAirport ??= toAirport?.airportCode == defaultFrom.airportCode
+        ? defaultTo
+        : defaultFrom;
+    toAirport ??= fromAirport!.airportCode == defaultTo.airportCode
+        ? defaultFrom
+        : defaultTo;
   }
 
   /// Puts [SearchCard.prefill] (the search the results screen is showing)
@@ -308,14 +326,7 @@ class _SearchCardState extends State<SearchCard> {
     );
   }
 
-  void _showError(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message, style: TextStyle(fontSize: context.bodyMedium)),
-        backgroundColor: context.tBg(Colors.red),
-      ),
-    );
-  }
+  void _showError(String message) => AppSnackBar.error(context, message);
 
   FareTripType _resolveFareType() {
     if (isMultiCityMode) {
@@ -480,11 +491,11 @@ class _SearchCardState extends State<SearchCard> {
           ),
         );
       } else {
-        _showError(result.error?.message ?? 'Failed to search flights');
+        _showError(ApiError.message(result.error, fallback: 'Failed to search flights'));
       }
     } catch (e) {
       if (!mounted) return;
-      _showError('Error: ${e.toString()}');
+      _showError(ApiError.message(e));
     } finally {
       if (mounted) setState(() => _isSearching = false);
     }
@@ -550,11 +561,7 @@ class _SearchCardState extends State<SearchCard> {
       }
     } on DioException catch (e) {
       if (!mounted) return;
-      _showError(
-        e.response?.data?['error']?.toString() ??
-            e.message ??
-            'Failed to search multi-city flights',
-      );
+      _showError(ApiError.message(e, fallback: 'Failed to search multi-city flights'));
       return;
     }
 

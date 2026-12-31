@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/error/data_state.dart';
+import '../../../../core/error/api_error.dart';
 import '../../domain/entities/flight_entity.dart';
 import '../../domain/usecase/flight_search_usecase.dart';
 import 'flight_search_event.dart';
@@ -31,11 +32,11 @@ class FlightSearchBloc extends Bloc<FlightSearchEvent, FlightSearchState> {
           destination: event.request.segments.first.destination,
         ));
       } else if (result is DataFailed) {
-        final errorMessage = result.error?.message ?? 'Failed to search flights';
+        final errorMessage = ApiError.message(result.error, fallback: 'Failed to search flights');
         emit(FlightSearchError(errorMessage));
       }
     } catch (e) {
-      emit(FlightSearchError('An unexpected error occurred: ${e.toString()}'));
+      emit(FlightSearchError(ApiError.message(e)));
     }
   }
 

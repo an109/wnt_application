@@ -3,6 +3,8 @@ import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
+import '../trisha_flight_booking.dart';
+
 import '../../../../UI_helper/responsive_layout.dart';
 import '../../../../core/utils/storage/shared_preference.dart';
 import '../../../../injection_container.dart';
@@ -71,6 +73,7 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
       pay: _pay,
       openFlights: () => Navigator.of(context).pop(),
       login: _requestLogin,
+      bookFlight: _bookFlight,
     );
   }
 
@@ -99,6 +102,10 @@ class _TrishaChatViewState extends State<_TrishaChatView> {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()));
     if (mounted && thenAction != null) _bloc.add(TrishaActionSent(thenAction));
   }
+
+  /// "Book now" on a flight Trisha found: confirms the fare and opens the
+  /// traveller details screen directly (see [openTrishaFlightBooking]).
+  void _bookFlight(Map<String, dynamic> option) => openTrishaFlightBooking(context, option);
 
   void _pay(Map<String, dynamic> checkout) {
     final prefill = (checkout['prefill'] as Map? ?? {}).cast<String, dynamic>();

@@ -1,4 +1,5 @@
 import 'dart:developer' as developer;
+import 'common_widgets/safe_scaffold_messenger.dart';
 
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
@@ -182,7 +183,11 @@ class MyApp extends StatelessWidget {
         // CurrencyScope: prices redraw when the currency or rates change.
         // UpgradeAlert: store update popup on Android and iOS.
         builder: (context, child) {
-          final app = CurrencyScope(child: ResponsiveAppWrapper(child: child));
+          // SafeScaffoldMessenger: no snackbar shows raw API errors or
+          // supplier names (see ApiError.sanitize).
+          final app = SafeScaffoldMessenger(
+            child: CurrencyScope(child: ResponsiveAppWrapper(child: child)),
+          );
           return UpgradeAlert(
             navigatorKey: PushNotificationService.navigatorKey,
             upgrader: _upgrader,

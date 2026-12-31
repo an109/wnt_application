@@ -56,11 +56,16 @@ class Urls {
   static String get basesUrl =>
       _selectedCountry == 'AE' ? _uaeBasesUrl : _indiaBasesUrl;
 
-  // Thrisha AI chat service: the live service.
-  static const String trishaBaseUrl = trishaProductionUrl;
+  // Thrisha AI chat service. Each country has its own Thrisha behind the
+  // site's API prefix, the same paths the website uses:
+  //   India → https://thewandernova.com/api/in/thrisha/v1/…
+  //   UAE   → https://thewandernova.com/api/ae/thrisha/v1/…
+  static const String _indiaTrishaUrl = 'https://thewandernova.com/api/in/thrisha';
+  static const String _uaeTrishaUrl = 'https://thewandernova.com/api/ae/thrisha';
+  static String get trishaBaseUrl => isUae ? _uaeTrishaUrl : _indiaTrishaUrl;
   // Local copy for testing:
-  // static const String trishaBaseUrl = 'http://127.0.0.1:8090';
-  /// Thrisha AI on the production server (nginx → thrisha-ai service).
+  // static String get trishaBaseUrl => 'http://127.0.0.1:8090';
+  /// Fallback when [trishaBaseUrl] is empty (old shared address).
   static const String trishaProductionUrl = 'https://thewandernova.com/thrisha';
 
   static String get airports => '$basesUrl/flights/airports';

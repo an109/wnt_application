@@ -342,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen> {
       await showSantaFeatureTour(context, [
         SantaTourStep(
           targetKey: _tourSearchKey,
-          title: 'Ho ho ho! Search anything ✨',
+          title: 'Search anything ✨',
           message:
               'Type or speak where you want to go — flights, hotels, holidays '
               'and more, all from this one search bar.',
@@ -357,9 +357,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         SantaTourStep(
           targetKey: _tourAiKey,
-          title: 'Meet Trisha, your AI helper 🤖',
+          title: 'Meet Thrisha, your AI helper 🤖',
           message:
-              'Tap here to chat with Trisha — plan trips, ask questions or scan '
+              'Tap here to chat with Thrisha — plan trips, ask questions or scan '
               'documents in seconds.',
           radius: 40,
         ),
@@ -984,11 +984,19 @@ class _HomeScreenState extends State<HomeScreen> {
       ],
     );
 
+    // UAE hides Transfers and Insurance, leaving four tiles: two per row.
+    // India keeps all six, three per row.
+    final services = _HomeService.visible;
+    final perRow = Urls.isUae ? 2 : 3;
     return Column(
       children: [
-        row(_HomeService.all.sublist(0, 3)),
-        SizedBox(height: context.fx(16)),
-        row(_HomeService.all.sublist(3)),
+        for (var start = 0; start < services.length; start += perRow) ...[
+          if (start > 0) SizedBox(height: context.fx(16)),
+          row(services.sublist(
+            start,
+            (start + perRow).clamp(0, services.length),
+          )),
+        ],
       ],
     );
   }
@@ -1288,6 +1296,14 @@ class _HomeService {
     _HomeService('Transfers', _row2, 40, 35, 3.3585, 1.2857, -2.2909, -0.2143),
     _HomeService('Insurance', _row2, 34, 35, 3.9512, 1.2857, -1.3422, -0.2143),
   ];
+
+  /// Services not offered in the UAE build; their tiles are hidden there.
+  static const _hiddenInUae = {'Transfers', 'Insurance'};
+
+  /// The tiles the home grid shows for the market the user picked.
+  static List<_HomeService> get visible => Urls.isUae
+      ? all.where((s) => !_hiddenInUae.contains(s.label)).toList()
+      : all;
 }
 
 

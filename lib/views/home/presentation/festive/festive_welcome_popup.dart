@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:wander_nova/UI_helper/currency_converter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lottie/lottie.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
@@ -60,10 +61,8 @@ class _FestiveWelcomePopup extends StatelessWidget {
 
   bool get _isSignup => amount != null;
 
-  String get _amountText {
-    final a = amount ?? 0;
-    return '₹${a == a.roundToDouble() ? a.toStringAsFixed(0) : a.toStringAsFixed(2)}';
-  }
+  /// The bonus is credited in rupees; shown in the user's own currency.
+  String get _amountText => CurrencyConverter.display(amount ?? 0, fromCurrency: 'INR');
 
   String get _headline => _isSignup
       ? 'You have won $_amountText in your Wander Nova Wallet!'
@@ -194,7 +193,7 @@ class _FestiveWelcomePopup extends StatelessWidget {
                 // SantaMascot(size: santa)
                 // A 3D gold ₹ coin pops out of the top of the card instead.
                 // _GoldCoin(size: santa)
-                _GoldCoin(size: santa, symbol: _isSignup ? '₹' : '👋')
+                _GoldCoin(size: santa, symbol: _isSignup ? CurrencyConverter.getSymbol(CurrencyConverter.getPreferredCurrency()).trim() : '👋')
                     .animate()
                     .slideY(begin: 0.4, duration: 600.ms, curve: Curves.easeOutBack)
                     .fadeIn(),
@@ -308,6 +307,7 @@ class _GoldCoin extends StatelessWidget {
           // '₹',
           symbol,
           style: TextStyle(
+            fontFamilyFallback: const ['Dirham'],
             fontSize: size * 0.46,
             fontWeight: FontWeight.w900,
             color: context.tFg(Color(0xFF8D5A00)),

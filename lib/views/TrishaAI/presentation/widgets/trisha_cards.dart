@@ -12,6 +12,7 @@ import '../../../AKInsurance/presentation/widgets/ins_common.dart' show InsProvi
 import '../../data/model/trisha_models.dart';
 import 'package:wander_nova/UI_helper/currency_converter.dart';
 import 'trisha_style.dart';
+import '../../../../core/constants/urls.dart';
 
 part 'trisha_insurance_cards.dart';
 
@@ -31,6 +32,10 @@ class TrishaCardHandler {
   /// was after ('expert' or 'booking'), so the chat can carry on from there.
   final void Function(String? reason)? login;
 
+  /// "Book now" on a flight option that carries a `book_url`: opens the app's
+  /// own flight booking flow for that fare.
+  final void Function(Map<String, dynamic> option)? bookFlight;
+
   const TrishaCardHandler({
     required this.action,
     required this.addTraveller,
@@ -38,6 +43,7 @@ class TrishaCardHandler {
     required this.pay,
     required this.openFlights,
     this.login,
+    this.bookFlight,
   });
 }
 
@@ -53,11 +59,27 @@ String _nights(dynamic n) {
   final v = (n as num?)?.toInt() ?? 0;
   return '$v night${v == 1 ? '' : 's'}';
 }
-/// Fares and room prices, shown in the user's currency.
-String _money(dynamic v) => CurrencyConverter.display((num.tryParse('$v') ?? 0).toDouble());
+/// The currency Trisha's amounts are in. Each country has its own Thrisha:
+/// India quotes in rupees, UAE in dirhams. A card that names its own
+/// `currency` wins.
+String _trishaCurrency([dynamic currency]) {
+  final c = '${currency ?? ''}'.trim().toUpperCase();
+  if (c.length == 3) return c;
+  return Urls.isUae ? 'AED' : 'INR';
+}
 
-/// Amounts charged or paid — always rupees.
-String _inrMoney(dynamic v) => '₹${_inr.format(num.tryParse('$v') ?? 0)}';
+/// Fares and room prices, converted to the user's currency.
+String _money(dynamic v, [dynamic currency]) => CurrencyConverter.display(
+      (num.tryParse('$v') ?? 0).toDouble(),
+      fromCurrency: _trishaCurrency(currency),
+    );
+
+/// Amounts charged or paid, in the currency they are charged in (no
+/// conversion: this is what the payment gateway takes).
+String _inrMoney(dynamic v, [dynamic currency]) => CurrencyConverter.format(
+      (num.tryParse('$v') ?? 0).toDouble(),
+      _trishaCurrency(currency),
+    );
 
 const _paxNames = {'ADT': 'Adult', 'CHD': 'Child', 'INF': 'Infant'};
 
@@ -75,7 +97,14 @@ class TrishaCardView extends StatelessWidget {
     final d = card.data;
     switch (card.type) {
       case 'flight_option':
-        return _FlightOptionCard(data: d, onTap: active ? () => _selectOption(d) : null);
+        final canBook = '${d['book_url'] ?? ''}'.isNotEmpty && handler.bookFlight != null;
+        return _FlightOptionCard(
+          data: d,
+          // Once Trisha sends the book link the option is already chosen:
+          // the card offers Book now instead of selecting it again.
+          onTap: active && !canBook ? () => _selectOption(d) : null,
+          onBook: canBook ? () => handler.bookFlight!(d) : null,
+        );
       case 'traveller_picker':
         return _TravellerPickerCard(data: d, active: active, handler: handler);
       case 'add_traveller':
@@ -309,8 +338,9 @@ class _ActionCard extends StatelessWidget {
 class _FlightOptionCard extends StatelessWidget {
   final Map<String, dynamic> data;
   final VoidCallback? onTap;
+  final VoidCallback? onBook;
 
-  const _FlightOptionCard({required this.data, this.onTap});
+  const _FlightOptionCard({required this.data, this.onTap, this.onBook});
 
   @override
   Widget build(BuildContext context) {
@@ -387,7 +417,7 @@ class _FlightOptionCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(_money(data['fare_total']), style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1)),
+              Text(_money(data['fare_total'], data['currency']), style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1)),
               SizedBox(width: context.fx(6)),
               Expanded(
                 child: Text(
@@ -401,6 +431,10 @@ class _FlightOptionCard extends StatelessWidget {
               ),
             ],
           ),
+          if (onBook != null) ...[
+            SizedBox(height: context.fx(12)),
+            _PrimaryButton(label: 'Book now', onTap: onBook),
+          ],
         ],
       ),
     );
@@ -595,13 +629,13 @@ class _BookingReviewCard extends StatelessWidget {
               const Spacer(),
               if (data['previous_fare'] != null) ...[
                 Text(
-                  _money(data['previous_fare']),
+                  _money(data['previous_fare'], data['currency']),
                   style: TrishaStyle.body(context, 12, color: TrishaStyle.hint)
                       .copyWith(decoration: TextDecoration.lineThrough),
                 ),
                 SizedBox(width: context.fx(6)),
               ],
-              Text(_money(data['fare_total']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
+              Text(_money(data['fare_total'], data['currency']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
             ],
           ),
           if (data['refundable'] == true)
@@ -635,10 +669,10 @@ class _PaymentCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Amount to pay', style: TrishaStyle.body(context, 11, color: TrishaStyle.hint)),
-            Text(_inrMoney(data['display_amount']), style: TrishaStyle.body(context, 22, weight: FontWeight.w700, height: 1.3)),
+            Text(_inrMoney(data['display_amount'], data['currency']), style: TrishaStyle.body(context, 22, weight: FontWeight.w700, height: 1.3)),
             Text('${data['description'] ?? ''}', style: TrishaStyle.body(context, 11, color: TrishaStyle.hint)),
             SizedBox(height: context.fx(12)),
-            _PrimaryButton(label: 'Pay ${_inrMoney(data['display_amount'])} securely', onTap: onPay),
+            _PrimaryButton(label: 'Pay ${_inrMoney(data['display_amount'], data['currency'])} securely', onTap: onPay),
           ],
         ),
       );
@@ -679,7 +713,7 @@ class _ConfirmedCard extends StatelessWidget {
           ),
           SizedBox(height: context.fx(6)),
           Text(
-            'Paid ${_inrMoney(data['amount_paid'])} · Ref ${data['booking_reference'] ?? '-'}',
+            'Paid ${_inrMoney(data['amount_paid'], data['currency'])} · Ref ${data['booking_reference'] ?? '-'}',
             style: TrishaStyle.body(context, 11, color: TrishaStyle.hint),
           ),
         ],
@@ -831,7 +865,7 @@ class _HotelOptionCard extends StatelessWidget {
                         Expanded(
                           child: Text.rich(
                             TextSpan(children: [
-                              TextSpan(text: _money(data['price_per_night']),
+                              TextSpan(text: _money(data['price_per_night'], data['currency']),
                                   style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1)),
                               TextSpan(text: ' /night',
                                   style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.2)),
@@ -844,7 +878,7 @@ class _HotelOptionCard extends StatelessWidget {
                             style: TrishaStyle.body(context, 12, color: TrishaStyle.accent, weight: FontWeight.w600, height: 1)),
                       ],
                     ),
-                    Text('${_money(data['price_total'])} total for ${_nights(data['nights'])}',
+                    Text('${_money(data['price_total'], data['currency'])} total for ${_nights(data['nights'])}',
                         style: TrishaStyle.body(context, 10, color: TrishaStyle.hint, height: 1.4)),
                   ],
                 ),
@@ -916,10 +950,10 @@ class _RoomOptionCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(_money(data['price_total']), style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1)),
+              Text(_money(data['price_total'], data['currency']), style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1)),
               SizedBox(width: context.fx(6)),
               Expanded(
-                child: Text('${_money(data['price_per_night'])}/night · ${_nights(data['nights'])}',
+                child: Text('${_money(data['price_per_night'], data['currency'])}/night · ${_nights(data['nights'])}',
                     style: TrishaStyle.body(context, 10, color: TrishaStyle.hint, height: 1.2)),
               ),
               Text(onTap != null ? 'Select ›' : '',
@@ -1013,12 +1047,12 @@ class _HotelReviewCard extends StatelessWidget {
                     Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
                     const Spacer(),
                     if (data['previous_price'] != null) ...[
-                      Text(_money(data['previous_price']),
+                      Text(_money(data['previous_price'], data['currency']),
                           style: TrishaStyle.body(context, 12, color: TrishaStyle.hint)
                               .copyWith(decoration: TextDecoration.lineThrough)),
                       SizedBox(width: context.fx(6)),
                     ],
-                    Text(_money(data['price_total']),
+                    Text(_money(data['price_total'], data['currency']),
                         style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
                   ],
                 ),
@@ -1074,7 +1108,7 @@ class _HotelConfirmedCard extends StatelessWidget {
             Text('${data['address']}', style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.3)),
           SizedBox(height: context.fx(8)),
           _StayLines(data: data),
-          Text('Paid ${_money(data['amount_paid'])} · Ref ${data['booking_reference'] ?? '-'}',
+          Text('Paid ${_money(data['amount_paid'], data['currency'])} · Ref ${data['booking_reference'] ?? '-'}',
               style: TrishaStyle.body(context, 11, color: TrishaStyle.hint)),
         ],
       ),
@@ -1240,7 +1274,7 @@ class _TransferOptionCard extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(_money(data['price']), style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1.1)),
+                      Text(_money(data['price'], data['currency']), style: TrishaStyle.body(context, 16, weight: FontWeight.w700, height: 1.1)),
                       Text('total ride', style: TrishaStyle.body(context, 10, color: TrishaStyle.hint, height: 1.2)),
                     ],
                   ),
@@ -1317,7 +1351,7 @@ class _TransferReviewCard extends StatelessWidget {
           Row(children: [
             Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
             const Spacer(),
-            Text(_money(data['price']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
+            Text(_money(data['price'], data['currency']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
           ]),
           SizedBox(height: context.fx(12)),
           _PrimaryButton(
@@ -1354,7 +1388,7 @@ class _TransferConfirmedCard extends StatelessWidget {
           Text('${data['car']} · ${data['provider']}', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
           SizedBox(height: context.fx(8)),
           _RideLines(data: data),
-          Text('Paid ${_money(data['amount_paid'])} · ${_cancelText(data['free_cancel_hours'])}',
+          Text('Paid ${_money(data['amount_paid'], data['currency'])} · ${_cancelText(data['free_cancel_hours'])}',
               style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.35)),
         ],
       ),
@@ -1657,13 +1691,13 @@ class _HolidayQuoteCard extends StatelessWidget {
                     children: [
                       Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
                       const Spacer(),
-                      Text(_money(data['total']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
+                      Text(_money(data['total'], data['currency']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
                     ],
                   ),
                   Align(
                     alignment: Alignment.centerRight,
                     child: Text(
-                      '${_money(data['per_person'])} per person${data['tax'] != null ? ' · incl. ${_money(data['tax'])} GST' : ''}',
+                      '${_money(data['per_person'], data['currency'])} per person${data['tax'] != null ? ' · incl. ${_money(data['tax'], data['currency'])} GST' : ''}',
                       style: TrishaStyle.body(context, 10, color: TrishaStyle.hint, height: 1.4),
                     ),
                   ),
@@ -1833,7 +1867,7 @@ class _HolidayReviewCard extends StatelessWidget {
           Row(children: [
             Text('Total', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
             const Spacer(),
-            Text(_money(data['total']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
+            Text(_money(data['total'], data['currency']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
           ]),
           SizedBox(height: context.fx(6)),
           Text('By confirming you accept the cancellation policy and terms.',
@@ -1873,7 +1907,7 @@ class _HolidayPayOptionsCard extends StatelessWidget {
           Row(children: [
             Text('Booking ${data['reference']}', style: TrishaStyle.body(context, 13, weight: FontWeight.w700)),
             const Spacer(),
-            Text(_money(data['grand_total']), style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
+            Text(_money(data['grand_total'], data['currency']), style: TrishaStyle.body(context, 14, weight: FontWeight.w700)),
           ]),
           SizedBox(height: context.fx(8)),
           for (final i in instalments)
@@ -1955,7 +1989,7 @@ class _HolidayConfirmedCard extends StatelessWidget {
           if (_travellerNames(data).isNotEmpty)
             Text(_travellerNames(data), style: TrishaStyle.body(context, 12)),
           Divider(color: context.tLine(TrishaStyle.cardBorder)),
-          Text('Paid ${_money(data['amount_paid'])} of ${_money(data['grand_total'])}',
+          Text('Paid ${_money(data['amount_paid'], data['currency'])} of ${_money(data['grand_total'], data['currency'])}',
               style: TrishaStyle.body(context, 12, weight: FontWeight.w600)),
           if (balance > 0)
             Text('Balance ${_money(balance)}${data['balance_due_on'] != null ? ' due by ${_date(data['balance_due_on'])}' : ''}',

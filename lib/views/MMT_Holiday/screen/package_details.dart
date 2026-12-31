@@ -90,10 +90,11 @@ class PackageDetailsScreen extends StatelessWidget {
                 icon: Icon(Icons.favorite_border, color: context.tFg(AppColors.white)),
                 onPressed: () {},
               ),
-              IconButton(
-                icon: Icon(Icons.share, color: context.tFg(AppColors.white)),
-                onPressed: () {},
-              ),
+              // Share hidden: it had no action yet.
+              // IconButton(
+              //   icon: Icon(Icons.share, color: context.tFg(AppColors.white)),
+              //   onPressed: () {},
+              // ),
             ],
           ),
 

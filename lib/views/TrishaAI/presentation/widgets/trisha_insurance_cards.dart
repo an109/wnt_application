@@ -483,7 +483,7 @@ class _InsuranceReviewCard extends StatelessWidget {
           Row(children: [
             Text('Total premium', style: TrishaStyle.body(context, 13, weight: FontWeight.w600)),
             const Spacer(),
-            Text(_money(data['premium']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
+            Text(_money(data['premium'], data['currency']), style: TrishaStyle.body(context, 18, weight: FontWeight.w700, height: 1)),
           ]),
           SizedBox(height: context.fx(12)),
           _PrimaryButton(
@@ -528,7 +528,7 @@ class _InsuranceConfirmedCard extends StatelessWidget {
             style: TrishaStyle.body(context, 11, color: TrishaStyle.hint, height: 1.35),
           ),
           SizedBox(height: context.fx(6)),
-          Text('Paid ${_money(data['amount_paid'])}', style: TrishaStyle.body(context, 11, color: TrishaStyle.hint)),
+          Text('Paid ${_money(data['amount_paid'], data['currency'])}', style: TrishaStyle.body(context, 11, color: TrishaStyle.hint)),
         ],
       ),
     );

@@ -52,24 +52,38 @@ class TrishaApiService {
       ];
 
   static String? _resolved;
+  static bool _pinnedForTest = false;
 
   /// Pins the service address so tests do not probe the network.
   @visibleForTesting
-  static set resolvedBaseForTest(String? url) => _resolved = url;
+  static set resolvedBaseForTest(String? url) {
+    _resolved = url;
+    _pinnedForTest = url != null;
+  }
 
   /// The first candidate whose /health answers; remembered for the session.
   static String get baseUrl => _resolved ?? candidates.first;
 
   Future<String> _base() async {
+    // India and UAE each have their own Thrisha: after the user switches
+    // country, forget the address found for the other one.
+    if (_resolved != null && !_pinnedForTest && !candidates.contains(_resolved)) {
+      _resolved = null;
+    }
     if (_resolved != null) return _resolved!;
     final probe = Dio(BaseOptions(
       connectTimeout: const Duration(seconds: 3),
       receiveTimeout: const Duration(seconds: 3),
+      validateStatus: (_) => true,
     ));
     for (final url in candidates) {
       try {
-        final res = await probe.get('$url/health');
-        if (res.statusCode == 200) return _resolved = url;
+        // The per-country paths have no /health; any answer from the chat
+        // API except 404 ("Not available") or a 5xx means Thrisha is there.
+        // Without a login it answers 401 "Login required", which is fine.
+        final res = await probe.get('$url/v1/chat/active');
+        final code = res.statusCode;
+        if (code != null && code < 500 && code != 404) return _resolved = url;
       } on DioException {
         continue;
       }

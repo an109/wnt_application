@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
-import 'santa_mascot.dart';
+// import 'santa_mascot.dart';
+import 'package:wander_nova/newUIWidgets/ai_scan_button.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
 /// One stop of Santa's tour: the widget to spotlight and what Santa says.
@@ -111,7 +112,7 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
                     // border: Border.all(color: Colors.white, width: 3),
                     // See-through white box: faint white tint over the
                     // feature with a soft translucent white edge.
-                    color: Colors.white.withValues(alpha: 0.14),
+                    color: Colors.white.withValues(alpha: 0.1),
                     border: Border.all(color: Colors.white.withValues(alpha: 0.55), width: 1.5),
                     boxShadow: [
                       // BoxShadow(
@@ -155,7 +156,9 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
     return Row(
       crossAxisAlignment: below ? CrossAxisAlignment.start : CrossAxisAlignment.end,
       children: [
-        SantaMascot(size: santaSize),
+        // SantaMascot(size: santaSize),
+        // Thrisha AI guides the tour now (same mark as the bottom-bar button).
+        AiScanIcon(size: santaSize),
         const SizedBox(width: 6),
         Expanded(child: _bubble(context)),
       ],
@@ -221,6 +224,9 @@ class _SantaTourOverlayState extends State<_SantaTourOverlay> {
                 onPressed: _next,
                 style: FilledButton.styleFrom(
                   backgroundColor: context.tBg(Color(0xFFB71C1C)),
+                  // White label in both themes: dark mode turns the red fill
+                  // dark, and the default label colour vanished on it.
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 18),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                 ),

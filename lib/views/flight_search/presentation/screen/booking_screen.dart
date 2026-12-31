@@ -1152,8 +1152,9 @@ class _FlightBookingScreenState extends State<FlightBookingScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(width: context.w(8)),
-                  Icon(Icons.share, size: context.w(18), color: context.tFg(Colors.black)),
+                  // Share hidden: it had no action yet.
+                  // SizedBox(width: context.w(8)),
+                  // Icon(Icons.share, size: context.w(18), color: context.tFg(Colors.black)),
                 ],
               ),
             ),

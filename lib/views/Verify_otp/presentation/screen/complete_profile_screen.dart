@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wander_nova/core/resources/app_palette.dart';
 import 'package:wander_nova/UI_helper/auth_guard.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -101,7 +102,7 @@ class _CompleteProfilePopupState extends State<CompleteProfilePopup> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: context.fs(13.5),
-                    color: AppColors.authSubtle,
+                    color: context.tFg(AppColors.authSubtle),
                     height: 1.4,
                   ),
                 ),
@@ -164,7 +165,7 @@ class _CompleteProfilePopupState extends State<CompleteProfilePopup> {
       style: TextStyle(
         fontSize: context.fs(14.5),
         fontWeight: FontWeight.w500,
-        color: AppColors.authInk,
+        color: context.tFg(AppColors.authInk),
       ),
       decoration: authFieldDecoration(
         context,
@@ -193,7 +194,7 @@ class _CompleteProfilePopupState extends State<CompleteProfilePopup> {
       style: TextStyle(
         fontSize: context.fs(14.5),
         fontWeight: FontWeight.w500,
-        color: AppColors.authInk,
+        color: context.tFg(AppColors.authInk),
       ),
       decoration: authFieldDecoration(
         context,
@@ -209,7 +210,7 @@ class _CompleteProfilePopupState extends State<CompleteProfilePopup> {
                   ? Icons.visibility_off_outlined
                   : Icons.visibility_outlined,
               size: context.w(20),
-              color: AppColors.authSubtle,
+              color: context.tFg(AppColors.authSubtle),
             ),
           ),
         ),

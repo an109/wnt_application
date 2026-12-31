@@ -1,3 +1,5 @@
+import '../../../core/constants/urls.dart';
+
 /// Departure ("Starting From") cities for the holiday search.
 ///
 /// The DIY backend exposes no origins endpoint — `/destinations/` is the
@@ -65,9 +67,23 @@ class DiyOrigins {
   /// The origin the form opens on when the user has no saved search — the
   /// same city the API samples use, so the first Search always returns
   /// results instead of an empty screen.
-  static const DiyOrigin defaultOrigin = newDelhi;
+  ///
+  /// UAE build: opens on Dubai instead.
+  static DiyOrigin get defaultOrigin => Urls.isUae ? dubai : newDelhi;
 
-  static const List<DiyOrigin> all = [
+  static const DiyOrigin dubai = DiyOrigin(
+    slug: 'dubai-ae',
+    name: 'Dubai',
+    state: 'Dubai',
+    lat: 25.2048,
+    lng: 55.2708,
+  );
+
+  /// Every origin the picker offers. The UAE build lists Dubai first; the
+  /// India build is unchanged.
+  static List<DiyOrigin> get all => Urls.isUae ? const [dubai, ..._india] : _india;
+
+  static const List<DiyOrigin> _india = [
     newDelhi,
     DiyOrigin(
       slug: 'mumbai-in',

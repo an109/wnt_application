@@ -28,6 +28,7 @@ import '../../../travel_stories/presentation/bloc/travel_stories_event.dart';
 import '../../../travel_stories/presentation/bloc/travel_stories_state.dart';
 import '../../../travel_stories/presentation/screen/all_travel_stories.dart';
 import '../../../travel_stories/presentation/screen/travel_stories_detail_screen.dart';
+import '../../../travel_stories/presentation/widgets/story_place_label.dart';
 import '../../../trending_route/domain/entities/trending_routes_entity.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_bloc.dart';
 import '../../../trending_route/presentation/bloc/trending_routes_event.dart';
@@ -1367,6 +1368,29 @@ class _PairStoryCard extends StatelessWidget {
               _CardImage(
                 url: story.featuredImageUrl ?? story.headerImageUrl,
                 fallbackIcon: Icons.image,
+              ),
+              // Soft top shade so the place label reads on bright photos.
+              if (StoryPlace.of(story) != null)
+                const IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x59000000), Color(0x00000000)],
+                        stops: [0.0, 0.35],
+                      ),
+                    ),
+                  ),
+                ),
+              Positioned(
+                top: context.fx(8),
+                left: context.fx(8),
+                right: context.fx(8),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: StoryPlaceLabel(story: story),
+                ),
               ),
               // const DecoratedBox(
               //   decoration: BoxDecoration(

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:wander_nova/UI_helper/currency_converter.dart';
 import 'package:wander_nova/UI_helper/responsive_layout.dart';
 
 import 'package:wander_nova/core/resources/app_palette.dart';
@@ -41,8 +42,15 @@ class SignupRewardPopup extends StatelessWidget {
     this.referrerName = '',
   });
 
-  static String _rupees(double a) =>
-      '₹${a == a.roundToDouble() ? a.toStringAsFixed(0) : a.toStringAsFixed(2)}';
+  /// The backend credits signup and referral bonuses in rupees (both the
+  /// India and UAE servers report `currency: INR`). Shown in the user's own
+  /// currency, e.g. ₹500 → ⃃21.6 for a UAE user.
+  static String _rupees(double a) => CurrencyConverter.display(a, fromCurrency: 'INR');
+
+  /// google_fonts replaces the theme's fallback fonts; the Dirham sign
+  /// (U+20C3) needs the bundled Dirham font.
+  static TextStyle _money(TextStyle s) =>
+      s.copyWith(fontFamilyFallback: [...?s.fontFamilyFallback, 'Dirham']);
 
   static const _blue = Color(0xFF1B45B4);
   static const _navy = Color(0xFF13307E);
@@ -52,8 +60,7 @@ class SignupRewardPopup extends StatelessWidget {
   static const _beach = 'assets/NewIcons/goa.webp';
   static const _walletIcon = 'assets/NewIcons/walletIcon.png';
 
-  String get _amountText =>
-      '₹${amount == amount.roundToDouble() ? amount.toStringAsFixed(0) : amount.toStringAsFixed(2)}';
+  String get _amountText => _rupees(amount);
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +71,13 @@ class SignupRewardPopup extends StatelessWidget {
     return Center(
       child: Material(
         type: MaterialType.transparency,
-        child: Container(
+        // The close button sits in this outer Stack, which is exactly the
+        // card's size. Inside the content Stack it hung outside that Stack's
+        // bounds (negative offsets), where Flutter drops taps: it showed but
+        // did nothing.
+        child: Stack(
+          children: [
+        Container(
           width: cardW,
           padding: EdgeInsets.fromLTRB(u(54), u(110), u(54), u(70)),
           decoration: BoxDecoration(
@@ -122,26 +135,32 @@ class SignupRewardPopup extends StatelessWidget {
                   ],
                 ],
               ),
-              // Close button (not in the frame, but the popup must be easy
-              // to dismiss).
-              Positioned(
-                top: -u(80),
-                right: -u(30),
+            ],
+          ),
+        ),
+            // Close button (not in the frame, but the popup must be easy to
+            // dismiss). Same spot as before: top-right of the card.
+            Positioned(
+              top: u(30),
+              right: u(24),
+              child: Semantics(
+                button: true,
+                label: 'Close',
                 child: InkResponse(
                   onTap: () => Navigator.of(context).pop(false),
-                  radius: 22,
+                  radius: 26,
                   child: Container(
-                    padding: const EdgeInsets.all(6),
+                    padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.18),
                       shape: BoxShape.circle,
                     ),
-                    child:  Icon(Icons.close_rounded, color: context.tFg(Colors.white), size: 18),
+                    child: Icon(Icons.close_rounded, color: context.tFg(Colors.white), size: 20),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -224,12 +243,12 @@ class SignupRewardPopup extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       _amountText,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: _money(GoogleFonts.plusJakartaSans(
                         fontSize: u(60),
                         fontWeight: FontWeight.w800,
                         color: context.tFg(_navy),
                         height: 1.1,
-                      ),
+                      )),
                     ),
                   ),
                   SizedBox(height: u(6)),
@@ -306,12 +325,12 @@ class SignupRewardPopup extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       _rupees(rewardBonus),
-                      style: GoogleFonts.plusJakartaSans(
+                      style: _money(GoogleFonts.plusJakartaSans(
                         fontSize: u(60),
                         fontWeight: FontWeight.w800,
                         color: context.tFg(Color(0xFF8D5A00)),
                         height: 1.1,
-                      ),
+                      )),
                     ),
                   ),
                   SizedBox(height: u(6)),
